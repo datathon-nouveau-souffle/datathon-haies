@@ -1,0 +1,5 @@
+id,producteur,url,licence,fichier,champs_conserves
+H1,DRAAF Normandie,https://www.datanormandie.fr/sites/default/files/dataset/3b6/11e41-d847-4d07-afee-05e78bc1b4a1/l_haie_hexa1km2_r28_2022.csv,Licence Ouverte v2.0 et 1.0 (fiche lue 18/10),l_haie_hexa1km2_r28_2022.csv,
+H6,DREAL Normandie,https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=4d8e1d94-e04b-4648-95e4-dee4a4b527c7&dataType=dataset,Licence Ouverte v2.0 (fiche lue 20/10),H6_atom.zip,
+H7,DREAL Normandie,https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=93ec7cda-6efa-4fa0-bde1-b64adbf61bee&dataType=dataset,Licence Ouverte v2.0 (fiche lue 18/10),H7_atom.zip,
+H11,DREAL Normandie,https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate,Licence Ouverte v2.0 (fiche lue 20/10),H11_atom.zip,
