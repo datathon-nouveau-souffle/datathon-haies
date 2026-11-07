@@ -1,0 +1,14 @@
+# Données : par défaut les originaux ne sont PAS versionnés (fichiers lourds, licences à lire).
+# Sont versionnés : les dossiers, les meta.json, les .gitkeep et les jeux listés en exception ci-dessous.
+02_donnees/brut/**
+!02_donnees/brut/**/
+!02_donnees/brut/**/meta.json
+!02_donnees/brut/**/.gitkeep
+!02_donnees/brut/_modele_meta.json
+# Exception : petit jeu (≈ 12 Mo), Licence Ouverte 2.0 lue dans le XML de métadonnées
+!02_donnees/brut/D01_haies_N2000/**
+# Sorties du profilage (recalculables)
+02_donnees/profil/
+__pycache__/
+.DS_Store
+~$*

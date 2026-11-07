@@ -9,7 +9,7 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 - Sujet choisi par l'équipe (Google Doc « Datathon », propriétaire Rayan) : 9 critères posés, objectif de travail = établir les critères d'une haie « bien placée ».
 - Territoire pilote : candidat = Natura 2000 sud Pays d'Auge (jeu H11), **non confirmé**.
 - Données ouvertes et contrôlées : H11 uniquement (6 shapefiles, ≈ 12 Mo, Licence Ouverte 2.0). Aucun graphe ni indicateur calculé.
-- Données non versionnées ici : les shapefiles H11 sont chez Rayan. Les déposer dans `02_donnees/brut/H11/`.
+- Données non versionnées ici : les shapefiles H11 sont chez Rayan. Dossier prévu : `02_donnees/brut/D01_haies_N2000/` (voir `02_donnees/LISEZMOI_arborescence_donnees.md`).
 
 ## Où lire quoi
 | Dossier / fichier | Contenu |
@@ -19,6 +19,7 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 | `01_reglement_et_cadrage/` | Règlement, slides de lancement, descriptif, catalogue officiel des données, audit des règles |
 | `02_donnees/` | Registre des sources (`05_registre_haies.md`), liste de téléchargement, scripts (`chercher.py`, `telecharger.py`, `profil_donnees.py`), `brut/` pour les fichiers d'origine |
 | `03_methode_et_veille/` | Critères d'une haie bien placée, contrôle H11, contexte biodiversité, outils et types de MVP |
+| `04_application/`, `05_livrables/` | Site statique de démonstration ; pièces à remettre (code, données utilisées, présentation) |
 
 ## Règles du projet
 1. **Open data uniquement, aucune donnée personnelle.** Licence lue pour chaque jeu avant usage, et si possible redistribuable (le règlement §4 demande de remettre les données utilisées avec le code).
