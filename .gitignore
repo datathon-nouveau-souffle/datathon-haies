@@ -33,6 +33,9 @@ __pycache__/
 *.gpkg
 04_controles/*_anomalies.gpkg
 
+# --- Archives locales (recherche de sujet, documents remplacés) : jamais versionnées ---
+_archives_reflexion/
+
 # --- Éditeurs et système ---
 .idea/
 .vscode/

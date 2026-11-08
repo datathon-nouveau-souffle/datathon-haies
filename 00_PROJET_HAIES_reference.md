@@ -88,7 +88,7 @@ Observatoire à trois modules, « communes qui résistent », friches, suivi aut
 | `02_donnees/05_registre_haies.md` | Registre des sources haies candidates (licences, liens) |
 | `02_donnees/06_registre_socle_recu.md`, `registre_telechargements.json`, `DICTIONNAIRE.md`, `CHAMPS_UTILISATION.md` | Jeux reçus et contrôlés, manifestes (URL, dates, SHA-256), champs et précautions de calcul |
 | `03_scripts/`, `04_controles/` | Chaîne de téléchargement / préparation / contrôle du socle et ses résultats |
-| `02_donnees/complement_repertoire_B.md`, `liste_telechargement_priorisee.md` | Répertoire B01–B20 (licences lues) et ordre de téléchargement |
+| `02_donnees/DATATHON_2026_LISTE_DONNEES_A_TELECHARGER.md` | Liste de tous les jeux (D01–D49), liens et ordre conseillé |
 | `02_donnees/03_catalogue_donnees.xlsx`, `chercher.py`, `telecharger.py`, `profil_donnees.py`, `sources.csv` | Recherche et téléchargement de nouveaux jeux hors socle, profilage |
 | `03_methode_et_veille/DATATHON_2026_criteres_haie_bien_placee.md`, `sensibilite.py` | Critères d'une haie « bien placée » et test de sensibilité (réseau synthétique) |
 | `03_methode_et_veille/H11_controle_resultats.md`, `analyse_h11.py` | Contrôle des vrais fichiers H11 (pilote candidat) |
