@@ -28,7 +28,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étape 1 contrôlée, à relire ; étape 2 non lancée | Codex | `codex/etape-01-base-technique`, base `5d8f1db` | PR #17 ouverte ; attendre revue et Rayan |
+| C0 | étape 1 contrôlée (PR #17) ; **étape 2 en cours** | Claude (pour Marius) | `claude/etape-02-contrats`, base `bf964ca` (PR #17) | contrats, validation, fixtures, état partagé |
 | C1 | attend C0 ; travail L2–L4 existant | coordonner avec responsables existants | voir révisions ci-dessus | adaptateur et décisions D01–D03 |
 | C2 | attend contrat C0 | non réservé | F01–F08 spécifiées | lecture fixture, carte/liste |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |

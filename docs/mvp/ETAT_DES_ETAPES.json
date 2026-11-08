@@ -21,17 +21,17 @@
     {
       "number": 2,
       "title": "Stabiliser contrats, chargement et état commun",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F22"
       ],
       "lot": "C0/C1",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-02-contrats",
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Implémenter schémas v0.2/v0.3, validation, fixtures et état partagé ; puis contrôles et PR.",
       "spec": "etapes/02.md"
     },
     {
