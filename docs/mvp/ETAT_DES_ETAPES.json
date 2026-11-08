@@ -46,7 +46,7 @@
       "commit": "3e8f28d",
       "proof": "86 tests Vitest dont 22 contrastes WCAG mesurés ; 16 tests Playwright bureau/mobile (clavier, impression, erreurs, galerie) ; captures inspectées ; paquet réel affiché en 591 ms. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Fusionner la PR de l’étape 3 après #16, #17 et #18 ; étape 4 ensuite.",
+      "next_action": "Intégrée dans main (PR #21).",
       "spec": "etapes/03.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19"
     },
@@ -64,24 +64,24 @@
       "commit": "50fc045",
       "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Fusionner la PR de l’étape 4 après #16→#19 ; étape 5 ensuite.",
+      "next_action": "Intégrée dans main (PR #21).",
       "spec": "etapes/04.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20"
     },
     {
       "number": 5,
       "title": "Brancher le socle réel et les sources",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F21"
       ],
       "lot": "C1/C5",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-05-socle-sources",
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Catalogue des sources, copie d’affichage générée, F21, pilote réel chargé par défaut.",
       "spec": "etapes/05.md"
     },
     {
