@@ -119,4 +119,4 @@ Une ligne datée par décision, contrainte ou information nouvelle.
   - F21 : définitions uniques avec interprétation, sources reliées à la fiche, à la légende et à l’onglet Données, couches sans source signalées.
   - Décision C0 : champ facultatif `couches` ajouté aux sources v0.3 (additif).
   - Contrôles : 104 tests Vitest, 24 tests d’intégration réelle, 37 tests Playwright, captures inspectées.
-  - Limites : `composante_id` réel au format `c('h', 10)` à normaliser par C1 ; tests Python L2 non rejoués.
+  - Limites : `composante_id` réel au format `c('h', 10)` à normaliser par C1 ; tests Python L2 non rejoués. Publiée : PR #22 vers `main`.

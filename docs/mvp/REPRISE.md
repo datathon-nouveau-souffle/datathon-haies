@@ -45,7 +45,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0 (pour C1/C5), étape 5, statut `termine`. Branche `claude/etape-05-socle-sources` créée depuis `main` (`af8b05b`, après fusion de #14 et #15), PR vers `main` indiquée dans le journal.
+- Lot C0 (pour C1/C5), étape 5, statut `termine`. Branche `claude/etape-05-socle-sources` créée depuis `main` (`af8b05b`, après fusion de #14 et #15), [PR #22](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/22) vers `main`, commit `a336739`.
 - Fichiers : `05_application/data/{sources,paquet}.json`, `data/README.md`, `scripts/preparer-donnees.mjs`, `package.json` (scripts `donnees` et `build`), `.gitignore` (`public/data/*`), `public/data/README.md`, `src/features/f21/`, `src/features/f04/`, `src/app/coquille.ts`, `src/main.ts` (pilote réel par défaut), extension `couches` des sources (`v0_3.ts`, `valider.ts`), fixtures régénérées, tests (`unit/f21`, `integration/donnees-reelles`, `e2e/exploration/pilote-reel`, `smoke/startup` → `?accueil`).
 - Vérifications : build avec copie générée, 104 tests Vitest, 24 tests d’intégration avec données réelles, 37 tests Playwright, captures inspectées, `verifier_preparation.py`, `git diff --check`.
 - Limites : tests Python L2 non rejoués ici (geopandas absent) ; `composante_id` non normalisé (C1) ; aucune priorité (D01).
