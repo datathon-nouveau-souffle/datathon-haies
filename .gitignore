@@ -43,3 +43,7 @@ _archives_reflexion/
 Thumbs.db
 ~$*
 *.log
+
+# --- Pipeline 04_pipeline : sorties régénérables ---
+04_pipeline/sorties/
+04_pipeline/demo_fictive/brut_FICTIF/

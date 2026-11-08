@@ -24,6 +24,7 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 | `03_methode_et_veille/` | Critères d'une haie bien placée, contrôle H11, contexte biodiversité, outils et types de MVP |
 | `03_scripts/` | Chaîne du socle : `telecharger.py`, `preparer_socle.py`, `harmoniser.py`, `documenter.py`, `controler_couverture.py` |
 | `04_controles/` | Résultats des contrôles du socle (rapports, audits JSON, cartes) |
+| `04_pipeline/` | Pipeline données → graphe → préserver / restaurer → carte (testé sur données fictives seulement, voir son README) |
 | `05_application/`, `06_livrables/` | Site statique de démonstration ; pièces à remettre (code, **données utilisées**, présentation) |
 
 ### Installer et reconstituer le socle
