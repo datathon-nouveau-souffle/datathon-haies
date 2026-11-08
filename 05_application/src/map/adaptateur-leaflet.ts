@@ -1,0 +1,192 @@
+/**
+ * Adaptateur Leaflet 1.9.4 → CarteInteractive (MapPort). SEUL fichier du projet qui importe Leaflet.
+ * - Rendu Canvas avec tolérance de clic (haie proche du bord ou fine cliquable).
+ * - Aucun fond distant par défaut : la carte fonctionne hors ligne et sans requête externe.
+ *   Le fond IGN est facultatif ; son échec n’empêche jamais l’affichage des couches.
+ * - Aucun texte issu des données n’est injecté dans le HTML de Leaflet (attribution statique).
+ */
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import type { PaquetDonnees } from '../core/contracts/modele';
+import type { CarteInteractive, Emprise, EtatFond } from '../core/contracts/ports';
+import type { Troncon } from '../core/contracts/v0_2';
+import { selectEmprise } from '../core/state/selecteurs';
+
+/** Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0), activé seulement à la demande. */
+export const FOND_IGN = {
+  url: 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+  attribution: '© IGN, Plan IGN v2 (Licence Ouverte 2.0)',
+} as const;
+
+export interface OptionsCarte {
+  /** Clic sur un objet : son identifiant. */
+  readonly surClicObjet: (id: string) => void;
+  readonly surEtatFond?: (etat: EtatFond) => void;
+  readonly fond?: { readonly url: string; readonly attribution: string };
+}
+
+const couleur = (nom: string): string => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || '#3f5a4d';
+
+interface Styles {
+  troncon(t: Troncon): L.PathOptions;
+  boisement: L.PathOptions;
+  selection: L.PathOptions;
+  attenue: number;
+}
+
+function lireStyles(): Styles {
+  const haie = couleur('--map-haie');
+  const candidat = couleur('--map-candidat');
+  const chemin = couleur('--map-chemin');
+  return {
+    troncon: t =>
+      t.properties.etat === 'candidat_restauration'
+        ? { color: candidat, weight: 3, dashArray: '6 4', lineCap: 'butt' }
+        : t.properties.nature === 'CR'
+          ? { color: chemin, weight: 2.5, dashArray: '1 5', lineCap: 'round' }
+          : { color: haie, weight: t.properties.nature === 'ZB' ? 4 : 2.5, dashArray: '', lineCap: 'round' },
+    boisement: { color: haie, weight: 1, fillColor: couleur('--map-bois'), fillOpacity: 0.55 },
+    selection: { color: couleur('--color-text'), weight: 6, opacity: 1 },
+    attenue: 0.18,
+  };
+}
+
+/** En dessous, une haie isolée de quelques dizaines de mètres n’est pas discernable. */
+const ZOOM_LISIBLE = 14;
+
+const versLeaflet = (e: Emprise): L.LatLngBounds => L.latLngBounds([e[1], e[0]], [e[3], e[2]]);
+
+export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): CarteInteractive {
+  const carte = L.map(conteneur, {
+    preferCanvas: true,
+    renderer: L.canvas({ tolerance: 6 }),
+    zoomControl: false,
+    attributionControl: true,
+    minZoom: 7,
+    maxZoom: 19,
+  });
+  carte.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  L.control.zoom({ position: 'topleft', zoomInTitle: 'Zoom avant', zoomOutTitle: 'Zoom arrière' }).addTo(carte);
+  L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(carte);
+  carte.setView([48.67, 0.46], 12);
+
+  const styles = lireStyles();
+  const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte) };
+  const index = new Map<string, { couche: L.Path; style: L.PathOptions }>();
+  let selectionId: string | null = null;
+  let visibles: ReadonlySet<string> | null = null;
+  let surlignes = new Set<string>();
+  let cadrage: L.LatLngBounds | null = null;
+  let paquet: PaquetDonnees | null = null;
+
+  const fondDef = options.fond ?? FOND_IGN;
+  let fond: L.TileLayer | null = null;
+  const signalerFond = (e: EtatFond): void => options.surEtatFond?.(e);
+
+  const styleDe = (id: string): L.PathOptions => {
+    const o = index.get(id);
+    if (!o) return {};
+    if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
+    const visible = visibles === null || visibles.has(id) || surlignes.has(id);
+    const base = { ...o.style, opacity: visible ? 1 : styles.attenue };
+    return o.style.fillColor ? { ...base, fillOpacity: visible ? 0.55 : 0.12 } : base;
+  };
+  const restyler = (id: string): void => {
+    const o = index.get(id);
+    if (o) o.couche.setStyle(styleDe(id));
+  };
+
+  const port: CarteInteractive = {
+    afficher(p) {
+      paquet = p;
+      couches.troncons.clearLayers();
+      couches.boisements.clearLayers();
+      index.clear();
+      selectionId = null;
+      visibles = null;
+      // Une couche GeoJSON par type (et non par objet) : 15 520 tronçons restent légers à créer.
+      const indexer = (style: (f: GeoJSON.Feature) => L.PathOptions) => (f: GeoJSON.Feature, l: L.Layer): void => {
+        const id = String((f.properties as { id: string }).id);
+        index.set(id, { couche: l as L.Path, style: style(f) });
+        l.on('click', () => options.surClicObjet(id));
+      };
+      const styleBois = (): L.PathOptions => styles.boisement;
+      const styleTroncon = (f?: GeoJSON.Feature): L.PathOptions => styles.troncon(f as unknown as Troncon);
+      couches.boisements.addLayer(
+        L.geoJSON({ type: 'FeatureCollection', features: p.boisements } as unknown as GeoJSON.FeatureCollection, { style: styleBois, onEachFeature: indexer(styleBois) }),
+      );
+      couches.troncons.addLayer(
+        L.geoJSON({ type: 'FeatureCollection', features: p.troncons } as unknown as GeoJSON.FeatureCollection, { style: styleTroncon, onEachFeature: indexer(styleTroncon) }),
+      );
+      const emprise = selectEmprise(p, [...p.index.troncons.keys(), ...p.index.boisements.keys()]);
+      cadrage = emprise ? versLeaflet(emprise) : null;
+      port.cadrerInitial();
+    },
+    cadrer(emprise) {
+      carte.fitBounds(versLeaflet(emprise), { padding: [24, 24] });
+    },
+    cadrerInitial() {
+      if (cadrage) carte.fitBounds(cadrage, { padding: [24, 24] });
+    },
+    selectionner(id) {
+      const avant = selectionId;
+      selectionId = id !== null && index.has(id) ? id : null;
+      if (avant) restyler(avant);
+      if (selectionId) {
+        restyler(selectionId);
+        index.get(selectionId)?.couche.bringToFront();
+      }
+    },
+    montrer(id) {
+      const e = paquet ? selectEmprise(paquet, [id]) : null;
+      if (!e) return;
+      const b = versLeaflet(e);
+      // Hors de la vue, ou trop petit pour être vu (zoom < 14 sur un pilote de 15 000 objets) : on s’en approche.
+      if (!carte.getBounds().contains(b) || carte.getZoom() < ZOOM_LISIBLE) carte.fitBounds(b, { padding: [48, 48], maxZoom: Math.max(carte.getZoom(), 16) });
+    },
+    surligner(ids) {
+      const anciens = surlignes;
+      surlignes = new Set(ids);
+      for (const id of new Set([...anciens, ...surlignes])) restyler(id);
+    },
+    filtrer(ids) {
+      visibles = ids;
+      for (const id of index.keys()) restyler(id);
+    },
+    activerCouche(couche, active) {
+      if (couche === 'fond') {
+        if (active && !fond) {
+          signalerFond('chargement');
+          let erreurs = 0;
+          fond = L.tileLayer(fondDef.url, { attribution: fondDef.attribution, maxZoom: 19, crossOrigin: true });
+          fond.on('tileerror', () => {
+            erreurs++;
+            if (erreurs === 1) signalerFond('indisponible');
+          });
+          fond.on('load', () => {
+            if (erreurs === 0) signalerFond('affiche');
+          });
+          fond.addTo(carte);
+          fond.bringToBack();
+        } else if (!active && fond) {
+          fond.remove();
+          fond = null;
+          signalerFond('inactif');
+        }
+        return;
+      }
+      const groupe = couche === 'troncons' ? couches.troncons : couche === 'boisements' ? couches.boisements : null;
+      if (!groupe) return;
+      if (active) groupe.addTo(carte);
+      else groupe.remove();
+    },
+    redimensionner() {
+      carte.invalidateSize({ pan: false });
+    },
+    liberer() {
+      carte.remove();
+      index.clear();
+    },
+  };
+  return port;
+}

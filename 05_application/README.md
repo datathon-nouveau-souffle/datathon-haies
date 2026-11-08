@@ -1,6 +1,6 @@
 # Application Haies — base technique
 
-Étapes 1 (PR #17), 2 (PR #18) et 3 (design et composants) réalisées le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). La carte, la sélection et la fiche arrivent à l’étape 4. Aucun calcul scientifique.
+Étapes 1 (PR #17), 2 (PR #18), 3 (PR #19) et 4 (carte, liste, fiche) réalisées le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). Étape 4 : carte Leaflet, liste cliquable et fiche, même identifiant partout. Aucun calcul scientifique.
 
 ## Environnement reproductible
 
@@ -81,6 +81,29 @@ Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
 
 Poids après build : accueil HTML+CSS+JS 15,6 Ko bruts (CSS 11,5 Ko / 2,9 Ko gzip) ; application chargée à la demande 34,8 Ko + 5,5 Ko JS (14,2 Ko gzip). Non vérifié : Firefox, WebKit, lecteurs d’écran réels, impression papier physique.
 
+## Étape 4 — carte, liste et fiche
+
+Premier parcours métier complet : charger un paquet, voir haies et bois, sélectionner depuis la liste **ou** la carte, lire la fiche, la fermer et retrouver le cadrage.
+
+| Fichier | Rôle |
+|---|---|
+| `src/map/adaptateur-leaflet.ts` | Seul import de Leaflet ; implémente `CarteInteractive` (MapPort étendu de façon additive) |
+| `src/features/f01/index.ts` | Branche l’état sur la carte (paquet, sélection, filtres = mêmes IDs que la liste) ; testé avec une fausse carte |
+| `src/features/f04/index.ts` | `contenuFiche` (pur) et `construireFiche` : attributs source / résultats calculés / provenance, référence datée, « non calculé » ≠ « 0 (calculé) », réseau associé, sélection personnelle, Échap pour fermer |
+| `src/app/coquille.ts` | Liste à identifiants cliquables, fiche à la place de la liste, focus rendu au déclencheur, bascule mobile, Leaflet chargé à la demande |
+
+Comportements : clic sur la carte = sélection sans déplacement ; sélection depuis la liste = objet rendu visible (zoom seulement s’il est invisible) ; « Recentrer sur le pilote » ; **aucun fond distant par défaut** (aucune requête externe) ; « Fond IGN » facultatif, et son échec laisse les couches affichées.
+
+Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
+- `npm test` : 98 tests réussis (dont fiche F04 et branchement F01 avec fausse carte) ; intégration avec le paquet réel : 22 réussis.
+- Playwright, 31 tests réussis et 3 ignorés volontairement (bureau/mobile, Chromium headless 1243), dont 16 tests du parcours `tests/e2e/exploration/` (voir son README).
+- Paquet réel L2 servi au navigateur (test temporaire hors dépôt) : carte affichée en 882 ms, sélection → fiche en 59 ms, recherche en 117 ms (95 résultats), tas JS ≈ 157 Mo, aucune erreur console ; captures inspectées.
+- Captures bureau et mobile inspectées. Trois défauts trouvés et corrigés : filtres visibles sous la fiche (`[hidden]` écrasé), fond gris de Leaflet, chevauchements sur mobile. Deux améliorations ajoutées : zoom sur une haie trop petite pour être vue, total formaté.
+
+Constat sur les données réelles, signalé à C1 et non modifié ici : `composante_id` vaut par exemple `c('h', 10)`, c’est-à-dire l’affichage brut d’un tuple Python. Il s’affiche tel quel dans la fiche.
+
+Poids : Leaflet et sa feuille de style ≈ 45 Ko + 6 Ko gzip, chargés seulement avec `?paquet=` ; l’accueil n’en charge rien. Limites : objets non sélectionnables au clavier directement sur la carte (la liste couvre ce parcours) ; contour officiel du pilote absent du contrat (cadrage sur l’emprise des données) ; Firefox et WebKit non vérifiés.
+
 ## Reprise
 
-Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 : branche `claude/etape-02-contrats` (PR #18). Étape 3 : branche `claude/etape-03-design`, empilée sur #18. Données, contrats, Python et calculs existants préservés.
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 : branche `claude/etape-02-contrats` (PR #18). Étape 3 : `claude/etape-03-design` (PR #19). Étape 4 : `claude/etape-04-carte-fiche`, empilée sur #19. Données, contrats, Python et calculs existants préservés.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 4,
+  "next_step": 5,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
@@ -53,7 +53,7 @@
     {
       "number": 4,
       "title": "Livrer carte, liste et fiche sur un jeu d’essai",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F01",
         "F04"
@@ -62,9 +62,9 @@
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-04-carte-fiche",
       "commit": null,
-      "proof": null,
+      "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Adaptateur Leaflet (MapPort), F01 carte, F04 fiche, sélection synchronisée, tests e2e exploration.",
+      "next_action": "Fusionner la PR de l’étape 4 après #16→#19 ; étape 5 ensuite.",
       "spec": "etapes/04.md"
     },
     {
