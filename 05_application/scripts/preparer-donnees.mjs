@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Copie d’affichage : data/ (exports des producteurs, intouchés) → public/data/ (servi par le site).
+// - Coordonnées arrondies à 6 décimales (≈ 0,1 m à 49° N) : affichage seulement ; les mesures
+//   (longueur_m, surface_m2) restent celles calculées par le producteur en EPSG:2154.
+// - JSON sans espaces ; la transformation est ajoutée à la provenance de la copie (sources.json).
+// - Contrôles minimaux ici (fichiers présents, identifiants uniques et conservés) ; la validation
+//   complète du contrat est faite par l’application au chargement et par
+//   tests/integration/donnees-reelles.test.ts sur cette copie.
+// Sans data/ complet (développement sur fixtures), public/data/ est retiré et le script s’arrête sans erreur.
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SOURCE = join(RACINE, 'data');
+const CIBLE = join(RACINE, 'public', 'data');
+const COEUR = ['troncons.geojson', 'boisements.geojson', 'scenarios.json', 'metadata.json'];
+export const DECIMALES = 6;
+const TRANSFORMATION = `Copie d’affichage : coordonnées arrondies à ${DECIMALES} décimales (≈ 0,1 m), JSON compact ; mesures inchangées`;
+
+const facteur = 10 ** DECIMALES;
+const arrondir = c => (typeof c === 'number' ? Math.round(c * facteur) / facteur : c.map(arrondir));
+const ko = n => `${(n / 1024).toFixed(0)} Ko`;
+
+function echouer(message) {
+  console.error(`preparer-donnees : ${message}`);
+  process.exit(1);
+}
+
+/** Vide la copie générée en gardant le README suivi par Git. */
+const vider = () => {
+  if (!existsSync(CIBLE)) return;
+  for (const f of readdirSync(CIBLE)) if (f !== 'README.md') rmSync(join(CIBLE, f), { recursive: true, force: true });
+};
+
+if (!COEUR.every(f => existsSync(join(SOURCE, f)))) {
+  vider();
+  console.log('preparer-donnees : data/ incomplet (développement sur fixtures) ; public/data/ non généré.');
+  process.exit(0);
+}
+
+const lire = f => JSON.parse(readFileSync(join(SOURCE, f), 'utf8'));
+const fichiers = existsSync(join(SOURCE, 'paquet.json')) ? Object.values(lire('paquet.json').fichiers) : COEUR;
+vider();
+mkdirSync(CIBLE, { recursive: true });
+
+let brut = 0;
+let compact = 0;
+let compactGz = 0;
+for (const f of new Set(['paquet.json', ...fichiers])) {
+  if (!existsSync(join(SOURCE, f))) echouer(`${f} déclaré mais absent de data/.`);
+  const texteSource = readFileSync(join(SOURCE, f), 'utf8');
+  let json = JSON.parse(texteSource);
+  if (f.endsWith('.geojson')) {
+    const ids = json.features.map(x => x.properties.id);
+    if (new Set(ids).size !== ids.length) echouer(`${f} : identifiants dupliqués.`);
+    json = { ...json, features: json.features.map(x => ({ ...x, geometry: { ...x.geometry, coordinates: arrondir(x.geometry.coordinates) } })) };
+    if (json.features.map(x => x.properties.id).join('\n') !== ids.join('\n')) echouer(`${f} : identifiants modifiés.`);
+  }
+  if (f === 'sources.json') json = { ...json, sources: json.sources.map(s => ({ ...s, transformations: [...s.transformations, TRANSFORMATION] })) };
+  const sortie = JSON.stringify(json);
+  writeFileSync(join(CIBLE, f), sortie);
+  brut += Buffer.byteLength(texteSource);
+  compact += Buffer.byteLength(sortie);
+  compactGz += gzipSync(sortie, { level: 9 }).length;
+}
+const meta = lire('metadata.json');
+console.log(
+  `preparer-donnees : ${meta.source} ${meta.millesime} (fictif=${meta.fictif}) → public/data/ : ${ko(brut)} → ${ko(compact)} (${ko(compactGz)} compressé gzip).`,
+);

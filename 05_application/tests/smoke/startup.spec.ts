@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('ouvre la production avec ses styles, sans erreur ni service distant', async ({ page }, testInfo) => {
+test('écran d’accueil (?accueil) : styles, sans erreur ni service distant', async ({ page }, testInfo) => {
   const errors: string[] = [];
   const externalRequests: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -9,7 +9,7 @@ test('ouvre la production avec ses styles, sans erreur ni service distant', asyn
     if (!request.url().startsWith('http://127.0.0.1:4173/')) externalRequests.push(request.url());
   });
   page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
-  await page.goto('/');
+  await page.goto('/?accueil');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Comprendre les connexions du bocage');
   await expect(page.getByText('Aucune carte ni donnée d’analyse n’est affichée à ce stade.')).toBeVisible();
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(247, 248, 246)');

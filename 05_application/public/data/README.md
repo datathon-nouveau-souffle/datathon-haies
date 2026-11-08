@@ -1,5 +1,5 @@
 # public/data
 
-Copies générées de distribution depuis les exports ; jamais source scientifique.
+**Copie d’affichage générée** par `npm run donnees` (lancé par `npm run build`) depuis `../../data/`. Ne pas éditer à la main : tout fichier ici, sauf ce README, est ignoré par Git et réécrit à chaque génération.
 
-Répertoire préparé avant l’étape 1. Lire [le plan de développement](../../../docs/mvp/ORDRE_DEVELOPPEMENT.md). Les fichiers de code et contrôles sont complétés à l’étape qui les possède ; ce dossier seul ne prouve aucune implémentation.
+Transformations : coordonnées arrondies à 6 décimales (≈ 0,1 m) et JSON compact ; identifiants et mesures inchangés (contrôlé par `tests/integration/donnees-reelles.test.ts`). La transformation est ajoutée à la provenance de la copie (`sources.json`).

@@ -1,0 +1,12 @@
+{
+ "schema_version": "0.3",
+ "contrat_coeur": "0.2",
+ "fictif": false,
+ "fichiers": {
+  "troncons": "troncons.geojson",
+  "boisements": "boisements.geojson",
+  "scenarios": "scenarios.json",
+  "metadata": "metadata.json",
+  "sources": "sources.json"
+ }
+}

@@ -43,6 +43,8 @@ export interface Source {
   readonly date_recuperation: string | null;
   readonly empreinte_sha256: string | null;
   readonly transformations: readonly string[];
+  /** Couches du paquet issues de cette source (`troncons`, `boisements`…) ; facultatif, additif (étape 5). */
+  readonly couches?: readonly string[];
 }
 
 export interface FichierSources {

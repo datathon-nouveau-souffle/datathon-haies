@@ -21,7 +21,8 @@
 .lateral .pied .compte { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 
 .zone-carte { position: relative; min-width: 0; min-height: 0; background: var(--color-background); }
-.zone-carte .legende { position: absolute; right: var(--space-4); bottom: var(--space-4); max-width: 16rem; }
+.zone-carte .legende-bloc { position: absolute; right: var(--space-4); bottom: var(--space-4); max-width: 16rem; z-index: 500; display: grid; gap: var(--space-1); }
+.zone-carte .legende-bloc .bouton { background: var(--color-surface); justify-self: end; min-height: 32px; }
 
 .bascule-vue { display: none; }
 
@@ -34,7 +35,7 @@
   .espace { grid-template-columns: minmax(0, 1fr); }
   .lateral { border-right: 0; }
   .app[data-vue="carte"] .lateral, .app[data-vue="liste"] .zone-carte { display: none; }
-  .zone-carte .legende { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); max-width: none; }
+  .zone-carte .legende-bloc { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); max-width: none; }
 }
 
 /* Galerie des composants */
@@ -56,7 +57,6 @@
 .message-carte:empty { display: none; }
 .pied-carte { position: absolute; left: var(--space-3); bottom: 34px; z-index: 500; max-width: 60%; }
 .etat-fond { margin: 0; padding: var(--space-1) var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); border-radius: var(--radius-control); }
-.zone-carte .legende { z-index: 500; }
 .carte-leaflet.leaflet-container { font: inherit; background: var(--color-background); }
 .leaflet-control-attribution { font-size: var(--text-xs); }
 .leaflet-bar a { color: var(--color-text); }
@@ -78,5 +78,20 @@
 @media (max-width: 760px) {
   .outils-carte { left: 64px; }
   .pied-carte { bottom: auto; top: 64px; left: 64px; right: var(--space-3); max-width: none; }
-  .zone-carte .legende { bottom: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-2); font-size: var(--text-xs); }
+  .zone-carte .legende-bloc { bottom: 40px; }
+  .zone-carte .legende { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-2); font-size: var(--text-xs); }
 }
+
+/* Étape 5 — sources et définitions */
+.sources { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.sources h3 { font-size: var(--text-md); }
+.source { padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); }
+.source h4 { font-size: var(--text-sm); margin: 0 0 var(--space-1); }
+.source:focus-visible, .sources h3:focus-visible { box-shadow: var(--focus-ring); }
+.definitions { margin: 0; display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+.definitions dt { font-weight: var(--weight-strong); }
+.definitions dd { margin: 0; }
+.fiche-definitions summary { cursor: pointer; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-accent); min-height: 32px; display: flex; align-items: center; }
+.fiche-definitions[open] summary { margin-bottom: var(--space-2); }
+.source ul { font-size: var(--text-sm); margin: var(--space-2) 0; }
+.source p:last-child { margin: 0; font-size: var(--text-sm); }

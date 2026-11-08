@@ -12,6 +12,10 @@ import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } fr
 import { brancherCarte } from '../features/f01';
 import { construireFiche } from '../features/f04';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
+import { ancre, sourceDeCouche, vueSources } from '../features/f21';
+
+const catalogueSource = (p: PaquetDonnees, genre: 'troncon' | 'boisement'): string | null =>
+  sourceDeCouche(p, genre === 'boisement' ? 'boisements' : 'troncons')?.source_id ?? null;
 import { compte, longueur, nombre } from '../shared/format/nombres';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, onglets, tableau, type Colonne } from '../shared/ui';
 
@@ -56,6 +60,7 @@ function vueDonnees(p: PaquetDonnees): HTMLElement {
     el('p', { class: 'aide' }, `Source : ${p.metadata.source}. Projection de calcul ${p.metadata.projection_calcul}. Paramètres ${p.version.parametres_hash.slice(0, 12)}…`),
     entrees,
     p.metadata.limites.length ? el('div', {}, el('h3', {}, 'Limites déclarées'), el('ul', { class: 'liste-problemes' }, ...p.metadata.limites.map(l => el('li', {}, l)))) : null,
+    vueSources(p),
   );
 }
 
@@ -175,6 +180,10 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           m.envoyer({ type: 'filtres/modifies', filtres: { composanteId } });
           fermerFiche();
         },
+        voirSource: () => {
+          const s = catalogueSource(p, objet.genre);
+          ouvrirDonnees(s ? ancre('source', s) : 'titre-sources');
+        },
         basculerSelection: () => {
           const id = objet.objet.properties.id;
           m.envoyer({ type: e.selectionPersonnelle.includes(id) ? 'selection/retiree' : 'selection/ajoutee', id });
@@ -213,8 +222,10 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         });
         new ResizeObserver(() => carte?.redimensionner()).observe(conteneurCarte);
         if (!petitEcran()) carteMontree = true;
-        zoneCarte.querySelector('.legende')?.remove();
-        zoneCarte.append(legendeCarte(p));
+        zoneCarte.querySelector('.legende-bloc')?.remove();
+        zoneCarte.append(
+          el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
+        );
       })
       .catch(() => {
         messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => vue('liste') }) }));
@@ -256,12 +267,19 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     if (!carte) chargerCarte(p);
   };
 
-  boutonDonnees.addEventListener('click', () => {
+  /** Ouvre l’onglet Données, éventuellement sur une ancre (source, définition), et y place le focus. */
+  const ouvrirDonnees = (cible?: string): void => {
     vue('liste');
     const onglet = defilement.querySelector<HTMLButtonElement>('[role="tab"][aria-controls$="donnees-panneau"]');
     onglet?.click();
-    onglet?.focus();
-  });
+    const el2 = cible ? document.getElementById(cible) : null;
+    if (el2) {
+      if (!el2.hasAttribute('tabindex')) el2.setAttribute('tabindex', '-1');
+      el2.scrollIntoView({ block: 'start' });
+      el2.focus();
+    } else onglet?.focus();
+  };
+  boutonDonnees.addEventListener('click', () => ouvrirDonnees());
 
   m.abonner((e, avant) => {
     const c = e.chargement;

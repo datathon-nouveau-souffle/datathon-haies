@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 5,
+  "next_step": 6,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
@@ -71,7 +71,7 @@
     {
       "number": 5,
       "title": "Brancher le socle réel et les sources",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F21"
       ],
@@ -79,9 +79,9 @@
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-05-socle-sources",
       "commit": null,
-      "proof": null,
+      "proof": "104 tests Vitest (copie réelle au contrat complet : 15 520/610/0, hash cb423ff2…, mesures identiques à data/) ; 24 tests d’intégration avec HAIES_PAQUET_REEL ; 37 tests Playwright (pilote réel par défaut, fiche → source, définitions identiques) ; captures inspectées.",
       "blocker": null,
-      "next_action": "Catalogue des sources, copie d’affichage générée, F21, pilote réel chargé par défaut.",
+      "next_action": "Étape 6 sur demande.",
       "spec": "etapes/05.md"
     },
     {

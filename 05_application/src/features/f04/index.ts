@@ -6,6 +6,7 @@ import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { Boisement, Troncon } from '../../core/contracts/v0_2';
 import { longueur, nombre, surface } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
+import { blocDefinitions, sourceDeCouche, type CleDefinition } from '../f21';
 
 export type Objet = { readonly genre: 'troncon'; readonly objet: Troncon } | { readonly genre: 'boisement'; readonly objet: Boisement };
 
@@ -42,7 +43,8 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   const millesime = p.version.millesime;
   const ind = p.metadata.indicateur;
   const provenance: Ligne[] = [
-    { libelle: 'Source', valeur: p.metadata.source },
+    { libelle: 'Source', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.producteur ?? p.metadata.source },
+    { libelle: 'Licence', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.licence ?? null, absent: 'non documentée dans ce paquet' },
     { libelle: 'Millésime de référence', valeur: String(millesime) },
     { libelle: 'Paramètres de calcul', valeur: `${p.version.parametres_hash.slice(0, 12)}…`, exacte: p.version.parametres_hash },
     { libelle: 'Nature des données', valeur: p.fictif ? 'Fictives (démonstration)' : 'Réelles' },
@@ -89,10 +91,17 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   };
 }
 
+const CLES_FICHE: Record<Objet['genre'], readonly CleDefinition[]> = {
+  troncon: ['troncon', 'longueur_m', 'composante_id', 'dpc', 'millesime', 'parametres'],
+  boisement: ['surface_m2', 'composante_id', 'millesime', 'parametres'],
+};
+
 export interface ActionsFiche {
   readonly fermer: () => void;
   readonly afficherReseau: (composanteId: string) => void;
   readonly basculerSelection: () => void;
+  /** Ouvre le catalogue des sources (F21) sur la source de l’objet. */
+  readonly voirSource: () => void;
 }
 
 function liste(titre: string, lignes: readonly Ligne[]): HTMLElement {
@@ -122,6 +131,8 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     liste('Attributs source', c.source),
     liste('Résultats calculés', c.calcules),
     liste('Provenance', c.provenance),
+    el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),
+    el('details', { class: 'fiche-definitions' }, el('summary', {}, 'Définitions des champs'), blocDefinitions(CLES_FICHE[o.genre])),
     el('div', { class: 'rangee fiche-actions' }, selection, reseau, fermer),
   );
   const idTitre = `fiche-${o.objet.properties.id}`.replace(/[^\w-]/g, '_');
