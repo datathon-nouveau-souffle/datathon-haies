@@ -91,3 +91,4 @@ Une ligne datée par décision, contrainte ou information nouvelle.
   - vérificateur rendu indépendant de `node_modules/` ;
   - extensions v0.3 adoptées par C0, toute évolution par C1 restant versionnée.
   Fusion prévue, par commits de fusion sans réécriture d’historique : #16 (conception), puis #17 (étape 1), puis #18 (étape 2), dans `main`. Les PR #2, #3, #5, #14 et #15 ne sont pas touchées.
+- 2026-11-08 — Claude/C0 : la fusion automatique de #16 a été refusée par la sécurité de l’environnement de l’IA (pas de fusion sans relecture), qui n’est pas contournée. Fusion à faire par Marius sur GitHub, dans l’ordre #16 → #17 → #18. L’étape 3 avance en attendant, sur une branche empilée sur #18.
