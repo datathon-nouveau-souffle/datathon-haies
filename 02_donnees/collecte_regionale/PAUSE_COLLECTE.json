@@ -1,0 +1,14 @@
+{
+  "status": "collecte suspendue à la demande de Yann",
+  "recorded_utc": "2026-11-08T14:41:56.422429+00:00",
+  "reason": "Réduire le périmètre et finaliser l’analyse MVP avec les données déjà disponibles.",
+  "complete_archives_published": 24,
+  "unfinished_layer": "D03_bati",
+  "raw_cache_contiguous_features": 3620000,
+  "source_announced_features": 4381246,
+  "raw_cache_pages": 724,
+  "incomplete_cache_published": false,
+  "files_preserved": true,
+  "pilot_buildings_already_available": "Extrait du socle de Rayan ; 36 955 objets dans la copie préparée selon 04_controles/SYNTHESE.md, distinct du lot régional incomplet.",
+  "resume_policy": "Aucune relance automatique ; reprendre seulement si un besoin MVP concret ou une nouvelle demande le justifie."
+}

@@ -1,5 +1,7 @@
 # Liens pour les données à récupérer manuellement
 
+**La collecte est suspendue. Pour commencer le MVP, utiliser [le périmètre H11 et son kit minimal](../../MVP_PERIMETRE.md) ; aucun téléchargement supplémentaire de cette liste n’est requis.** Les liens suivants restent une réserve pour un besoin ultérieur explicite. Le bâti régional incomplet est en pause ; le bâti du pilote est déjà dans le socle.
+
 **Avant de télécharger :** consulter [les lots déjà reçus](WFS_RECUS.md) et [la livraison régionale](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/donnees-regionales-2026-11-08). Les dix couches de haies 2016/2022 et MOS 14/50/61 sont reçus. D11 2016/2022, D14, les douze extraits BNV-D 2013–2024 et les archives présentes dans le socle ne sont plus à récupérer à la main pour le même cliché. Les gros lots IGN encore en cours ne sont pas déclarés complets. La présence d'un millésime ne valide pas sa comparabilité avec un autre.
 
 Collecte demandée sur toute la Normandie : Calvados (14), Eure (27), Manche (50), Orne (61), Seine-Maritime (76). Conserver les archives d'origine et noter URL, date et SHA-256. Une fiche n'est pas une preuve qu'un fichier est reçu.

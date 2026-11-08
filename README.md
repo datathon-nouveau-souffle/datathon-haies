@@ -1,6 +1,14 @@
 # Datathon Normandie 2026 — Haies et biodiversité
 
-Collecte régionale du 08/11 : [fichiers effectivement reçus, licences et blocages](02_donnees/collecte_regionale/README.md). Premier lot partiel : périmètre PNR Normandie-Maine et tableau de couverture LiDAR avec extrait de 2 644 communes normandes. Ce lot ne remplace pas le socle pilote décrit ci-dessous.
+## Pour développer le MVP : commencer ici
+
+**Utiliser H11 / Natura 2000 FR2502014 dans l’Orne, sur le périmètre officiel de 215,11 km², avec les haies et boisements de 2016.**
+
+**[PÉRIMÈTRE, FICHIERS ET CONSIGNES MODÈLE / CARTE → MVP_PERIMETRE.md](MVP_PERIMETRE.md)**
+
+[Kit de départ de 1,12 Mo : deux couches H11 2016 + contour + provenance](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/MVP_H11_2016_minimal_sources_20261108.zip). Calculs en EPSG:2154 ; exports de la carte en EPSG:4326. Le MOS 2015–2016 est un contexte facultatif déjà dans le socle.
+
+**Collecte régionale suspendue.** Les [24 archives reçues, licences et limites](02_donnees/collecte_regionale/README.md) restent une réserve ; elles ne sont pas toutes nécessaires au MVP.
 
 > **Quelles haies ont le plus d'impact sur la biodiversité normande, et où les préserver ou les restaurer en priorité ?**
 
@@ -9,15 +17,16 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 
 ## État au 08/11/2026
 - Sujet choisi par l'équipe (Google Doc « Datathon », propriétaire Rayan) : 9 critères posés, objectif de travail = établir les critères d'une haie « bien placée ».
-- Territoire pilote : candidat = Natura 2000 sud Pays d'Auge FR2502014 (jeu H11), **non confirmé par l'équipe**.
-- **Socle de données préparé par Rayan** (intégré le 08/11) : 19 couches en Lambert-93 sur le pilote + ≈ 2 km de marge (H11 1947/2010/2016, haies, forêt, routes, rail, bâti, hydrographie IGN, MOS Orne, zones humides, grain bocager, habitats, SRCE), licences Ouverte 2.0 lues, contrôles et reproduction documentés. Les fichiers (≈ 1 Go) sont chez Rayan ; ils se reconstituent avec `03_scripts/` (voir **`GUIDE_SOCLE.md`**).
-- Aucun graphe, profil écologique ni indicateur calculé.
+- Périmètre de travail MVP : **H11 / FR2502014, état 2016 et boisements**, conformément au démarrage confirmé par Rayan et au cadrage demandé par Yann. [Consignes exactes pour les autres lots](MVP_PERIMETRE.md). Profil écologique, tolérance et indicateur restent à valider.
+- **Socle préparé par Rayan** : 19 couches documentées sur le pilote et son contexte disponible, contrôles et reproduction dans `GUIDE_SOCLE.md`. [Bruts reçus et vérifiés depuis sa Release](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07) ; le petit kit ci-dessus suffit pour les deux sources de départ. Les haies historiques ne sont pas supposées couvrir automatiquement toute la marge technique.
+- Cette livraison fournit les données et le cadrage ; réseau, indicateur et scénarios doivent être documentés et contrôlés dans les lots de calcul.
 
 ![Carte de contrôle du socle](04_controles/carte_controle.png)
 
 ## Où lire quoi
 | Dossier / fichier | Contenu |
 |---|---|
+| `MVP_PERIMETRE.md` | **Pour développer le modèle et la carte** : périmètre retenu, millésime, kit minimal, projections et limites |
 | `00_PROJET_HAIES_reference.md` | **À lire en premier** : problématique, 9 critères, périmètre, méthode, décisions ouvertes, calendrier |
 | `DATATHON_2026_journal_decisions.md` | Journal daté de chaque décision, contrainte ou information (seule mémoire du projet) |
 | `GUIDE_SOCLE.md` | Mode d'emploi du socle de données : quel fichier pour quel besoin, commandes pour tout reconstituer |
@@ -28,7 +37,7 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 | `04_controles/` | Résultats des contrôles du socle (rapports, audits JSON, cartes) |
 | `05_application/`, `06_livrables/` | Site statique de démonstration ; pièces à remettre (code, **données utilisées**, présentation) |
 
-### Installer et reconstituer le socle
+### Reconstituer tout le socle (optionnel ; le kit MVP est accessible ci-dessus)
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt

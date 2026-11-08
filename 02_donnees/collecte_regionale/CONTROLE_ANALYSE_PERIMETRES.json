@@ -1,0 +1,10 @@
+{
+  "site_area_matches_previous_control_within_m2": 0.001,
+  "site_only_in_department": "61",
+  "commune_area_sum_matches_site_within_m2": 100,
+  "source_counts_match_six_H11_audits": true,
+  "positive_haie_counts_exclude_CR_ZB_zb": true,
+  "commune_codes_unique": true,
+  "geometry_repairs_in_analysis": 0,
+  "source_changes": 0
+}

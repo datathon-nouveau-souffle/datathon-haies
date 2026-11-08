@@ -37,7 +37,7 @@
       "https://www.data.gouv.fr/datasets/bd-topo"
     ],
     "initial_licence": "LO 2.0",
-    "status": "hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments en cours",
+    "status": "hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments suspendus, incomplets",
     "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
     "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },

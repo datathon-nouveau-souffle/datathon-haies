@@ -1,0 +1,1012 @@
+{
+  "site": "FR2502014",
+  "site_area_km2": 215.10909264902114,
+  "site_bbox_2154": [
+    485118.9676999971,
+    6842398.129799999,
+    517211.15829999745,
+    6860745.0207
+  ],
+  "site_bbox_width_km": 32.09219060000032,
+  "site_bbox_height_km": 18.34689090000093,
+  "department_areas": [
+    {
+      "code": "27",
+      "name": "Eure",
+      "area_km2": 6035.601001556313,
+      "h11_intersection_km2": 0.0
+    },
+    {
+      "code": "76",
+      "name": "Seine-Maritime",
+      "area_km2": 6316.906074618636,
+      "h11_intersection_km2": 0.0
+    },
+    {
+      "code": "14",
+      "name": "Calvados",
+      "area_km2": 5588.8733759255665,
+      "h11_intersection_km2": 0.0
+    },
+    {
+      "code": "50",
+      "name": "Manche",
+      "area_km2": 6015.308008224141,
+      "h11_intersection_km2": 0.0
+    },
+    {
+      "code": "61",
+      "name": "Orne",
+      "area_km2": 6142.822663846988,
+      "h11_intersection_km2": 215.10909264902102
+    }
+  ],
+  "communes_with_more_than_1m2_in_site": 29,
+  "communes": [
+    {
+      "code": "61002",
+      "name": "Almenêches",
+      "department": "61",
+      "area_in_h11_km2": 0.478510604988954,
+      "part_of_h11_pct": 0.22245019915067332,
+      "layers": {
+        "bois_2010": {
+          "objects": 2,
+          "measure": 17640.38919313523
+        },
+        "bois_1947": {
+          "objects": 1,
+          "measure": 7003.011134105902
+        },
+        "haies_2010": {
+          "objects": 23,
+          "measure": 3080.74565295913
+        },
+        "bois_2016": {
+          "objects": 2,
+          "measure": 17640.38919313523
+        },
+        "haies_2016": {
+          "objects": 23,
+          "measure": 3080.74565295913
+        },
+        "haies_1947": {
+          "objects": 19,
+          "measure": 2369.3003247015454
+        }
+      }
+    },
+    {
+      "code": "61088",
+      "name": "Champ-Haut",
+      "department": "61",
+      "area_in_h11_km2": 5.1316566082163675,
+      "part_of_h11_pct": 2.385606552015606,
+      "layers": {
+        "bois_2010": {
+          "objects": 9,
+          "measure": 122181.37716404523
+        },
+        "bois_1947": {
+          "objects": 2,
+          "measure": 25526.358977807893
+        },
+        "haies_2010": {
+          "objects": 427,
+          "measure": 46899.27025623887
+        },
+        "bois_2016": {
+          "objects": 9,
+          "measure": 122181.37716404523
+        },
+        "haies_2016": {
+          "objects": 410,
+          "measure": 44762.814407073645
+        },
+        "haies_1947": {
+          "objects": 460,
+          "measure": 49550.681832477174
+        }
+      }
+    },
+    {
+      "code": "61108",
+      "name": "Cisai-Saint-Aubin",
+      "department": "61",
+      "area_in_h11_km2": 7.6711202135551275,
+      "part_of_h11_pct": 3.5661533964403693,
+      "layers": {
+        "bois_2010": {
+          "objects": 41,
+          "measure": 856347.3333854056
+        },
+        "bois_1947": {
+          "objects": 25,
+          "measure": 609501.093557126
+        },
+        "haies_2010": {
+          "objects": 695,
+          "measure": 72013.71485503994
+        },
+        "bois_2016": {
+          "objects": 41,
+          "measure": 856347.3333854056
+        },
+        "haies_2016": {
+          "objects": 685,
+          "measure": 71176.12999887056
+        },
+        "haies_1947": {
+          "objects": 794,
+          "measure": 80729.05879965304
+        }
+      }
+    },
+    {
+      "code": "61122",
+      "name": "Coulmer",
+      "department": "61",
+      "area_in_h11_km2": 5.321634663958678,
+      "part_of_h11_pct": 2.473923625646837,
+      "layers": {
+        "bois_2010": {
+          "objects": 3,
+          "measure": 10827.54088845901
+        },
+        "bois_1947": {
+          "objects": 1,
+          "measure": 3792.410000001398
+        },
+        "haies_2010": {
+          "objects": 347,
+          "measure": 41212.908318480906
+        },
+        "bois_2016": {
+          "objects": 3,
+          "measure": 10827.54088845901
+        },
+        "haies_2016": {
+          "objects": 312,
+          "measure": 36734.22261729909
+        },
+        "haies_1947": {
+          "objects": 380,
+          "measure": 44514.06704334407
+        }
+      }
+    },
+    {
+      "code": "61138",
+      "name": "Croisilles",
+      "department": "61",
+      "area_in_h11_km2": 11.412341709863778,
+      "part_of_h11_pct": 5.3053739241439315,
+      "layers": {
+        "bois_2010": {
+          "objects": 15,
+          "measure": 643980.4424890033
+        },
+        "bois_1947": {
+          "objects": 14,
+          "measure": 588795.0633246098
+        },
+        "haies_2010": {
+          "objects": 776,
+          "measure": 84834.61710091885
+        },
+        "bois_2016": {
+          "objects": 17,
+          "measure": 651466.0540245164
+        },
+        "haies_2016": {
+          "objects": 728,
+          "measure": 80320.22145685715
+        },
+        "haies_1947": {
+          "objects": 1002,
+          "measure": 109382.25214089536
+        }
+      }
+    },
+    {
+      "code": "61150",
+      "name": "Échauffour",
+      "department": "61",
+      "area_in_h11_km2": 24.707685326183125,
+      "part_of_h11_pct": 11.486118518707608,
+      "layers": {
+        "bois_2010": {
+          "objects": 74,
+          "measure": 1285728.646780873
+        },
+        "bois_1947": {
+          "objects": 32,
+          "measure": 452704.8176694776
+        },
+        "haies_2010": {
+          "objects": 1939,
+          "measure": 194701.62192546634
+        },
+        "bois_2016": {
+          "objects": 75,
+          "measure": 1291686.5259301302
+        },
+        "haies_2016": {
+          "objects": 1864,
+          "measure": 185489.0156421617
+        },
+        "haies_1947": {
+          "objects": 2314,
+          "measure": 231168.13511309086
+        }
+      }
+    },
+    {
+      "code": "61159",
+      "name": "Fay",
+      "department": "61",
+      "area_in_h11_km2": 0.0003881305412178433,
+      "part_of_h11_pct": 0.00018043427938731045,
+      "layers": {}
+    },
+    {
+      "code": "61162",
+      "name": "La Ferrière-au-Doyen",
+      "department": "61",
+      "area_in_h11_km2": 5.907941039582362,
+      "part_of_h11_pct": 2.746485965250175,
+      "layers": {
+        "bois_2010": {
+          "objects": 15,
+          "measure": 140102.37948429692
+        },
+        "bois_1947": {
+          "objects": 7,
+          "measure": 34213.98752621192
+        },
+        "haies_2010": {
+          "objects": 473,
+          "measure": 45564.389112509365
+        },
+        "bois_2016": {
+          "objects": 15,
+          "measure": 140102.37948429692
+        },
+        "haies_2016": {
+          "objects": 453,
+          "measure": 43410.29484165625
+        },
+        "haies_1947": {
+          "objects": 652,
+          "measure": 60060.56722446031
+        }
+      }
+    },
+    {
+      "code": "61181",
+      "name": "Gacé",
+      "department": "61",
+      "area_in_h11_km2": 0.24194448919805314,
+      "part_of_h11_pct": 0.11247524975283936,
+      "layers": {
+        "haies_2010": {
+          "objects": 21,
+          "measure": 2399.382111286129
+        },
+        "haies_2016": {
+          "objects": 19,
+          "measure": 2194.1093597141635
+        },
+        "haies_1947": {
+          "objects": 19,
+          "measure": 1633.4719546540298
+        }
+      }
+    },
+    {
+      "code": "61190",
+      "name": "Ginai",
+      "department": "61",
+      "area_in_h11_km2": 7.897837902919386,
+      "part_of_h11_pct": 3.6715500054689696,
+      "layers": {
+        "bois_2010": {
+          "objects": 9,
+          "measure": 102562.62963593549
+        },
+        "bois_1947": {
+          "objects": 7,
+          "measure": 188909.24322791692
+        },
+        "haies_2010": {
+          "objects": 378,
+          "measure": 47792.76623621635
+        },
+        "bois_2016": {
+          "objects": 9,
+          "measure": 102562.62963593549
+        },
+        "haies_2016": {
+          "objects": 368,
+          "measure": 46587.19238375562
+        },
+        "haies_1947": {
+          "objects": 438,
+          "measure": 56513.356456763264
+        }
+      }
+    },
+    {
+      "code": "61225",
+      "name": "Lignères",
+      "department": "61",
+      "area_in_h11_km2": 5.404115842854254,
+      "part_of_h11_pct": 2.512267508687688,
+      "layers": {
+        "bois_2010": {
+          "objects": 1,
+          "measure": 27616.109679096415
+        },
+        "haies_2010": {
+          "objects": 377,
+          "measure": 45400.71184453408
+        },
+        "bois_2016": {
+          "objects": 1,
+          "measure": 27616.109679096415
+        },
+        "haies_2016": {
+          "objects": 375,
+          "measure": 45159.1415222198
+        },
+        "haies_1947": {
+          "objects": 371,
+          "measure": 41912.616891925594
+        }
+      }
+    },
+    {
+      "code": "61244",
+      "name": "Mahéru",
+      "department": "61",
+      "area_in_h11_km2": 8.209113155027957,
+      "part_of_h11_pct": 3.816255767682591,
+      "layers": {
+        "bois_2010": {
+          "objects": 58,
+          "measure": 644656.237849987
+        },
+        "bois_1947": {
+          "objects": 37,
+          "measure": 391818.4632977587
+        },
+        "haies_2010": {
+          "objects": 725,
+          "measure": 69273.8700883443
+        },
+        "bois_2016": {
+          "objects": 58,
+          "measure": 644656.237849987
+        },
+        "haies_2016": {
+          "objects": 711,
+          "measure": 67788.84993373831
+        },
+        "haies_1947": {
+          "objects": 921,
+          "measure": 83002.2435408888
+        }
+      }
+    },
+    {
+      "code": "61264",
+      "name": "Ménil-Froger",
+      "department": "61",
+      "area_in_h11_km2": 4.92679134912494,
+      "part_of_h11_pct": 2.2903687094081375,
+      "layers": {
+        "bois_2010": {
+          "objects": 3,
+          "measure": 31806.883727554465
+        },
+        "haies_2010": {
+          "objects": 362,
+          "measure": 37950.89052206058
+        },
+        "bois_2016": {
+          "objects": 3,
+          "measure": 31806.883727554465
+        },
+        "haies_2016": {
+          "objects": 312,
+          "measure": 33092.37732763306
+        },
+        "haies_1947": {
+          "objects": 415,
+          "measure": 43315.78291455226
+        }
+      }
+    },
+    {
+      "code": "61268",
+      "name": "Ménil-Hubert-en-Exmes",
+      "department": "61",
+      "area_in_h11_km2": 7.902876944380189,
+      "part_of_h11_pct": 3.673892557054655,
+      "layers": {
+        "bois_2010": {
+          "objects": 26,
+          "measure": 1098503.7623023093
+        },
+        "bois_1947": {
+          "objects": 15,
+          "measure": 939004.2074229678
+        },
+        "haies_2010": {
+          "objects": 626,
+          "measure": 66570.89006227451
+        },
+        "bois_2016": {
+          "objects": 26,
+          "measure": 1098503.7623023093
+        },
+        "haies_2016": {
+          "objects": 619,
+          "measure": 65506.229491987564
+        },
+        "haies_1947": {
+          "objects": 640,
+          "measure": 66874.76682372009
+        }
+      }
+    },
+    {
+      "code": "61272",
+      "name": "Le Ménil-Vicomte",
+      "department": "61",
+      "area_in_h11_km2": 3.836415004920284,
+      "part_of_h11_pct": 1.7834741236066205,
+      "layers": {
+        "bois_2010": {
+          "objects": 2,
+          "measure": 97812.66669306444
+        },
+        "bois_1947": {
+          "objects": 2,
+          "measure": 97812.66669306444
+        },
+        "haies_2010": {
+          "objects": 273,
+          "measure": 31260.887302620864
+        },
+        "bois_2016": {
+          "objects": 2,
+          "measure": 97812.66669306444
+        },
+        "haies_2016": {
+          "objects": 253,
+          "measure": 29201.188493609778
+        },
+        "haies_1947": {
+          "objects": 299,
+          "measure": 33376.192712259624
+        }
+      }
+    },
+    {
+      "code": "61275",
+      "name": "Merlerault-le-Pin",
+      "department": "61",
+      "area_in_h11_km2": 6.1509039630784,
+      "part_of_h11_pct": 2.8594346651419382,
+      "layers": {
+        "bois_2010": {
+          "objects": 20,
+          "measure": 280552.42975394934
+        },
+        "bois_1947": {
+          "objects": 11,
+          "measure": 171303.41666701602
+        },
+        "haies_2010": {
+          "objects": 586,
+          "measure": 56410.835462693656
+        },
+        "bois_2016": {
+          "objects": 20,
+          "measure": 280552.42975394934
+        },
+        "haies_2016": {
+          "objects": 552,
+          "measure": 53473.91933426669
+        },
+        "haies_1947": {
+          "objects": 689,
+          "measure": 63761.5088292918
+        }
+      }
+    },
+    {
+      "code": "61297",
+      "name": "Moulins-la-Marche",
+      "department": "61",
+      "area_in_h11_km2": 2.4550170573127783,
+      "part_of_h11_pct": 1.1412892998058721,
+      "layers": {
+        "bois_2010": {
+          "objects": 12,
+          "measure": 96534.47132825058
+        },
+        "bois_1947": {
+          "objects": 7,
+          "measure": 40701.76731714449
+        },
+        "haies_2010": {
+          "objects": 226,
+          "measure": 22783.926914860484
+        },
+        "bois_2016": {
+          "objects": 12,
+          "measure": 96534.47132825058
+        },
+        "haies_2016": {
+          "objects": 220,
+          "measure": 22065.958354726303
+        },
+        "haies_1947": {
+          "objects": 275,
+          "measure": 26567.457703086046
+        }
+      }
+    },
+    {
+      "code": "61317",
+      "name": "Orgères",
+      "department": "61",
+      "area_in_h11_km2": 12.163842998827963,
+      "part_of_h11_pct": 5.654732140344657,
+      "layers": {
+        "bois_2010": {
+          "objects": 23,
+          "measure": 446910.9331624224
+        },
+        "bois_1947": {
+          "objects": 9,
+          "measure": 145875.39341064394
+        },
+        "haies_2010": {
+          "objects": 842,
+          "measure": 88101.61288732274
+        },
+        "bois_2016": {
+          "objects": 24,
+          "measure": 460703.2933281314
+        },
+        "haies_2016": {
+          "objects": 818,
+          "measure": 85705.90393408037
+        },
+        "haies_1947": {
+          "objects": 1092,
+          "measure": 111907.39545350226
+        }
+      }
+    },
+    {
+      "code": "61328",
+      "name": "Le Pin-au-Haras",
+      "department": "61",
+      "area_in_h11_km2": 8.100103616725704,
+      "part_of_h11_pct": 3.765579370436977,
+      "layers": {
+        "bois_2010": {
+          "objects": 17,
+          "measure": 1525738.960218331
+        },
+        "bois_1947": {
+          "objects": 7,
+          "measure": 1452181.161404462
+        },
+        "haies_2010": {
+          "objects": 539,
+          "measure": 52778.45002807561
+        },
+        "bois_2016": {
+          "objects": 17,
+          "measure": 1525738.960218331
+        },
+        "haies_2016": {
+          "objects": 539,
+          "measure": 52282.702651880456
+        },
+        "haies_1947": {
+          "objects": 555,
+          "measure": 55212.232516739314
+        }
+      }
+    },
+    {
+      "code": "61330",
+      "name": "Planches",
+      "department": "61",
+      "area_in_h11_km2": 3.586151535224787,
+      "part_of_h11_pct": 1.667131542912538,
+      "layers": {
+        "bois_2010": {
+          "objects": 17,
+          "measure": 238336.05875849482
+        },
+        "bois_1947": {
+          "objects": 8,
+          "measure": 122869.24528225
+        },
+        "haies_2010": {
+          "objects": 443,
+          "measure": 36744.8663895913
+        },
+        "bois_2016": {
+          "objects": 17,
+          "measure": 238336.05875849482
+        },
+        "haies_2016": {
+          "objects": 436,
+          "measure": 36420.08199456925
+        },
+        "haies_1947": {
+          "objects": 526,
+          "measure": 46224.50481972773
+        }
+      }
+    },
+    {
+      "code": "61347",
+      "name": "Résenlieu",
+      "department": "61",
+      "area_in_h11_km2": 4.5710720260516915,
+      "part_of_h11_pct": 2.1250017699205297,
+      "layers": {
+        "bois_2010": {
+          "objects": 14,
+          "measure": 326213.65523565985
+        },
+        "bois_1947": {
+          "objects": 9,
+          "measure": 273785.02090208634
+        },
+        "haies_2010": {
+          "objects": 404,
+          "measure": 41377.141405091155
+        },
+        "bois_2016": {
+          "objects": 15,
+          "measure": 337776.6458861767
+        },
+        "haies_2016": {
+          "objects": 381,
+          "measure": 38296.14387279294
+        },
+        "haies_1947": {
+          "objects": 440,
+          "measure": 44069.762785552695
+        }
+      }
+    },
+    {
+      "code": "61385",
+      "name": "Saint-Evroult-de-Montfort",
+      "department": "61",
+      "area_in_h11_km2": 0.9963363672574899,
+      "part_of_h11_pct": 0.4631772441545016,
+      "layers": {
+        "bois_2010": {
+          "objects": 5,
+          "measure": 93267.07111350672
+        },
+        "bois_1947": {
+          "objects": 4,
+          "measure": 57390.56127703286
+        },
+        "haies_2010": {
+          "objects": 70,
+          "measure": 7667.961627990776
+        },
+        "bois_2016": {
+          "objects": 5,
+          "measure": 93267.07111350672
+        },
+        "haies_2016": {
+          "objects": 67,
+          "measure": 7289.207750858845
+        },
+        "haies_1947": {
+          "objects": 62,
+          "measure": 6719.593927480894
+        }
+      }
+    },
+    {
+      "code": "61386",
+      "name": "Saint-Evroult-Notre-Dame-du-Bois",
+      "department": "61",
+      "area_in_h11_km2": 0.10242582576058722,
+      "part_of_h11_pct": 0.047615758357415626,
+      "layers": {
+        "bois_2010": {
+          "objects": 3,
+          "measure": 239.98735333673423
+        },
+        "bois_1947": {
+          "objects": 2,
+          "measure": 225.4278210354441
+        },
+        "haies_2010": {
+          "objects": 4,
+          "measure": 436.25724825329087
+        },
+        "bois_2016": {
+          "objects": 3,
+          "measure": 239.98735333673423
+        },
+        "haies_2016": {
+          "objects": 4,
+          "measure": 436.25724825329087
+        },
+        "haies_1947": {
+          "objects": 5,
+          "measure": 541.596684823328
+        }
+      }
+    },
+    {
+      "code": "61389",
+      "name": "Sainte-Gauburge-Sainte-Colombe",
+      "department": "61",
+      "area_in_h11_km2": 17.589761802891612,
+      "part_of_h11_pct": 8.177135418255716,
+      "layers": {
+        "bois_2010": {
+          "objects": 98,
+          "measure": 1749283.4576400912
+        },
+        "bois_1947": {
+          "objects": 55,
+          "measure": 1141560.243437286
+        },
+        "haies_2010": {
+          "objects": 1567,
+          "measure": 143327.47562957695
+        },
+        "bois_2016": {
+          "objects": 98,
+          "measure": 1749283.4576400912
+        },
+        "haies_2016": {
+          "objects": 1415,
+          "measure": 127488.7181176566
+        },
+        "haies_1947": {
+          "objects": 1965,
+          "measure": 174493.44300792908
+        }
+      }
+    },
+    {
+      "code": "61393",
+      "name": "Saint-Germain-de-Clairefeuille",
+      "department": "61",
+      "area_in_h11_km2": 7.415485611800283,
+      "part_of_h11_pct": 3.44731388175191,
+      "layers": {
+        "bois_2010": {
+          "objects": 14,
+          "measure": 347594.44308018836
+        },
+        "bois_1947": {
+          "objects": 9,
+          "measure": 117113.14923319482
+        },
+        "haies_2010": {
+          "objects": 607,
+          "measure": 61947.7075634331
+        },
+        "bois_2016": {
+          "objects": 14,
+          "measure": 347594.44308018836
+        },
+        "haies_2016": {
+          "objects": 598,
+          "measure": 61044.10779690067
+        },
+        "haies_1947": {
+          "objects": 628,
+          "measure": 68136.48483337375
+        }
+      }
+    },
+    {
+      "code": "61406",
+      "name": "Saint-Hilaire-sur-Risle",
+      "department": "61",
+      "area_in_h11_km2": 0.0003846206794418608,
+      "part_of_h11_pct": 0.00017880261345782356,
+      "layers": {
+        "haies_2010": {
+          "objects": 1,
+          "measure": 7.661555763809728
+        }
+      }
+    },
+    {
+      "code": "61446",
+      "name": "Saint-Pierre-des-Loges",
+      "department": "61",
+      "area_in_h11_km2": 1.9772906010710103,
+      "part_of_h11_pct": 0.9192036360346797,
+      "layers": {
+        "bois_2010": {
+          "objects": 6,
+          "measure": 64971.065451426744
+        },
+        "bois_1947": {
+          "objects": 3,
+          "measure": 7416.560700921195
+        },
+        "haies_2010": {
+          "objects": 184,
+          "measure": 15207.744923804114
+        },
+        "bois_2016": {
+          "objects": 6,
+          "measure": 64971.065451426744
+        },
+        "haies_2016": {
+          "objects": 184,
+          "measure": 15207.744923804114
+        },
+        "haies_1947": {
+          "objects": 232,
+          "measure": 20718.219556775697
+        }
+      }
+    },
+    {
+      "code": "61474",
+      "name": "Gouffern en Auge",
+      "department": "61",
+      "area_in_h11_km2": 50.35943570728531,
+      "part_of_h11_pct": 23.411114373232643,
+      "layers": {
+        "bois_2010": {
+          "objects": 144,
+          "measure": 4082538.6377382833
+        },
+        "bois_1947": {
+          "objects": 85,
+          "measure": 1996290.7329367201
+        },
+        "haies_2010": {
+          "objects": 3374,
+          "measure": 371316.5750269336
+        },
+        "bois_2016": {
+          "objects": 147,
+          "measure": 4121379.583959902
+        },
+        "haies_2016": {
+          "objects": 3336,
+          "measure": 366444.10197186604
+        },
+        "haies_1947": {
+          "objects": 3665,
+          "measure": 399617.57027854834
+        }
+      }
+    },
+    {
+      "code": "61493",
+      "name": "La Trinité-des-Laitiers",
+      "department": "61",
+      "area_in_h11_km2": 0.5905079297396443,
+      "part_of_h11_pct": 0.2745155597411848,
+      "layers": {
+        "bois_2010": {
+          "objects": 9,
+          "measure": 99035.93182011372
+        },
+        "bois_1947": {
+          "objects": 6,
+          "measure": 98306.39168986125
+        },
+        "haies_2010": {
+          "objects": 42,
+          "measure": 4597.940466810522
+        },
+        "bois_2016": {
+          "objects": 9,
+          "measure": 99035.93182011372
+        },
+        "haies_2016": {
+          "objects": 42,
+          "measure": 4597.940466810522
+        },
+        "haies_1947": {
+          "objects": 58,
+          "measure": 5425.754646809851
+        }
+      }
+    }
+  ],
+  "h11_layers": [
+    {
+      "layer": "bois_2010",
+      "source_objects": 603,
+      "source_natures": {},
+      "objects_with_positive_measure_in_site": 571,
+      "measure_unit": "m2",
+      "measure_in_site": 14418878.604583362
+    },
+    {
+      "layer": "bois_1947",
+      "source_objects": 341,
+      "source_natures": {},
+      "objects_with_positive_measure_in_site": 319,
+      "measure_unit": "m2",
+      "measure_in_site": 8964061.690319933
+    },
+    {
+      "layer": "haies_2010",
+      "source_objects": 18761,
+      "source_natures": {
+        "CR": 1628,
+        "haie": 16134,
+        "ZB": 997,
+        "zb": 2
+      },
+      "objects_with_positive_measure_in_site": 15651,
+      "measure_unit": "m",
+      "measure_in_site": 1691662.8225192744
+    },
+    {
+      "layer": "bois_2016",
+      "source_objects": 610,
+      "source_natures": {},
+      "objects_with_positive_measure_in_site": 577,
+      "measure_unit": "m2",
+      "measure_in_site": 14496408.076398082
+    },
+    {
+      "layer": "haies_2016",
+      "source_objects": 18117,
+      "source_natures": {
+        "CR": 1591,
+        "haie": 15520,
+        "ZB": 1005,
+        "zb": 1
+      },
+      "objects_with_positive_measure_in_site": 15057,
+      "measure_unit": "m",
+      "measure_in_site": 1625255.321548126
+    },
+    {
+      "layer": "haies_1947",
+      "source_objects": 21400,
+      "source_natures": {
+        "haie": 18780,
+        "ZB": 984,
+        "CR": 1634,
+        "zb": 2
+      },
+      "objects_with_positive_measure_in_site": 18195,
+      "measure_unit": "m",
+      "measure_in_site": 1927798.0188171389
+    }
+  ],
+  "method": "Intersection métrique EPSG:2154. Haies : Nature=haie seulement ; CR/ZB/zb conservés dans les décomptes source mais exclus du linéaire haie. Bois : surface unionnée pour le site. Une présence ne prouve pas une couverture exhaustive. Comptages communaux non additifs si un objet traverse une limite.",
+  "limits": "Aucun graphe, score, appariement temporel ou classement écologique ; aucune précision biologique déduite des nombres. Surfaces communales de bois additionnées par objet, non unionnées : ne pas les interpréter comme une couverture nette.",
+  "sources": {
+    "natura_sha256": "ff75f602ab42db91d6b9ea31d6e789609d9b2922b8ccdd976fe0c84295791a81",
+    "admin_commune_sha256": "2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2",
+    "admin_department_sha256": "7448324c722b3427cb2fc29f0bcafc3b7b148f4c05009b7e58a1c539231feb97",
+    "h11_manifest": "../../04_controles/manifest_H11.json"
+  }
+}

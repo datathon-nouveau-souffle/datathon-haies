@@ -1,0 +1,7 @@
+# Environnement isole L1, Python 3.12 ; versions effectivement utilisees.
+numpy==2.5.4
+shapely==2.2.0
+pyshp==3.1.7
+py7zr==1.1.4
+requests==2.34.2
+matplotlib==3.11.2

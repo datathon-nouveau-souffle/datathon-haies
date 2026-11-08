@@ -25,7 +25,7 @@ Tags : **Fait** = lu dans une source ou un document de l'équipe ; **Inférence*
 | 8 | Enjeux liés à l'eau (sous réserve des données) | Connexions avec les cours d'eau et les zones humides | Pas d'effet déduit contre la pollution ou le ruissellement | BD TOPO hydrographie, zones humides | **Non vérifié** |
 | 9 | Gain potentiel par longueur restaurée | Connexions gagnées par mètre de haie à planter | Pas un coût financier | Calculé à partir du graphe | Pas de donnée en plus |
 
-**Inférence importante** : les dates 1947 / 2010 / 2016 correspondent exactement au jeu H11, qui ne couvre que le site Natura 2000 du sud Pays d'Auge. Si le critère historique est gardé, ce site est le candidat naturel comme **territoire pilote**. À confirmer en ouvrant le fichier.
+**Périmètre de travail MVP au 08/11** : H11 / Natura 2000 FR2502014 dans l’Orne, **215,11 km²**, avec **haies et boisements 2016**. Démarrage confirmé par Rayan, cadrage retenu à la demande de Yann. Les fichiers sont reçus et contrôlés ; [MVP_PERIMETRE.md](MVP_PERIMETRE.md) donne le contour exact, le kit minimal et les consignes modèle/carte. La collecte régionale est suspendue ; l’historique 1947/2010 est une réserve pour la suite.
 
 ## 3. Périmètre convenu
 
@@ -63,7 +63,7 @@ Observatoire à trois modules, « communes qui résistent », friches, suivi aut
 
 ## 7. Décisions ouvertes (dans l'ordre)
 
-1. **Territoire pilote** : candidat naturel = site Natura 2000 du sud Pays d'Auge (H11), **non confirmé par l'équipe**. Les 6 shapefiles H11 ont été ouverts le 07/11 (voir `03_methode_et_veille/H11_controle_resultats.md`) : emprise ≈ 32 × 18 km, ≈ 12 Mo, 0 géométrie invalide, Licence Ouverte 2.0 lue dans les métadonnées. **Fait** (mesuré par Claude sur les fichiers reçus de Rayan ; les fichiers restent chez Rayan, non versionnés). Topologie, comparabilité 1947/2010/2016 et aucun graphe encore calculé : **Non vérifié**.
+1. **Territoire pilote retenu pour le travail MVP** : H11 / FR2502014, état 2016 et boisements. **215,11 km² de polygone officiel**, distinct de son rectangle englobant de 32,09 × 18,35 km. Bruts reçus depuis la Release de Rayan, 43/43 empreintes H11 conformes ; petit kit de 1,12 Mo disponible. [Consignes exactes](MVP_PERIMETRE.md). Topologie, traitement de CR/ZB/zb, tolérance, profil et indicateur restent à documenter/valider dans les lots de calcul.
 2. **Données réellement utilisables sur ce pilote** : haies, habitats, obstacles, eau (couverture, millésime, licence). **Avancée du 08/11 (Fait d'après Rayan, non revérifié par Claude)** : 19 couches préparées sur le pilote + ≈ 2 km (voir `GUIDE_SOCLE.md`, `02_donnees/06_registre_socle_recu.md`, `04_controles/RESULTATS_CONTROLES.md`). MOS Orne : 100 % du pilote couvert ; grain bocager : 100 % ; zones humides inventoriées : 7,82 % de la surface ; habitats Natura 2000 détaillés : 0,00455 % seulement (inutilisables comme inventaire du pilote). Haies IGN : hauteur, largeur, dates d’apparition et de confirmation entièrement vides ; dates de création/modification en base présentes. ODIN : authentification requise, aucun export. **À décider en équipe** : le socle couvre le pilote seulement, alors que la décision du 07/11 était de récupérer toute la Normandie puis de trier.
 3. **Tolérance géométrique**, puis profil écologique sourcé.
 4. **Un ou deux indicateurs.**

@@ -2,3 +2,4 @@
 02_donnees/brut/** -text
 02_donnees/processed/** -text
 02_donnees/collecte_regionale/normandie_2154.geojson -text
+02_donnees/collecte_regionale/CANDIDAT_H11_2154.geojson -text

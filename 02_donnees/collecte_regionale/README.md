@@ -1,5 +1,9 @@
 # Collecte régionale — état au 8 novembre 2026
 
+**Pour développer le MVP : [périmètre retenu et consignes modèle / carte](../../MVP_PERIMETRE.md).** H11 dans l’Orne, état 2016, deux couches de départ ; [kit de 1,12 Mo](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/MVP_H11_2016_minimal_sources_20261108.zip). [Comparaison des périmètres et limites](ANALYSE_PERIMETRES_MVP.md).
+
+**Collecte suspendue à la demande de Yann : 24 archives complètes livrées, bâti régional laissé incomplet et caches conservés.** Le bâti local du pilote est déjà reçu dans le socle. Les mentions « en cours » conservées plus bas décrivent l’état d’acquisition incomplet ; aucun collecteur ne tourne désormais. Voir [PAUSE_COLLECTE.json](PAUSE_COLLECTE.json).
+
 **Socle pilote reçu depuis la livraison de Rayan :** ZIP de 242 274 808 octets, SHA-256 conforme, contrôle hors réseau des 13 sources réussi et 43/43 empreintes individuelles H11 conformes. Voir [la livraison source](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07) ; aucun second upload de cette archive. Les [nouvelles archives régionales](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/donnees-regionales-2026-11-08) sont distinctes du socle pilote.
 
 Ce ZIP contient aussi les **archives producteur régionales** des zones humides, grain bocager Orne, habitats Natura occidentaux, périmètres Natura et corridors SRCE Basse-Normandie. Elles ont été revérifiées individuellement (SHA-256 et CRC), et ne doivent pas être téléchargées en double malgré les erreurs 503 constatées sur leur accès producteur. [Chemins exacts et empreintes](ARCHIVES_REGIONALES_DANS_SOCLE.json). Les GeoJSON IGN/MOS déjà présents dans le socle restent des extractions du pilote ; ils ne remplacent pas nos acquisitions sur toute la région.
@@ -22,13 +26,13 @@ D45 : douze extraits BNV-D 2013–2024, 1 366 139 lignes agrégées au total, re
 
 Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; le tableau ci-dessous distingue les réceptions actuelles des acquisitions encore ouvertes. Les premiers essais d’archives restent dans `acquisitions.json` ; leurs erreurs historiques ne remplacent pas les réceptions ultérieures.
 
-Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. La collecte reste partielle ; le socle H11 est reçu, les trois MOS et les dix couches départementales de haies sont livrés. Haies IGN et routes sont reçues ; le bâti IGN reste en cours.
+Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. La collecte reste partielle ; le socle H11 est reçu, les trois MOS et les dix couches départementales de haies sont livrés. Haies IGN et routes sont reçues ; le bâti IGN est suspendu et incomplet.
 
 | ID | Jeu | État de ce lot |
 |---|---|---|
 | D01 | Haies et zones boisées Natura 2000 FR2502014 (1947, 2010, 2016) | reçu dans le socle de Rayan, 43/43 empreintes H11 conformes |
 | D02 | BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole) | BDTOPO_V3:haie reçu : 2 059 653 objets sélectionnés ; autres versions BD Haie non assimilées à cette couche |
-| D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments en cours |
+| D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments suspendus, incomplets |
 | D04 | BD Forêt V2 IGN (habitats boisés) | livré : 65 800 objets sélectionnés |
 | D05 | Zones humides Normandie (inventaire DREAL) | archive producteur reçue dans le socle de Rayan |
 | D06 | Grain bocager 5 m, 4 classes : Orne 2023, Calvados 2020, Manche 2022 | archive Orne reçue dans le socle ; Calvados/Manche restent à récupérer |
