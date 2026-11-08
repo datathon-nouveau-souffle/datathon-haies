@@ -1,0 +1,183 @@
+{
+  "id": "61489f5ae64c7f138f1b2e15",
+  "title": "RGE ALTI®",
+  "page": "https://www.data.gouv.fr/datasets/rge-alti-r",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/rge-alti-r/",
+  "metadata_sha256": "335c921f707cf591fdf69e7e0edc4cb734700c3eee4ac42b1f7293438e702f0c",
+  "consulted_utc": "2026-11-08T11:57:58.728563+00:00",
+  "resources": [
+    {
+      "id": "44e62ee3-9931-45da-877e-7a869e485a37",
+      "title": "Fiche produit RGE ALTI®",
+      "url": "https://geoservices.ign.fr/rgealti",
+      "format": "html",
+      "filesize": null,
+      "last_modified": "2026-11-05T17:07:02+00:00",
+      "type": "main"
+    },
+    {
+      "id": "085604fd-2c41-420d-b5a9-7d6900d5ec9d",
+      "title": "Documentation RGE ALTI®",
+      "url": "https://geoservices.ign.fr/documentation/donnees/alti/rgealti",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "011c7cea-9a0f-42fa-a403-d90fe878a1e2",
+      "title": "Télécharger RGE ALTI® 1 m - 5 m",
+      "url": "https://geoservices.ign.fr/rgealti#telechargement1m",
+      "format": "asc",
+      "filesize": null,
+      "last_modified": "2026-11-05T17:07:02+00:00",
+      "type": "other"
+    },
+    {
+      "id": "8a33ec12-79d7-428f-be74-77655a038443",
+      "title": "ELEVATIONGRIDCOVERAGE.HIGHRES.QUALITY",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-29T20:06:32.187446+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0d06b1d1-35a2-4f94-b5d4-8bdd895483ab",
+      "title": "RGEALTI-MNT_PYR-ZIP_MYT_RGM04UTM38S_WMS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "n298fe2a426ac4fa0bd21428357dc228e",
+      "filesize": null,
+      "last_modified": "2026-10-29T21:09:52.630412+00:00",
+      "type": "main"
+    },
+    {
+      "id": "6395274a-a3a9-4cea-b461-bed73acad5ce",
+      "title": "ELEVATIONGRIDCOVERAGE.HIGHRES.QUALITY",
+      "url": "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "n599ba6ea53b943d9bfd61903fd014688",
+      "filesize": null,
+      "last_modified": "2026-09-11T12:21:12.320647+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b3f48856-cd02-40f0-a0d7-b1e4d438f580",
+      "title": "ELEVATIONGRIDCOVERAGE.HIGHRES.QUALITY:source_fra",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-19T01:34:43.276094+00:00",
+      "type": "api"
+    },
+    {
+      "id": "bd3fe95b-12a9-4391-b395-a253324abe30",
+      "title": "ELEVATIONGRIDCOVERAGE.HIGHRES.QUALITY",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T17:13:01.786672+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f295b955-d5d5-4c97-b647-74800cf14ce0",
+      "title": "ELEVATIONGRIDCOVERAGE.HIGHRES.QUALITY",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T15:05:43.595933+00:00",
+      "type": "api"
+    },
+    {
+      "id": "75761825-192e-4898-b81e-3ada076aac8a",
+      "title": "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:42:56.958735+00:00",
+      "type": "api"
+    },
+    {
+      "id": "dff5ace6-14c4-4495-864e-82be91c03421",
+      "title": "RGEALTI-MNT_PYR-ZIP_FXX_LAMB93_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T01:52:53.700520+00:00",
+      "type": "api"
+    },
+    {
+      "id": "3992b8f2-a74d-422b-8ef2-dec89273c37d",
+      "title": "RGEALTI-MNT_PYR-ZIP_GLP_WGS84UTM20_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:08:26.278920+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2911de91-68b4-4678-bec5-a844f1f415b3",
+      "title": "RGEALTI-MNT_PYR-ZIP_MTQ_WGS84UTM20_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T17:34:05.529926+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c22a54fb-4ddc-4122-9cfb-89639f7dfe9e",
+      "title": "RGEALTI-MNT_PYR-ZIP_GUF_UTM22RGFG95_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T21:31:14.487474+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2e3216d4-1e14-4c33-a603-caa324ce3bd2",
+      "title": "RGEALTI-MNT_PYR-ZIP_REU_RGR92UTM40S_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T16:48:17.849037+00:00",
+      "type": "api"
+    },
+    {
+      "id": "55d56988-dde2-4f08-a232-a35a2fdaacf0",
+      "title": "RGEALTI-MNT_PYR-ZIP_SPM_RGSPM06U21_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T16:35:13.234229+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cdb05732-db50-4fd6-8a94-eb2db4d5316b",
+      "title": "RGEALTI-MNT_PYR-ZIP_MYT_RGM04UTM38S_WMS",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T03:42:45.534877+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9c78f9c4-0861-46b8-8e4c-6f814b4a040d",
+      "title": "ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-07T21:08:51.669841+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c0d97ddd-b203-4fc7-9b8a-c8f833c4e658",
+      "title": "IGNF_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-08T04:23:36.608418+00:00",
+      "type": "api"
+    }
+  ]
+}

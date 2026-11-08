@@ -1,0 +1,93 @@
+{
+  "id": "61489da4b77d1697d00d2feb",
+  "title": "BD Forêt®",
+  "page": "https://www.data.gouv.fr/datasets/bd-foret-r",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/bd-foret-r/",
+  "metadata_sha256": "bf1499660edc02f7819dc70869130b5143165fde2cfa292b57603f82bf341602",
+  "consulted_utc": "2026-11-08T11:57:57.968091+00:00",
+  "resources": [
+    {
+      "id": "3d492145-1c36-47a6-9019-e66806375fbd",
+      "title": "Fiche produit BD Forêt®",
+      "url": "https://geoservices.ign.fr/bdforet",
+      "format": "html",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "other"
+    },
+    {
+      "id": "c2ed7cb6-4bc7-4150-83c6-31e510fef846",
+      "title": "Documentation  BD Forêt®",
+      "url": "https://geoservices.ign.fr/documentation/donnees/vecteur/bdforet",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-10-05T14:10:42+00:00",
+      "type": "main"
+    },
+    {
+      "id": "142ee4ca-9df8-475c-ac7a-9565e3e87b92",
+      "title": "Télécharger BD Forêt®  V1 - V2",
+      "url": "https://geoservices.ign.fr/bdforet#telechargementv1",
+      "format": "shapefile",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "8d4cc0a4-e8ae-4ecb-b6a4-5da4e15e0a6f",
+      "title": "LANDCOVER.FORESTINVENTORY.V1",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T16:19:59.291045+00:00",
+      "type": "api"
+    },
+    {
+      "id": "1c4cee89-74fb-48a1-bbae-ebb1748d3d04",
+      "title": "LANDCOVER.FORESTINVENTORY.V1",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T18:39:27.171406+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e8d21a0a-5a9e-4476-b066-0f9d1f24b54a",
+      "title": "LANDCOVER.FORESTINVENTORY.V1:resu_bdv1_shape",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-19T05:29:06.243945+00:00",
+      "type": "api"
+    },
+    {
+      "id": "daff2681-2091-4ed0-903d-78a19f1c63d3",
+      "title": "LANDCOVER.FORESTINVENTORY.V2",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T11:26:33.146977+00:00",
+      "type": "api"
+    },
+    {
+      "id": "97b903ed-9d2f-4175-b070-752ac2e3aefd",
+      "title": "LANDCOVER.FORESTINVENTORY.V2",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T16:47:18.784061+00:00",
+      "type": "api"
+    },
+    {
+      "id": "93002c9d-1c2b-4b67-b95d-3d8ed5c96060",
+      "title": "LANDCOVER.FORESTINVENTORY.V2:formation_vegetale",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:35.480000+00:00",
+      "type": "api"
+    }
+  ]
+}

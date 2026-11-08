@@ -1,0 +1,39 @@
+{
+  "id": "67373d148cf405ef3cc25368",
+  "title": "Haies et Zones boisées du site Natura 2000 FR2502014 Bocages et vergers du sud Pays d'Auge - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie/",
+  "metadata_sha256": "592462dc1f433a45fe8b3a0c7fc0bd3fe1983cd46c2a372929b1c890aa05bdaa",
+  "consulted_utc": "2026-11-08T11:57:58.280609+00:00",
+  "resources": [
+    {
+      "id": "ca324397-00b3-4d55-a32d-a72f7dd7bedc",
+      "title": "Téléchargement simple (Atom) du lot et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:22:44.241000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1bfd774a-0392-4751-a938-2b51d29a9caf",
+      "title": "URL du GetCapabilities du service wms sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:22:44.243000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "41ad8ffe-35a0-4f17-bb71-5cb1daedcee9",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:22:44.245000+00:00",
+      "type": "api"
+    }
+  ]
+}

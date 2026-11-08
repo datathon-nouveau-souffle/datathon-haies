@@ -1,0 +1,930 @@
+{
+  "id": "58d8d8a0c751df17537c66be",
+  "title": "RPG",
+  "page": "https://www.data.gouv.fr/datasets/rpg",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/rpg/",
+  "metadata_sha256": "a93c3425fad7b393ecad16a0615f7fe0216ad48469febdd5b040b39ecfd35e78",
+  "consulted_utc": "2026-11-08T11:57:58.767888+00:00",
+  "resources": [
+    {
+      "id": "2ad94dab-e69d-4f71-bbe5-74f4d78208c9",
+      "title": "RPG version 3.0 - Descriptif de contenu et de livraison ",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/DC_DL_RPG_3-0.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:20:48.458000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "98cf19aa-1240-4f31-8e49-d9b4ca68f3d7",
+      "title": "RPG version 2.1 - Descriptif de contenu et de livraison",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/DC_DL_RPG_2-1.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:20:11.754000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "8eccc818-4726-4f15-8a27-903157a6c74c",
+      "title": "RPG version 1.0 - Descriptif de contenu et de livraison",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/DC_DL_RPG_1-0.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:19:04.042000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "2e13bcc9-d153-4030-9ba4-343a6bf51dfe",
+      "title": "RPG - Suivi des évolutions",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/SE_RPG.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-10-20T21:24:41.276879+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "90911613-bd40-4eb3-b7e5-4291bd0894ad",
+      "title": "RPG - Projets cartographiques",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/Projets_carto_RPG_2-1.zip",
+      "format": "zip",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:17:14.567000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "6aa28301-1025-470b-8948-0fd417753764",
+      "title": "Projets cartographiques pour les produits vecteur - Manuel utilisateur",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/Projets_carto.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:16:34.540000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "09b4dda9-1f24-41ed-943f-4188e8162747",
+      "title": "Table référentielle historisée des cultures 2024",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/REF_CULTURES_2024.csv",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:15:57.075000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "46e6b16e-d1c6-412e-a436-717ef411dc55",
+      "title": "Table référentielle des cultures dérobées 2024",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/REF_CULTURES_DEROBEES_2024.csv",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:12:19.188000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "9209a9b3-f2f1-4be7-adf8-9d2665f4a1c5",
+      "title": "Table référentielle des cultures et des groupes de cultures 2024",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/REF_CULTURES_GROUPES_CULTURES_2024.csv",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:11:30.529000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "1adc2b51-d197-4f01-a7bf-1b60d0c978ba",
+      "title": "RPG",
+      "url": "https://data.geopf.fr/telechargement/resource/RPG",
+      "format": "atom",
+      "filesize": null,
+      "last_modified": "2026-04-15T11:40:19.145000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5be8bfdc-5b22-481e-9d02-b866ce0c864a",
+      "title": "LANDUSE.AGRICULTURE.LATEST",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE.LATEST&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-20T21:41:26.025971+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8b7f204e-cc62-4d70-b62f-75e43649c933",
+      "title": "LANDUSE.AGRICULTURE2024",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2024&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:35:26.397000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9099f571-f544-46ee-8f67-928af3ddb168",
+      "title": "IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:35:35.203000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6aace2a6-fe04-4445-b1cb-a8c232f620cb",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:35:43.934000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "404b8b79-9cc5-43dd-abfd-85bf548f6665",
+      "title": "IGNF_RPG_PRAIRIES-PERMANENTES_2024",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=IGNF_RPG_PRAIRIES-PERMANENTES_2024&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:35:52.709000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a3572723-9950-4a04-9fb3-9e37e40a33a6",
+      "title": "IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:01.224000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "baedb802-fca7-4d6b-bacc-7ee1d89dc0ab",
+      "title": "LANDUSE.AGRICULTURE2023",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2023&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:10.463000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e6d31c34-6912-4882-b592-23b8eb4b6635",
+      "title": "LANDUSE.AGRICULTURE2022",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2022&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:21.480000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "1f3268ee-091f-4330-8e1f-193ccce0a1f7",
+      "title": "LANDUSE.AGRICULTURE2021",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2021&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:29.367000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a6452e27-c33b-4ddb-b24e-747b267d99ac",
+      "title": "LANDUSE.AGRICULTURE2020",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2020&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:37.208000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2803bbf0-dd64-412d-824c-ee7291c0ba35",
+      "title": "LANDUSE.AGRICULTURE2019",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2019&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:36:51.247000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "3225be8d-eae0-44ae-b889-637006d38e7c",
+      "title": "LANDUSE.AGRICULTURE2018",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2018&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:01.740000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4fb8cb71-19d7-44b5-a494-dd35f420b282",
+      "title": "LANDUSE.AGRICULTURE2017",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2017&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:12.278000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6d6e5d06-933f-4dd2-ac9a-ae158e98077e",
+      "title": "LANDUSE.AGRICULTURE2016",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2016&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:19.804000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5edacc22-4d5b-4cc4-a479-a492285f43f5",
+      "title": "LANDUSE.AGRICULTURE2015",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2015&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:28.560000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "98fe952d-94d0-4085-a59d-e8f9c3831810",
+      "title": "LANDUSE.AGRICULTURE2014",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2014&style=normal&tilematrixset=PM_0_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:36.437000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "bfc919e8-1b00-4209-be7c-72c5f0e4b2a3",
+      "title": "ANDUSE.AGRICULTURE2013",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2013&style=normal&tilematrixset=PM_0_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:43.088000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "99fb5a22-d83b-405e-91be-e7c338b5fd2d",
+      "title": "LANDUSE.AGRICULTURE2012",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2012&style=normal&tilematrixset=PM_0_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:49.931000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e240894b-f247-41a6-90bb-75500b07b4a5",
+      "title": "LANDUSE.AGRICULTURE2011",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2011&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:37:56.860000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "1e50f174-7281-41c9-beb5-fcc84f420175",
+      "title": "LANDUSE.AGRICULTURE2010",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2010&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:04.769000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b6454144-ca5e-48f6-9f72-98c0f5e78a47",
+      "title": "LANDUSE.AGRICULTURE2009",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2009&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:12.584000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4bc7eed0-3edb-4864-86eb-5c84f0a5a55f",
+      "title": "LANDUSE.AGRICULTURE2008",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2008&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:20.106000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c81327af-c5e9-41dd-9a4d-9863828490da",
+      "title": "LANDUSE.AGRICULTURE2007",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile&layer=LANDUSE.AGRICULTURE2007&style=normal&tilematrixset=PM_6_16&Format=image%2Fpng&TileMatrix=14&TileCol=8302&TileRow=5637",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:30.101000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f0cfae21-4386-4758-9221-b22af291c93b",
+      "title": "LANDUSE.AGRICULTURE.LATEST",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=LANDUSE.AGRICULTURE.LATEST",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T18:36:30.646891+00:00",
+      "type": "api"
+    },
+    {
+      "id": "12a5e103-232c-4d2d-952f-c798a6565f2c",
+      "title": "LANDUSE.AGRICULTURE2024",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2024",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T03:53:42.036596+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d4601dc4-87a8-4978-b91c-f14c9af1a719",
+      "title": "IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:35:15.424860+00:00",
+      "type": "api"
+    },
+    {
+      "id": "94f56a62-db2d-48dd-95dd-a0da7c13a2e2",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T06:00:30.636721+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f23b1f19-4034-465c-bf76-a52aa4ebe8ec",
+      "title": "IGNF_RPG_PRAIRIES-PERMANENTES_2024",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PRAIRIES-PERMANENTES_2024",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T20:44:20.284407+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6c3040cd-9fa0-4413-a258-206e0bce7b39",
+      "title": "IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T21:19:39.044901+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f0b87ee0-dbbb-4208-be1f-f88c210a9403",
+      "title": "LANDUSE.AGRICULTURE2023",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2023",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T13:09:35.085738+00:00",
+      "type": "api"
+    },
+    {
+      "id": "40bdf220-df16-4e29-994b-fa1d672ae653",
+      "title": "LANDUSE.AGRICULTURE2022",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2022",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:35:34.772597+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c9a83d90-442d-4a4f-b416-fcfadaf4123c",
+      "title": "LANDUSE.AGRICULTURE2021",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2021",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T03:52:43.247120+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b99a3cbc-a9ba-4e57-989b-08ce0f80c060",
+      "title": "LANDUSE.AGRICULTURE2020",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2020",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T21:36:49.102564+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0a46853c-b3a9-4370-bcb9-936947d1417b",
+      "title": "LANDUSE.AGRICULTURE2019",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2019",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:52:56.927065+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d3d54484-6b2b-432c-840a-0a1f42d6818b",
+      "title": "LANDUSE.AGRICULTURE2018",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2018",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:30:21.808078+00:00",
+      "type": "api"
+    },
+    {
+      "id": "7fd69506-ba33-4368-b25c-be6cd03f9298",
+      "title": "LANDUSE.AGRICULTURE2017",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2017",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T15:27:10.104319+00:00",
+      "type": "api"
+    },
+    {
+      "id": "edc5bd7f-d90b-4228-902e-1e0d5c4de73c",
+      "title": "LANDUSE.AGRICULTURE2016",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2016",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:48:25.613985+00:00",
+      "type": "api"
+    },
+    {
+      "id": "77bc5333-83fb-4bfa-87e5-22f5373b80e3",
+      "title": "LANDUSE.AGRICULTURE2015",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2015",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T05:21:21.603989+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4abe39c7-cfc5-4470-8ab1-67e4201b5fe3",
+      "title": "LANDUSE.AGRICULTURE2014",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2014",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T20:13:19.549080+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5700c99c-703c-450c-a880-34af3a276991",
+      "title": "LANDUSE.AGRICULTURE2013",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2013",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T18:31:45.620436+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e4aa41e9-daef-4ee5-8bdf-de52a43e5d70",
+      "title": "LANDUSE.AGRICULTURE2012",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2012",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T18:11:18.425156+00:00",
+      "type": "api"
+    },
+    {
+      "id": "050d1f4a-85f0-4431-b713-f9d933c68bad",
+      "title": "LANDUSE.AGRICULTURE2011",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2011",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T02:06:46.224153+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2e1b0cbc-2f1e-45c1-84e8-d8aecdc2fda4",
+      "title": "LANDUSE.AGRICULTURE2010",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2010",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:29:43.501983+00:00",
+      "type": "api"
+    },
+    {
+      "id": "82fe1ade-daa1-48c8-a527-49e0e889ac35",
+      "title": "LANDUSE.AGRICULTURE2009",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2009",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:06:45.634309+00:00",
+      "type": "api"
+    },
+    {
+      "id": "675ed930-8f0c-4658-996e-e5d3aea9d5e8",
+      "title": "LANDUSE.AGRICULTURE2008",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2008",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T16:40:17.849227+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8a19d23c-db2e-45a9-8c0f-4007718e083e",
+      "title": "LANDUSE.AGRICULTURE2007",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2007",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:10:24.074433+00:00",
+      "type": "api"
+    },
+    {
+      "id": "70312099-4a33-4a32-879c-a9edcabb3bc7",
+      "title": "RPG.LATEST:codes_cultures",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.LATEST:codes_cultures",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:45.344000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0777806e-7fc5-4ec3-a901-d3b4e12ed6d4",
+      "title": "RPG.LATEST:ilots_anonymes",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.LATEST:ilots_anonymes",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:38:53.117000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "57c1605f-a3cd-4291-b5d7-ee9080ed5502",
+      "title": "RPG.LATEST:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.LATEST:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:39:00.461000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "bfda8b4b-3fb7-477a-b8cc-67d9e28109d6",
+      "title": "RPG.2024:codes_cultures",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2024:codes_cultures",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:39:08.059000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9c81bf67-a256-45ac-8564-f23610dd1781",
+      "title": "RPG.2024:ilots_anonymes",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2024:ilots_anonymes",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:11.465000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "902964ab-782d-4d5e-be7f-b8a580203a52",
+      "title": "IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024:parcelles_agricole_categorisees_2024",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PARCELLES-AGRICOLES-CATEGORISEES_2024:parcelles_agricole_categorisees_2024",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:22.310000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ac408ad3-d7fd-4b53-8e64-e5d7b6ebf5f3",
+      "title": "RPG.2024:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2024:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:28.491000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "255d9f01-8703-46ee-9a55-247fc4327590",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE:parcelles_eligibles_iae_2024",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE:parcelles_eligibles_iae_2024",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:35.465000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "14dfac76-d91d-4aae-bdd8-deac408dd780",
+      "title": "IGNF_RPG_PRAIRIES-PERMANENTES_2024:prairies_permanentes_2024",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PRAIRIES-PERMANENTES_2024:prairies_permanentes_2024",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:41.325000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0ef935dc-f304-486c-8ac0-182865450d6e",
+      "title": "IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024:surfaces_2024_zdh_20250621",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_ZONES-DENSITE-HOMOGENE_2024:surfaces_2024_zdh_20250621",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:44:53.995000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e032846d-5b71-4b40-9ba3-51e2e41346ac",
+      "title": "RPG.2023:codes_cultures",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2023:codes_cultures",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:02.824000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "374c49c5-096e-4550-b4cc-b5cf9e6733b6",
+      "title": "RPG.2023:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2023:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:09.380000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0c3a2f44-6f5b-46c6-9c12-13d65edfa4db",
+      "title": "RPG.2022:codes_cultures",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2022:codes_cultures",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:16.827000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cc762103-b4f7-4361-860e-74712c4be740",
+      "title": "RPG.2022:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2022:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:27.734000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b67e9ce5-756f-4f98-b95e-2486c5841820",
+      "title": "RPG.2021:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2021:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:34.447000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ec15a53e-aeac-4d4f-a904-030eef528769",
+      "title": "RPG.2020:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2020:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:41.645000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "69205035-c136-45c2-bb16-431939dae69a",
+      "title": "RPG.2019:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2019:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:48.728000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "82bc9e84-0dad-46fb-a2ab-bfee63c5c22a",
+      "title": "RPG.2018:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2018:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:45:54.760000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f7fc2f5a-7723-40e0-a7cc-97f5ce9f269e",
+      "title": "RPG.2017:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2017:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:01.188000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4997cd93-dd25-48da-b4bf-be99accddde2",
+      "title": "RPG.2016:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2016:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:07.985000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c57b786c-35dc-4beb-b7a5-06abaebb2a20",
+      "title": "RPG.2015:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2015:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:15.343000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4d8b7170-85a6-4bec-a179-8bad8c011106",
+      "title": "RPG.2014:rpg_2014",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2014:rpg_2014",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:22.634000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "770c24d6-0051-45b1-85eb-39455e1cd5a9",
+      "title": "RPG.2013:rpg_2013",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2013:rpg_2013",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:30.364000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "782555b4-fc2d-4546-bcd7-bdb8021c1166",
+      "title": "RPG.2012:rpg_2012",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2012:rpg_2012",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:38.687000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c5dc9957-07f9-4be9-a3d2-2def4f03e83f",
+      "title": "RPG.2011:rpg_2011",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2011:rpg_2011",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:46:47.933000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5cc7c45a-75ad-4d71-a49a-c846fe936850",
+      "title": "RPG.2010:rpg_2010",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=RPG.2010:rpg_2010",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-04-15T09:47:01.825000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "30843091-c246-4fe0-afdb-d8020411ddc8",
+      "title": "LANDUSE.AGRICULTURE2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=LANDUSE.AGRICULTURE2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T01:52:52.601780+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f9591ca5-f9c7-4116-a656-8fdbf874ff79",
+      "title": "IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T03:54:05.457043+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ad929bef-172c-4388-83a6-fbb27459b717",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T13:58:32.860086+00:00",
+      "type": "api"
+    },
+    {
+      "id": "28ff0ca7-c39d-4727-9bd3-1de042c465a3",
+      "title": "IGNF_RPG_PRAIRIES-PERMANENTES_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PRAIRIES-PERMANENTES_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T11:33:25.937758+00:00",
+      "type": "api"
+    },
+    {
+      "id": "bebbfd7d-17ec-4a61-bd73-a51fe335abfc",
+      "title": "IGNF_RPG_PARCELLES-BIO_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PARCELLES-BIO_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:07:54.864153+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f033a3d8-18db-4474-b25c-62d7f044086c",
+      "title": "IGNF_RPG_SURFACES-NON-AGRICOLES_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_SURFACES-NON-AGRICOLES_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:44:18.208496+00:00",
+      "type": "api"
+    },
+    {
+      "id": "85ebbe4b-f7e3-4395-a7f3-43992e39672f",
+      "title": "IGNF_RPG_ZONES-DENSITE-HOMOGENE_2025",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_ZONES-DENSITE-HOMOGENE_2025",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:52:43.379781+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6f046555-9601-4f52-a8d3-e1b8380b7370",
+      "title": "LANDUSE.AGRICULTURE2025:codes_cultures",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2025:codes_cultures",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.822000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c032bc9b-20dd-41eb-90d5-eb395910ae8e",
+      "title": "LANDUSE.AGRICULTURE2025:ilots_anonymes",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2025:ilots_anonymes",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.823000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f1c2510d-e34b-4f78-9e44-bba6fbfb2bde",
+      "title": "LANDUSE.AGRICULTURE2025:parcelles_graphiques",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=LANDUSE.AGRICULTURE2025:parcelles_graphiques",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.823000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2f1ca41e-e9c8-4edb-a80c-012f12e399d3",
+      "title": "IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025:grandes_categories_parcelles",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025:grandes_categories_parcelles",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.823000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "73566066-394f-477f-85a3-d6584a84150d",
+      "title": "IGNF_RPG_PARCELLES-BIO_2025:parcelles-bio",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PARCELLES-BIO_2025:parcelles-bio",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.824000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "caa65a5b-7264-431e-8ca4-058a8219d8f3",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE_2025:parcelles_eligibles_iae",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE_2025:parcelles_eligibles_iae",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.824000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "23ef9af5-e2da-4d4f-9ba7-8aa56253b614",
+      "title": "IGNF_RPG_PRAIRIES-PERMANENTES_2025:prairies_permanentes",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_PRAIRIES-PERMANENTES_2025:prairies_permanentes",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.825000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f80c2e60-330c-40c7-baed-84d45d96495e",
+      "title": "IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_autres_elements",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_autres_elements",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.825000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a7dfc377-3422-43cc-ae4a-4638575ace57",
+      "title": "IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_element_artificialise",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_element_artificialise",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.826000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d104e30e-a4d2-4bb9-9fab-1a6e1984ed88",
+      "title": "IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_vegetation_ponctuelle",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_vegetation_ponctuelle",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.826000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e6e2e67f-2770-4cc9-b635-0ab8b14fffa4",
+      "title": "IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_vegetation_surfacique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_SURFACES-NON-AGRICOLES_2025:surfaces_non_agricoles_vegetation_surfacique",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.827000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "52d20a14-89f6-475a-9e44-9b7063d81517",
+      "title": "IGNF_RPG_ZONES-DENSITE-HOMOGENE_2025:zones_densite_homogene",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities&layer=IGNF_RPG_ZONES-DENSITE-HOMOGENE_2025:zones_densite_homogene",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-26T00:08:32.827000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a457d584-a896-4220-a0c4-f08bac7d6839",
+      "title": "IGNF_RPG_PARCELLES-ELIGIBLES-IAE_2024",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities&layer=IGNF_RPG_PARCELLES-ELIGIBLES-IAE",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T05:56:39.746167+00:00",
+      "type": "api"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "67d84ec628638dcb1052ce3f",
+  "title": "NATURE - TRAME NOIRE - QUALITE DE L'HABITAT DES CHIROPTERES AVEC LUMIERE",
+  "page": "https://www.data.gouv.fr/datasets/nature-trame-noire-qualite-de-lhabitat-des-chiropteres-avec-lumiere",
+  "licence": "notspecified",
+  "producer": "Métropole du Grand Paris",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/nature-trame-noire-qualite-de-lhabitat-des-chiropteres-avec-lumiere/",
+  "metadata_sha256": "2f9e55ab2faec3b4bfecf2db5e3befc696a1f835f403b3f1d0736179de7822a2",
+  "consulted_utc": "2026-11-08T11:57:58.469382+00:00",
+  "resources": [
+    {
+      "id": "84e06a8a-31e8-4b65-9dec-2cb6d39a99e7",
+      "title": "ArcGIS Hub Dataset",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/datasets/f3f8be9f213649aca544a5c7c0c6da86",
+      "format": "file:///srv/udata/ftype/html",
+      "filesize": null,
+      "last_modified": "2026-11-07T03:14:04.716178+00:00",
+      "type": "main"
+    },
+    {
+      "id": "8c0ee9dd-09a1-42f8-821e-76a756c1b047",
+      "title": "ArcGIS GeoService",
+      "url": "https://www.carto-metropolegrandparis.fr/server/rest/services/opendata_trameNoire_habitatChiroptere_avecLumiere/ImageServer",
+      "format": "file:///srv/udata/ftype/json",
+      "filesize": null,
+      "last_modified": "2026-01-21T17:27:14.496126+00:00",
+      "type": "main"
+    }
+  ]
+}

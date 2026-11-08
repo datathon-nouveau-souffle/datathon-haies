@@ -1,0 +1,75 @@
+{
+  "id": "6a9e7d23d311ff66fa294700",
+  "title": "Carte du LiDAR HD de l'IGN par commune : date du vol et couverture en France",
+  "page": "https://www.data.gouv.fr/datasets/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france",
+  "licence": "lov2",
+  "producer": "TerraLab",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/",
+  "metadata_sha256": "68676440ab58318a7f05bc353f57d2b8c2a298151557ec0c9e893a4df0072ec3",
+  "consulted_utc": "2026-11-08T11:57:58.078924+00:00",
+  "resources": [
+    {
+      "id": "57c05139-3cf5-4775-b181-849cdea1e099",
+      "title": "carte-annee-acquisition-lidar-hd-france.png",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100715/carte-annee-acquisition-lidar-hd-france.png",
+      "format": "png",
+      "filesize": 281401,
+      "last_modified": "2026-09-07T10:07:17.625000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "ae6fa96e-e863-4676-8ec9-bcd990c92eff",
+      "title": "controle-vs-blocs-ign.json",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100713/controle-vs-blocs-ign.json",
+      "format": "json",
+      "filesize": 868,
+      "last_modified": "2026-09-07T10:07:14.978000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "6a0d3ed0-5cd4-471e-9c3d-f0f00a565200",
+      "title": "controle-qualite.json",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100711/controle-qualite.json",
+      "format": "json",
+      "filesize": 3708,
+      "last_modified": "2026-09-07T10:07:13.186000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "1fabdc4f-d2cc-4d3a-b7c4-c82bed9b1069",
+      "title": "documentation-date-acquisition-lidar-hd.pdf",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100709/documentation-date-acquisition-lidar-hd.pdf",
+      "format": "pdf",
+      "filesize": 548339,
+      "last_modified": "2026-09-07T10:07:11.201000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "991afa10-f383-414f-a9e7-4e735d1bca44",
+      "title": "date-acquisition-lidar-hd-par-commune.gpkg",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100642/date-acquisition-lidar-hd-par-commune.gpkg",
+      "format": "gpkg",
+      "filesize": 154984448,
+      "last_modified": "2026-09-07T10:07:09.007000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "65a95fd2-3eab-47c0-b28f-fee618b22cfe",
+      "title": "date-acquisition-lidar-hd-par-commune.json",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100631/date-acquisition-lidar-hd-par-commune.json",
+      "format": "json",
+      "filesize": 26185776,
+      "last_modified": "2026-09-07T10:06:36.800000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ff7ab4c2-bf38-45be-beda-d9bd9d71df5e",
+      "title": "date-acquisition-lidar-hd-par-commune.csv",
+      "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100628/date-acquisition-lidar-hd-par-commune.csv",
+      "format": "csv",
+      "filesize": 5468214,
+      "last_modified": "2026-09-07T10:06:29.927000+00:00",
+      "type": "main"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "67373df08cf405ef3cc25424",
+  "title": "Natura 2000 Directive \"Habitats\" - ZSC SIC pSIC - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/natura-2000-directive-habitats-zsc-sic-psic-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/natura-2000-directive-habitats-zsc-sic-psic-normandie/",
+  "metadata_sha256": "e9801859709a815b040561a61cb84fe2c67a900c48a3bf8550324ce5c9be662f",
+  "consulted_utc": "2026-11-08T11:57:58.445892+00:00",
+  "resources": [
+    {
+      "id": "83e511f8-927e-41a5-9bde-48a8127858ab",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=c1e85290-a56f-4b8d-930b-5726a532eb29&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:26:24.301000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0013f684-7b83-4051-b9c0-4baf89183f39",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/c1e85290-a56f-4b8d-930b-5726a532eb29.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2025-03-22T05:27:28.438148+00:00",
+      "type": "api"
+    }
+  ]
+}

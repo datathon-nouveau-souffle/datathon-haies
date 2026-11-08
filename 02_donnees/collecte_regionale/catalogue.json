@@ -1,0 +1,585 @@
+[
+  {
+    "id": "D01",
+    "name": "Haies et zones boisées Natura 2000 FR2502014 (1947, 2010, 2016)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D01",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "name": "BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/bd-haie",
+      "https://geoservices.ign.fr/bdhaie"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D03",
+    "name": "BD TOPO IGN (routes, bâti, voies ferrées, hydrographie)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/bd-topo"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D04",
+    "name": "BD Forêt V2 IGN (habitats boisés)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/bd-foret-r"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D05",
+    "name": "Zones humides Normandie (inventaire DREAL)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/zones-humides-normandie",
+      "https://www.data.gouv.fr/datasets/zones-humides-normandie-1"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D05",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "name": "Grain bocager 5 m, 4 classes : Orne 2023, Calvados 2020, Manche 2022",
+    "links": [
+      "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie"
+    ],
+    "initial_licence": "LO 2.0 (Orne lue)",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D06_14",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "id": "D06_50",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "id": "D06_61",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "name": "Mode d'occupation du sol 2015-2016 (14, 50, 61) : Manche « routes fusionnées » trouvé ; ORNE et CALVADOS à retrouver",
+    "links": [
+      "https://www.datanormandie.fr/visualisation/information/?id=a3e99327-c895-4ffc-81f4-f618e7f9c53a"
+    ],
+    "initial_licence": "LO 2.0 (Manche)",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D08",
+    "name": "BD Haie couche nationale (miroir ZABAL, ZIP ≈ 5,5 Mo)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/haies-couche-nationale-de-reference-des-haies"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D09",
+    "name": "Densité des haies de Normandie, mailles 1 km² (DREAL, SHP 1,8 Mo)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/densite-des-haies-de-normandie-bd-haie-normandie",
+      "https://www.data.gouv.fr/api/1/datasets/r/596b7d84-50d6-4bfb-8cc7-8b0666b456d0"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D09",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "name": "Linéaire de haie par département 2016 et 2022 (DRAAF, WFS)",
+    "links": [
+      "https://carto.datanormandie.fr/geoserver/wfs"
+    ],
+    "initial_licence": "14-2016 LO 2.0 ; 9 fiches à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D11",
+    "name": "Densité de haie 1 km² 2022 et 2016 (DRAAF, CSV)",
+    "links": [
+      "https://www.datanormandie.fr/sites/default/files/dataset/3b6/11e41-d847-4d07-afee-05e78bc1b4a1/l_haie_hexa1km2_r28_2022.csv",
+      "https://www.datanormandie.fr/sites/default/files/dataset/cad/80fe4-980b-41b8-a26f-15a173461859/l_haie_hexa1km2_r28_2016_2.csv"
+    ],
+    "initial_licence": "2022 LO ; 2016 à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D12",
+    "name": "BD Haie V1 2020 et « emprise écologique » V2 2024 (DREAL ; ATTENTION : surfaces, pas des lignes)",
+    "links": [
+      "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=4d8e1d94-e04b-4648-95e4-dee4a4b527c7&dataType=dataset",
+      "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=93ec7cda-6efa-4fa0-bde1-b64adbf61bee&dataType=dataset"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D13",
+    "name": "Copernicus Small Woody Features (haies, bosquets, arbres, Europe, 5 m)",
+    "links": [
+      "https://land.copernicus.eu/en/products/high-resolution-layer-small-woody-features"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D14",
+    "name": "Étude dynamique bocagère régionale (1 179 cercles de 300 m) et autres haies locales (BD Bocage PNR, baie du Mont-Saint-Michel, Caen-Métropole)",
+    "links": [
+      "https://www.trameverteetbleuenormandie.fr/IMG/pdf/fic_bocage_etude-evolution_201611.pdf"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D15",
+    "name": "Haies financées, haies d'instruction réglementaire",
+    "links": [],
+    "initial_licence": "contradictoire / non nommée",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D16",
+    "name": "OCS GE (IGN) occupation du sol à grande échelle",
+    "links": [
+      "https://www.data.gouv.fr/datasets/ocs-ge",
+      "https://geoservices.ign.fr/ocsge"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D17",
+    "name": "Mode d'occupation du sol 2009, Eure et Seine-Maritime (27, 76)",
+    "links": [
+      "https://www.data.gouv.fr/en/datasets/mode-doccupation-du-sol-de-la-region-normandie-27-76-en-2009/"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D18",
+    "name": "RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/rpg"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D19",
+    "name": "Corine Land Cover 2018",
+    "links": [
+      "https://www.data.gouv.fr/datasets/corine-land-cover-2018",
+      "https://www.data.gouv.fr/datasets/corine-land-cover-2018-v2020-20u1-vector"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D20",
+    "name": "Cartographie des habitats Natura 2000, Normandie occidentale",
+    "links": [],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D20",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D21",
+    "name": "Unités paysagères de Normandie",
+    "links": [],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D22",
+    "name": "Natura 2000 : périmètres ZSC/ZPS (INPN)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-natura-2000",
+      "https://inpn.mnhn.fr/telechargement/cartes-et-information-geographique/nat/natura",
+      "https://www.data.gouv.fr/datasets/zone-speciale-de-conservation-zsc-site-dimportance-communautaire-sic-et-proposition-site-dimportance-communautaire-psic-dans-le-departement-de-lorne-en-2022"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D22",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D23",
+    "name": "ZNIEFF (INPN)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-znieff"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D24",
+    "name": "SRCE : réservoirs de biodiversité Normandie",
+    "links": [
+      "https://www.data.gouv.fr/datasets/srce-reservoirs-de-biodiversite-normandie"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D24",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D25",
+    "name": "SRCE : corridors Basse-Normandie et Haute-Normandie, cours d'eau Basse-Normandie",
+    "links": [
+      "https://www.data.gouv.fr/datasets/srce-corridors-basse-normandie",
+      "https://www.data.gouv.fr/datasets/srce-corridors-haute-normandie",
+      "https://www.data.gouv.fr/datasets/srce-cours-deau-basse-normandie"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D25_BN",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "id": "D25_HN",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      },
+      {
+        "id": "D25_eau",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D26",
+    "name": "Trame verte et bleue Normandie (page DREAL, couches de la carte dynamique)",
+    "links": [
+      "https://www.normandie.developpement-durable.gouv.fr/la-trame-verte-et-bleue-en-normandie-a3621.html"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D27",
+    "name": "Parc naturel régional Normandie-Maine (périmètres)",
+    "links": [
+      "https://data.gouv.fr/en/datasets/perimetres-du-parc-geoparc-normandie-maine"
+    ],
+    "initial_licence": "à lire",
+    "status": "reçu",
+    "acquisitions": [
+      {
+        "id": "D27",
+        "status": "reçu",
+        "file": "02_donnees/brut/D27/perimetre_2025.7z",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "D28",
+    "name": "Réserves naturelles régionales de Normandie",
+    "links": [
+      "https://www.data.gouv.fr/datasets/reserves-naturelles-regionales-normandie"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D29",
+    "name": "Espaces naturels sensibles (départements), PNR Perche / Seine / Boucles de Seine, autres PNR",
+    "links": [
+      "https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/atlas-06_ens-cd14.pdf"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D30",
+    "name": "Ramsar Normandie",
+    "links": [
+      "https://www.data.gouv.fr/datasets/zones-ramsar-normandie"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D30",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D31",
+    "name": "ROE, obstacles à l'écoulement (Orne 2022 et 2023, national)",
+    "links": [
+      "https://www.data.gouv.fr/datasets/referentiel-des-obstacles-a-lecoulement-roe-pour-les-obstacles-situes-sur-les-cours-deau-du-departement-de-lorne-en-2022",
+      "https://www.data.gouv.fr/datasets/obstacles-a-lecoulement"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D32",
+    "name": "Zones humides prélocalisées bassin Seine-Normandie ; milieux prédisposés Seine-Maritime",
+    "links": [
+      "https://www.data.gouv.fr/datasets/prelocalisation-des-zones-humides-potentielles-dans-le-bassin-seine-normandie",
+      "https://data.gouv.fr/en/datasets/milieux-predisposes-a-la-presence-de-zones-humides-en-seine-maritime-normandie"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D32_76",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D33",
+    "name": "RGE ALTI (relief 1 m et 5 m)",
+    "links": [
+      "https://data.gouv.fr/en/datasets/rge-alti",
+      "https://geoservices.ign.fr/rgealti"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D34",
+    "name": "LiDAR HD : MNH (hauteur de végétation, 0,5 m), MNS, nuages de points",
+    "links": [
+      "https://www.data.gouv.fr/datasets/mnh-lidar-hd",
+      "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_NUAGES-DE-POINTS-LIDAR-HD"
+    ],
+    "initial_licence": "LO 2.0 (MNH)",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D35",
+    "name": "Carte du LiDAR HD par commune (date de vol, couverture) : à télécharger en premier pour savoir où le LiDAR existe",
+    "links": [
+      "https://www.data.gouv.fr/datasets/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france",
+      "https://www.data.gouv.fr/api/1/datasets/r/ff7ab4c2-bf38-45be-beda-d9bd9d71df5e"
+    ],
+    "initial_licence": "LO 2.0",
+    "status": "reçu",
+    "acquisitions": [
+      {
+        "id": "D35",
+        "status": "reçu",
+        "file": "02_donnees/brut/D35/date_acquisition_lidar_france.csv",
+        "error": null
+      }
+    ]
+  },
+  {
+    "id": "D36",
+    "name": "ODIN (ANBDD), module Synthèse : export CSV / GeoJSON / SHP",
+    "links": [
+      "https://odin.anbdd.fr",
+      "https://odin.anbdd.fr/static_pages/tutoriels"
+    ],
+    "initial_licence": "non nommée (charte ODIN)",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D37",
+    "name": "INPN : données d'observation sur les espèces",
+    "links": [
+      "https://www.data.gouv.fr/datasets/inpn-donnees-dobservation-et-de-suivi-sur-les-especes",
+      "https://openobs.mnhn.fr"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D38",
+    "name": "GBIF : occurrences en Normandie (téléchargement filtré par zone ; ne garder que CC0 ou CC-BY, écarter CC-BY-NC)",
+    "links": [
+      "https://www.gbif.org"
+    ],
+    "initial_licence": "variable par jeu",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D39",
+    "name": "Données de déplacement de grand rhinolophe (Pinaud et al. 2018, dépôt Dryad) pour valider une distance",
+    "links": [],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D40",
+    "name": "Catalogue ONF : données naturalistes et réserves biologiques (cité dans les slides)",
+    "links": [],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D41",
+    "name": "Trame noire / pollution lumineuse",
+    "links": [
+      "https://www.data.gouv.fr/datasets/trame-noire",
+      "https://www.data.gouv.fr/datasets/nature-trame-noire-qualite-de-lhabitat-des-chiropteres-avec-lumiere",
+      "https://www.data.gouv.fr/datasets/nature-trame-noire-enjeux-de-la-pollution-lumineuse-sur-la-trame-verte"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D42",
+    "name": "Consommation foncière / artificialisation (Cerema, observatoire de l'artificialisation, ENAF)",
+    "links": [
+      "https://doc-datafoncier.cerema.fr",
+      "https://www.normandie.fr/sites/default/files/2026-04/bilan_enaf_2025.pdf"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D43",
+    "name": "Documents de planification en Normandie (WFS) et prescriptions de haies dans les PLU (Géoportail de l'urbanisme)",
+    "links": [
+      "https://www.data.gouv.fr/en/datasets/les-documents-de-planification-en-normandie-service-de-de-telechargement-direct-wfs/",
+      "https://www.geoportail-urbanisme.gouv.fr/"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D44",
+    "name": "Parcs éoliens terrestres Normandie",
+    "links": [
+      "https://www.data.gouv.fr/datasets/les-parcs-eoliens-terrestres-representes-par-des-surfaces-normandie-1"
+    ],
+    "initial_licence": "à lire",
+    "status": "échec accès ou réception partielle",
+    "acquisitions": [
+      {
+        "id": "D44",
+        "status": "non reçu",
+        "file": null,
+        "error": "HTTP Error 503: Service Unavailable"
+      }
+    ]
+  },
+  {
+    "id": "D45",
+    "name": "Achats de pesticides (BNV-D) par code postal",
+    "links": [
+      "https://www.data.gouv.fr/datasets/achats-de-pesticides-par-code-postal"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D46",
+    "name": "Admin Express (communes, départements)",
+    "links": [
+      "https://geoservices.ign.fr/adminexpress"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D47",
+    "name": "Cadastre / parcellaire (Etalab)",
+    "links": [
+      "https://cadastre.data.gouv.fr"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D48",
+    "name": "BD ORTHO et prises de vues aériennes anciennes (1950-1965)",
+    "links": [
+      "https://geoservices.ign.fr/bdortho",
+      "https://remonterletemps.ign.fr"
+    ],
+    "initial_licence": "à lire",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  },
+  {
+    "id": "D49",
+    "name": "Catalogue des systèmes d'information DREAL et catalogue cartes.gouv.fr (cités dans les slides, pour trouver ce qui manque)",
+    "links": [
+      "https://cartes.gouv.fr"
+    ],
+    "initial_licence": "variable",
+    "status": "à instruire ; aucun fichier publié dans ce lot"
+  }
+]

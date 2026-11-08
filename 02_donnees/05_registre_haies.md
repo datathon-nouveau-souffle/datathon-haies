@@ -1,5 +1,7 @@
 # Datathon 2026 — Registre des sources « haies » (v2, 20/10/2026)
 
+Complément régional du 08/11 : [réceptions, fiches de licence et blocages](collecte_regionale/README.md). Les statuts de collecte de cette session sont distincts des contrôles historiques ci-dessous ; la liste D01–D49 reste le périmètre de collecte demandé.
+
 Statut : **inventaire au service du projet haies** (problématique choisie le 07/11, voir `00_PROJET_HAIES_reference.md`).
 
 > **MAJ 07/11 (fin de journée)** : **H11 est le seul jeu ouvert** (6 shapefiles reçus de Rayan, contrôlés avec geopandas : voir `03_methode_et_veille/H11_controle_resultats.md`). Emprise corrigée : ≈ 32 × 18 km (la fiche donnait des bornes beaucoup plus larges, à ignorer). Tous les autres jeux : **0 fichier ouvert**.

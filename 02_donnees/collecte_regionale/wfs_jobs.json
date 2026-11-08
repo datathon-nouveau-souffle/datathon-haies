@@ -1,0 +1,170 @@
+[
+  {
+    "id": "D03_rail",
+    "layer": "BDTOPO_V3:troncon_de_voie_ferree",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+    "whole_layer": false
+  },
+  {
+    "id": "D23_znieff1",
+    "layer": "patrinat_znieff1:znieff1",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "fr-lo",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-znieff",
+    "whole_layer": false
+  },
+  {
+    "id": "D23_znieff2",
+    "layer": "patrinat_znieff2:znieff2",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "fr-lo",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-znieff",
+    "whole_layer": false
+  },
+  {
+    "id": "D04_foret",
+    "layer": "LANDCOVER.FORESTINVENTORY.V2:formation_vegetale",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-foret-r",
+    "whole_layer": false
+  },
+  {
+    "id": "D03_hydro",
+    "layer": "BDTOPO_V3:troncon_hydrographique",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+    "whole_layer": false
+  },
+  {
+    "id": "D02_haie",
+    "layer": "BDTOPO_V3:haie",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-haie",
+    "whole_layer": false
+  },
+  {
+    "id": "D03_routes",
+    "layer": "BDTOPO_V3:troncon_de_route",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+    "whole_layer": false
+  },
+  {
+    "id": "D03_bati",
+    "layer": "BDTOPO_V3:batiment",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+    "whole_layer": false
+  },
+  {
+    "id": "D10_14_2016",
+    "layer": "HAIE:l_haie_lineaire_014_2016",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=61ef5f62-f648-434f-9e66-24c049e33a38",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_14_2022",
+    "layer": "HAIE:l_haie_lineaire_014_2022",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=7660def6-f41a-47a5-91af-20cd5fba3c3b",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_27_2016",
+    "layer": "HAIE:l_haie_lineaire_027_2016",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=cd6f538c-342e-40a0-b575-a123ea2ca50a",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_27_2022",
+    "layer": "HAIE:l_haie_lineaire_027_2022",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=6a80392f-e300-4a8a-8606-bd25e92e0d80",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_50_2016",
+    "layer": "HAIE:l_haie_lineaire_050_2016",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=05c16fd4-5bb0-48f4-8e45-0bb787fa47ea",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_50_2022",
+    "layer": "HAIE:l_haie_lineaire_050_2022",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=2c6012fe-0341-45fa-88fc-c9b77ebed1db",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_61_2016",
+    "layer": "HAIE:l_haie_lineaire_061_2016",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=a9bc8e21-cb54-4b3c-8b62-60696e3f1113",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_61_2022",
+    "layer": "HAIE:l_haie_lineaire_061_2022",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=2907cb9a-d541-451e-aa88-d591c56de92f",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_76_2016",
+    "layer": "HAIE:l_haie_lineaire_076_2016",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=ed3617f9-92d7-4ed1-a85e-38bb8241dbe0",
+    "whole_layer": true
+  },
+  {
+    "id": "D10_76_2022",
+    "layer": "HAIE:l_haie_lineaire_076_2022",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=e0d43e57-d4cc-4f01-9e70-bd04896a1f54",
+    "whole_layer": true
+  },
+  {
+    "id": "D07_mos_14",
+    "layer": "MOS:l_mosnormandie_2015_16_s_d14",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=52145115-256b-4673-b82d-c24ef3117516",
+    "whole_layer": true
+  },
+  {
+    "id": "D07_mos_50",
+    "layer": "MOS:l_mosnormandie_2015_16_s_d50",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=14752e0a-7c69-4748-8ed1-098b0906b267",
+    "whole_layer": true
+  },
+  {
+    "id": "D07_mos_61",
+    "layer": "MOS:l_mosnormandie_2015_16_s_d61",
+    "service": "https://carto.datanormandie.fr/geoserver/wfs",
+    "licence": "licence-ouverte-v2-etalab",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=b362594f-cd73-486d-96e5-1c77a88f3c7d",
+    "whole_layer": true
+  }
+]

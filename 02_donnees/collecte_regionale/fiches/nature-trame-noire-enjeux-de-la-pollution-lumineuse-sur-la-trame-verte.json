@@ -1,0 +1,75 @@
+{
+  "id": "67d84ec728638dcb1052ce43",
+  "title": "NATURE - TRAME NOIRE - ENJEUX DE LA POLLUTION LUMINEUSE SUR LA TRAME VERTE",
+  "page": "https://www.data.gouv.fr/datasets/nature-trame-noire-enjeux-de-la-pollution-lumineuse-sur-la-trame-verte",
+  "licence": "notspecified",
+  "producer": "Métropole du Grand Paris",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/nature-trame-noire-enjeux-de-la-pollution-lumineuse-sur-la-trame-verte/",
+  "metadata_sha256": "6b34d5449f2916b29ec63aebba41edeac9973c5bc231df2128bfb6095ba8f1dd",
+  "consulted_utc": "2026-11-08T11:57:58.481337+00:00",
+  "resources": [
+    {
+      "id": "c8c45c6f-c2d9-472b-ae71-e826f46e6a4e",
+      "title": "ArcGIS Hub Dataset",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/datasets/4085725128e844acb7d0ccf4303f5a9b_1",
+      "format": "file:///srv/udata/ftype/html",
+      "filesize": null,
+      "last_modified": "2026-11-07T21:37:04.243601+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e4470a7b-dbc6-40c7-b570-ba9d53c306c0",
+      "title": "ArcGIS GeoService",
+      "url": "https://www.carto-metropolegrandparis.fr/server/rest/services/opendata_trameNoire_enjeuxTrameVerte/FeatureServer/1",
+      "format": "file:///srv/udata/ftype/json",
+      "filesize": null,
+      "last_modified": "2025-03-17T16:33:11.254000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "bc4d6865-7319-4eb1-a22c-6381be9c6115",
+      "title": "CSV",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/api/download/v1/items/4085725128e844acb7d0ccf4303f5a9b/csv?layers=1",
+      "format": "file:///srv/udata/ftype/csv",
+      "filesize": null,
+      "last_modified": "2025-06-24T15:45:51+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e5303511-3b84-4823-bf90-93d603d137c8",
+      "title": "ZIP",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/api/download/v1/items/4085725128e844acb7d0ccf4303f5a9b/shapefile?layers=1",
+      "format": "file:///srv/udata/ftype/zip",
+      "filesize": null,
+      "last_modified": "2025-06-24T15:45:51+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ff3a8aaa-eaf5-4ede-82fa-e27455a6fa77",
+      "title": "GeoJSON",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/api/download/v1/items/4085725128e844acb7d0ccf4303f5a9b/geojson?layers=1",
+      "format": "file:///srv/udata/ftype/geojson",
+      "filesize": null,
+      "last_modified": "2025-06-24T15:45:50+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d183743e-ab24-496b-8b3e-f867c711231d",
+      "title": "KML",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/api/download/v1/items/4085725128e844acb7d0ccf4303f5a9b/kml?layers=1",
+      "format": "file:///srv/udata/ftype/kml",
+      "filesize": null,
+      "last_modified": "2025-06-24T15:45:50+00:00",
+      "type": "main"
+    },
+    {
+      "id": "06e0952d-ef1b-436f-8ee8-739b0d2524d0",
+      "title": "ZIP",
+      "url": "https://metropole-grand-paris.opendata.arcgis.com/api/download/v1/items/4085725128e844acb7d0ccf4303f5a9b/filegdb?layers=1",
+      "format": "file:///srv/udata/ftype/zip",
+      "filesize": null,
+      "last_modified": "2025-06-24T15:45:51+00:00",
+      "type": "main"
+    }
+  ]
+}

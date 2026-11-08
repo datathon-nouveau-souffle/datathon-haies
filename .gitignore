@@ -30,6 +30,10 @@ __pycache__/
 02_donnees/preparees/
 02_donnees/archives_controle/
 02_donnees/profil/
+02_donnees/collecte_regionale/local/
+# Lot régional explicitement demandé : petits originaux vérifiés et manifestes.
+!02_donnees/brut/D27/**
+!02_donnees/brut/D35/**
 *.gpkg
 04_controles/*_anomalies.gpkg
 

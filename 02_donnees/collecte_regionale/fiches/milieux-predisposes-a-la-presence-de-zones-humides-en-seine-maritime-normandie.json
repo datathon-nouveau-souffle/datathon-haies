@@ -1,0 +1,30 @@
+{
+  "id": "67373d348cf405ef3cc25382",
+  "title": "Milieux prédisposés à la présence de zones humides en Seine-Maritime - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/milieux-predisposes-a-la-presence-de-zones-humides-en-seine-maritime-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/milieux-predisposes-a-la-presence-de-zones-humides-en-seine-maritime-normandie/",
+  "metadata_sha256": "409568a9a02622e756ac1dfd5643c034b39abc6192d30766888a5e9c88c4e2e5",
+  "consulted_utc": "2026-11-08T11:57:58.379385+00:00",
+  "resources": [
+    {
+      "id": "d81c2d99-ae3e-477c-9786-2e2ba5783765",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=6461740a-9843-4fbd-a280-c8efe1adecf3&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:23:16.260000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "9a720484-ce85-4290-af20-310e69b33348",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/6461740a-9843-4fbd-a280-c8efe1adecf3.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-09-21T08:35:50.203347+00:00",
+      "type": "api"
+    }
+  ]
+}

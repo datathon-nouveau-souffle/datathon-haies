@@ -1,0 +1,138 @@
+{
+  "id": "559b9561c751df301b390bdc",
+  "title": "INPN - Données du programme ZNIEFF",
+  "page": "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-znieff",
+  "licence": "fr-lo",
+  "producer": "Muséum National d'Histoire Naturelle",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/inpn-donnees-du-programme-znieff/",
+  "metadata_sha256": "b5e8321425f563c2831183ccbbd0231041983d1e834aae01dec1c4ece593132d",
+  "consulted_utc": "2026-11-08T11:57:58.345437+00:00",
+  "resources": [
+    {
+      "id": "19c5341b-c4e6-4cbc-aa47-292466f3506a",
+      "title": "Contours géographique des ZNIEFF marines de type II (Guyane)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/guf_znieff2_mer.zip",
+      "format": "shapefile",
+      "filesize": 244593,
+      "last_modified": "2026-10-08T12:21:21+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0a0f7ebc-f56d-4c61-9b60-f62c6e97d21f",
+      "title": "Contours géographique des ZNIEFF marines de type II (Métropole)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/znieff2_mer.zip",
+      "format": "shapefile",
+      "filesize": 346164,
+      "last_modified": "2026-10-08T12:12:46+00:00",
+      "type": "main"
+    },
+    {
+      "id": "54d27524-fb48-43aa-88eb-52c48a1c1476",
+      "title": "Contours géographique des ZNIEFF marines de type I (Guyane)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/guf_znieff1_mer.zip",
+      "format": "shapefile",
+      "filesize": 189693,
+      "last_modified": "2026-10-08T11:53:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b8bda693-d613-4350-a46c-fe883fe3a1d3",
+      "title": "Contours géographique des ZNIEFF marines de type I (Métropole)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/znieff1_mer.zip",
+      "format": "shapefile",
+      "filesize": 190238,
+      "last_modified": "2026-10-08T10:46:02+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d6c9b3fd-b49b-4228-949a-f420a400640b",
+      "title": "Contours géographique des ZNIEFF continentales de type II (Guadeloupe)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/glp_znieff2.zip",
+      "format": "shapefile",
+      "filesize": null,
+      "last_modified": "2026-10-02T13:51:43+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5c9ac4be-f71a-46e2-8aac-2c0e6d22a16b",
+      "title": "Contours géographique des ZNIEFF continentales de type II (Saint-Pierre-et-Miquelon)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/spm_znieff2.zip",
+      "format": "shapefile",
+      "filesize": 111875,
+      "last_modified": "2026-10-08T02:03:52+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b51238bc-2296-47f5-a791-ac774c793d98",
+      "title": "Contours géographique des ZNIEFF continentales de type II (Guyane)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/guf_znieff2.zip",
+      "format": "shapefile",
+      "filesize": 2276151,
+      "last_modified": "2026-10-08T13:19:04+00:00",
+      "type": "main"
+    },
+    {
+      "id": "626db25c-81cd-41ea-8157-7d317b2c9af2",
+      "title": "Contours géographique des ZNIEFF continentales de type II (Métropole)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/znieff2.zip",
+      "format": "shapefile",
+      "filesize": 30347774,
+      "last_modified": "2026-10-08T03:04:07+00:00",
+      "type": "main"
+    },
+    {
+      "id": "fad677cd-ceab-4257-b313-ead734d0ad73",
+      "title": "Contours géographique des ZNIEFF continentales de type II (Réunion)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/reu_znieff2.zip",
+      "format": "shapefile",
+      "filesize": 1343641,
+      "last_modified": "2026-10-08T12:26:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ed9f8a50-9690-41c9-82f8-03eda52425ff",
+      "title": "Contours géographique des ZNIEFF continentales de type I (Guadeloupe)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/glp_znieff1.zip",
+      "format": "shapefile",
+      "filesize": 49858,
+      "last_modified": "2026-10-08T11:53:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "3c6bd4bb-1365-4f15-9f3b-56f94aa51800",
+      "title": "Contours géographique des ZNIEFF continentales de type I (Réunion)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/reu_znieff1.zip",
+      "format": "shapefile",
+      "filesize": 514706,
+      "last_modified": "2026-10-08T03:47:59+00:00",
+      "type": "main"
+    },
+    {
+      "id": "77ad2110-9316-461b-b461-3072f57da2e7",
+      "title": "Contours géographique des ZNIEFF continentales de type I (Saint-Pierre-et-Miquelon)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/spm_znieff1.zip",
+      "format": "shapefile",
+      "filesize": 529031,
+      "last_modified": "2026-10-08T13:12:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b7fce16f-936c-4d7a-b39d-daa61eddd4bd",
+      "title": "Contours géographique des ZNIEFF continentales de type I (Guyane)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/guf_znieff1.zip",
+      "format": "shapefile",
+      "filesize": null,
+      "last_modified": "2026-10-08T12:52:28+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d2174159-863c-4140-8ac4-6c9b30856ed2",
+      "title": "Contours géographique des ZNIEFF continentales de type I (Métropôle)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/znieff1.zip",
+      "format": "shapefile",
+      "filesize": 43688943,
+      "last_modified": "2026-10-08T10:42:18+00:00",
+      "type": "main"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# Collecte régionale — état au 8 novembre 2026
+
+Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [21 couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; les statuts historiques du tableau ci-dessous décrivent le premier lot d'archives, avant ces acquisitions WFS.
+
+Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. Ce premier lot est partiel ; il ne contient pas encore les données cœur H11/IGN/MOS du MVP.
+
+| ID | Jeu | État de ce lot |
+|---|---|---|
+| D01 | Haies et zones boisées Natura 2000 FR2502014 (1947, 2010, 2016) | échec accès ou réception partielle |
+| D02 | BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole) | à instruire ; aucun fichier publié dans ce lot |
+| D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | à instruire ; aucun fichier publié dans ce lot |
+| D04 | BD Forêt V2 IGN (habitats boisés) | à instruire ; aucun fichier publié dans ce lot |
+| D05 | Zones humides Normandie (inventaire DREAL) | échec accès ou réception partielle |
+| D06 | Grain bocager 5 m, 4 classes : Orne 2023, Calvados 2020, Manche 2022 | échec accès ou réception partielle |
+| D07 | Mode d'occupation du sol 2015-2016 (14, 50, 61) : Manche « routes fusionnées » trouvé ; ORNE et CALVADOS à retrouver | à instruire ; aucun fichier publié dans ce lot |
+| D08 | BD Haie couche nationale (miroir ZABAL, ZIP ≈ 5,5 Mo) | à instruire ; aucun fichier publié dans ce lot |
+| D09 | Densité des haies de Normandie, mailles 1 km² (DREAL, SHP 1,8 Mo) | échec accès ou réception partielle |
+| D10 | Linéaire de haie par département 2016 et 2022 (DRAAF, WFS) | à instruire ; aucun fichier publié dans ce lot |
+| D11 | Densité de haie 1 km² 2022 et 2016 (DRAAF, CSV) | à instruire ; aucun fichier publié dans ce lot |
+| D12 | BD Haie V1 2020 et « emprise écologique » V2 2024 (DREAL ; ATTENTION : surfaces, pas des lignes) | à instruire ; aucun fichier publié dans ce lot |
+| D13 | Copernicus Small Woody Features (haies, bosquets, arbres, Europe, 5 m) | à instruire ; aucun fichier publié dans ce lot |
+| D14 | Étude dynamique bocagère régionale (1 179 cercles de 300 m) et autres haies locales (BD Bocage PNR, baie du Mont-Saint-Michel, Caen-Métropole) | à instruire ; aucun fichier publié dans ce lot |
+| D15 | Haies financées, haies d'instruction réglementaire | à instruire ; aucun fichier publié dans ce lot |
+| D16 | OCS GE (IGN) occupation du sol à grande échelle | à instruire ; aucun fichier publié dans ce lot |
+| D17 | Mode d'occupation du sol 2009, Eure et Seine-Maritime (27, 76) | à instruire ; aucun fichier publié dans ce lot |
+| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | à instruire ; aucun fichier publié dans ce lot |
+| D19 | Corine Land Cover 2018 | à instruire ; aucun fichier publié dans ce lot |
+| D20 | Cartographie des habitats Natura 2000, Normandie occidentale | échec accès ou réception partielle |
+| D21 | Unités paysagères de Normandie | à instruire ; aucun fichier publié dans ce lot |
+| D22 | Natura 2000 : périmètres ZSC/ZPS (INPN) | échec accès ou réception partielle |
+| D23 | ZNIEFF (INPN) | à instruire ; aucun fichier publié dans ce lot |
+| D24 | SRCE : réservoirs de biodiversité Normandie | échec accès ou réception partielle |
+| D25 | SRCE : corridors Basse-Normandie et Haute-Normandie, cours d'eau Basse-Normandie | échec accès ou réception partielle |
+| D26 | Trame verte et bleue Normandie (page DREAL, couches de la carte dynamique) | à instruire ; aucun fichier publié dans ce lot |
+| D27 | Parc naturel régional Normandie-Maine (périmètres) | reçu |
+| D28 | Réserves naturelles régionales de Normandie | à instruire ; aucun fichier publié dans ce lot |
+| D29 | Espaces naturels sensibles (départements), PNR Perche / Seine / Boucles de Seine, autres PNR | à instruire ; aucun fichier publié dans ce lot |
+| D30 | Ramsar Normandie | échec accès ou réception partielle |
+| D31 | ROE, obstacles à l'écoulement (Orne 2022 et 2023, national) | à instruire ; aucun fichier publié dans ce lot |
+| D32 | Zones humides prélocalisées bassin Seine-Normandie ; milieux prédisposés Seine-Maritime | échec accès ou réception partielle |
+| D33 | RGE ALTI (relief 1 m et 5 m) | à instruire ; aucun fichier publié dans ce lot |
+| D34 | LiDAR HD : MNH (hauteur de végétation, 0,5 m), MNS, nuages de points | à instruire ; aucun fichier publié dans ce lot |
+| D35 | Carte du LiDAR HD par commune (date de vol, couverture) : à télécharger en premier pour savoir où le LiDAR existe | reçu |
+| D36 | ODIN (ANBDD), module Synthèse : export CSV / GeoJSON / SHP | à instruire ; aucun fichier publié dans ce lot |
+| D37 | INPN : données d'observation sur les espèces | à instruire ; aucun fichier publié dans ce lot |
+| D38 | GBIF : occurrences en Normandie (téléchargement filtré par zone ; ne garder que CC0 ou CC-BY, écarter CC-BY-NC) | à instruire ; aucun fichier publié dans ce lot |
+| D39 | Données de déplacement de grand rhinolophe (Pinaud et al. 2018, dépôt Dryad) pour valider une distance | à instruire ; aucun fichier publié dans ce lot |
+| D40 | Catalogue ONF : données naturalistes et réserves biologiques (cité dans les slides) | à instruire ; aucun fichier publié dans ce lot |
+| D41 | Trame noire / pollution lumineuse | à instruire ; aucun fichier publié dans ce lot |
+| D42 | Consommation foncière / artificialisation (Cerema, observatoire de l'artificialisation, ENAF) | à instruire ; aucun fichier publié dans ce lot |
+| D43 | Documents de planification en Normandie (WFS) et prescriptions de haies dans les PLU (Géoportail de l'urbanisme) | à instruire ; aucun fichier publié dans ce lot |
+| D44 | Parcs éoliens terrestres Normandie | échec accès ou réception partielle |
+| D45 | Achats de pesticides (BNV-D) par code postal | à instruire ; aucun fichier publié dans ce lot |
+| D46 | Admin Express (communes, départements) | à instruire ; aucun fichier publié dans ce lot |
+| D47 | Cadastre / parcellaire (Etalab) | à instruire ; aucun fichier publié dans ce lot |
+| D48 | BD ORTHO et prises de vues aériennes anciennes (1950-1965) | à instruire ; aucun fichier publié dans ce lot |
+| D49 | Catalogue des systèmes d'information DREAL et catalogue cartes.gouv.fr (cités dans les slides, pour trouver ce qui manque) | à instruire ; aucun fichier publié dans ce lot |
+
+## Reçus et publiés
+
+- D35 : CSV source France et extrait exact 14/27/50/61/76 dans processed/. Licence Ouverte 2.0 lue sur la fiche ; date, URL et empreinte dans le manifeste. Le producteur de ce tableau communal est celui de sa fiche, pas une attribution arbitraire à IGN.
+- D27 : périmètre du PNR Normandie-Maine 2025 (archive 7z originale, CRC contrôlé, shapefile ouvert : un objet). Ce périmètre dépasse la région ; il ne représente pas tous les espaces protégés normands.
+
+## Échecs et corrections concrètes
+
+- 15 acquisitions Atom DREAL ont renvoyé HTTP 503. Elles sont non reçues, jamais remplacées par une page HTML. Reprendre via les URL des manifestes quand le service revient, ou sélectionner un service officiel alternatif avec licence et couverture vérifiées.
+- Les GetCapabilities IGN et DataNormandie fonctionnent. DataNormandie expose les dix couches de haies 2016/2022 des cinq départements et MOS 14/50/61 : les données ne sont pas encore téléchargées dans ce lot. Les neuf licences D10 restantes doivent être lues avant leur publication.
+- Certaines fiches ont notspecified ou une licence générique : aucune donnée correspondante publiée. La fiche Corine 2018 pointée dans la liste dessert Dijon, et le miroir ZABAL des haies n’est pas une couverture normande démontrée : ne pas télécharger ces ressources comme si elles couvraient la Normandie.
+- Pour BD TOPO, BD Forêt, OCS GE et les rasters LiDAR/ALTI/orthophoto : choisir les ressources départementales et un stockage adapté aux volumes après mesure ; un service de visualisation WMS/WMTS n’est pas un fichier analytique.
+- ODIN et données naturalistes : contrôle de licence, accès, sensibilité et suppression des attributs personnels requis avant acquisition/partage.
+
+## Reproduire
+
+Les scripts dans `03_scripts/collecte_regionale/` utilisent la bibliothèque standard Python. Les réponses complètes des fiches (susceptibles de contenir des contacts) et les nouveaux téléchargements restent dans `02_donnees/collecte_regionale/local/`, ignoré par Git, avant contrôle. Les fiches partagées ne conservent que titre, producteur institutionnel, licence, ressources et empreinte de la réponse.
+
+```text
+python 03_scripts/collecte_regionale/collecter_catalogue.py
+python 03_scripts/collecte_regionale/collecter_fichiers.py
+```
+
+L’extraction D35 est reproduite par `03_scripts/collecte_regionale/extraire_lidar_normandie.py`. Les originaux publiés ne sont pas modifiés. Les dossiers bruts D27/D35 sont les seules nouvelles exceptions Git de ce lot.
+
+Les géométries, topologie, paramètres de dispersion et indicateurs biologiques ne sont pas validés par cette collecte. Les rapports du socle de Rayan restent distincts des réceptions mesurées ici.

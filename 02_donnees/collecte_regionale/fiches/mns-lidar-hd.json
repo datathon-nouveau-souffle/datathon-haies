@@ -1,0 +1,75 @@
+{
+  "id": "675871c26e60265b46ab3576",
+  "title": "MNS LiDAR HD",
+  "page": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/mns-lidar-hd/",
+  "metadata_sha256": "114134c4f5c8861cb84d085edf8f76be58dc30c394227fb5383b9798289ff5a1",
+  "consulted_utc": "2026-11-08T11:57:58.428599+00:00",
+  "resources": [
+    {
+      "id": "65dbc166-fbe9-4f72-bc3b-63e98be22e18",
+      "title": "IGNF_LIDAR-HD_MNS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "naccd38a8ba21488f9bfa93d447699c3b",
+      "filesize": null,
+      "last_modified": "2026-11-08T00:49:56.155347+00:00",
+      "type": "main"
+    },
+    {
+      "id": "4d55758f-7f32-4724-a50a-2a7e7b0e1063",
+      "title": "IGNF_LIDAR-HD_MNS_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-08T05:12:22.545159+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a547aa3a-26aa-4a84-8135-767fe7b9f08a",
+      "title": "IGNF_LIDAR-HD_MNS_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-29T20:49:27.806040+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5a7dacc3-bf09-4468-bf8c-338aec2cc4a3",
+      "title": "IGNF_LIDAR-HD_METADONNEE:metadata",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-19T04:22:06.803375+00:00",
+      "type": "api"
+    },
+    {
+      "id": "232e835c-0ead-44e8-a452-b5950ee31192",
+      "title": "IGNF_MNS_LIDAR-HD:dalle",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:45.259000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "7fd608ff-1860-4476-b62b-c3357e306d25",
+      "title": "IGNF_LIDAR-HD_DENSITE-SOL",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T16:48:05.272912+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2dfb3c9d-6ae8-4263-9bbb-033ac1058ddd",
+      "title": "IGNF_LIDAR-HD_DENSITE-SURSOL",
+      "url": "https://data.geopf.fr/wms-r/wms?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T19:03:06.497540+00:00",
+      "type": "api"
+    }
+  ]
+}

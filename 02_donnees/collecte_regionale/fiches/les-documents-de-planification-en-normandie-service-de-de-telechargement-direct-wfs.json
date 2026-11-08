@@ -1,0 +1,21 @@
+{
+  "id": "655e9a39c9e4896208a6435d",
+  "title": "Les documents de planification en Normandie : Service de de téléchargement direct (WFS)",
+  "page": "https://www.data.gouv.fr/datasets/les-documents-de-planification-en-normandie-service-de-de-telechargement-direct-wfs",
+  "licence": "notspecified",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/les-documents-de-planification-en-normandie-service-de-de-telechargement-direct-wfs/",
+  "metadata_sha256": "c7efa7c80447f0fc812b4c14ce393cfd777b63269e82b9241a6bafec39729161",
+  "consulted_utc": "2026-11-08T11:57:58.345437+00:00",
+  "resources": [
+    {
+      "id": "c4619d3f-e188-4795-b9ff-1c795b5208cc",
+      "title": "Ressource sans nom",
+      "url": "http://ws.carmen.developpement-durable.gouv.fr/WFS/8/amenagement?",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-06-08T05:20:05.433599+00:00",
+      "type": "main"
+    }
+  ]
+}

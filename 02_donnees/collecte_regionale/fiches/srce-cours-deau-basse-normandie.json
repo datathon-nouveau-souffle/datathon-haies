@@ -1,0 +1,30 @@
+{
+  "id": "67373daf8cf405ef3cc253ef",
+  "title": "SRCE - Cours d'eau - Basse-Normandie",
+  "page": "https://www.data.gouv.fr/datasets/srce-cours-deau-basse-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/srce-cours-deau-basse-normandie/",
+  "metadata_sha256": "9000a91ea426e7a9f8bfb7e7931b0d5e4c238fd57f19a9aa34f0d075aceb8ba3",
+  "consulted_utc": "2026-11-08T11:57:58.650398+00:00",
+  "resources": [
+    {
+      "id": "641e2ad4-9c26-4ad5-9708-02fd02e23c54",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=61deccfc-198a-4a50-8e8d-214276231b0f&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:19.415000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ab535c4e-5ae8-466c-bb6e-40970d7e0636",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/61deccfc-198a-4a50-8e8d-214276231b0f.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:19.417000+00:00",
+      "type": "api"
+    }
+  ]
+}

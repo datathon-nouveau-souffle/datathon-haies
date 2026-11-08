@@ -1,0 +1,30 @@
+{
+  "id": "67373dad8cf405ef3cc253ea",
+  "title": "SRCE - Corridors - Haute-Normandie",
+  "page": "https://www.data.gouv.fr/datasets/srce-corridors-haute-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/srce-corridors-haute-normandie/",
+  "metadata_sha256": "c85049e98b60391780be1f2609a9f2f807f719c0c94b469ee61cfbf25e71481a",
+  "consulted_utc": "2026-11-08T11:57:58.661855+00:00",
+  "resources": [
+    {
+      "id": "677ae608-7c05-4e44-b75c-2df20ee4aa2a",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=d909949e-952a-442c-8e40-5843db4c2dd0&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:17.762000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "773a0c35-6de2-4b23-976a-203f88aaa8da",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/d909949e-952a-442c-8e40-5843db4c2dd0.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:17.764000+00:00",
+      "type": "api"
+    }
+  ]
+}

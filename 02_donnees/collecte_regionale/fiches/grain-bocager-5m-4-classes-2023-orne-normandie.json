@@ -1,0 +1,30 @@
+{
+  "id": "68b91c06a974f8b7867243f0",
+  "title": "Grain bocager 5m 4 classes 2023 Orne Normandie",
+  "page": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/grain-bocager-5m-4-classes-2023-orne-normandie/",
+  "metadata_sha256": "73022ddc1f88086d7c646a0cf612754fc11e719df8537506e94c233484cc03ab",
+  "consulted_utc": "2026-11-08T11:57:58.201585+00:00",
+  "resources": [
+    {
+      "id": "a9a605a4-7736-4ef8-aeb6-01d5a7302b6a",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=28532c57-b63a-49d1-a502-6d76a8ea5711&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2025-09-04T04:56:38.835000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "33cd00b1-8eba-4df6-8c12-f32459143ee6",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/28532c57-b63a-49d1-a502-6d76a8ea5711.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2025-09-04T04:56:38.835000+00:00",
+      "type": "api"
+    }
+  ]
+}

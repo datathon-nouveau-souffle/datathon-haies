@@ -1,5 +1,7 @@
 # Registre du socle reçu — pilote FR2502014
 
+Collecte régionale complémentaire du 08/11 : [registre spécifique](collecte_regionale/README.md). D27/D35 sont de nouvelles réceptions vérifiées, sans validation du socle pilote par substitution. Les téléchargements régionaux WFS sont décrits par leurs propres manifestes et livraisons.
+
 > Origine : PR n°1 de Rayan sur `Yann-ensi/Datathon-2026` (07-08/11/2026), intégrée le 08/11/2026. Les comptages, empreintes et contrôles ci-dessous sont ceux de Rayan : **Fait (d'après Rayan), non revérifié par Claude**. Ce registre liste ce qui est **reçu et contrôlé** ; le catalogue des jeux candidats reste `05_registre_haies.md` (H1–H16) et la liste complète `DATATHON_2026_LISTE_DONNEES_A_TELECHARGER.md` (D01–D49).
 
 État vérifié le **7 novembre 2026**. Rattachement au catalogue contrôlé dans `01_reglement_et_cadrage/Données Datathon Normandie 2026_VF.docx` (catalogue fourni par les organisateurs). Ce registre remplace les anciens statuts du répertoire exploratoire B01–B20. Les données sont téléchargées localement ; GitHub contient leurs manifestes et traitements, pas les gros fichiers.

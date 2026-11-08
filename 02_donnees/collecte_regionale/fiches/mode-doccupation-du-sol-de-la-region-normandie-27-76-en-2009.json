@@ -1,0 +1,48 @@
+{
+  "id": "655e9a3aecbc25ce18a6435e",
+  "title": "Mode d'occupation du sol de la région Normandie (27,76) en 2009",
+  "page": "https://www.data.gouv.fr/datasets/mode-doccupation-du-sol-de-la-region-normandie-27-76-en-2009",
+  "licence": "notspecified",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/mode-doccupation-du-sol-de-la-region-normandie-27-76-en-2009/",
+  "metadata_sha256": "45ff7a4974ba355f27bb2bbb5c3a23b5e1825becc68db12a40852bade17f6040",
+  "consulted_utc": "2026-11-08T11:57:58.430736+00:00",
+  "resources": [
+    {
+      "id": "50bf9a2e-55ad-4567-973a-3cbf24a22c62",
+      "title": "Ressource sans nom",
+      "url": "http://mos.hautenormandie.fr/",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2023-11-23T00:18:02.228000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "eb1d8a87-ae4a-42fc-9261-df9f9decfe60",
+      "title": "Ressource sans nom",
+      "url": "https://catalogue.geonormandie.fr/geosource/panierDownloadFrontalParametrage?LAYERIDTS=17184719",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2023-11-23T00:18:02.229000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e997184a-cd44-4efb-94c9-0e131929131b",
+      "title": "Ressource sans nom",
+      "url": "https://catalogue.geonormandie.fr/rss/atomfeed/atomdataset/799575b8-9504-4b43-82f2-75a608ba14ea",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2023-11-23T00:18:02.230000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1c600ee9-3b2b-42ea-9c28-728d5bfb44f9",
+      "title": "r_mos_2009_normandie_dep_27_76.map",
+      "url": "https://carto.geonormandie.fr/1/layers/r_mos_2009_normandie_dep_27_76.map",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2023-11-23T00:18:02.230000+00:00",
+      "type": "main"
+    }
+  ]
+}

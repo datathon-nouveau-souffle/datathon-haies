@@ -1,0 +1,11 @@
+{
+  "title": "ADMIN EXPRESS, ADMIN EXPRESS COG, ADMIN EXPRESS COG CARTO, ADMIN EXPRESS COG CARTO PE, ADMIN EXPRESS COG CARTO PLUS PE",
+  "licence": "lov2",
+  "page": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+  "producer": "Institut national de l'information géographique et forestière",
+  "query_layer": "ADMINEXPRESS-COG.2026:region",
+  "url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Aregion&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=30",
+  "raw_sha256": "49fb22d04979b392ccece602ff39211322b53b168408f881bd0e6cc1f2434742",
+  "selection": "code_insee=28, un objet ; attributs et coordonnées reçus inchangés",
+  "selection_sha256": "422203fe360d68397f43e6a8e1040df7a8b8e1fdff6ac0379edc530f166fe132"
+}
