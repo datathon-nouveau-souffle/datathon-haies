@@ -4,7 +4,7 @@
 
 ## Environnement reproductible
 
-Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** : versions réellement utilisées sur macOS arm64. `.npmrc` refuse un moteur différent ; installer ces versions avec votre gestionnaire Node avant `npm ci`. Aucun changement des environnements Python.
+Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** sont les versions de référence utilisées sur macOS arm64. `package.json` accepte Node `>=24.16.0 <25` et npm `>=11.13.0 <12` (assoupli le 8 novembre : la valeur exacte bloquait `npm ci` sur les autres 24.x). `.npmrc` (`engine-strict`) refuse toute version hors de cette plage. Le lockfile fige toutes les dépendances. Aucun changement des environnements Python.
 
 Dépendances directes exactes et transitives verrouillées par `package-lock.json` : TypeScript 7.0.2, Vite 8.3.6, Vitest 5.1.0, Playwright 1.65.0, jsdom 31.0.0, Leaflet **1.9.4**, types Leaflet 1.9.22 et Node 24.19.2. Pas de framework, police distante ou CDN. Leaflet est installé pour la carte future, mais pas chargé sur cet écran qui ne présente aucune carte.
 
@@ -67,7 +67,7 @@ Paquet réel L2 (branche `l2/diagnostic-h11-2016`, `0c5cfb9`), copié hors du d�
 
 Poids après build : accueil HTML+CSS+JS ≈ 5,7 Ko bruts (le contrôle du paquet n’y est pas chargé) ; module de contrôle 29,9 Ko bruts / 10,2 Ko gzip, chargé seulement avec `?paquet=`.
 
-Environnement de cette vérification : Linux x64, Node 24.22.1 / npm 11.19.1 avec `npm ci --engine-strict=false`, car `.npmrc` exige exactement 24.16.0 (voir la PR). Les tests navigateur ont tourné sur Chromium headless shell 1243 préinstallé, le navigateur de Playwright 1.65 n’étant pas téléchargeable dans cet environnement. Non vérifié : macOS, Firefox, WebKit.
+Environnement de cette vérification : Linux x64, Node 24.22.1 / npm 11.19.1, `npm ci` strict (après assouplissement de la plage de versions). Les tests navigateur ont tourné sur Chromium headless shell 1243 préinstallé, le navigateur de Playwright 1.65 n’étant pas téléchargeable dans cet environnement. Non vérifié : macOS, Firefox, WebKit.
 
 ## Reprise
 
