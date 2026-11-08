@@ -17,7 +17,7 @@ Les GeoJSON sont EPSG:4326 ; métriques calculées en EPSG:2154 avant simplifica
 
 Les candidats de restauration entrent au catalogue avant d’être référencés par un scénario. `dpc=null` et `scenarios=[]` du minimal L2 doivent pouvoir être lus. Statuts contractuels des scénarios : fictif/calcule/non_valide ; « calculé » n’implique pas effet biologique validé. Toute extension est versionnée avant modification des producteurs et consommateurs.
 
-## Extensions à concevoir au jalon C0
+## Extensions à concevoir à l’étape 2 (C0/C1)
 
 Les fiches exigent plus que les quatre fichiers actuels. C0/C1 doivent définir, nommer et versionner les compléments, avec fixtures et validateur. Les noms suivants sont des propositions, pas des fichiers déjà livrés :
 
@@ -35,13 +35,13 @@ Les fiches exigent plus que les quatre fichiers actuels. C0/C1 doivent définir,
 
 Ne pas faire évoluer subrepticement v0.2 : proposer version, exemple, migration, règle des valeurs absentes et test de compatibilité. Le site peut avoir un modèle de vue interne sans modifier les données sources.
 
-## Architecture de code proposée
+## Architecture de code décidée le 8 novembre
 
-Site statique, réutilisation de Leaflet existant et données précalculées. C0 fixe la pile et les commandes après inspection de l’existant. React, serveur applicatif permanent et nouvelle bibliothèque de carte ne sont pas imposés. Choix nécessitant changement de dépendances justifié dans la PR C0.
+Site statique TypeScript strict, Vite, Leaflet stable 1.9.4, CSS natif à variables. Tests unitaires Vitest et parcours Playwright. Le Python existant conserve préparation et calculs. Versions compatibles et lockfile vérifiés à l’étape 1 ; contrats exécutables à l’étape 2. Le choix ne nécessite pas de serveur applicatif permanent.
 
-Répertoires proposés après C0 : `05_application/src/core/` (chargement/état/schémas), `src/map/` (API cartographique), `src/features/fxx/` (fonctions), `src/shared/` (composants communs), `fixtures/` (fictif), `tests/`. Les exports réels `data/` appartiennent aux producteurs L2–L4/C1 ; le site ne les réécrit pas.
+Arborescence créée dans `05_application/` : voir [ARBORESCENCE.md](ARBORESCENCE.md) et `05_application/structure.json`. Les 19 dossiers `src/features/fxx/` sont réservés, non implémentés. Les exports réels `data/` restent propriété L2–L4/C1 ; `public/data/` reçoit une copie générée de distribution. Toute modification de pile ultérieure est justifiée par une décision technique dédiée et ses impacts.
 
-Interfaces à formaliser en C0 : charger un DatasetVersion ; sélectionner objet/scénario par ID ; retourner les IDs filtrés ; surligner un ensemble ; cadrer une emprise ; lire les métriques et leur provenance ; construire un ExportScope (`selection` ou `filtered`). Un état partagé unique évite que carte, liste et export divergent. Chaque interface a gestion d’erreur, nullabilité et exemple minimal.
+Interfaces à formaliser à l’étape 2 (C0) : charger un DatasetVersion ; sélectionner objet/scénario par ID ; retourner les IDs filtrés ; surligner un ensemble ; cadrer une emprise ; lire les métriques et leur provenance ; construire un ExportScope (`selection` ou `filtered`). Un état partagé unique évite que carte, liste et export divergent. Chaque interface a gestion d’erreur, nullabilité et exemple minimal.
 
 ## Règles transversales d’acceptation
 

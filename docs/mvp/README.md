@@ -8,6 +8,9 @@
 
 ## Documents opérationnels
 
+- **[Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md)** : le parcours séquentiel piloté par Rayan.
+- [Arborescence créée](ARBORESCENCE.md) et [direction de design](DESIGN.md).
+
 - [Toutes les fonctionnalités](#fiches-fonctionnelles) : une fiche complète par fonction.
 - [Processus entre IA](PROCESSUS_MULTI_IA.md) : lots, dépendances, étapes et passage de relais.
 - [Contrats et règles communes](CONTRATS_ET_REGLES.md) : invariants et extensions à décider.

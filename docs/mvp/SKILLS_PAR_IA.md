@@ -1,5 +1,9 @@
 # Préparer les skills de chaque IA
 
+## Skills par étape
+
+La combinaison précise pour chaque étape figure dans [ORDRE_DEVELOPPEMENT.md](ORDRE_DEVELOPPEMENT.md) et sa fiche numérotée. Les huit skills externes et quatre guides métier suffisent à ce stade ; aucun ajout générique n’est nécessaire pour remplir la liste. Le skill PDF, déjà disponible dans certains environnements, est optionnel aux étapes 16/18 pour contrôler une restitution imprimée ; l’export HTML imprimable reste la base.
+
 ## Répartition avant travail
 
 | Mission | Skills externes | Guides métier du dépôt |

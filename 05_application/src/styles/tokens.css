@@ -1,0 +1,22 @@
+/* Palette initiale proposée et mesurée ; application complète à l’étape 3. */
+:root {
+  --color-background: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-text: #24312e;
+  --color-text-secondary: #5b6761;
+  --color-accent: #486557;
+  --color-accent-soft: #e7ede8;
+  --color-border: #d9dfda;
+  --color-control-border: #7b8981;
+  --color-water: #5d7584;
+  --color-warning: #7b4e3d;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+}

@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Dernière préparation : 8 novembre 2026, Codex. **Documentation de conception livrée ; code applicatif de ces 19 fiches non commencé par cette mission.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
+Dernière préparation : 8 novembre 2026, Codex. **Documentation et arborescence du code préparées ; aucune étape de développement 1–18 exécutée. Les points d’entrée sont des modules réservés.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
 ## Publication de la conception
 
@@ -8,7 +8,9 @@ Dernière préparation : 8 novembre 2026, Codex. **Documentation de conception l
 
 ## Prochaine action
 
-Prendre C0 : examiner les PR de contrats, d’exports et de pipeline ; choisir le point de départ intégré sans fusion aveugle ; préparer un squelette consommant une fixture v0.2 et un état réel sans indicateur. Les autres interfaces peuvent ensuite avancer sur les contrats figés. Lire [mission C0](missions/C0.md).
+Attendre la demande de Rayan « lance l’étape 1 », puis suivre [Étape 1](etapes/01.md). [Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md) ; état courant dans [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Les étapes se terminent par compte rendu et arrêt, jamais par lancement automatique de la suivante.
+
+Architecture décidée : TypeScript strict + Vite + Leaflet stable 1.9.4 + CSS natif ; Vitest et Playwright pour les contrôles. Pipeline Python existant préservé. Design sobre et peu saturé dans DESIGN.md. 70 répertoires de développement déjà préparés, 19 modules de fonction réservés ; outillage/configurations à initialiser à l’étape 1.
 
 ## Révisions observées pendant la rédaction
 
@@ -26,7 +28,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | prêt à prendre | non réservé | mission et contrats spécifiés | revue et squelette |
+| C0 | prêt à prendre | non réservé | plan et arborescence préparés | attendre le lancement de l’étape 1 |
 | C1 | attend C0 ; travail L2–L4 existant | coordonner avec responsables existants | voir révisions ci-dessus | adaptateur et décisions D01–D03 |
 | C2 | attend contrat C0 | non réservé | F01–F08 spécifiées | lecture fixture, carte/liste |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
@@ -39,7 +41,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 - D01 : métrique principale, dénominateur, distances et représentation des bois. Rayan/équipe valident ; C1 prépare comparaison des options. Bloque classement réel F09 et résultats dépendants, pas carte/fiche.
 - D02 : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. C1 documente ; bloque qualification des candidats et certaines variations historiques.
 - D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
-- T01 : pile et API communes, extensions de contrat, commande de lancement/test. À résoudre par C0 avec justification ; pas besoin d’une nouvelle décision utilisateur pour chaque choix réversible ordinaire.
+- T01 : pile choisie par le développeur principal ; versions et commandes vérifiées à l’étape 1, API et extensions de contrat stabilisées à l’étape 2. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
 ## Bilan de cette préparation
 

@@ -1,6 +1,6 @@
 # Datathon Normandie 2026 — Haies et biodiversité
 
-> **Développement du MVP et reprise par une autre IA : [DEMARRER_ICI.md](DEMARRER_ICI.md).** 19 spécifications, missions de code et skills requis : [dossier de conception](docs/mvp/README.md).
+> **Développement du MVP et reprise par une autre IA : [DEMARRER_ICI.md](DEMARRER_ICI.md).** **[Ordre des 18 étapes](docs/mvp/ORDRE_DEVELOPPEMENT.md)** · [Design](docs/mvp/DESIGN.md) · [Arborescence](docs/mvp/ARBORESCENCE.md). 19 spécifications, missions de code et skills requis : [dossier de conception](docs/mvp/README.md).
 
 > **Quelles haies ont le plus d'impact sur la biodiversité normande, et où les préserver ou les restaurer en priorité ?**
 

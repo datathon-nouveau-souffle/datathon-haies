@@ -1,5 +1,9 @@
 # Développer à plusieurs IA et transmettre la reprise
 
+## Ordre piloté par Rayan
+
+Le [plan de 18 étapes](ORDRE_DEVELOPPEMENT.md) fixe désormais la séquence. Une demande « étape N » autorise le travail de cette étape, puis compte rendu et arrêt. Les lots ci-dessous répartissent les responsabilités, sans autoriser un enchaînement autonome. Les sous-tâches parallèles restent limitées à l’étape active et aux autorisations de la session.
+
 ## Objectif et règle de coordination
 
 Rendre les lots remplaçables et vérifiables sans dépendre d’une conversation. Ce processus décrit le travail de code uniquement. Il complète les lots L0–L7 existants : C1 s’articule avec L2–L4, C2–C6 découpent L5, sans changer les responsabilités humaines de Yann/Rayan/Marius/Axel. Les rôles ci-dessous sont des missions, pas des affectations imposées.

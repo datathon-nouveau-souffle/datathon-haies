@@ -18,3 +18,11 @@ python3 docs/mvp/preparer_skills.py --role all --check
 ```
 
 Les résultats de vérification ultérieurs vont au journal commun et à la PR concernée ; ne pas transformer ce document en second journal historique.
+
+## Préparation de l’ordre et de l’arborescence
+
+Les 18 fiches d’étape couvrent exactement les 19 fonctionnalités retenues. 70 répertoires sont présents selon structure.json ; 19 modules de fonctions sont réservés sans implémentation. Les liens locaux de 107 documents ont été contrôlés. La vérification est reproductible avec `python3 docs/mvp/verifier_preparation.py`.
+
+Palette initiale : contrastes texte/fond mesurés au minimum à 4,97:1 pour les paires testées (textes principal/secondaire, accent et avertissement sur fond général, surface et surface sélectionnée) ; bord fonctionnel sur blanc supérieur à 3:1. Ces mesures ne valident pas encore les écrans, états de focus, cartes et impressions, qui seront contrôlés à leurs étapes.
+
+Les fichiers main.ts et index.ts sont des réservations de modules ; ni compilation applicative ni navigateur de l’application n’ont été exécutés. L’outillage et le lockfile seront établis à l’étape 1 après demande de Rayan.
