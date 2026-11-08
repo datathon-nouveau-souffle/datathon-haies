@@ -19,6 +19,7 @@ Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et 
 | `01_reglement_et_cadrage/` | Règlement, slides de lancement, descriptif, catalogue officiel des données, audit des règles |
 | `02_donnees/` | Registre des sources (`05_registre_haies.md`), liste de téléchargement, scripts (`chercher.py`, `telecharger.py`, `profil_donnees.py`), `brut/` pour les fichiers d'origine |
 | `03_methode_et_veille/` | Critères d'une haie bien placée, contrôle H11, contexte biodiversité, outils et types de MVP |
+| `04_pipeline/` | Pipeline données → graphe → préserver / restaurer → carte (testé sur données fictives seulement, voir son README) |
 
 ## Règles du projet
 1. **Open data uniquement, aucune donnée personnelle.** Licence lue pour chaque jeu avant usage, et si possible redistribuable (le règlement §4 demande de remettre les données utilisées avec le code).
