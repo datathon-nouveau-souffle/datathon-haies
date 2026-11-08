@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 2,
+  "next_step": 3,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
@@ -21,17 +21,17 @@
     {
       "number": 2,
       "title": "Stabiliser contrats, chargement et état commun",
-      "status": "en_cours",
+      "status": "en_attente",
       "features": [
         "F22"
       ],
       "lot": "C0/C1",
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-02-contrats",
-      "commit": null,
-      "proof": null,
-      "blocker": null,
-      "next_action": "Implémenter schémas v0.2/v0.3, validation, fixtures et état partagé ; puis contrôles et PR.",
+      "commit": "da7c3891d1bd7e8974093a6d581c2162ea1271d6",
+      "proof": "typecheck, build ; 63 tests Vitest (unitaires + intégration sur 16 fixtures) ; paquet réel L2 accepté (HAIES_PAQUET_REEL, 15 520 tronçons, 0 avertissement) ; 10 tests Playwright bureau/mobile (Chromium headless 1243). Voir 05_application/README.md et contracts/README.md.",
+      "blocker": "Extensions v0.3 = proposition à valider par C1/Rayan avant production réelle ; revue et fusion de #16 puis #17 avant cette PR.",
+      "next_action": "Relire la PR de l’étape 2 (empilée sur #17), puis attendre la demande explicite avant l’étape 3.",
       "spec": "etapes/02.md"
     },
     {
