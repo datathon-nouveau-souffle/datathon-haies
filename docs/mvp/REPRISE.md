@@ -28,8 +28,8 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes 1–3 terminées (fusion #16→#17→#18→étape 3 à faire) | Claude (pour Marius) | `claude/etape-03-design` empilée sur #18 | étape 4 : carte, liste et fiche |
-| C1 | contrat v0.2 + extensions v0.3 prêts (PR #18) | coordonner avec responsables existants | export L2 accepté tel quel par le validateur | produire les extensions v0.3 réelles ; décisions D01–D03 |
+| C0 | étapes 1–4 terminées (fusion #16→#17→#18→#19→étape 4 à faire) | Claude (pour Marius) | `claude/etape-04-carte-fiche` empilée sur #19 | étape 5 |
+| C1 | contrat v0.2 + extensions v0.3 prêts (PR #18) | coordonner avec responsables existants | export L2 accepté par le validateur ; `composante_id` réel au format `c('h', 10)` (tuple Python affiché brut) | normaliser `composante_id` ; produire les extensions v0.3 réelles ; décisions D01–D03 |
 | C2 | contrat C0 prêt (PR #18) | non réservé | F01–F08 spécifiées ; fixtures `valid/complet` | lecture fixture, carte/liste via magasin et MapPort |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
 | C4 | attend contrat C0 | non réservé | F13 spécifiée | scénario fictif complet |
@@ -45,9 +45,8 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0, étape 3, statut `termine`. Branche `claude/etape-03-design`, empilée sur `claude/etape-02-contrats` (PR #18). [PR #19](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19), commit de réalisation `3e8f28d`. Les PR sont à fusionner dans l’ordre #16 → #17 → #18 → #19, par un humain, car l’outil de l’IA refuse de fusionner sans relecture.
-- Fichiers : `src/styles/{tokens,base,layout,print}.css`, `src/shared/ui/` (dom, controles, onglets, affichage), `src/shared/format/nombres.ts`, `src/app/{coquille,galerie}.ts` (le panneau provisoire `controle-paquet.ts` de l’étape 2 est supprimé, son contenu va dans l’onglet Données), `src/main.ts`, `welcome.ts` (classe `page`), `tests/smoke/paquet.spec.ts`, `tests/unit/design/contrastes.test.ts`, README.
-- Vérifications : typecheck, build, 86 tests Vitest (22 contrastes), 22 tests d’intégration avec le paquet réel, 16 tests Playwright (Chromium headless 1243), captures inspectées, `verifier_preparation.py`, `git diff --check`.
-- Résultat : `?paquet=<dossier>` affiche la disposition finale (bannière fictive, en-tête, onglets Haies/Données, recherche et filtres branchés sur l’état, liste ≤ 200 lignes, légende, état « Carte en préparation ») ; `?composants` affiche la galerie.
-- Limites : pas encore de carte, de sélection ni de fiche (étape 4) ; liste plafonnée à 200 lignes sans virtualisation ; Firefox, WebKit et lecteurs d’écran non vérifiés.
-- Prochaine action : étape 4 (`etapes/04.md`), sur une branche empilée sur l’étape 3 tant que les fusions ne sont pas faites.
+- Lot C0, étape 4, statut `termine`. Branche `claude/etape-04-carte-fiche` (empilée sur #19). [PR #20](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20), commit `50fc045`. Fusion par un humain, dans l’ordre #16 → #17 → #18 → #19 → #20.
+- Fichiers : `src/map/adaptateur-leaflet.ts` (seul import de Leaflet), `src/core/contracts/ports.ts` (`CarteInteractive`, extension additive), `src/features/f01/`, `src/features/f04/`, `src/app/coquille.ts`, `src/shared/ui/affichage.ts` (cellule interactive), styles, `playwright.config.ts` (smoke + e2e), `tests/aide-navigateur.ts`, `tests/e2e/exploration/`, `tests/unit/f01/`, `tests/unit/f04/`.
+- Vérifications : typecheck, build, 98 tests Vitest, 22 tests d’intégration avec le paquet réel, 31 tests Playwright, paquet réel au navigateur (carte 882 ms, fiche 59 ms), captures bureau et mobile, `verifier_preparation.py`, `git diff --check`.
+- Limites : sélection au clavier par la liste (pas directement sur la carte) ; cadrage sur l’emprise des données (contour officiel absent du contrat) ; `composante_id` réel non normalisé (C1) ; Firefox/WebKit non vérifiés.
+- Prochaine action : étape 5 (`etapes/05.md`).

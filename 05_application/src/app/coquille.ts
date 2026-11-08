@@ -1,21 +1,31 @@
 /**
- * Coquille de l’application (étape 3) : disposition DESIGN.md branchée sur l’état partagé (étape 2).
- * Ouverte avec `?paquet=<dossier relatif>`. La carte Leaflet, la sélection et la fiche arrivent à l’étape 4.
+ * Coquille de l’application : disposition DESIGN.md branchée sur l’état partagé.
+ * Étape 4 : carte (F01, via CarteInteractive), liste cliquable et fiche (F04), même identifiant partout.
+ * Ouverte avec `?paquet=<dossier relatif>`.
  */
 import type { PaquetDonnees } from '../core/contracts/modele';
+import type { CarteInteractive, EtatFond } from '../core/contracts/ports';
 import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } from '../core/contracts/v0_2';
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
-import { selectFiltresActifs, selectTronconsFiltres } from '../core/state/selecteurs';
+import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { brancherCarte } from '../features/f01';
+import { construireFiche } from '../features/f04';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
 import { compte, longueur, nombre } from '../shared/format/nombres';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, onglets, tableau, type Colonne } from '../shared/ui';
 
-/** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F01/F04). */
+/** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
 
 const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Chemins ruraux', ZB: 'Zones boisées linéaires' };
-const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants (2016)', candidat_restauration: 'Candidats à restaurer' };
+const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants', candidat_restauration: 'Candidats à restaurer' };
+const MESSAGES_FOND: Record<EtatFond, string> = {
+  inactif: 'Sans fond de carte : aucune requête externe.',
+  chargement: 'Chargement du fond IGN…',
+  affiche: 'Fond : Plan IGN v2.',
+  indisponible: 'Fond IGN indisponible : les haies et boisements restent affichés.',
+};
 
 /** Refuse les adresses externes : seuls les dossiers du même site sont lus. */
 export function sourceAutorisee(valeur: string, base: string): string | null {
@@ -25,26 +35,6 @@ export function sourceAutorisee(valeur: string, base: string): string | null {
   } catch {
     return null;
   }
-}
-
-const colonnesTroncons: readonly Colonne<Troncon>[] = [
-  { titre: 'Identifiant', valeur: t => t.properties.id, entete: true },
-  { titre: 'Nature', valeur: t => t.properties.nature },
-  { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
-  { titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true },
-];
-
-function listeHaies(m: Magasin, etat: EtatApplication, p: PaquetDonnees): HTMLElement {
-  const filtres = selectTronconsFiltres(etat);
-  const visibles = filtres.slice(0, LIGNES_MAX);
-  const vide = etatVide({
-    titre: p.troncons.length === 0 ? 'Aucun tronçon dans ce paquet' : 'Aucun tronçon ne correspond',
-    message: p.troncons.length === 0 ? 'Le paquet est valide mais ne contient aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
-    action: p.troncons.length > 0 && selectFiltresActifs(etat) ? bouton({ libelle: 'Retirer les filtres', surClic: () => m.envoyer({ type: 'filtres/reinitialises' }) }) : undefined,
-  });
-  const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnesTroncons, visibles, vide);
-  if (filtres.length <= LIGNES_MAX) return t;
-  return el('div', {}, t, el('p', { class: 'aide' }, `${compte(LIGNES_MAX, 'ligne')} affichées sur ${filtres.length}. Affinez la recherche pour voir les autres.`));
 }
 
 function vueDonnees(p: PaquetDonnees): HTMLElement {
@@ -90,23 +80,38 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
 
   const boutonListe = bouton({ libelle: 'Liste', presse: true });
   const boutonCarte = bouton({ libelle: 'Carte', presse: false });
-  const vue = (v: 'liste' | 'carte'): void => {
-    app.dataset['vue'] = v;
-    boutonListe.setAttribute('aria-pressed', String(v === 'liste'));
-    boutonCarte.setAttribute('aria-pressed', String(v === 'carte'));
-  };
-  boutonListe.addEventListener('click', () => vue('liste'));
-  boutonCarte.addEventListener('click', () => vue('carte'));
   const bascule = el('nav', { class: 'bascule-vue', 'aria-label': 'Affichage' }, boutonListe, boutonCarte);
 
   const defilement = el('div', { class: 'defilement' }, etatChargement());
   const pied = el('div', { class: 'pied' });
-  const lateral = el('aside', { class: 'lateral', id: 'contenu', 'aria-label': 'Recherche, filtres et liste', tabindex: '-1' }, defilement, pied);
-  const fondCarte = el('div', { class: 'fond-carte' });
-  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, fondCarte);
+  const lateral = el('aside', { class: 'lateral', id: 'contenu', 'aria-label': 'Recherche, liste et fiche', tabindex: '-1' }, defilement, pied);
+
+  const conteneurCarte = el('div', { class: 'carte-leaflet', role: 'region', 'aria-label': 'Carte des haies et boisements (flèches pour déplacer, + et − pour zoomer)' });
+  const etatFond = el('p', { class: 'etat-fond', role: 'status' }, MESSAGES_FOND.inactif);
+  const boutonRecentrer = bouton({ libelle: 'Recentrer sur le pilote' });
+  const boutonFond = bouton({ libelle: 'Fond IGN', presse: false });
+  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, boutonFond);
+  const messageCarte = el('div', { class: 'message-carte' });
+  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, etatFond));
 
   app.append(el('a', { class: 'lien-evitement', href: '#contenu' }, 'Aller à la liste'), banniere, entete, bascule, el('div', { class: 'espace' }, lateral, zoneCarte));
   root.replaceChildren(app);
+
+  let carte: CarteInteractive | null = null;
+  let carteMontree = false;
+  const vue = (v: 'liste' | 'carte'): void => {
+    app.dataset['vue'] = v;
+    boutonListe.setAttribute('aria-pressed', String(v === 'liste'));
+    boutonCarte.setAttribute('aria-pressed', String(v === 'carte'));
+    if (v === 'carte' && carte) {
+      carte.redimensionner();
+      if (!carteMontree) carte.cadrerInitial();
+      carteMontree = true;
+    }
+  };
+  boutonListe.addEventListener('click', () => vue('liste'));
+  boutonCarte.addEventListener('click', () => vue('carte'));
+  const petitEcran = (): boolean => getComputedStyle(bascule).display !== 'none';
 
   if (!source) {
     defilement.replaceChildren(etatErreur({ titre: 'Adresse refusée', message: 'Seuls les dossiers de ce site peuvent être ouverts. Indiquez une adresse relative, par exemple ?paquet=data/.' }));
@@ -114,17 +119,109 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     return;
   }
 
-  const m = creerMagasin();
+  const m: Magasin = creerMagasin();
   let ongletActif = 'haies';
   let recherche: HTMLInputElement | null = null;
-  let listeConteneur: HTMLElement | null = null;
+  let zoneHaies: HTMLElement | null = null;
+  let filtresListe: HTMLElement | null = null;
   let paquetRendu: PaquetDonnees | null = null;
+  /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
+  let declencheur: 'liste' | 'carte' = 'liste';
 
-  const rendreListe = (e: EtatApplication, p: PaquetDonnees): void => {
-    listeConteneur?.replaceChildren(listeHaies(m, e, p));
-    const n = selectTronconsFiltres(e).length;
-    pied.replaceChildren(el('span', { class: 'compte', role: 'status' }, `${compte(n, 'tronçon')} sur ${p.troncons.length}`));
+  const colonnes = (e: EtatApplication): readonly Colonne<Troncon>[] => [
+    {
+      titre: 'Identifiant',
+      valeur: t => t.properties.id,
+      entete: true,
+      rendu: t =>
+        el('button', { type: 'button', class: 'lien-objet', 'data-id': t.properties.id, 'aria-current': t.properties.id === e.objetId ? 'true' : undefined }, t.properties.id),
+    },
+    { titre: 'Nature', valeur: t => t.properties.nature },
+    { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
+    { titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true },
+  ];
+
+  const listeHaies = (e: EtatApplication, p: PaquetDonnees): HTMLElement => {
+    const filtres = selectTronconsFiltres(e);
+    const vide = etatVide({
+      titre: p.troncons.length === 0 ? 'Aucun tronçon dans ce paquet' : 'Aucun tronçon ne correspond',
+      message: p.troncons.length === 0 ? 'Le paquet est valide mais ne contient aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
+      action: p.troncons.length > 0 && selectFiltresActifs(e) ? bouton({ libelle: 'Retirer les filtres', surClic: () => m.envoyer({ type: 'filtres/reinitialises' }) }) : undefined,
+    });
+    const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnes(e), filtres.slice(0, LIGNES_MAX), vide);
+    if (filtres.length <= LIGNES_MAX) return t;
+    return el('div', {}, t, el('p', { class: 'aide' }, `${compte(LIGNES_MAX, 'ligne')} affichées sur ${nombre(filtres.length, 0) ?? ""}. Affinez la recherche pour voir les autres.`));
   };
+
+  const fermerFiche = (): void => {
+    const id = m.lire().objetId;
+    m.envoyer({ type: 'objet/selectionne', id: null });
+    if (declencheur === 'carte') {
+      if (petitEcran()) vue('carte');
+      conteneurCarte.focus();
+      return;
+    }
+    const b = id ? zoneHaies?.querySelector<HTMLButtonElement>(`button.lien-objet[data-id="${CSS.escape(id)}"]`) : null;
+    (b ?? recherche)?.focus();
+  };
+
+  const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
+    if (!zoneHaies || !filtresListe) return;
+    const objet = selectObjetSelectionne(e);
+    if (objet) {
+      const fiche = construireFiche(p, objet, e.selectionPersonnelle.includes(objet.objet.properties.id), {
+        fermer: fermerFiche,
+        afficherReseau: composanteId => {
+          m.envoyer({ type: 'filtres/modifies', filtres: { composanteId } });
+          fermerFiche();
+        },
+        basculerSelection: () => {
+          const id = objet.objet.properties.id;
+          m.envoyer({ type: e.selectionPersonnelle.includes(id) ? 'selection/retiree' : 'selection/ajoutee', id });
+        },
+      });
+      filtresListe.hidden = true;
+      zoneHaies.replaceChildren(fiche);
+    } else {
+      filtresListe.hidden = false;
+      zoneHaies.replaceChildren(listeHaies(e, p));
+    }
+    const n = selectTronconsFiltres(e).length;
+    pied.replaceChildren(
+      el('span', { class: 'compte', role: 'status' }, `${compte(n, 'tronçon')} sur ${nombre(p.troncons.length, 0) ?? ''}`),
+      el('span', { class: 'compte' }, `Ma sélection : ${e.selectionPersonnelle.length}`),
+    );
+  };
+
+  const chargerCarte = (p: PaquetDonnees): void => {
+    import('../map/adaptateur-leaflet')
+      .then(({ creerCarte }) => {
+        let branchement: ReturnType<typeof brancherCarte> | null = null;
+        carte = creerCarte(conteneurCarte, {
+          surClicObjet: id => branchement?.clic(id),
+          surEtatFond: etat => {
+            etatFond.textContent = MESSAGES_FOND[etat];
+            boutonFond.setAttribute('aria-pressed', String(etat !== 'inactif'));
+          },
+        });
+        branchement = brancherCarte(carte, m, {
+          apresClic: () => {
+            declencheur = 'carte';
+            if (petitEcran()) vue('liste');
+            requestAnimationFrame(() => zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus());
+          },
+        });
+        new ResizeObserver(() => carte?.redimensionner()).observe(conteneurCarte);
+        if (!petitEcran()) carteMontree = true;
+        zoneCarte.querySelector('.legende')?.remove();
+        zoneCarte.append(legendeCarte(p));
+      })
+      .catch(() => {
+        messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => vue('liste') }) }));
+      });
+  };
+  boutonRecentrer.addEventListener('click', () => carte?.cadrerInitial());
+  boutonFond.addEventListener('click', () => carte?.activerCouche('fond', boutonFond.getAttribute('aria-pressed') !== 'true'));
 
   const rendrePaquet = (e: EtatApplication, p: PaquetDonnees): void => {
     paquetRendu = p;
@@ -134,25 +231,29 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     recherche = r.input;
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
     const etatsPresents = ETATS_TRONCON.filter(s => p.troncons.some(t => t.properties.etat === s));
-    listeConteneur = el('div');
-    const haies = el(
+    filtresListe = el(
       'div',
       { class: 'defilement-interne' },
       r.racine,
       naturesPresentes.length > 1 ? cases('Nature', 'nature', naturesPresentes.map(n => ({ valeur: n, libelle: LIBELLES_NATURE[n] })), e.filtres.natures, v => m.envoyer({ type: 'filtres/modifies', filtres: { natures: v } })) : null,
       etatsPresents.length > 1 ? cases('État', 'etat', etatsPresents.map(s => ({ valeur: s, libelle: LIBELLES_ETAT[s] })), e.filtres.etats, v => m.envoyer({ type: 'filtres/modifies', filtres: { etats: v } })) : null,
-      listeConteneur,
     );
+    zoneHaies = el('div', { class: 'zone-haies' });
+    zoneHaies.addEventListener('click', ev => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
+      if (!b?.dataset['id']) return;
+      declencheur = 'liste';
+      m.envoyer({ type: 'objet/selectionne', id: b.dataset['id'] });
+      zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+    });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: haies },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
-    fondCarte.replaceChildren(etatVide({ titre: 'Carte en préparation', message: 'La carte interactive arrive à l’étape suivante. La liste donne déjà accès à tous les tronçons.', action: bouton({ libelle: 'Afficher la liste', surClic: () => vue('liste') }) }));
-    zoneCarte.querySelector('.legende')?.remove();
-    zoneCarte.append(legendeCarte(p));
-    rendreListe(e, p);
+    rendreHaies(e, p);
+    if (!carte) chargerCarte(p);
   };
 
   boutonDonnees.addEventListener('click', () => {
@@ -166,20 +267,20 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const c = e.chargement;
     if (c.etat === 'pret') {
       if (c.paquet !== paquetRendu) rendrePaquet(e, c.paquet);
-      else if (e.filtres !== avant.filtres) rendreListe(e, c.paquet);
+      else if (e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle) rendreHaies(e, c.paquet);
       if (recherche && document.activeElement !== recherche) recherche.value = e.filtres.texte;
       return;
     }
     paquetRendu = null;
     banniere.replaceChildren();
     pied.replaceChildren();
-    fondCarte.replaceChildren();
     if (c.etat === 'en_cours' || c.etat === 'inactif') {
       defilement.replaceChildren(etatChargement());
       return;
     }
     const r = resumerChargement(c);
     contexte.textContent = '';
+    messageCarte.replaceChildren(etatVide({ titre: 'Aucune donnée à afficher', message: 'La carte s’affichera quand le paquet sera chargé.' }));
     const reessayer = bouton({ libelle: 'Réessayer', variante: 'principal', surClic: () => void chargerDans(m, source) });
     const details = c.etat === 'invalide' ? el('ul', { class: 'liste-problemes' }, ...c.problemes.map(p => el('li', {}, `${p.fichier}${p.chemin ? ` (${p.chemin})` : ''} : ${p.message}`))) : null;
     defilement.replaceChildren(etatErreur({ titre: r.titre, message: r.detail, action: c.etat === 'echec' ? reessayer : undefined }), ...(details ? [details] : []));

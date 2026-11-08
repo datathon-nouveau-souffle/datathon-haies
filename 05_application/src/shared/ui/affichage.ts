@@ -47,6 +47,8 @@ export interface Colonne<L> {
   readonly numerique?: boolean;
   /** En-tête de ligne (th scope=row). */
   readonly entete?: boolean;
+  /** Contenu interactif de la cellule (ex. bouton) ; `valeur` reste le texte de référence. */
+  readonly rendu?: (ligne: L) => Node;
 }
 
 /** `null` s’affiche « non calculé », jamais 0 ni vide. */
@@ -64,7 +66,7 @@ export function tableau<L>(legendeTableau: string, colonnes: readonly Colonne<L>
     for (const c of colonnes) {
       const v = c.valeur(l);
       const classe = [c.numerique ? 'nombre' : '', v === null ? 'valeur-absente' : ''].filter(Boolean).join(' ') || undefined;
-      ligne.append(el(c.entete ? 'th' : 'td', { class: classe, scope: c.entete ? 'row' : undefined, translate: c.entete ? 'no' : undefined }, v ?? LIBELLE_ABSENT));
+      ligne.append(el(c.entete ? 'th' : 'td', { class: classe, scope: c.entete ? 'row' : undefined, translate: c.entete ? 'no' : undefined }, c.rendu ? c.rendu(l) : v ?? LIBELLE_ABSENT));
     }
     corps.append(ligne);
   }

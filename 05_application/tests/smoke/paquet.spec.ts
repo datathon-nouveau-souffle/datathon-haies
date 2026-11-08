@@ -1,19 +1,5 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
-
-/** Sert fixtures/ sous /essai/ (le build de production ne contient aucune fixture). */
-async function servirFixtures(page: Page): Promise<void> {
-  const racine = fileURLToPath(new URL('../../fixtures/', import.meta.url));
-  await page.route('**/essai/**', async route => {
-    const chemin = new URL(route.request().url()).pathname.replace(/^.*\/essai\//, '');
-    try {
-      await route.fulfill({ status: 200, contentType: 'application/json', body: await readFile(racine + chemin, 'utf8') });
-    } catch {
-      await route.fulfill({ status: 404, body: 'introuvable' });
-    }
-  });
-}
+import { servirFixtures } from '../aide-navigateur';
 
 function surveillerErreurs(page: Page): string[] {
   const erreurs: string[] = [];
@@ -60,7 +46,7 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
     await expect(page.locator('.lateral')).toBeHidden();
   }
   await expect(page.getByRole('list', { name: 'Légende de la carte' })).toContainText('Cours d’eau (indisponible)');
-  await expect(page.getByRole('heading', { name: 'Carte en préparation' })).toBeVisible();
+  await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('app-carte.png') });
   expect(erreurs).toEqual([]);
 });

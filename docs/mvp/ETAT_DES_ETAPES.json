@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 4,
+  "next_step": 5,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
@@ -53,19 +53,20 @@
     {
       "number": 4,
       "title": "Livrer carte, liste et fiche sur un jeu d’essai",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F01",
         "F04"
       ],
       "lot": "C2/C3",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-04-carte-fiche",
+      "commit": "50fc045",
+      "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
-      "spec": "etapes/04.md"
+      "next_action": "Fusionner la PR de l’étape 4 après #16→#19 ; étape 5 ensuite.",
+      "spec": "etapes/04.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20"
     },
     {
       "number": 5,
