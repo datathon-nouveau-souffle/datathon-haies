@@ -1,0 +1,154 @@
+[
+  {
+    "id": "F01",
+    "title": "Carte interactive du pilote",
+    "lot": "C2",
+    "dependencies": "F22",
+    "spec": "features/F01.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F02",
+    "title": "Recherche de commune ou de haie",
+    "lot": "C2",
+    "dependencies": "F01, F04",
+    "spec": "features/F02.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F03",
+    "title": "Couches de contexte et croisements",
+    "lot": "C1/C2",
+    "dependencies": "F01, F21, F22",
+    "spec": "features/F03.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F04",
+    "title": "Fiche détaillée d’une haie",
+    "lot": "C3",
+    "dependencies": "F01, F21, F22",
+    "spec": "features/F04.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F05",
+    "title": "Réseau relié à une haie",
+    "lot": "C1/C2",
+    "dependencies": "F01, F04",
+    "spec": "features/F05.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F06",
+    "title": "Tableau de bord du secteur",
+    "lot": "C1/C2",
+    "dependencies": "F01, F21, F22",
+    "spec": "features/F06.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F07",
+    "title": "Historique 1947, 2010 et 2016",
+    "lot": "C1/C2",
+    "dependencies": "F01, F21, F22",
+    "spec": "features/F07.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F08",
+    "title": "Évolution par maille",
+    "lot": "C1/C2",
+    "dependencies": "F07, F06",
+    "spec": "features/F08.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F09",
+    "title": "Priorités de préservation",
+    "lot": "C1/C3",
+    "dependencies": "F04, F05, F22 ; décision D01",
+    "spec": "features/F09.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F10",
+    "title": "Explication de la priorité",
+    "lot": "C3",
+    "dependencies": "F04, F05, F09 ; F17 si disponible",
+    "spec": "features/F10.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F12",
+    "title": "Liaisons candidates à la restauration",
+    "lot": "C1/C3",
+    "dependencies": "F07, F09, F22 ; décision D02",
+    "spec": "features/F12.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F13",
+    "title": "Scénario précalculé de restauration",
+    "lot": "C1/C4",
+    "dependencies": "F12, F09, F01",
+    "spec": "features/F13.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F15",
+    "title": "Filtres et tris synchronisés",
+    "lot": "C3",
+    "dependencies": "F04 ; F09/F12 pour critères calculés",
+    "spec": "features/F15.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F17",
+    "title": "Sensibilité aux hypothèses",
+    "lot": "C1/C3",
+    "dependencies": "F09, F12, F22 ; décision D03",
+    "spec": "features/F17.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F18",
+    "title": "Sélection personnelle locale",
+    "lot": "C5",
+    "dependencies": "F04, F22",
+    "spec": "features/F18.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F19",
+    "title": "Export et fiche imprimable",
+    "lot": "C5",
+    "dependencies": "F04, F18, F21, F22 ; F13 si scénario",
+    "spec": "features/F19.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F21",
+    "title": "Sources et méthode consultables",
+    "lot": "C1/C5",
+    "dependencies": "Aucune ; transversal",
+    "spec": "features/F21.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F22",
+    "title": "Statuts et disponibilité des résultats",
+    "lot": "C0/C1",
+    "dependencies": "Aucune ; préalable à toutes les fonctions",
+    "spec": "features/F22.md",
+    "status": "specifie"
+  },
+  {
+    "id": "F24",
+    "title": "Consultation hors connexion",
+    "lot": "C6",
+    "dependencies": "F01, F21, F22 ; F13 et F19 si disponibles",
+    "spec": "features/F24.md",
+    "status": "specifie"
+  }
+]

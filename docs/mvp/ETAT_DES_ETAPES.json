@@ -1,0 +1,292 @@
+{
+  "schema_version": "1",
+  "next_step": 1,
+  "mode": "une étape par demande explicite de Rayan",
+  "steps": [
+    {
+      "number": 1,
+      "title": "Établir la base technique reproductible",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C0",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/01.md"
+    },
+    {
+      "number": 2,
+      "title": "Stabiliser contrats, chargement et état commun",
+      "status": "a_faire",
+      "features": [
+        "F22"
+      ],
+      "lot": "C0/C1",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/02.md"
+    },
+    {
+      "number": 3,
+      "title": "Fixer le design et les composants de base",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C0/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/03.md"
+    },
+    {
+      "number": 4,
+      "title": "Livrer carte, liste et fiche sur un jeu d’essai",
+      "status": "a_faire",
+      "features": [
+        "F01",
+        "F04"
+      ],
+      "lot": "C2/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/04.md"
+    },
+    {
+      "number": 5,
+      "title": "Brancher le socle réel et les sources",
+      "status": "a_faire",
+      "features": [
+        "F21"
+      ],
+      "lot": "C1/C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/05.md"
+    },
+    {
+      "number": 6,
+      "title": "Ajouter recherche et indicateurs de secteur",
+      "status": "a_faire",
+      "features": [
+        "F02",
+        "F06"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/06.md"
+    },
+    {
+      "number": 7,
+      "title": "Relier les couches de contexte et le réseau associé",
+      "status": "a_faire",
+      "features": [
+        "F03",
+        "F05"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/07.md"
+    },
+    {
+      "number": 8,
+      "title": "Construire l’exploration historique contrôlée",
+      "status": "a_faire",
+      "features": [
+        "F07"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/08.md"
+    },
+    {
+      "number": 9,
+      "title": "Calculer et afficher l’évolution par maille",
+      "status": "a_faire",
+      "features": [
+        "F08"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/09.md"
+    },
+    {
+      "number": 10,
+      "title": "Stabiliser filtres et sélection personnelle",
+      "status": "a_faire",
+      "features": [
+        "F15",
+        "F18"
+      ],
+      "lot": "C3/C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/10.md"
+    },
+    {
+      "number": 11,
+      "title": "Valider la méthode de priorité avant les classements",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C1",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/11.md"
+    },
+    {
+      "number": 12,
+      "title": "Afficher priorités et explications vérifiables",
+      "status": "a_faire",
+      "features": [
+        "F09",
+        "F10"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/12.md"
+    },
+    {
+      "number": 13,
+      "title": "Préparer les liaisons candidates à restaurer",
+      "status": "a_faire",
+      "features": [
+        "F12"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/13.md"
+    },
+    {
+      "number": 14,
+      "title": "Afficher les scénarios de restauration précalculés",
+      "status": "a_faire",
+      "features": [
+        "F13"
+      ],
+      "lot": "C1/C4",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/14.md"
+    },
+    {
+      "number": 15,
+      "title": "Rendre la sensibilité aux hypothèses consultable",
+      "status": "a_faire",
+      "features": [
+        "F17"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/15.md"
+    },
+    {
+      "number": 16,
+      "title": "Livrer exports et impression fiables",
+      "status": "a_faire",
+      "features": [
+        "F19"
+      ],
+      "lot": "C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/16.md"
+    },
+    {
+      "number": 17,
+      "title": "Finaliser consultation hors connexion et performances",
+      "status": "a_faire",
+      "features": [
+        "F24"
+      ],
+      "lot": "C6",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/17.md"
+    },
+    {
+      "number": 18,
+      "title": "Faire la recette complète et préparer la livraison",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C6",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/18.md"
+    }
+  ]
+}
