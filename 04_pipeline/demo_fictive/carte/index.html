@@ -1,124 +1,176 @@
-<!doctype html>
-<html lang="fr">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haies : préserver et restaurer</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haies du sud Pays d'Auge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root { --fond:#fbfaf7; --texte:#1f2a1f; --doux:#5c665c; --bord:#d9ddd5; --carte:#ffffff;
-          --haie:#2f7d32; --perdue:#d9822b; --alerte:#b3261e; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-          --fond:#161a16; --texte:#e8ece6; --doux:#a3ada0; --bord:#333a33; --carte:#1f241f;
-          --haie:#6cc070; --perdue:#f0a050; --alerte:#ff6b5e; } }
-  :root[data-theme="dark"] { --fond:#161a16; --texte:#e8ece6; --doux:#a3ada0; --bord:#333a33; --carte:#1f241f;
-          --haie:#6cc070; --perdue:#f0a050; --alerte:#ff6b5e; }
-  * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:var(--fond); color:var(--texte);
-               font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  #app { display:flex; height:100%; }
-  #panneau { width:340px; flex:none; overflow:auto; padding:16px; border-right:1px solid var(--bord); background:var(--carte); }
-  #carte { flex:1; }
-  h1 { font-size:18px; margin:0 0 4px; }
-  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--doux); margin:18px 0 6px; }
-  .fictif { background:var(--alerte); color:#fff; font-weight:700; padding:8px 10px; border-radius:6px; margin:8px 0; }
-  .modes { display:flex; gap:6px; }
-  .modes button { flex:1; padding:8px 4px; border:1px solid var(--bord); background:var(--fond); color:var(--texte);
-                  border-radius:6px; cursor:pointer; font:inherit; }
-  .modes button[aria-pressed="true"] { background:var(--haie); color:#fff; border-color:var(--haie); }
-  input[type=range] { width:100%; }
-  .graduations { display:flex; justify-content:space-between; font-size:12px; color:var(--doux); }
-  .annee { font-size:28px; font-weight:700; }
-  .legende span { display:inline-block; width:22px; height:6px; margin-right:2px; vertical-align:middle; border-radius:2px; }
-  .chiffres div { display:flex; justify-content:space-between; border-bottom:1px dotted var(--bord); padding:2px 0; }
-  .petit { font-size:12px; color:var(--doux); }
-  ul.petit { padding-left:18px; margin:4px 0; }
-  .leaflet-popup-content table { border-collapse:collapse; font-size:12px; }
-  .leaflet-popup-content td { padding:2px 4px; border-bottom:1px solid #eee; vertical-align:top; }
-  .leaflet-popup-content td:last-child { text-align:right; font-weight:600; white-space:nowrap; }
-  @media (max-width: 720px) {
-    #app { flex-direction:column-reverse; }
-    #panneau { width:100%; height:45%; border-right:none; border-top:1px solid var(--bord); padding:12px 16px; }
-  }
+/* Mise en page : panneau de lecture à gauche (en bas sur téléphone), carte plein cadre à droite. */
+:root {
+  --fond: #f6f7f2; --panneau: #ffffff; --texte: #1d2a20; --doux: #5b6a5e; --trait: #d8ded4;
+  --haie: #2e7d43; --haie-pale: #9cc3a5; --perte: #c8641e; --bois: #8fb98f; --eau: #3a7fb8;
+  --alerte: #b3261e; --fond-carte: #e9ece4;
+  --f-titre: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-texte: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-chiffre: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --fond: #121712; --panneau: #1a211b; --texte: #e6ece5; --doux: #9fb0a2; --trait: #2f3a31;
+  --haie: #6cc483; --haie-pale: #3d6b49; --perte: #f09a52; --bois: #4f7a52; --eau: #6aa9df;
+  --alerte: #ff7a6e; --fond-carte: #0e130f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --fond: #121712; --panneau: #1a211b; --texte: #e6ece5; --doux: #9fb0a2; --trait: #2f3a31;
+  --haie: #6cc483; --haie-pale: #3d6b49; --perte: #f09a52; --bois: #4f7a52; --eau: #6aa9df;
+  --alerte: #ff7a6e; --fond-carte: #0e130f; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--fond); color: var(--texte); font: 15px/1.45 var(--f-texte); }
+#app { display: flex; height: 100%; }
+#panneau { width: 360px; flex: none; overflow: auto; background: var(--panneau); border-right: 1px solid var(--trait);
+  padding-block: 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px;
+  display: flex; flex-direction: column; gap: 14px; }
+#carte { flex: 1; min-width: 0; background: var(--fond-carte); }
+h1 { font: 700 21px/1.15 var(--f-titre); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 500 11px/1.2 var(--f-titre); text-transform: uppercase; letter-spacing: .08em; color: var(--doux); margin: 0 0 6px; }
+p { margin: 0; }
+.petit { font-size: 13px; color: var(--doux); }
+.fictif { background: var(--alerte); color: #fff; font-weight: 600; padding: 8px 10px; border-radius: 6px; }
+.annee { font: 500 30px/1 var(--f-chiffre); }
+input[type=range] { width: 100%; accent-color: var(--haie); }
+.graduations { display: flex; justify-content: space-between; font: 12px var(--f-chiffre); color: var(--doux); }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.modes button { padding: 8px 4px; border: 1px solid var(--trait); background: var(--fond); color: var(--texte);
+  border-radius: 6px; cursor: pointer; font: 600 14px var(--f-texte); }
+.modes button[aria-pressed="true"] { background: var(--haie); border-color: var(--haie); color: var(--panneau); }
+button:focus-visible, input:focus-visible, li:focus-visible { outline: 2px solid var(--eau); outline-offset: 2px; }
+.legende div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.pastille { display: inline-block; width: 26px; height: 6px; border-radius: 2px; flex: none; }
+.degrade { display: flex; gap: 2px; }
+.degrade span { width: 18px; height: 8px; border-radius: 1px; }
+.chiffres { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 13px; }
+.chiffres b { font: 500 13px var(--f-chiffre); text-align: right; font-variant-numeric: tabular-nums; }
+#top { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+#top li { display: grid; grid-template-columns: 28px 1fr auto; gap: 6px; padding: 5px 6px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+#top li:hover { background: var(--fond); }
+#top li .n { font: 500 12px var(--f-chiffre); color: var(--doux); }
+#top li .v { font: 500 12px var(--f-chiffre); font-variant-numeric: tabular-nums; }
+ul.petit { padding-left: 18px; margin: 0; display: grid; gap: 3px; }
+label.petit { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.leaflet-container { font: 13px var(--f-texte); background: var(--fond-carte); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panneau); color: var(--texte); }
+.leaflet-popup-content table { border-collapse: collapse; font-size: 12px; }
+.leaflet-popup-content td { padding: 2px 4px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.leaflet-popup-content td:last-child { text-align: right; font-family: var(--f-chiffre); white-space: nowrap; }
+.leaflet-bar a { background: var(--panneau); color: var(--texte); }
+@media (max-width: 760px) {
+  #app { flex-direction: column-reverse; }
+  #panneau { width: 100%; height: 48%; border-right: none; border-top: 1px solid var(--trait);
+    padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <div id="app">
   <aside id="panneau">
-    <h1>Haies : préserver et restaurer</h1>
-    <div class="petit" id="sousTitre"></div>
+    <div>
+      <h1 id="titre">Haies : préserver et restaurer</h1>
+      <p class="petit" id="sousTitre"></p>
+    </div>
     <div id="bandeauFictif" class="fictif" hidden>DONNÉES FICTIVES : démonstration de la méthode, aucun résultat réel.</div>
 
-    <h2>Année du réseau</h2>
-    <div class="annee" id="anneeTexte"></div>
-    <input type="range" id="curseur" min="0" max="2" step="1" value="2" aria-label="Année">
-    <div class="graduations" id="graduations"></div>
+    <section>
+      <h2>Année du réseau</h2>
+      <div class="annee" id="anneeTexte"></div>
+      <input type="range" id="curseur" min="0" max="2" step="1" value="2" aria-label="Année du réseau">
+      <div class="graduations" id="graduations"></div>
+    </section>
 
-    <h2>Que montrer ?</h2>
-    <div class="modes" role="group" aria-label="Mode">
-      <button data-mode="historique">Historique</button>
-      <button data-mode="preserver" aria-pressed="true">Préserver</button>
-      <button data-mode="restaurer">Restaurer</button>
-    </div>
-    <p class="petit" id="explication"></p>
-    <label class="petit"><input type="checkbox" id="robustes"> Seulement les résultats robustes (top sous toutes les pondérations testées)</label>
+    <section>
+      <h2>Que montrer ?</h2>
+      <div class="modes" role="group" aria-label="Mode">
+        <button id="m-historique" data-mode="historique" aria-pressed="false">Historique</button>
+        <button id="m-preserver" data-mode="preserver" aria-pressed="true">Préserver</button>
+        <button id="m-restaurer" data-mode="restaurer" aria-pressed="false">Restaurer</button>
+      </div>
+      <p class="petit" id="explication" style="margin-top:8px"></p>
+      <label class="petit" id="optRobustes" style="margin-top:6px"><input type="checkbox" id="robustes"> Seulement les résultats robustes (en tête sous les 3 pondérations testées)</label>
+      <label class="petit" id="optGrille" style="margin-top:6px" hidden><input type="checkbox" id="grilleBox" checked> Variation de longueur par maille de 1 km</label>
+    </section>
 
-    <h2>Légende</h2>
-    <div class="legende" id="legende"></div>
+    <section><h2>Légende</h2><div class="legende" id="legende"></div></section>
 
-    <h2>Chiffres</h2>
-    <div class="chiffres petit" id="chiffres"></div>
+    <section id="blocTop"><h2 id="titreTop">Les 10 premiers</h2><ol id="top"></ol></section>
 
-    <h2>Réserves</h2>
-    <ul class="petit" id="reserves"></ul>
+    <section><h2>Chiffres</h2><div class="chiffres" id="chiffres"></div></section>
+
+    <section><h2>Réserves</h2><ul class="petit" id="reserves"></ul></section>
     <p class="petit" id="pied"></p>
   </aside>
-  <div id="carte"></div>
+  <div id="carte" role="region" aria-label="Carte des haies"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="donnees.js"></script>
 <script>
 (function () {
-  const D = window.DONNEES_HAIES;
-  const M = D.meta;
+  const D = window.DONNEES_HAIES, M = D.meta, C = D.couches;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const annees = M.annees.map(String);
-  const aAct = String(M.annee_actuelle), aAnc = String(M.annee_ancienne);
-  // palettes séquentielles (faible → fort)
-  const PAL_P = ["#fde6b0", "#f9b45c", "#ec7a2c", "#c94a1c", "#8c2a0e"];
-  const PAL_R = ["#cfe3f5", "#93c2e8", "#4f94cf", "#2161a8", "#0b3a73"];
+  const annees = M.annees.map(String), aAct = String(M.annee_actuelle), aAnc = String(M.annee_ancienne);
+  const PAL_P = ["#f6d79a", "#efa95a", "#dd7330", "#b2461c", "#7a2a10"];
+  const PAL_R = ["#bcd8f0", "#7fb3e0", "#3f86c6", "#1d5ea3", "#0b3a73"];
+  const PAL_G = ["#a3341d", "#d4734a", "#efc3a6", "#d9e6d2", "#7fb38a", "#2e7d43"]; // perte forte → gain
   const couleur = (pal, s) => pal[Math.min(pal.length - 1, Math.floor((s || 0) * pal.length))];
+  const coulVar = v => v == null ? "transparent" : v <= -40 ? PAL_G[0] : v <= -20 ? PAL_G[1] : v <= -5 ? PAL_G[2] : v < 5 ? PAL_G[3] : v < 20 ? PAL_G[4] : PAL_G[5];
 
-  document.getElementById("sousTitre").textContent =
-    "Calcul du " + M.date_calcul + " · tolérance " + M.parametres.tolerance_m + " m · dispersion " + M.parametres.dmax_m + " m";
+  // --- décodage du format compact (entiers ×1e5 codés en différences) ---
+  function anneau(a) { const r = []; let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; r.push([x / 1e5, y / 1e5]); } return r; }
+  function decoder(c) {
+    if (!c) return { type: "FeatureCollection", features: [] };
+    const cols = Object.keys(c.p || {});
+    return { type: "FeatureCollection", features: c.g.map((g, i) => {
+      const props = { _i: i }; cols.forEach(k => props[k] = c.p[k][i]);
+      const geometry = c.t === "P" ? { type: "MultiPolygon", coordinates: g.map(p => p.map(anneau)) }
+                                   : { type: "MultiLineString", coordinates: g.map(anneau) };
+      return { type: "Feature", properties: props, geometry };
+    }) };
+  }
+  const G = {}; Object.keys(C).forEach(k => G[k] = decoder(C[k]));
+
+  document.getElementById("titre").textContent = M.titre;
+  document.getElementById("sousTitre").textContent = (M.donnees || "") + " · calcul du " + M.date_calcul +
+    " · raccord " + M.parametres.tolerance_m + " m · dispersion " + M.parametres.dmax_m + " m";
   if (M.donnees_fictives) document.getElementById("bandeauFictif").hidden = false;
 
-  const carte = L.map("carte", { preferCanvas: true });
+  const carte = L.map("carte", { preferCanvas: true, zoomSnap: 0.5 });
   const geopf = (couche, fmt) => "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=" + couche +
     "&STYLE=normal&TILEMATRIXSET=PM&FORMAT=" + fmt + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
-  const attr = "© IGN Géoplateforme";
+  const attr = "Fond © IGN Géoplateforme (s'il est accessible)";
   const fonds = {
+    "Sans fond": L.layerGroup(),
     "Plan IGN": L.tileLayer(geopf("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png"), { maxZoom: 18, attribution: attr }),
     "Photo aérienne actuelle": L.tileLayer(geopf("ORTHOIMAGERY.ORTHOPHOTOS", "image/jpeg"), { maxZoom: 19, attribution: attr }),
     "Photo aérienne 1950-1965": L.tileLayer(geopf("ORTHOIMAGERY.ORTHOPHOTOS.1950-1965", "image/png"), { maxZoom: 18, attribution: attr }),
   };
-  fonds["Plan IGN"].addTo(carte);
+  fonds["Sans fond"].addTo(carte);
   L.control.layers(fonds, null, { position: "topright" }).addTo(carte);
   L.control.scale({ imperial: false }).addTo(carte);
 
-  let mode = "preserver", idx = annees.indexOf(aAct), couches = [];
+  let mode = "preserver", idx = annees.indexOf(aAct), couches = [], selection = null;
   const curseur = document.getElementById("curseur");
   curseur.max = annees.length - 1; curseur.value = idx;
   document.getElementById("graduations").innerHTML = annees.map(a => "<span>" + a + "</span>").join("");
 
-  const fmt = v => typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("fr-FR") : v.toLocaleString("fr-FR", { maximumFractionDigits: 3 })) : v;
+  const fmt = v => typeof v === "number" ? v.toLocaleString("fr-FR", { maximumFractionDigits: Math.abs(v) < 1 ? 3 : 1 }) : (v == null ? "—" : v);
   function popup(p, libelles) {
     let h = "<table>";
-    h += "<tr><td>Rang</td><td>" + fmt(p.rang) + (p.robuste ? " (robuste)" : "") + "</td></tr>";
-    h += "<tr><td>Score (0 à 1)</td><td>" + fmt(p.score) + "</td></tr>";
-    h += "<tr><td>Longueur (m)</td><td>" + fmt(p.longueur_m) + "</td></tr>";
+    if (p.rang != null) h += "<tr><td>Rang</td><td>" + fmt(p.rang) + (p.robuste ? " · robuste" : "") + "</td></tr>";
+    if (p.score != null) h += "<tr><td>Score (0 à 1)</td><td>" + fmt(p.score) + "</td></tr>";
+    if (p.longueur_m != null) h += "<tr><td>Longueur (m)</td><td>" + fmt(p.longueur_m) + "</td></tr>";
     for (const k in libelles) if (k in p) h += "<tr><td>" + libelles[k] + "</td><td>" + fmt(p[k]) + "</td></tr>";
+    if ("occupation_2016" in p) h += "<tr><td>Occupation du sol sur le tracé (MOS 2016)</td><td>" + p.occupation_2016 + "</td></tr>";
     return h + "</table><div style='font-size:11px;margin-top:4px'>Connectivité potentielle, pas un déplacement observé.</div>";
+  }
+  function popupGrille(p) {
+    return "<table><tr><td>Haies " + aAnc + " (km)</td><td>" + fmt(p["km_" + aAnc]) + "</td></tr><tr><td>Haies " + aAct + " (km)</td><td>" +
+      fmt(p["km_" + aAct]) + "</td></tr><tr><td>Variation</td><td>" + fmt(p.variation_km) + " km (" + fmt(p.variation_pct) + " %)</td></tr></table>" +
+      (p.maille_complete ? "" : "<div style='font-size:11px'>Maille peu couverte par la zone d'étude : pourcentage peu fiable.</div>");
   }
 
   function dessiner() {
@@ -126,72 +178,108 @@
     const annee = annees[idx];
     document.getElementById("anneeTexte").textContent = annee;
     const robustes = document.getElementById("robustes").checked;
-    if (D.bois[annee]) couches.push(L.geoJSON(D.bois[annee], { style: { color: "#3f6b3f", weight: 0.5, fillColor: "#7fae7f", fillOpacity: 0.45 } }));
-    const fondHaies = annee === aAct ? D.preserver : D.annees[annee];
+    document.getElementById("optRobustes").hidden = mode === "historique";
+    document.getElementById("optGrille").hidden = mode !== "historique" || !G.grille.features.length;
+    if (mode === "historique" && document.getElementById("grilleBox").checked && G.grille.features.length) {
+      couches.push(L.geoJSON(G.grille, { style: f => ({ color: css("--trait"), weight: 0.5, fillColor: coulVar(f.properties.variation_pct),
+        fillOpacity: f.properties.maille_complete ? 0.55 : 0.2 }), onEachFeature: (f, l) => l.bindPopup(popupGrille(f.properties)) }));
+    }
+    const bois = G["bois_" + annee];
+    if (bois) couches.push(L.geoJSON(bois, { interactive: false, style: { color: css("--bois"), weight: 0.5, fillColor: css("--bois"), fillOpacity: 0.55 } }));
+    const fond = G["haies_" + annee];
     const pale = mode !== "historique";
-    couches.push(L.geoJSON(fondHaies, { style: f => ({
-      color: (annee === aAnc && f.properties.disparue && mode === "historique") ? css("--perdue") : css("--haie"),
-      weight: pale ? 1 : 1.6, opacity: pale ? 0.45 : 0.9 }) }));
-    if (mode === "preserver") {
-      const feats = D.preserver.features.filter(f => f.properties.c1_dpc > 0 && (!robustes || f.properties.robuste));
+    if (fond) couches.push(L.geoJSON(fond, { interactive: false, style: f => ({
+      color: (annee === aAnc && f.properties.disparue && mode === "historique") ? css("--perte") : (pale ? css("--haie-pale") : css("--haie")),
+      weight: pale ? 0.8 : 1.3, opacity: pale ? 0.7 : 0.9 }) }));
+    const cle = mode === "preserver" ? "preserver" : mode === "restaurer" ? "restaurer" : null;
+    if (cle) {
+      const pal = cle === "preserver" ? PAL_P : PAL_R;
+      const feats = G[cle].features.filter(f => !robustes || f.properties.robuste);
       couches.push(L.geoJSON({ type: "FeatureCollection", features: feats }, {
-        style: f => ({ color: couleur(PAL_P, f.properties.score), weight: f.properties.robuste ? 4 : 2.5 }),
-        onEachFeature: (f, l) => l.bindPopup(popup(f.properties, M.preserver.libelles)) }));
-    } else if (mode === "restaurer") {
-      const feats = D.restaurer.features.filter(f => f.properties.c1_gain > 0 && (!robustes || f.properties.robuste));
-      couches.push(L.geoJSON({ type: "FeatureCollection", features: feats }, {
-        style: f => ({ color: couleur(PAL_R, f.properties.score), weight: f.properties.robuste ? 4.5 : 3, dashArray: "6 4" }),
-        onEachFeature: (f, l) => l.bindPopup(popup(f.properties, M.restaurer.libelles)) }));
+        style: f => ({ color: couleur(pal, f.properties.score), weight: f.properties.robuste ? 4.5 : 2.5,
+                       dashArray: cle === "restaurer" ? "6 4" : null }),
+        onEachFeature: (f, l) => l.bindPopup(popup(f.properties, M[cle].libelles)) }));
     }
     couches.forEach(c => c.addTo(carte));
-    legende();
+    if (selection) { selection.addTo(carte); selection.bringToFront(); }
+    legende(); top10();
   }
 
   function legende() {
     const L_ = document.getElementById("legende"), E = document.getElementById("explication");
-    const barre = pal => pal.map(c => "<span style='background:" + c + "'></span>").join("");
+    const barre = pal => "<span class='degrade'>" + pal.map(c => "<span style='background:" + c + "'></span>").join("") + "</span>";
+    const ligne = (c, t) => "<div><span class='pastille' style='background:" + c + "'></span>" + t + "</div>";
     if (mode === "historique") {
       E.textContent = "Le réseau de haies à chaque date. En " + aAnc + ", les haies disparues depuis sont en orange.";
-      L_.innerHTML = "<div><span style='background:" + css("--haie") + "'></span> haie présente</div>" +
-        "<div><span style='background:" + css("--perdue") + "'></span> haie de " + aAnc + " disparue en " + aAct + "</div>" +
-        "<div><span style='background:#7fae7f'></span> zone boisée</div>";
+      L_.innerHTML = ligne(css("--haie"), "haie présente à cette date") + ligne(css("--perte"), "haie de " + aAnc + " disparue en " + aAct) +
+        ligne(css("--bois"), "zone boisée") + (G.grille.features.length ? "<div>" + barre(PAL_G) + " maille : perte forte → gain</div>" : "");
     } else if (mode === "preserver") {
-      E.textContent = "Haies de " + aAct + " dont la disparition ferait perdre le plus de connexions entre zones boisées. Cliquer sur une haie pour le détail.";
-      L_.innerHTML = "<div>" + barre(PAL_P) + " score faible → fort</div><div class='petit'>Trait épais = robuste. Seules les haies qui portent au moins une connexion sont colorées.</div>";
+      E.textContent = "Haies de " + aAct + " dont la disparition ferait perdre le plus de connexions entre zones boisées. Cliquer pour le détail.";
+      L_.innerHTML = "<div>" + barre(PAL_P) + " score faible → fort</div><div class='petit'>Trait épais = robuste. Seules les haies qui portent au moins une connexion entre bois sont colorées.</div>";
     } else {
-      E.textContent = "Liaisons de " + aAnc + " disparues qui reconnecteraient le plus le réseau de " + aAct + " si on les replantait.";
+      E.textContent = "Haies de " + aAnc + " disparues qui reconnecteraient le plus le réseau de " + aAct + " si on les replantait.";
       L_.innerHTML = "<div>" + barre(PAL_R) + " score faible → fort</div><div class='petit'>Tirets = liaison disparue. Trait épais = robuste.</div>";
     }
   }
 
-  function chiffres() {
-    const ko = Object.values(M.poids_octets || {}).reduce((a, b) => a + b, 0) / 1024;
-    const lignes = [
-      ["Haies " + aAct, M.preserver.haies], ["… portant au moins une connexion", M.preserver.haies_dpc_positif],
-      ["… robustes (préserver)", M.preserver.robustes], ["Haies de " + aAnc + " disparues", M.restaurer.haies_disparues],
-      ["Liaisons évaluées", M.restaurer.liaisons], ["… robustes (restaurer)", M.restaurer.robustes],
-      ["Zones boisées (habitats)", M.graphe.habitats],
-    ];
-    document.getElementById("chiffres").innerHTML = lignes.map(l => "<div><span>" + l[0] + "</span><b>" + fmt(l[1]) + "</b></div>").join("");
-    document.getElementById("reserves").innerHTML = M.reserves.map(r => "<li>" + r + "</li>").join("") +
-      Object.entries(M.criteres_non_calcules).map(([k, v]) => "<li>" + k + " : non calculé (" + v + ").</li>").join("");
-    document.getElementById("pied").textContent = "Poids des fichiers produits : " + Math.round(ko) + " Ko. Données : " +
-      (M.donnees_fictives ? "FICTIVES." : "H11 DREAL Normandie, Licence Ouverte 2.0.");
+  function top10() {
+    const bloc = document.getElementById("blocTop"), ol = document.getElementById("top");
+    if (mode === "historique") { bloc.hidden = true; return; }
+    bloc.hidden = false;
+    const cle = mode, crit = cle === "preserver" ? "c1_dpc" : "c1_gain";
+    document.getElementById("titreTop").textContent = cle === "preserver" ? "Les 10 haies à préserver en premier" : "Les 10 liaisons à restaurer en premier";
+    const feats = G[cle].features.filter(f => f.properties.rang != null).sort((a, b) => a.properties.rang - b.properties.rang).slice(0, 10);
+    ol.innerHTML = "";
+    feats.forEach(f => {
+      const p = f.properties, li = document.createElement("li"); li.tabIndex = 0;
+      li.innerHTML = "<span class='n'>" + p.rang + "</span><span>" + fmt(p.longueur_m) + " m" + (p.robuste ? " · robuste" : "") + (p.c3_liaison_unique ? " · liaison unique" : "") +
+        (p.deja_haie_ign ? " · déjà une haie IGN" : "") + (p.presente_ign === 0 ? " · absente BD TOPO récente" : "") +
+        (p.occupation_2016 ? " · " + p.occupation_2016.toLowerCase() : "") + "</span><span class='v'>" + fmt(p[crit]) + " %</span>";
+      const aller = () => {
+        if (selection) carte.removeLayer(selection);
+        selection = L.geoJSON(f, { style: { color: css("--texte"), weight: 8, opacity: 0.35 } }).addTo(carte);
+        carte.fitBounds(selection.getBounds(), { maxZoom: 16, padding: [60, 60] });
+        L.popup().setLatLng(selection.getBounds().getCenter()).setContent(popup(p, M[cle].libelles)).openOn(carte);
+      };
+      li.addEventListener("click", aller); li.addEventListener("keydown", e => { if (e.key === "Enter") aller(); });
+      ol.appendChild(li);
+    });
   }
 
-  curseur.addEventListener("input", () => { idx = +curseur.value; dessiner(); });
+  function chiffres() {
+    const e = M.evolution || {}, k = e.km_haies || {};
+    const lignes = [];
+    annees.forEach(a => { if (k[a] != null) lignes.push(["Haies en " + a + " (km)", k[a]]); });
+    if (e.variation_nette_pct != null) lignes.push(["Variation " + aAnc + " → " + aAct, fmt(e.variation_nette_km) + " km (" + fmt(e.variation_nette_pct) + " %)"]);
+    if (e.disparues_km != null) lignes.push(["Haies de " + aAnc + " disparues (km)", e.disparues_km]);
+    lignes.push(["Haies " + aAct + " portant une connexion", M.preserver.haies_dpc_positif + " / " + M.preserver.haies]);
+    lignes.push(["… dont robustes", M.preserver.robustes]);
+    lignes.push(["Liaisons disparues évaluées", M.restaurer.liaisons]);
+    lignes.push(["… qui reconnectent", M.restaurer.liaisons_gain_positif != null ? M.restaurer.liaisons_gain_positif : "—"]);
+    lignes.push(["… dont robustes", M.restaurer.robustes]);
+    lignes.push(["Zones boisées (habitats)", M.graphe.habitats]);
+    document.getElementById("chiffres").innerHTML = lignes.map(l => "<span>" + l[0] + "</span><b>" + fmt(l[1]) + "</b>").join("");
+    document.getElementById("reserves").innerHTML = M.reserves.map(r => "<li>" + r + "</li>").join("") +
+      Object.entries(M.criteres_non_calcules).map(([c, v]) => "<li>" + c + " : non calculé (" + v + ").</li>").join("");
+    const ko = (M.poids_carte_octets || 0) / 1024;
+    document.getElementById("pied").textContent = "Poids de cette carte : " + Math.round(ko) + " Ko. Sources : " +
+      (M.donnees_fictives ? "données FICTIVES." : (M.sources || "voir resume.json") + ".");
+  }
+
+  curseur.addEventListener("input", () => { idx = +curseur.value; if (mode !== "historique") { mode = "historique"; majBoutons(); } dessiner(); });
   document.getElementById("robustes").addEventListener("change", dessiner);
+  document.getElementById("grilleBox").addEventListener("change", dessiner);
+  function majBoutons() { document.querySelectorAll(".modes button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.mode === mode))); }
   document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
-    mode = b.dataset.mode;
-    document.querySelectorAll(".modes button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    mode = b.dataset.mode; majBoutons();
     if (mode !== "historique") { idx = annees.indexOf(aAct); curseur.value = idx; }
+    if (selection) { carte.removeLayer(selection); selection = null; }
     dessiner();
   }));
 
   chiffres(); dessiner();
-  const tout = L.geoJSON(D.annees[aAnc] || D.preserver);
-  carte.fitBounds(tout.getBounds(), { padding: [10, 10] });
+  const tout = L.geoJSON(G["haies_" + aAnc] || G["haies_" + aAct]);
+  const cadrer = () => { carte.invalidateSize(); carte.fitBounds(tout.getBounds(), { padding: [10, 10] }); };
+  cadrer(); window.addEventListener("resize", () => carte.invalidateSize());
 })();
 </script>
-</body>
-</html>

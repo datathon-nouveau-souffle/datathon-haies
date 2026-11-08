@@ -1,6 +1,8 @@
 {
   "titre": "Haies : préserver et restaurer les connexions",
   "donnees_fictives": true,
+  "donnees": "FICTIVES",
+  "sources": "FICTIVES",
   "date_calcul": "2026-11-08",
   "annees": [
     1947,
@@ -25,12 +27,30 @@
     "largeur_haie_habitat_m": 0.0,
     "dmax_m": 500.0,
     "k_proba": 0.05,
+    "dpc_reference": "inter",
     "cutoff_facteur": 3.0,
     "tolerance_appariement_m": 5.0,
+    "dates_disp_valides": [
+      2010,
+      2012,
+      2016
+    ],
     "part_retrouvee_min": 0.5,
     "regrouper_liaisons": true,
     "taille_max_groupe": 30,
     "distance_eau_m": 20.0,
+    "routes_natures_obstacle": [
+      "Route à 1 chaussée",
+      "Route à 2 chaussées",
+      "Type autoroutier",
+      "Bretelle",
+      "Rond-point"
+    ],
+    "tampon_bati_m": 3.0,
+    "tampon_voisinage_m": 25.0,
+    "mos_champ": "libocc_n3",
+    "tolerance_ign_m": 10.0,
+    "maille_evolution_m": 1000,
     "poids_preserver": null,
     "poids_restaurer": null,
     "part_top": 0.1,
@@ -136,10 +156,48 @@
     ],
     "alertes": []
   },
+  "contexte": {},
+  "evolution": {
+    "km_par_nature": {
+      "1947": {
+        "cr": 2.2,
+        "haie": 43.7
+      },
+      "2010": {
+        "cr": 1.4,
+        "haie": 39.9
+      },
+      "2016": {
+        "cr": 1.4,
+        "haie": 37.7
+      }
+    },
+    "bois_ha": {
+      "1947": 62.8,
+      "2010": 74.5,
+      "2016": 74.5
+    },
+    "km_haies": {
+      "1947": 43.7,
+      "2010": 39.9,
+      "2016": 37.7
+    },
+    "variation_nette_km": -6.0,
+    "variation_nette_pct": -13.7,
+    "disparues_km": 7.8,
+    "disparues_km_par_date": {
+      "2016": 2.2,
+      "2010": 5.6
+    },
+    "apparues_km_par_date": {
+      "2010": 1.8
+    }
+  },
   "graphe": {
     "noeuds": 264,
     "liens": 578,
-    "habitats": 10
+    "habitats": 10,
+    "haies_liaison_unique": 9
   },
   "preserver": {
     "haies": 254,
@@ -166,7 +224,7 @@
     "classes": 44,
     "taille_top": 4,
     "libelles": {
-      "c1_dpc": "C1+C3 Connexions perdues si la haie disparaît (dPC, %)",
+      "c1_dpc": "C1+C3 Connexions entre bois perdues si la haie disparaît (%)",
       "c3_liaison_unique": "C3 Liaison unique : sa disparition coupe le réseau (0/1)",
       "c2_bois_relie_ha": "C2 Surface boisée de l'ensemble connecté (ha)",
       "c6_anciennete": "C6 Haie déjà présente en 1947 (0/1)",
@@ -175,8 +233,14 @@
   },
   "restaurer": {
     "haies_disparues": 50,
-    "methode": "champ annee_disp",
+    "methode": "champ annee_disp (+ géométrie pour les valeurs douteuses)",
+    "detail_methode": {
+      "par_date": 50,
+      "valeurs_douteuses": 0,
+      "douteuses_retenues_par_geometrie": 0
+    },
     "liaisons": 24,
+    "liaisons_gain_positif": 6,
     "robustes": 0,
     "poids_utilises": {
       "c1_gain": 0.3333333333333333,
@@ -203,33 +267,36 @@
     "classes": 6,
     "taille_top": 1,
     "libelles": {
-      "c1_gain": "C1 Connexions regagnées si on replante (gain de PC, %)",
-      "c9_gain_par_m": "C9 Gain par mètre replanté (% de PC pour 100 m)",
+      "c1_gain": "C1 Connexions entre bois regagnées si on replante (%)",
+      "c9_gain_par_m": "C9 Gain par mètre replanté (% pour 100 m)",
       "n_ensembles_relies": "C3 Nombre d'ensembles de haies reliés",
       "c2_bois_relie_ha": "C2 Surface boisée rendue accessible (ha)",
-      "c7_obstacles": "C7 Routes traversées par le tracé (nombre)",
+      "c7_obstacles": "C7 Obstacles sur le tracé : routes + bâtiments (nombre)",
+      "c7_routes": "C7 Routes revêtues traversées (nombre)",
       "c8_eau": "C8 À moins de 20 m d'un cours d'eau (0/1)"
     }
   },
   "criteres_non_calcules": {
-    "C4 Espèces à enjeux": "ODIN public à la maille 5 km, licence non nommée : bloqué au niveau de la haie",
-    "C5 Diversité des milieux voisins": "occupation du sol non téléchargée, licence OSCOM non lue"
+    "C4 Espèces à enjeux": "ODIN public à la maille 5 km, aucun export : bloqué au niveau de la haie"
   },
   "reserves": [
     "Connectivité POTENTIELLE : une liaison sur la carte ne prouve pas qu'une espèce l'utilise.",
+    "Réseau de 2016, pas d'aujourd'hui : vérifier sur le terrain ou la BD TOPO récente avant d'agir.",
     "Toutes les haies sont traitées comme équivalentes (hauteur, largeur, arbres : pas de donnée ouverte).",
     "Une liaison disparue n'est pas forcément replantable (bâti, route, usage actuel).",
     "Les mètres replantés ne sont pas des euros."
   ],
   "poids_octets": {
-    "bois_1947.geojson": 1807,
-    "bois_2010.geojson": 1809,
-    "bois_2016.geojson": 1809,
-    "haies_1947.geojson": 43116,
-    "haies_2010.geojson": 36234,
-    "preserver_haies_2016.geojson": 76644,
-    "restaurer_liaisons.geojson": 9525,
-    "carte/donnees.js": 175599,
-    "carte/index.html": 11807
-  }
+    "bois_1947.geojson": 1989,
+    "bois_2010.geojson": 1991,
+    "bois_2016.geojson": 1991,
+    "evolution_mailles.geojson": 3417,
+    "haies_1947.geojson": 47354,
+    "haies_2010.geojson": 39842,
+    "preserver_haies_2016.geojson": 84928,
+    "restaurer_liaisons.geojson": 10933,
+    "carte/donnees.js": 36350,
+    "carte/index.html": 19806
+  },
+  "poids_carte_octets": 56156
 }
