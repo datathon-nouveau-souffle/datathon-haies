@@ -1,0 +1,258 @@
+{
+  "revision_code_axel": "0f767e77aa0cfed61ac532054ad771e5574991a2",
+  "sources": [
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.shp",
+      "sha256": "7acbc2f8bba2fc849a29c4886e1883ca7f65d6c822a9d9504067fa7bcb956d94"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.dbf",
+      "sha256": "205e1eda84a309f1a448ea5052cb8017d8ee398e6c0f92e9b1c4676578c38663"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.shx",
+      "sha256": "20642e4cef289df7e9dd3590092cc3a150a798b1d5e2aed070223c6b68ee809e"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.prj",
+      "sha256": "594ebb29b719c2baf93650826be4e9f0692b638c2aee59b5ffba771be462c670"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.cpg",
+      "sha256": "5cf1fa8d836a5e82ead36fb0854a6a68a4b8f7542038a346357d2424ddb60f5e"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.shp",
+      "sha256": "676b8e16622eb6d1fb29117f4479ae9d9c126f4a8f786ab0eb025b002937e39e"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.dbf",
+      "sha256": "823aab41896d9b9cb64ac9710351e3f1ed1dbc281721551a89229c40cc953923"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.shx",
+      "sha256": "1e975c0b3cf55bb659a71172a3b1f38102505c6ae4b5eddf0b0bb59a30a91d85"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.prj",
+      "sha256": "594ebb29b719c2baf93650826be4e9f0692b638c2aee59b5ffba771be462c670"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.cpg",
+      "sha256": "5cf1fa8d836a5e82ead36fb0854a6a68a4b8f7542038a346357d2424ddb60f5e"
+    }
+  ],
+  "annee": 2016,
+  "projection": "EPSG:2154",
+  "natures_source": {
+    "haie": 15520,
+    "CR": 1591,
+    "ZB": 1005,
+    "zb": 1
+  },
+  "bois": 610,
+  "haies": 15520,
+  "dpc": null,
+  "modele": "Graphe de contacts entre objets entiers ; pas un réseau de segments nodés aux croisements",
+  "extremites_haies_seules": {
+    "extremites": 31040,
+    "rayon_recherche_m": 50,
+    "sans_autre_haie_dans_50m": 2668,
+    "raccordees_par_seuil": {
+      "0": 24884,
+      "0.5": 25062,
+      "2": 25091,
+      "5": 25144,
+      "10": 25285,
+      "20": 26021,
+      "50": 28372
+    }
+  },
+  "sensibilite": [
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 0,
+      "noeuds": 16130,
+      "contacts": 21165,
+      "contacts_par_type": {
+        "haie-haie": 19684,
+        "bois-haie": 1242,
+        "bois-bois": 239
+      },
+      "composantes": 1374,
+      "plus_grande_composante_objets": 689,
+      "haies_isolees": 552,
+      "composantes_avec_au_moins_deux_bois": 84
+    },
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 0.5,
+      "noeuds": 16130,
+      "contacts": 21555,
+      "contacts_par_type": {
+        "haie-haie": 19810,
+        "bois-haie": 1505,
+        "bois-bois": 240
+      },
+      "composantes": 1237,
+      "plus_grande_composante_objets": 742,
+      "haies_isolees": 498,
+      "composantes_avec_au_moins_deux_bois": 78
+    },
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 2,
+      "noeuds": 16130,
+      "contacts": 21646,
+      "contacts_par_type": {
+        "haie-haie": 19831,
+        "bois-haie": 1574,
+        "bois-bois": 241
+      },
+      "composantes": 1221,
+      "plus_grande_composante_objets": 752,
+      "haies_isolees": 495,
+      "composantes_avec_au_moins_deux_bois": 77
+    },
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 5,
+      "noeuds": 16130,
+      "contacts": 21807,
+      "contacts_par_type": {
+        "haie-haie": 19870,
+        "bois-haie": 1692,
+        "bois-bois": 245
+      },
+      "composantes": 1192,
+      "plus_grande_composante_objets": 1077,
+      "haies_isolees": 487,
+      "composantes_avec_au_moins_deux_bois": 74
+    },
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 10,
+      "noeuds": 16130,
+      "contacts": 22282,
+      "contacts_par_type": {
+        "haie-haie": 20114,
+        "bois-haie": 1907,
+        "bois-bois": 261
+      },
+      "composantes": 1077,
+      "plus_grande_composante_objets": 1546,
+      "haies_isolees": 471,
+      "composantes_avec_au_moins_deux_bois": 60
+    },
+    {
+      "CR_inclus_comme_connecteurs": false,
+      "tolerance_m": 20,
+      "noeuds": 16130,
+      "contacts": 24924,
+      "contacts_par_type": {
+        "haie-haie": 22207,
+        "bois-haie": 2411,
+        "bois-bois": 306
+      },
+      "composantes": 709,
+      "plus_grande_composante_objets": 7261,
+      "haies_isolees": 343,
+      "composantes_avec_au_moins_deux_bois": 17
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 0,
+      "noeuds": 17721,
+      "contacts": 24989,
+      "contacts_par_type": {
+        "haie-haie": 21910,
+        "bois-haie": 2840,
+        "bois-bois": 239
+      },
+      "composantes": 1366,
+      "plus_grande_composante_objets": 725,
+      "haies_isolees": 549,
+      "composantes_avec_au_moins_deux_bois": 86
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 0.5,
+      "noeuds": 17721,
+      "contacts": 25385,
+      "contacts_par_type": {
+        "haie-haie": 22041,
+        "bois-haie": 3104,
+        "bois-bois": 240
+      },
+      "composantes": 1234,
+      "plus_grande_composante_objets": 888,
+      "haies_isolees": 496,
+      "composantes_avec_au_moins_deux_bois": 79
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 2,
+      "noeuds": 17721,
+      "contacts": 25479,
+      "contacts_par_type": {
+        "haie-haie": 22064,
+        "bois-haie": 3174,
+        "bois-bois": 241
+      },
+      "composantes": 1218,
+      "plus_grande_composante_objets": 898,
+      "haies_isolees": 493,
+      "composantes_avec_au_moins_deux_bois": 78
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 5,
+      "noeuds": 17721,
+      "contacts": 25660,
+      "contacts_par_type": {
+        "haie-haie": 22112,
+        "bois-haie": 3303,
+        "bois-bois": 245
+      },
+      "composantes": 1190,
+      "plus_grande_composante_objets": 1243,
+      "haies_isolees": 486,
+      "composantes_avec_au_moins_deux_bois": 75
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 10,
+      "noeuds": 17721,
+      "contacts": 26284,
+      "contacts_par_type": {
+        "haie-haie": 22434,
+        "bois-haie": 3589,
+        "bois-bois": 261
+      },
+      "composantes": 1075,
+      "plus_grande_composante_objets": 1711,
+      "haies_isolees": 470,
+      "composantes_avec_au_moins_deux_bois": 61
+    },
+    {
+      "CR_inclus_comme_connecteurs": true,
+      "tolerance_m": 20,
+      "noeuds": 17721,
+      "contacts": 29418,
+      "contacts_par_type": {
+        "haie-haie": 24861,
+        "bois-haie": 4251,
+        "bois-bois": 306
+      },
+      "composantes": 707,
+      "plus_grande_composante_objets": 8048,
+      "haies_isolees": 342,
+      "composantes_avec_au_moins_deux_bois": 17
+    }
+  ],
+  "contacts_haie_haie_zero": {
+    "croisements_interieurs": 61,
+    "touches": 19612,
+    "superpositions_partielles": 8
+  }
+}
