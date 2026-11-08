@@ -61,11 +61,12 @@
       "lot": "C2/C3",
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-04-carte-fiche",
-      "commit": null,
+      "commit": "50fc045",
       "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
       "next_action": "Fusionner la PR de l’étape 4 après #16→#19 ; étape 5 ensuite.",
-      "spec": "etapes/04.md"
+      "spec": "etapes/04.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20"
     },
     {
       "number": 5,

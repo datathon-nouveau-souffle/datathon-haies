@@ -45,7 +45,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0, étape 4, statut `termine`. Branche `claude/etape-04-carte-fiche` (empilée sur #19). PR indiquée dans le journal. Fusion par un humain, dans l’ordre #16 → #17 → #18 → #19 → étape 4.
+- Lot C0, étape 4, statut `termine`. Branche `claude/etape-04-carte-fiche` (empilée sur #19). [PR #20](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20), commit `50fc045`. Fusion par un humain, dans l’ordre #16 → #17 → #18 → #19 → #20.
 - Fichiers : `src/map/adaptateur-leaflet.ts` (seul import de Leaflet), `src/core/contracts/ports.ts` (`CarteInteractive`, extension additive), `src/features/f01/`, `src/features/f04/`, `src/app/coquille.ts`, `src/shared/ui/affichage.ts` (cellule interactive), styles, `playwright.config.ts` (smoke + e2e), `tests/aide-navigateur.ts`, `tests/e2e/exploration/`, `tests/unit/f01/`, `tests/unit/f04/`.
 - Vérifications : typecheck, build, 98 tests Vitest, 22 tests d’intégration avec le paquet réel, 31 tests Playwright, paquet réel au navigateur (carte 882 ms, fiche 59 ms), captures bureau et mobile, `verifier_preparation.py`, `git diff --check`.
 - Limites : sélection au clavier par la liste (pas directement sur la carte) ; cadrage sur l’emprise des données (contour officiel absent du contrat) ; `composante_id` réel non normalisé (C1) ; Firefox/WebKit non vérifiés.
