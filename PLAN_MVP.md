@@ -11,20 +11,27 @@
 - Collecte régionale D01–D49 menée par Yann en parallèle du MVP, arrêt mardi 10 novembre au soir. Les contrôles et le paquet figé continuent ensuite.
 - Dépôt de référence : cette organisation. PR n°1 intégrée ; PR n°4 fermée comme doublon. Les PR n°2 (pipeline fictif) et n°3 (index) restent à examiner, sans les assimiler à des résultats validés sur H11.
 
-## Formats d'échange v0.1
+## Formats d'échange v0.2
 
-Calculs métriques en EPSG:2154. GeoJSON destinés au site en EPSG:4326, coordonnées longitude/latitude. Ne pas mesurer les longueurs sur les GeoJSON du site.
+Version précisée à partir des cinq points et du tableau de Marius transmis par Rayan le 8 novembre. Le document complet local de Marius n'est pas encore poussé. Calculs métriques en EPSG:2154 ; GeoJSON du site en EPSG:4326, longitude/latitude. Fixtures de L5 dans `05_application/fixtures/`, données réelles réservées L2–L4 dans `05_application/data/`.
 
-| Fichier produit | Contrat minimal | Producteur / lecteur |
-|---|---|---|
-| `04_pipeline/sorties/reseau.gpkg` | Géométries métriques, identifiants uniques, clé vers la source, version des paramètres ; représentation du graphe documentée | L2 → L3/L4 |
-| `05_application/data/troncons.geojson` | FeatureCollection de lignes ; `id` texte, `longueur_m` nombre, `composante_id` texte ou null, `dpc` nombre ou null | L2/L3 → L5 |
-| `05_application/data/scenarios.json` | `schema_version`, liste `scenarios` : `id`, `type` retrait/restauration, `troncons_ids`, `longueur_m`, `indicateur_avant`, `indicateur_apres`, `unite`, `statut` | L4 → L5 |
-| `05_application/data/metadata.json` | `schema_version`, `fictif`, `millesime`, `source`, `projection_calcul`, `parametres`, `indicateur`, `limites` | L2–L4 → L5/L6 |
+Un tronçon est pour ce minimal **un objet linéaire source entier**, sans découpe aux croisements. `id=source_uid` est commun au GeoPackage, au catalogue GeoJSON et aux références des scénarios. L'identifiant comprend nom du SHP et numéro d'enregistrement (base zéro), stable pour le cliché reçu ; aucune persistance entre années n'est supposée. Si le réseau est découpé plus tard, créer des identifiants de segments enfants et conserver le parent.
 
-`dpc=null` signifie non calculé/non validé ; zéro est réservé à un résultat réellement calculé. Unité de dPC : pourcentage seulement si sa définition retenue le prévoit. Un indicateur structurel différent reçoit son propre nom et son unité. Ne pas remplir les champs avec des valeurs écologiques inventées.
+| Fichier | Contrat |
+|---|---|
+| `04_pipeline/l2/export_minimal/reseau.gpkg` | Copie métrique du minimal L2, avec mêmes identifiants ; commandes reproductibles dans le dossier L2 |
+| `05_application/data/troncons.geojson` | id, source_uid, nature (`haie`/`CR`/`ZB`), etat (`existant`/`candidat_restauration`), longueur_m, composante_id (texte ou null), dpc (nombre ou null) |
+| `05_application/data/boisements.geojson` | id, surface_m2 ; source_uid et composante_id également disponibles |
+| `05_application/data/scenarios.json` | schema_version, scenarios[] : id, type (`retrait`/`restauration`), troncons_ids, longueur_m, indicateur_avant, indicateur_apres, unite, statut |
+| `05_application/data/metadata.json` | schema_version, fictif, millesime, source, projection_calcul, parametres (tolerance_raccord_m, dmax_m, parametres_hash), indicateur, limites |
 
-Les données fictives sont marquées `fictif=true` et affichées comme telles. L5 peut développer son lecteur avec ce contrat ; toute modification du contrat est discutée et versionnée avant de modifier les consommateurs.
+Longueurs/surfaces calculées en 2154 avant export, aucune simplification dans le minimal. `existant` signifie présent dans l'état de référence 2016. Les objets 1947 candidats devront être ajoutés au catalogue avec leur propre source_uid avant qu'un scénario de restauration puisse les référencer. Aucun candidat n'est créé pour remplir artificiellement l'interface.
+
+Pendant L2 : `dpc=null`, `dmax_m=null`, `indicateur=null`, scénarios vides. Zéro est réservé à un résultat réellement calculé. `tolerance_raccord_m=0` décrit le diagnostic de contacts exacts, sans adoption d'un seuil écologique. Le hash des paramètres est le SHA-256 du JSON UTF-8 sans espaces, clés triées, champ hash exclu.
+
+Propositions de convention à relire avec Marius : **un seul indicateur principal** avant/après par scénario ; gain par mètre dérivable ensuite, sans second score implicite. Statuts : `fictif` (fixtures), `calcule` (résultat réellement calculé selon méthode convenue), `non_valide` (proposition ou résultat en attente de revue). Calculé ne signifie pas effet biologique validé. `nature` et `etat` restent deux propriétés distinctes.
+
+Les fixtures portent `fictif=true`. Aucun lot de calcul ne modifie les fixtures ; L5 ne modifie pas les exports réels. Tout changement du contrat est versionné avant modification des consommateurs. Export réel et validateur proposés dans la PR L2 n°15 ; **fusionner la PR n°14 puis la n°15**, en réalignant le journal entre les deux.
 
 ## Lots, dépendances et périmètres d'écriture
 
@@ -35,7 +42,7 @@ Les données fictives sont marquées `fictif=true` et affichées comme telles. L
 | L2 réseau | Rayan | `04_pipeline/` + exports de contrat dans `05_application/data/` | Revue de la PR n°2, réseau H11 structurel reproductible, contacts et tolérances documentés |
 | L3 indicateur | Rayan | `04_pipeline/` + mêmes exports | Après L2 et choix de méthode ; trois cas et sensibilité vérifiés |
 | L4 scénarios | Rayan | `04_pipeline/` + mêmes exports | Après L3 ; scénarios précalculés avec hypothèses et limites |
-| L5 site | Marius | `05_application/`, sauf exports réels réservés L2–L4 | Peut commencer avec fixtures ; lecture du contrat et démo 90 secondes |
+| L5 site | Marius | `05_application/`, sauf exports réels réservés L2–L4 | Peut commencer avec fixtures dans `fixtures/` ; lecture du contrat et démo 90 secondes |
 | L6 documentation/remise | Marius | `06_livrables/documentation/` | Peut commencer le squelette ; reproduction indépendante finale et données exactes utilisées |
 | L7 pitch | Marius | `06_livrables/pitch/` | Trame possible dès maintenant ; chiffres finaux après validation |
 
