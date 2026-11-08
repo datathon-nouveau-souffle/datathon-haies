@@ -1,0 +1,72 @@
+{
+  "parents": 15520,
+  "segments": 16694,
+  "noeuds": 17344,
+  "contacts_noeud_bois": 2089,
+  "composantes_haies_seules": 1739,
+  "composantes_avec_relations_bois": 1374,
+  "composantes_objets_avant": 1374,
+  "paires_avec_recouvrement_conservees": 11,
+  "retraces_corriges": [
+    "drealnorm_haies_n2000_fr2502014_2016_l_061:8994",
+    "drealnorm_haies_n2000_fr2502014_2016_l_061:10918",
+    "drealnorm_haies_n2000_fr2502014_2016_l_061:16238"
+  ],
+  "difference_longueur_source_support_m": 233.06464838632382,
+  "longueur_segments_m": 1697278.3166459326,
+  "longueur_support_m": 1697278.3166459324,
+  "partition_parents_bois_identique": true,
+  "erreur_max_coordonnees_noeuds_m": 8.43348460098488e-09,
+  "epsilon_positions_meme_ligne_m": 1e-08,
+  "tolerance_raccord_interlignes_m": 0,
+  "dpc": null,
+  "limites": [
+    "Segments enfants distincts des objets du contrat du site",
+    "Recouvrements gardés avec parents distincts",
+    "Contacts géométriques sans validation de terrain",
+    "Aucune distance écologique",
+    "Les relations aux bois ne définissent pas une distance de traversée"
+  ],
+  "sources": [
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.shp",
+      "sha256": "7acbc2f8bba2fc849a29c4886e1883ca7f65d6c822a9d9504067fa7bcb956d94"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.dbf",
+      "sha256": "205e1eda84a309f1a448ea5052cb8017d8ee398e6c0f92e9b1c4676578c38663"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.shx",
+      "sha256": "20642e4cef289df7e9dd3590092cc3a150a798b1d5e2aed070223c6b68ee809e"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.prj",
+      "sha256": "594ebb29b719c2baf93650826be4e9f0692b638c2aee59b5ffba771be462c670"
+    },
+    {
+      "file": "drealnorm_zboisees_n2000_fr2502014_2016_s_061.cpg",
+      "sha256": "5cf1fa8d836a5e82ead36fb0854a6a68a4b8f7542038a346357d2424ddb60f5e"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.shp",
+      "sha256": "676b8e16622eb6d1fb29117f4479ae9d9c126f4a8f786ab0eb025b002937e39e"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.dbf",
+      "sha256": "823aab41896d9b9cb64ac9710351e3f1ed1dbc281721551a89229c40cc953923"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.shx",
+      "sha256": "1e975c0b3cf55bb659a71172a3b1f38102505c6ae4b5eddf0b0bb59a30a91d85"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.prj",
+      "sha256": "594ebb29b719c2baf93650826be4e9f0692b638c2aee59b5ffba771be462c670"
+    },
+    {
+      "file": "drealnorm_haies_n2000_fr2502014_2016_l_061.cpg",
+      "sha256": "5cf1fa8d836a5e82ead36fb0854a6a68a4b8f7542038a346357d2424ddb60f5e"
+    }
+  ]
+}

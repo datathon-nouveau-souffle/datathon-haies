@@ -1,0 +1,27 @@
+[
+  {
+    "file": "05_application/data/metadata.json",
+    "bytes": 919,
+    "sha256": "84902762b69d8b67bb796413619facf917222b6400b0e973111d138d68175903"
+  },
+  {
+    "file": "05_application/data/scenarios.json",
+    "bytes": 48,
+    "sha256": "9a77a870560b164289451586bf88aaf958e12e09fe282c6d1342d9199e77f0d6"
+  },
+  {
+    "file": "05_application/data/boisements.geojson",
+    "bytes": 1094636,
+    "sha256": "09ba36a6896f1a606c3aeaf8ea592ed71aace4738adec2863b41fbea0d7acef6"
+  },
+  {
+    "file": "05_application/data/troncons.geojson",
+    "bytes": 6304615,
+    "sha256": "88ee438144b955e74b29d1ee64f829b7bd3cca8c99f908ff72baa64593b25c4a"
+  },
+  {
+    "file": "04_pipeline/l2/export_minimal/reseau.gpkg",
+    "bytes": 5582848,
+    "sha256": "c890e56ce7a9cb33fbe9a5b45c6e2c7bc256944efa5accfdb3a14beedddd2ead"
+  }
+]

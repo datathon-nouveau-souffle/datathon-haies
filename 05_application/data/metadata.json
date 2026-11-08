@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.2",
+  "fictif": false,
+  "millesime": 2016,
+  "source": "H11 DREAL",
+  "projection_calcul": "EPSG:2154",
+  "unite_troncon": "un objet linéaire H11 source entier, sans découpe aux jonctions",
+  "identifiants": "id = source_uid : nom du SHP et numéro de ligne source, stable pour ce cliché seulement",
+  "attribution": "DREAL Normandie — H11 FR2502014, état 2016 ; Licence Ouverte 2.0 ; récupération 2026-11-07",
+  "parametres": {
+    "tolerance_raccord_m": 0,
+    "dmax_m": null,
+    "CR_inclus": false,
+    "statut": "diagnostic de contacts exacts, pas choix écologique",
+    "parametres_hash": "cb423ff20342903dd054d319df0e35b7c721ec89d2322e389ef9d4f62d0a9827"
+  },
+  "indicateur": null,
+  "limites": [
+    "Contacts entre objets entiers",
+    "Pas de chemin métrique validé",
+    "Pas de dPC ni de dispersion",
+    "Pas de contrôle de terrain",
+    "CR testé séparément"
+  ]
+}

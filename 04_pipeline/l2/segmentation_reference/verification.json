@@ -1,0 +1,11 @@
+{
+  "statut": "controles_serialisation_reussis",
+  "segments": 16694,
+  "parents": 15520,
+  "noeuds": 17344,
+  "contacts_bois": 2089,
+  "erreur_max_noeud_m": 8.43348460098488e-09,
+  "erreur_max_longueur_parent_m": 3.05107050735387e-11,
+  "sources_identiques": true,
+  "limite": "Contrôle de sérialisation et de cohérence ; aucune validation écologique"
+}
