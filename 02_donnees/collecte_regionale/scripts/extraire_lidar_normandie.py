@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 SOURCE=ROOT/'02_donnees/brut/D35/date_acquisition_lidar_france.csv'
 TARGET=ROOT/'02_donnees/processed/D35_lidar_normandie.csv'
 manifest=json.loads((SOURCE.parent/'manifest.json').read_text(encoding='utf-8'))

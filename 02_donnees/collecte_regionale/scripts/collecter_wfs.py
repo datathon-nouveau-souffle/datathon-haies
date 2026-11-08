@@ -18,15 +18,16 @@ import zipfile
 from shapely.geometry import shape
 from shapely.prepared import prep
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 META=ROOT/'02_donnees/collecte_regionale'
 LOCAL=META/'local'
 
 def get(url):
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Datathon-collecte/1.0'}),timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Datathon-collecte/1.0','Accept-Encoding':'gzip'}),timeout=120) as r:
                 raw=r.read()
+                if r.headers.get('Content-Encoding')=='gzip':raw=gzip.decompress(raw)
             return raw,json.loads(raw)
         except Exception:
             if attempt==2:raise

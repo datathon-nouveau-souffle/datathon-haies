@@ -1,8 +1,12 @@
 # Liens pour les données à récupérer manuellement
 
+**Avant de télécharger :** consulter [les lots déjà reçus](WFS_RECUS.md) et [la livraison régionale](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/donnees-regionales-2026-11-08). Les dix couches de haies 2016/2022 et MOS 14/50/61 sont reçus. D11 2016/2022, D14, les douze extraits BNV-D 2013–2024 et les archives présentes dans le socle ne sont plus à récupérer à la main pour le même cliché. Les gros lots IGN encore en cours ne sont pas déclarés complets. La présence d'un millésime ne valide pas sa comparabilité avec un autre.
+
 Collecte demandée sur toute la Normandie : Calvados (14), Eure (27), Manche (50), Orne (61), Seine-Maritime (76). Conserver les archives d'origine et noter URL, date et SHA-256. Une fiche n'est pas une preuve qu'un fichier est reçu.
 
 ## Priorité : archive H11 déjà chez Rayan
+
+**Mise à jour : aucune récupération manuelle de H11 nécessaire maintenant.** Rayan a publié le [ZIP du socle](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07). Il a été téléchargé ici (242 274 808 octets), son SHA-256 et les 43 fichiers H11 sont conformes ; la vérification hors réseau des 13 sources réussit. Les liens producteurs suivants restent utiles pour une nouvelle version, pas pour télécharger en double le cliché déjà reçu.
 
 - [H11 — fiche officielle, six couches 1947/2010/2016](https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie).
 - [H11 — téléchargement direct du lot](https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate).
@@ -12,6 +16,8 @@ Cet accès a renvoyé HTTP 503 pendant notre collecte. Le navigateur peut rencon
 ## Gros jeux IGN — téléchargements par département
 
 Ces pages officielles donnent les archives à choisir. Récupérer d'abord 61 et 14, puis 27/50/76. Les WFS régionaux en cours de collecte ne remplacent pas un millésime historique ou une archive départementale complète.
+
+Leur API de téléchargement a également renvoyé HTTP 403 dans cette session ; les services WFS répondent. [Documentation officielle de l'API](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/telechargement/). Si les pages Geoservices redirigent vers le nouveau catalogue cartes.gouv.fr, rechercher le nom exact du produit puis le département dans ce catalogue.
 
 | Données | Lien officiel | Choix à faire |
 |---|---|---|
@@ -30,6 +36,8 @@ Ces pages officielles donnent les archives à choisir. Récupérer d'abord 61 et
 Ne pas placer un fichier de plus de 100 Mo dans Git classique. Préférer une livraison associée au dépôt pour les gros paquets ; les pages WMS/WMTS sont des services de visualisation, pas des fichiers analytiques.
 
 ## Archives DREAL actuellement en erreur 503
+
+**Réception ultérieure depuis le ZIP de Rayan : D05 (humides), D06-Orne (grain), D20 (habitats occidentaux), D22 (Natura) et D25-Basse-Normandie (corridors) ne sont plus à récupérer manuellement pour ce cliché.** Le socle contient leurs archives producteur régionales, et pas seulement les extraits du pilote. Chaque archive a été revérifiée par SHA-256 et CRC ; voir [l'index des archives dans le socle](ARCHIVES_REGIONALES_DANS_SOCLE.json). La couverture réelle de ces inventaires ne se déduit pas de leur nom régional. Les tableaux ci-dessous gardent leurs liens officiels, mais ne demandent pas de les télécharger en double.
 
 Les URL exactes et fiches de licence se trouvent dans [acquisitions.json](acquisitions.json). Les liens ci-dessous permettent de relancer depuis un navigateur ; ils peuvent rester indisponibles tant que le service est en panne.
 
@@ -65,3 +73,7 @@ Les URL exactes et fiches de licence se trouvent dans [acquisitions.json](acquis
 - [Git pour Windows](https://git-scm.com/downloads/win) est déjà disponible ici : pas besoin de le réinstaller pour ce travail.
 
 Ne pas réinstaller toute une suite géographique pour télécharger un ZIP. Les scripts de collecte simple utilisent la bibliothèque standard ; la sélection WFS utilise Shapely. Les dépendances du socle pilote restent celles de `requirements.txt` à la racine.
+
+## Nettoyage des dépôts demandé
+
+Les dépôts privés `dataset` et `recherche-rayan` sont vides. La connexion Git disponible a refusé leur suppression (HTTP 403) ; ils n'ont pas été supprimés. Depuis un compte administrateur GitHub, ouvrir [les paramètres de dataset](https://github.com/datathon-nouveau-souffle/dataset/settings) et [ceux de recherche-rayan](https://github.com/datathon-nouveau-souffle/recherche-rayan/settings), puis « Danger Zone » → « Delete this repository ». Les données de notre collecte restent dans `datathon-haies` et les copies locales conservées.

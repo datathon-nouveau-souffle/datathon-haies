@@ -1,0 +1,48 @@
+[
+  {
+    "id": "D11",
+    "year": 2016,
+    "url": "https://www.datanormandie.fr/sites/default/files/dataset/cad/80fe4-980b-41b8-a26f-15a173461859/l_haie_hexa1km2_r28_2016_2.csv",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=ab4e0cd1-6961-4130-a6bf-fdf96a81650c",
+    "status": "reçu",
+    "licence": "licence-ouverte-v2-etalab",
+    "title": "[DRAAF NORMANDIE] Densité carroyée de haie en région Normandie - Millésime 2016",
+    "file": "02_donnees/brut/D11/densite_haies_normandie_2016.csv",
+    "rows": 30966,
+    "fields": [
+      "id_enr",
+      "id_car",
+      "centroidx",
+      "centroidy",
+      "lghaies_m",
+      "geo_shape",
+      "geo_point_2d"
+    ],
+    "bytes": 11066434,
+    "sha256": "6bbd79d019123fe02a5d4d5323cb0d4f54ccb105d37b93b4501ae5ea10ee821f",
+    "downloaded_utc": "2026-11-08T12:49:58.828676+00:00"
+  },
+  {
+    "id": "D11",
+    "year": 2022,
+    "url": "https://www.datanormandie.fr/sites/default/files/dataset/3b6/11e41-d847-4d07-afee-05e78bc1b4a1/l_haie_hexa1km2_r28_2022.csv",
+    "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=4c2d5dfd-3538-4b7f-8b2a-a481aa5e7386",
+    "status": "reçu",
+    "licence": "licence-ouverte-v2-etalab",
+    "title": "[DRAAF NORMANDIE] Densité carroyée de haie en région Normandie - Millésime 2022",
+    "file": "02_donnees/brut/D11/densite_haies_normandie_2022.csv",
+    "rows": 30966,
+    "fields": [
+      "id_enr",
+      "id_car",
+      "centroidx",
+      "centroidy",
+      "lghaies_m",
+      "geo_shape",
+      "geo_point_2d"
+    ],
+    "bytes": 11066433,
+    "sha256": "b633919fa1306fb5cdeca4752146f7758d309f7558fdaf15f32f4e47added573",
+    "downloaded_utc": "2026-11-08T12:49:59.781370+00:00"
+  }
+]

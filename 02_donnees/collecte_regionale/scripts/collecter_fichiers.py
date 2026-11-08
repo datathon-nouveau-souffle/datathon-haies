@@ -12,7 +12,7 @@ from pathlib import Path
 import urllib.request
 import zipfile
 
-R = Path(__file__).resolve().parents[2] / '02_donnees/collecte_regionale'
+R = Path(__file__).resolve().parents[3] / '02_donnees/collecte_regionale'
 SOURCES = {
  'D01':'haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie',
  'D05':'zones-humides-normandie',

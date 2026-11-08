@@ -1,5 +1,21 @@
 # Collecte régionale — état au 8 novembre 2026
 
+**Socle pilote reçu depuis la livraison de Rayan :** ZIP de 242 274 808 octets, SHA-256 conforme, contrôle hors réseau des 13 sources réussi et 43/43 empreintes individuelles H11 conformes. Voir [la livraison source](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07) ; aucun second upload de cette archive. Les [nouvelles archives régionales](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/donnees-regionales-2026-11-08) sont distinctes du socle pilote.
+
+Ce ZIP contient aussi les **archives producteur régionales** des zones humides, grain bocager Orne, habitats Natura occidentaux, périmètres Natura et corridors SRCE Basse-Normandie. Elles ont été revérifiées individuellement (SHA-256 et CRC), et ne doivent pas être téléchargées en double malgré les erreurs 503 constatées sur leur accès producteur. [Chemins exacts et empreintes](ARCHIVES_REGIONALES_DANS_SOCLE.json). Les GeoJSON IGN/MOS déjà présents dans le socle restent des extractions du pilote ; ils ne remplacent pas nos acquisitions sur toute la région.
+
+Les scripts complémentaires sont regroupés sous `02_donnees/collecte_regionale/scripts/`, conformément au périmètre L1 proposé dans PLAN_MVP.md (PR #14). Aucun code réseau, indicateur ou application des autres lots n'est développé ici.
+
+Les archives départementales DataNormandie sont contrôlées contre le nombre annoncé par WFS hits, avec CRC, projection et comptes SHX/DBF ; les types NULL sont comptés. Les réceptions en GeoJSON WFS ont en plus une sélection par intersection avec la Normandie. Ce sont deux formats distincts : lire le champ `scope` du manifeste. La validité géométrique exhaustive et l'unicité inter-tranches ne sont pas vérifiées pour les archives brutes ; une réception complète ne signifie pas que la couche est prête pour un graphe.
+
+Trois archives D14 de dynamique bocagère déjà présentes dans la copie historique sont réutilisées sans modification, avec licence LO2 relue dans leur fiche archivée, CRC et lecture SHP/DBF contrôlés. Ce sont des échantillons/cercles et indicateurs historiques, pas un réseau régional exhaustif. Voir [D14_REPRISE.json](D14_REPRISE.json).
+
+Les deux CSV D11 de densité de haies 2016/2022 sont reçus intégralement : 30 966 lignes chacun, licence LO2 confirmée séparément, champs contrôlés, empreintes et URL dans [D11_RECEPTION.json](D11_RECEPTION.json). Ces agrégats ne remplacent pas des lignes de haies et ne prouvent pas la comparabilité temporelle des sources.
+
+D45 : douze extraits BNV-D 2013–2024, 1 366 139 lignes agrégées au total, reçus depuis la source OFB en LO2 et filtrés par code postal acheteur. Les originaux nationaux restent locaux ; leurs empreintes et les transformations sont documentées dans [D45_RECEPTION.json](D45_RECEPTION.json). Les fichiers normands conservent les masques et valeurs sources. Le code postal d'achat n'est ni la parcelle ni la quantité effectivement appliquée ; aucun effet biologique ou lien causal avec les haies n'est calculé.
+
+**Écart de source à examiner avant comparaison temporelle :** le service nommé Eure 2016 annonce 2 731 569 enregistrements, contre 52 293 pour Eure 2022. Les réceptions sont contrôlées contre ces comptes, sans les traduire en évolution réelle. Le jeu 2016 contient aussi des géométries invalides et vides signalées dans son manifeste ; aucun nettoyage arbitraire n'a été effectué. Les limites géographiques précises, la segmentation et les éventuels doublons doivent être examinés avant exploitation de cette série.
+
 Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [21 couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; les statuts historiques du tableau ci-dessous décrivent le premier lot d'archives, avant ces acquisitions WFS.
 
 Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. Ce premier lot est partiel ; il ne contient pas encore les données cœur H11/IGN/MOS du MVP.
@@ -71,13 +87,13 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 
 ## Reproduire
 
-Les scripts dans `03_scripts/collecte_regionale/` utilisent la bibliothèque standard Python. Les réponses complètes des fiches (susceptibles de contenir des contacts) et les nouveaux téléchargements restent dans `02_donnees/collecte_regionale/local/`, ignoré par Git, avant contrôle. Les fiches partagées ne conservent que titre, producteur institutionnel, licence, ressources et empreinte de la réponse.
+Les scripts dans `02_donnees/collecte_regionale/scripts/` utilisent la bibliothèque standard Python. Les réponses complètes des fiches (susceptibles de contenir des contacts) et les nouveaux téléchargements restent dans `02_donnees/collecte_regionale/local/`, ignoré par Git, avant contrôle. Les fiches partagées ne conservent que titre, producteur institutionnel, licence, ressources et empreinte de la réponse.
 
 ```text
-python 03_scripts/collecte_regionale/collecter_catalogue.py
-python 03_scripts/collecte_regionale/collecter_fichiers.py
+python 02_donnees/collecte_regionale/scripts/collecter_catalogue.py
+python 02_donnees/collecte_regionale/scripts/collecter_fichiers.py
 ```
 
-L’extraction D35 est reproduite par `03_scripts/collecte_regionale/extraire_lidar_normandie.py`. Les originaux publiés ne sont pas modifiés. Les dossiers bruts D27/D35 sont les seules nouvelles exceptions Git de ce lot.
+L’extraction D35 est reproduite par `02_donnees/collecte_regionale/scripts/extraire_lidar_normandie.py`. Les originaux publiés ne sont pas modifiés. Les dossiers bruts D27/D35 sont les seules nouvelles exceptions Git de ce lot.
 
 Les géométries, topologie, paramètres de dispersion et indicateurs biologiques ne sont pas validés par cette collecte. Les rapports du socle de Rayan restent distincts des réceptions mesurées ici.

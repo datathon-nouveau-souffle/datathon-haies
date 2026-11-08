@@ -1,0 +1,1323 @@
+[
+  {
+    "id": "D14",
+    "title": "Analyse statistique de la dynamique bocagère - cercles statistiques - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/analyse-statistique-de-la-dynamique-bocagere-cercles-statistiques-normandie",
+    "file": "02_donnees/brut/D14/analyse-statistique-de-la-dynamique-bocagere-cercles-statistiques-normandie.zip",
+    "sha256": "f3fb9181c11c0a012acb51068f3c9a06ffd4e8561b2c37a9f5f8e151e2f02cfd",
+    "bytes": 32080161,
+    "layers": [
+      {
+        "file": "0314bc8f-3c5d-433f-af44-05204c62b764/drealnorm_statbocage_cercle_2012_s_r28.shp",
+        "objects": 1975,
+        "fields": [
+          "id",
+          "id_echant",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "id_grap_in",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2012",
+          "coh2012",
+          "lin2012"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6791629.168450773,
+          611865.5403687293,
+          6997101.319397268
+        ]
+      },
+      {
+        "file": "dc4c5201-38c0-49ff-a7c9-26936f82b76a/drealnorm_statbocage_cercle_2009_s_027.shp",
+        "objects": 392,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2009",
+          "NbA1_2009",
+          "NbA2_2009",
+          "NbA3_2009",
+          "NbA4_2009",
+          "dens2009",
+          "coh2009"
+        ],
+        "bbox": [
+          507972.4745729944,
+          6846824.700956098,
+          611420.1967825126,
+          6934463.807420592
+        ]
+      },
+      {
+        "file": "4fa4b932-b61c-489d-9a7d-63be2e4f750b/drealnorm_statbocage_cercle_2008_s_076.shp",
+        "objects": 406,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2008",
+          "NbA1_2008",
+          "NbA2_2008",
+          "NbA3_2008",
+          "NbA4_2008",
+          "dens2008",
+          "coh2008"
+        ],
+        "bbox": [
+          492575.41948601155,
+          6909851.417636707,
+          611865.5403687293,
+          6997101.319397268
+        ]
+      },
+      {
+        "file": "feedbb13-224b-434c-848d-36219eefdf6c/drealnorm_statbocage_cercle_2002_s_050.shp",
+        "objects": 398,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2000",
+          "NbA1_2000",
+          "NbA2_2000",
+          "NbA3_2000",
+          "NbA4_2000",
+          "dens2010",
+          "coh2010"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6826506.729432463,
+          423422.6751032032,
+          6969470.622979651
+        ]
+      },
+      {
+        "file": "0cf1a5ab-c366-4a20-b3d2-e75e8ea307fe/drealnorm_statbocage_cercle_2010_s_r28.shp",
+        "objects": 1179,
+        "fields": [
+          "id",
+          "id_echant",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "id_grap_in",
+          "NbExt_2010",
+          "NbA1_2010",
+          "NbA2_2010",
+          "NbA3_2010",
+          "NbA4_2010",
+          "dens2010",
+          "coh2010",
+          "lin2010",
+          "annee"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6791629.168450773,
+          549538.4678777005,
+          6969470.622979651
+        ]
+      },
+      {
+        "file": "622aa8fe-5148-4422-8fe0-18bdffaf55e0/drealnorm_statbocage_cercle_2010_s_014.shp",
+        "objects": 373,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2010",
+          "NbA1_2010",
+          "NbA2_2010",
+          "NbA3_2010",
+          "NbA4_2010",
+          "dens2010",
+          "coh2010"
+        ],
+        "bbox": [
+          397268.1351295873,
+          6857760.789173046,
+          510654.5871055251,
+          6929478.9057184765
+        ]
+      },
+      {
+        "file": "f225015a-0937-4eac-8769-180bc44441ec/drealnorm_statbocage_cercle_2010_s_061.shp",
+        "objects": 404,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2010",
+          "NbA1_2010",
+          "NbA2_2010",
+          "NbA3_2010",
+          "NbA4_2010",
+          "dens2010",
+          "coh2010"
+        ],
+        "bbox": [
+          420611.3301084469,
+          6791629.168450773,
+          549538.4678777005,
+          6873564.364882865
+        ]
+      },
+      {
+        "file": "d71e4746-81d0-4a46-831d-7fb7116cbc84/drealnorm_statbocage_cercle_2015_s_050.shp",
+        "objects": 398,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2015",
+          "NbA1_2015",
+          "NbA2_2015",
+          "NbA3_2015",
+          "NbA4_2015",
+          "dens2015",
+          "coh2015"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6826506.729432463,
+          423422.6751032032,
+          6969470.622979651
+        ]
+      },
+      {
+        "file": "af625a70-cba0-4f6f-af6c-19088a0b6d49/drealnorm_statbocage_cercle_2012_s_027.shp",
+        "objects": 392,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2012",
+          "coh2012"
+        ],
+        "bbox": [
+          507972.4745729944,
+          6846824.700956098,
+          611420.1967825126,
+          6934463.807420592
+        ]
+      },
+      {
+        "file": "35ed4ad1-ef4e-4740-95b5-ac32dd83612e/drealnorm_statbocage_cercle_2016_s_014.shp",
+        "objects": 373,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2016",
+          "NbA1_2016",
+          "NbA2_2016",
+          "NbA3_2016",
+          "NbA4_2016",
+          "dens2016",
+          "coh2016"
+        ],
+        "bbox": [
+          397268.1351295873,
+          6857760.789173046,
+          510654.5871055251,
+          6929478.9057184765
+        ]
+      },
+      {
+        "file": "1cb03a26-94bd-4a9e-ab8f-c4db04f4ff2e/drealnorm_statbocage_cercle_2012_s_061.shp",
+        "objects": 404,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2010",
+          "coh2012"
+        ],
+        "bbox": [
+          420611.3301084469,
+          6791629.168450773,
+          549538.4678777005,
+          6873564.364882865
+        ]
+      },
+      {
+        "file": "98496255-39f6-47f9-b9b6-3c5cb77a0593/drealnorm_statbocage_cercle_2012_s_050.shp",
+        "objects": 398,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2012",
+          "coh2012"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6826506.729432463,
+          423422.6751032032,
+          6969470.622979651
+        ]
+      },
+      {
+        "file": "d304a04b-0d79-4144-8168-99d91ac912ca/drealnorm_statbocage_cercle_2001_s_014.shp",
+        "objects": 373,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2001",
+          "NbA1_2001",
+          "NbA2_2001",
+          "NbA3_2001",
+          "NbA4_2001",
+          "dens2001",
+          "coh2001"
+        ],
+        "bbox": [
+          397268.1351295873,
+          6857760.789173046,
+          510654.5871055251,
+          6929478.9057184765
+        ]
+      },
+      {
+        "file": "7b8efd09-60d1-4db7-ba53-9c0d1c96f041/drealnorm_statbocage_cercle_2015_s_076.shp",
+        "objects": 406,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2015",
+          "NbA1_2015",
+          "NbA2_2015",
+          "NbA3_2015",
+          "NbA4_2015",
+          "dens2015",
+          "coh2015"
+        ],
+        "bbox": [
+          492575.41948601155,
+          6909851.417636707,
+          611865.5403687293,
+          6997101.319397268
+        ]
+      },
+      {
+        "file": "ae1ad593-6da8-4cef-b7a0-d6f58e6a7808/drealnorm_statbocage_cercle_2016_s_061.shp",
+        "objects": 404,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2016",
+          "NbA1_2016",
+          "NbA2_2016",
+          "NbA3_2016",
+          "NbA4_2016",
+          "dens2016",
+          "coh2016"
+        ],
+        "bbox": [
+          420611.3301084469,
+          6791629.168450773,
+          549538.4678777005,
+          6873564.364882865
+        ]
+      },
+      {
+        "file": "3ce68a05-c0fe-4bba-82bd-6b3bbf585900/drealnorm_statbocage_cercle_1972_s_r25.shp",
+        "objects": 1179,
+        "fields": [
+          "DESIGNATIO",
+          "NUM_GRAPPE",
+          "ID_CERCLE",
+          "ANNEE",
+          "KM_HAIES",
+          "INDICLIN",
+          "ANGL",
+          "XTREM",
+          "COHERENCE"
+        ],
+        "bbox": [
+          342825.4,
+          6791629.2,
+          549538.5,
+          6969470.6
+        ]
+      },
+      {
+        "file": "68ef65ab-1278-4a49-ae14-f4509863212c/drealnorm_statbocage_cercle_2015_s_027.shp",
+        "objects": 392,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2015",
+          "NbA1_2015",
+          "NbA2_2015",
+          "NbA3_2015",
+          "NbA4_2015",
+          "dens2015",
+          "coh2015"
+        ],
+        "bbox": [
+          507972.4745729944,
+          6846824.700956098,
+          611420.1967825126,
+          6934463.807420592
+        ]
+      },
+      {
+        "file": "2641629a-ebc9-47b3-b252-5a69cbb08851/drealnorm_statbocage_cercle_1984_s_r25.shp",
+        "objects": 1179,
+        "fields": [
+          "DESIGNATIO",
+          "NUM_GRAPPE",
+          "ID_CERCLE",
+          "ANNEE",
+          "KM_HAIES",
+          "INDCLIN",
+          "ANGL",
+          "XTREM",
+          "COHERENCE"
+        ],
+        "bbox": [
+          342825.4,
+          6791629.2,
+          549538.5,
+          6969470.6
+        ]
+      },
+      {
+        "file": "ee77dad9-dafc-48a4-8bdd-f5ba5fd1db96/drealnorm_statbocage_cercle_2005_s_027.shp",
+        "objects": 392,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2005",
+          "NbA1_2005",
+          "NbA2_2005",
+          "NbA3_2005",
+          "NbA4_2005",
+          "dens2005",
+          "coh2005"
+        ],
+        "bbox": [
+          507972.4745729944,
+          6846824.700956098,
+          611420.1967825126,
+          6934463.807420592
+        ]
+      },
+      {
+        "file": "f2e6b3dd-7b8e-4305-a02e-1cafbc101aa3/drealnorm_statbocage_cercle_2012_s_076.shp",
+        "objects": 406,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2012",
+          "coh2012"
+        ],
+        "bbox": [
+          492575.41948601155,
+          6909851.417636707,
+          611865.5403687293,
+          6997101.319397268
+        ]
+      },
+      {
+        "file": "78d253a4-485d-4fcd-9b1b-1294772f4133/drealnorm_statbocage_cercle_2003_s_076.shp",
+        "objects": 406,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2003",
+          "NbA1_2003",
+          "NbA2_2003",
+          "NbA3_2003",
+          "NbA4_2003",
+          "dens2003",
+          "coh2003"
+        ],
+        "bbox": [
+          492575.41948601155,
+          6909851.417636707,
+          611865.5403687293,
+          6997101.319397268
+        ]
+      },
+      {
+        "file": "3691cde4-c40b-4904-afd9-685b11778594/drealnorm_statbocage_cercle_2001_s_061.shp",
+        "objects": 404,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2001",
+          "NbA1_2001",
+          "NbA2_2001",
+          "NbA3_2001",
+          "NbA4_2001",
+          "dens2001",
+          "coh2001"
+        ],
+        "bbox": [
+          420611.3301084469,
+          6791629.168450773,
+          549538.4678777005,
+          6873564.364882865
+        ]
+      },
+      {
+        "file": "5323035f-884f-4569-9a27-47dc189809dc/drealnorm_statbocage_cercle_1998_s_r25.shp",
+        "objects": 1179,
+        "fields": [
+          "DESIGNATIO",
+          "NUM_GRAPPE",
+          "ID_CERCLE",
+          "ANNEE",
+          "KM_HAIES",
+          "INDICLIN",
+          "ANGL",
+          "XTREM",
+          "COHERENCE"
+        ],
+        "bbox": [
+          342825.4,
+          6791629.2,
+          549538.5,
+          6969470.6
+        ]
+      },
+      {
+        "file": "5245e9a1-bcd6-4e0d-8542-a937c2a6ea82/drealnorm_statbocage_cercle_2010_s_050.shp",
+        "objects": 398,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2010",
+          "NbA1_2010",
+          "NbA2_2010",
+          "NbA3_2010",
+          "NbA4_2010",
+          "dens2010",
+          "coh2010"
+        ],
+        "bbox": [
+          342825.4147502629,
+          6826506.729432463,
+          423422.6751032032,
+          6969470.622979651
+        ]
+      },
+      {
+        "file": "ee1955b5-5933-4ffd-a457-310a9acf2462/drealnorm_statbocage_cercle_2006_s_r25.shp",
+        "objects": 1179,
+        "fields": [
+          "DESIGNATIO",
+          "NUM_GRAPPE",
+          "ID_CERCLE",
+          "ANNEE",
+          "KM_HAIES",
+          "INDCLIN",
+          "ANGL",
+          "XTREM",
+          "COHERENCE"
+        ],
+        "bbox": [
+          342825.4,
+          6791629.2,
+          549538.5,
+          6969470.6
+        ]
+      },
+      {
+        "file": "41b2e759-b097-4018-b5e2-a6e8354e7f64/drealnorm_statbocage_cercle_2012_s_014.shp",
+        "objects": 373,
+        "fields": [
+          "id",
+          "id_grap",
+          "id_cercl",
+          "src_geom",
+          "src_annee",
+          "insee_arr",
+          "insee_dep",
+          "insee_reg",
+          "lineaire_2",
+          "NbExt_2012",
+          "NbA1_2012",
+          "NbA2_2012",
+          "NbA3_2012",
+          "NbA4_2012",
+          "dens2012",
+          "coh2012"
+        ],
+        "bbox": [
+          397268.1351295873,
+          6857760.789173046,
+          510654.5871055251,
+          6929478.9057184765
+        ]
+      }
+    ],
+    "provenance": "Archive déjà présente dans la copie Windows historique ; identité conservée, pas un nouveau téléchargement du 08/11.",
+    "acquisition_date": "non reconstituée par cette session",
+    "metadata_sha256": "eb93de5de4da798a7f24869777505e27f11e8df63b7dd4010ca01fbcc02ac99f",
+    "resources": [
+      {
+        "title": "Téléchargement simple (Atom) du lot et des documents associés via internet",
+        "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-6aefee76-5182-4834-a539-c4c85826762d&dataType=datasetAggregate",
+        "format": "esri shapefile (shp)"
+      },
+      {
+        "title": "URL du GetCapabilities du service wms sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-6aefee76-5182-4834-a539-c4c85826762d.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+        "format": "wms"
+      },
+      {
+        "title": "URL du GetCapabilities du service wfs sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-6aefee76-5182-4834-a539-c4c85826762d.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+        "format": "wfs"
+      }
+    ],
+    "checks": "CRC et lecture SHP/DBF réussis ; champs examinés ; aucune validation géométrique exhaustive.",
+    "limitation": "Indicateurs et cercles échantillonnés de dynamique bocagère : ne pas les confondre avec une cartographie exhaustive du réseau de haies."
+  },
+  {
+    "id": "D14",
+    "title": "Analyse statistique de la dynamique bocagère - Haies - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/analyse-statistique-de-la-dynamique-bocagere-haies-normandie",
+    "file": "02_donnees/brut/D14/analyse-statistique-de-la-dynamique-bocagere-haies-normandie.zip",
+    "sha256": "bc3da519326c1fb85f298fd9421e17dfe4c0bf2c97590dfd6d24e3ce05e4e39c",
+    "bytes": 7725462,
+    "layers": [
+      {
+        "file": "8355f61d-5392-45c7-83b1-02232ae5fd5c/drealnorm_statbocage_haies_2016_l_014.shp",
+        "objects": 7730,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397315.8706531106,
+          6857761.268562116,
+          510646.92224917095,
+          6928706.016171834
+        ]
+      },
+      {
+        "file": "ac1db6c9-4643-43f2-825f-63f5838b431f/drealnorm_statbocage_haies_2016_l_061.shp",
+        "objects": 7849,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420631.39782238234,
+          6791623.205771189,
+          549217.743598129,
+          6873536.061326077
+        ]
+      },
+      {
+        "file": "453d7c93-ed07-43ae-a24b-38d09e352e7c/drealnorm_statbocage_haies_2005_l_027.shp",
+        "objects": 2543,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          507989.69386218366,
+          6846906.531627701,
+          610931.3718913775,
+          6934264.164673533
+        ]
+      },
+      {
+        "file": "8a64bee6-dca9-4b1d-976f-b7f974b891b6/drealnorm_statbocage_haies_2001_l_014.shp",
+        "objects": 8403,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397315.8706530308,
+          6857761.268560572,
+          510646.9222491233,
+          6928706.0161704505
+        ]
+      },
+      {
+        "file": "9fc5a5be-c0dc-4274-99ce-f8ef761816fc/drealnorm_statbocage_haies_2008_l_076.shp",
+        "objects": 3041,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492644.4588008944,
+          6909890.26546525,
+          611594.5772799307,
+          6997000.585960993
+        ]
+      },
+      {
+        "file": "13ac103f-1084-45a1-8b6d-e6e8369e5849/drealnorm_statbocage_haies_2012_l_014.shp",
+        "objects": 8059,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397315.8706531106,
+          6857761.268562114,
+          510646.9222491708,
+          6928706.016171834
+        ]
+      },
+      {
+        "file": "77366a99-1fe7-4bdd-b891-a31e26cede8f/drealnorm_statbocage_haies_2010_l_061.shp",
+        "objects": 8342,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420636.30066665245,
+          6791629.596816191,
+          549211.714766797,
+          6873540.585701083
+        ]
+      },
+      {
+        "file": "347eaf5f-8d15-4478-88ec-5cc02ba275bd/drealnorm_statbocage_haies_2012_l_027.shp",
+        "objects": 2457,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          507989.69386266713,
+          6846906.531629259,
+          610931.3718913995,
+          6934264.164675002
+        ]
+      },
+      {
+        "file": "e0f94c76-d22a-408e-8e36-76e59fac3bf8/drealnorm_statbocage_haies_2009_l_027.shp",
+        "objects": 2475,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          507989.69386218366,
+          6846906.531627701,
+          610931.3718913775,
+          6934264.164673533
+        ]
+      },
+      {
+        "file": "e7bc2127-9ab0-4c67-8731-b42090ee8a10/drealnorm_statbocage_haies_2003_l_076.shp",
+        "objects": 3115,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492644.4588008944,
+          6909890.26546525,
+          611594.5772799307,
+          6997000.585960993
+        ]
+      },
+      {
+        "file": "f4c5ef4e-6a0a-4d55-baef-fe1511370867/drealnorm_statbocage_haies_2015_l_076.shp",
+        "objects": 3014,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492644.4588008944,
+          6909890.26546525,
+          611594.5772799307,
+          6997000.585960993
+        ]
+      },
+      {
+        "file": "c9e18c1c-fd1f-41a0-aca2-92329b7faa1e/drealnorm_statbocage_haies_2015_l_050.shp",
+        "objects": 14777,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          344808.5808290461,
+          6826620.520643222,
+          423355.86012781685,
+          6967431.11633862
+        ]
+      },
+      {
+        "file": "86406fa2-c0f6-41a3-af01-4941a6a817b4/drealnorm_statbocage_haies_2009_l_014.shp",
+        "objects": 8210,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397315.8706530308,
+          6857761.26856057,
+          510646.9222491231,
+          6928706.0161704505
+        ]
+      },
+      {
+        "file": "c285cca4-0cbe-44cc-b5ff-91ac2582e900/drealnorm_statbocage_haies_2012_l_061.shp",
+        "objects": 8084,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420636.30066665245,
+          6791629.596816191,
+          549211.714766797,
+          6873540.585701083
+        ]
+      },
+      {
+        "file": "5738dfc3-b551-425f-8430-1ebcadefdcb4/drealnorm_statbocage_haies_2012_l_076.shp",
+        "objects": 3245,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492644.45880094403,
+          6909890.26546667,
+          611594.5772799518,
+          6997000.585962236
+        ]
+      },
+      {
+        "file": "d9dfbba4-287b-435a-9c46-c4396a018179/drealnorm_statbocage_haies_2010_l_050.shp",
+        "objects": 15947,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          345288.6330141497,
+          6826630.07210214,
+          423393.3719890876,
+          6967225.5207949
+        ]
+      },
+      {
+        "file": "62e78b6e-24d1-457a-b8e0-60a027bd3fb2/drealnorm_statbocage_haies_2012_l_050.shp",
+        "objects": 15439,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          344820.5850970044,
+          6826630.07210214,
+          423357.8411299209,
+          6967471.579700719
+        ]
+      },
+      {
+        "file": "87108f0a-6215-41a4-8f21-6650aa7dfcce/drealnorm_statbocage_haies_2002_l_050.shp",
+        "objects": 16330,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          345216.7986389938,
+          6826620.5206416035,
+          423355.86012774176,
+          6967225.520793583
+        ]
+      },
+      {
+        "file": "f26bfc68-2a15-460c-b8e5-7e04d8efc5eb/drealnorm_statbocage_haies_2015_l_027.shp",
+        "objects": 2325,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          507989.69386218366,
+          6846906.531627701,
+          610931.3718913775,
+          6934264.164673533
+        ]
+      },
+      {
+        "file": "0dae551b-895d-4201-8fcd-5f4226e8e6aa/drealnorm_statbocage_haies_2001_l_061.shp",
+        "objects": 8647,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420631.397822305,
+          6791623.205769502,
+          549217.7435980875,
+          6873559.757877372
+        ]
+      }
+    ],
+    "provenance": "Archive déjà présente dans la copie Windows historique ; identité conservée, pas un nouveau téléchargement du 08/11.",
+    "acquisition_date": "non reconstituée par cette session",
+    "metadata_sha256": "72f97606fecad1ea9b2a840b14b10f6f470647b98c7c7c1ba8b6e17504ddfd19",
+    "resources": [
+      {
+        "title": "Téléchargement simple (Atom) du lot et des documents associés via internet",
+        "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-330b5e2e-692d-43b9-a50c-6a1dc0b1bd7f&dataType=datasetAggregate",
+        "format": "esri shapefile (shp)"
+      },
+      {
+        "title": "URL du GetCapabilities du service wms sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-330b5e2e-692d-43b9-a50c-6a1dc0b1bd7f.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+        "format": "wms"
+      },
+      {
+        "title": "URL du GetCapabilities du service wfs sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-330b5e2e-692d-43b9-a50c-6a1dc0b1bd7f.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+        "format": "wfs"
+      }
+    ],
+    "checks": "CRC et lecture SHP/DBF réussis ; champs examinés ; aucune validation géométrique exhaustive.",
+    "limitation": "Indicateurs et cercles échantillonnés de dynamique bocagère : ne pas les confondre avec une cartographie exhaustive du réseau de haies."
+  },
+  {
+    "id": "D14",
+    "title": "Analyse statistique de la dynamique bocagère - Zones boisées - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/analyse-statistique-de-la-dynamique-bocagere-zones-boisees-normandie",
+    "file": "02_donnees/brut/D14/analyse-statistique-de-la-dynamique-bocagere-zones-boisees-normandie.zip",
+    "sha256": "fecb5d0c9b634849aa805f94bfbe7745ac0df8e1f6656ef2a05c094434b1eaee",
+    "bytes": 8276538,
+    "layers": [
+      {
+        "file": "cfacba8a-92f3-4940-8fdc-b590d0ab45db/drealnorm_statbocage_zboisees_2003_s_076.shp",
+        "objects": 1000,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492756.8175942946,
+          6909852.657103667,
+          611316.0999999802,
+          6996878.094388993
+        ]
+      },
+      {
+        "file": "a2e02c81-33f0-42e0-947f-9e9a2b7bf190/drealnorm_statbocage_zboisees_2008_s_076.shp",
+        "objects": 1058,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492756.8175942946,
+          6909852.657103667,
+          611316.0999999802,
+          6996878.094388993
+        ]
+      },
+      {
+        "file": "b58c1ee3-25b6-44c1-8b9e-4b7cd784ef89/drealnorm_statbocage_zboisees_2002_s_050.shp",
+        "objects": 485,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          343157.0,
+          6826587.408352461,
+          423418.8310824085,
+          6969463.78817073
+        ]
+      },
+      {
+        "file": "46ca757c-e2df-4730-88af-7684bf970afa/drealnorm_statbocage_zboisees_2016_s_014.shp",
+        "objects": 503,
+        "fields": [
+          "ID"
+        ],
+        "bbox": [
+          397721.0,
+          6858295.139652646,
+          510593.0,
+          6928698.178260929
+        ]
+      },
+      {
+        "file": "3a5c31e1-aaaa-4547-ba50-8efb824ba0b7/drealnorm_statbocage_zboisees_2001_s_014.shp",
+        "objects": 525,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397720.9999999204,
+          6857836.241428641,
+          510592.99999995215,
+          6928698.038503038
+        ]
+      },
+      {
+        "file": "3999c6ef-f3f2-487b-a401-7a84e9dc323e/drealnorm_statbocage_zboisees_2005_s_027.shp",
+        "objects": 938,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          508300.25640286383,
+          6846824.70095454,
+          611384.5212806456,
+          6928618.297084049
+        ]
+      },
+      {
+        "file": "018fe41c-7599-48a9-8500-a2f34a84a3d8/drealnorm_statbocage_zboisees_2012_s_050.shp",
+        "objects": 490,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          343156.9999999172,
+          6826587.408350841,
+          423418.83108233416,
+          6969463.788169414
+        ]
+      },
+      {
+        "file": "931dbd09-dc46-445e-ada5-c0d588aa85e3/drealnorm_statbocage_zboisees_2009_s_027.shp",
+        "objects": 947,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          508300.25640286383,
+          6846824.70095454,
+          611384.5212806456,
+          6928618.297084049
+        ]
+      },
+      {
+        "file": "44c0dd70-78dd-400c-a187-5d459130f498/drealnorm_statbocage_zboisees_2015_s_050.shp",
+        "objects": 556,
+        "fields": [
+          "ID"
+        ],
+        "bbox": [
+          343157.0,
+          6826587.408352461,
+          423418.8310824085,
+          6969463.78817073
+        ]
+      },
+      {
+        "file": "e6822d73-0fba-4eb2-9189-119415710558/drealnorm_statbocage_zboisees_2001_s_061.shp",
+        "objects": 633,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          421000.3,
+          6791653.0,
+          549473.1141478587,
+          6873453.735276723
+        ]
+      },
+      {
+        "file": "38182a1d-5e97-4e24-88ac-b0febcfacbeb/drealnorm_statbocage_zboisees_2012_s_027.shp",
+        "objects": 942,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          508300.25640286383,
+          6846824.70095454,
+          611384.5212806456,
+          6928618.297084049
+        ]
+      },
+      {
+        "file": "6fe5c4ce-1afa-404b-81d9-d42eb3a7ae39/drealnorm_statbocage_zboisees_2010_s_050.shp",
+        "objects": 488,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          343156.9999998345,
+          6826587.40834922,
+          423418.8310822598,
+          6969463.7881681
+        ]
+      },
+      {
+        "file": "5db2f6ea-97d1-4f7c-94f5-19bf6918f55b/drealnorm_statbocage_zboisees_2015_s_027.shp",
+        "objects": 958,
+        "fields": [
+          "ID"
+        ],
+        "bbox": [
+          508300.25640286383,
+          6846824.70095454,
+          611384.5212806456,
+          6928618.297084049
+        ]
+      },
+      {
+        "file": "37e3384e-0b3b-48a9-bc10-04f74abbc264/drealnorm_statbocage_zboisees_2010_s_061.shp",
+        "objects": 646,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420634.0,
+          6791653.0,
+          549473.1141478587,
+          6873398.429862545
+        ]
+      },
+      {
+        "file": "ead38882-2a27-4d0e-9c0b-3e0e49fd01c0/drealnorm_statbocage_zboisees_2015_s_076.shp",
+        "objects": 1101,
+        "fields": [
+          "ID"
+        ],
+        "bbox": [
+          492756.81759434333,
+          6909852.657105086,
+          611316.1000000006,
+          6996878.094390237
+        ]
+      },
+      {
+        "file": "a736b3d2-f037-43d8-81f3-9e53c698e34d/drealnorm_statbocage_zboisees_2009_s_014.shp",
+        "objects": 466,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397720.9999999204,
+          6857925.927047119,
+          510597.17019525025,
+          6928698.038503038
+        ]
+      },
+      {
+        "file": "59113fd3-adae-4a7b-87cd-7ac15a2f3098/drealnorm_statbocage_zboisees_2012_s_076.shp",
+        "objects": 1071,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          492756.8175942946,
+          6909852.657103667,
+          611316.0999999802,
+          6996878.094388993
+        ]
+      },
+      {
+        "file": "3fc513e4-8337-44ee-bd8a-73fcc2512a60/drealnorm_statbocage_zboisees_2012_s_014.shp",
+        "objects": 477,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          397720.9999999204,
+          6857836.241428641,
+          510597.17019525025,
+          6928698.178259545
+        ]
+      },
+      {
+        "file": "510ef977-2e3c-4db0-af41-6e7778341437/drealnorm_statbocage_zboisees_2012_s_061.shp",
+        "objects": 647,
+        "fields": [
+          "id"
+        ],
+        "bbox": [
+          420634.0,
+          6791653.0,
+          549473.1141478587,
+          6873398.429862545
+        ]
+      },
+      {
+        "file": "8197b383-bc87-476d-b05e-990e8a2d5869/drealnorm_statbocage_zboisees_2016_s_061.shp",
+        "objects": 735,
+        "fields": [
+          "ID"
+        ],
+        "bbox": [
+          420634.0,
+          6791653.0,
+          549473.1141478587,
+          6873545.552054426
+        ]
+      }
+    ],
+    "provenance": "Archive déjà présente dans la copie Windows historique ; identité conservée, pas un nouveau téléchargement du 08/11.",
+    "acquisition_date": "non reconstituée par cette session",
+    "metadata_sha256": "73067bd7a56157c8356cef3c680aa20d8c8a29648efd82a5e2dbe9fc03f6b527",
+    "resources": [
+      {
+        "title": "Téléchargement simple (Atom) du lot et des documents associés via internet",
+        "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-a279546c-a9d7-4e2f-9f5e-dd574e3dcfaf&dataType=datasetAggregate",
+        "format": "esri shapefile (shp)"
+      },
+      {
+        "title": "URL du GetCapabilities du service wms sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-a279546c-a9d7-4e2f-9f5e-dd574e3dcfaf.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+        "format": "wms"
+      },
+      {
+        "title": "URL du GetCapabilities du service wfs sur internet",
+        "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/fr-120066022-orphan-a279546c-a9d7-4e2f-9f5e-dd574e3dcfaf.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+        "format": "wfs"
+      }
+    ],
+    "checks": "CRC et lecture SHP/DBF réussis ; champs examinés ; aucune validation géométrique exhaustive.",
+    "limitation": "Indicateurs et cercles échantillonnés de dynamique bocagère : ne pas les confondre avec une cartographie exhaustive du réseau de haies."
+  }
+]

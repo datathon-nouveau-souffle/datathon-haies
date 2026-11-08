@@ -9,7 +9,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-ROOT = Path(__file__).resolve().parents[2] / '02_donnees/collecte_regionale'
+ROOT = Path(__file__).resolve().parents[3] / '02_donnees/collecte_regionale'
 LOCAL = ROOT / 'local'
 LOCAL.mkdir(exist_ok=True)
 

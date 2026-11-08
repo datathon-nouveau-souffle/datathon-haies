@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import urllib.request
 import xml.etree.ElementTree as ET
-R=Path(__file__).resolve().parents[2] / '02_donnees/collecte_regionale'
+R=Path(__file__).resolve().parents[3] / '02_donnees/collecte_regionale'
 URLS={
  'ign':'https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetCapabilities',
  'dn':'https://carto.datanormandie.fr/geoserver/wfs?service=WFS&version=2.0.0&request=GetCapabilities',
