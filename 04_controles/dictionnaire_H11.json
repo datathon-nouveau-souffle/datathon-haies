@@ -1,0 +1,230 @@
+{
+  "H11_bois_2010": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "float64",
+      "nulls": 603
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "H11_bois_1947": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "float64",
+      "nulls": 325
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "H11_haies_2010": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "object",
+      "nulls": 15
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Longueur": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "int64",
+      "nulls": 0
+    }
+  },
+  "H11_bois_2016": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "float64",
+      "nulls": 610
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "H11_haies_2016": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "object",
+      "nulls": 25
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Longueur": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "int64",
+      "nulls": 0
+    }
+  },
+  "H11_haies_1947": {
+    "annee_appa": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "annee_disp": {
+      "dtype": "object",
+      "nulls": 14
+    },
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Longueur": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "Nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "int64",
+      "nulls": 0
+    }
+  }
+}

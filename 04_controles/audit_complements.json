@@ -1,0 +1,281 @@
+[
+  {
+    "layer": "IGN_batiment",
+    "count": 36955,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482144.30017414,
+      6839204.80464924,
+      519935.90014413,
+      6864029.70463592
+    ],
+    "geometry_types": {
+      "MultiPolygon": 36955
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "IGN_formation_vegetale",
+    "count": 2035,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      481989.2583,
+      6839846.0722,
+      520288.0,
+      6863615.0
+    ],
+    "geometry_types": {
+      "MultiPolygon": 2035
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "IGN_haie",
+    "count": 65121,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482002.60017425,
+      6839070.90464931,
+      520076.80014401,
+      6864387.90463577
+    ],
+    "geometry_types": {
+      "LineString": 65121
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "IGN_troncon_de_route",
+    "count": 20617,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      481864.4001744,
+      6838516.50464954,
+      520747.10014343,
+      6864509.40463568
+    ],
+    "geometry_types": {
+      "LineString": 20617
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "IGN_troncon_de_voie_ferree",
+    "count": 91,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482349.80017407,
+      6839098.50464901,
+      520281.00014377,
+      6852095.90464258
+    ],
+    "geometry_types": {
+      "LineString": 91
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "IGN_troncon_hydrographique",
+    "count": 3160,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      481477.10017467,
+      6838825.70464939,
+      520651.60014358,
+      6865633.50463539
+    ],
+    "geometry_types": {
+      "LineString": 3160
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "MOS61",
+    "count": 32498,
+    "invalid_source": 245,
+    "repair_abs_area_delta_m2": 1.3190532399676158e-07,
+    "clipped": false,
+    "repair_lowerdim_removed": 1,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      480958.10799994,
+      6838407.77679842,
+      523685.59999996,
+      6867014.88679848
+    ],
+    "geometry_types": {
+      "MultiPolygon": 32253,
+      "Polygon": 245
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "MOS61_vergers_hautes_tiges",
+    "count": 567,
+    "invalid_source": 2,
+    "repair_abs_area_delta_m2": 8.185452315956354e-12,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482778.99989994,
+      6840315.52819843,
+      519502.79619995,
+      6862940.00009848
+    ],
+    "geometry_types": {
+      "MultiPolygon": 565,
+      "Polygon": 2
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "site_FR2502014",
+    "count": 1,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": false,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      485118.9676999971,
+      6842398.129799999,
+      517211.15829999745,
+      6860745.0207
+    ],
+    "geometry_types": {
+      "Polygon": 1
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "grain_emprise",
+    "count": 977,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": true,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482988.0,
+      6840414.0,
+      519317.0,
+      6862776.0
+    ],
+    "geometry_types": {
+      "Polygon": 963,
+      "MultiPolygon": 14
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "humides_emprise",
+    "count": 12331,
+    "invalid_source": 1,
+    "repair_abs_area_delta_m2": 5.293487531448336e-11,
+    "clipped": true,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482988.0,
+      6840414.0,
+      519317.0,
+      6862776.0
+    ],
+    "geometry_types": {
+      "Polygon": 11228,
+      "MultiPolygon": 1103
+    },
+    "duplicate_geometries": 0
+  },
+  {
+    "layer": "habitats_emprise",
+    "count": 3187,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": true,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482988.0,
+      6840414.0,
+      513753.2327999974,
+      6856752.696481634
+    ],
+    "geometry_types": {
+      "Polygon": 3177,
+      "MultiPolygon": 10
+    },
+    "duplicate_geometries": 357
+  },
+  {
+    "layer": "tvb2_emprise",
+    "count": 563,
+    "invalid_source": 0,
+    "repair_abs_area_delta_m2": 0.0,
+    "clipped": true,
+    "repair_lowerdim_removed": 0,
+    "invalid": 0,
+    "empty": 0,
+    "null_geom": 0,
+    "bbox": [
+      482988.0,
+      6840414.0,
+      519317.0,
+      6862776.0
+    ],
+    "geometry_types": {
+      "Polygon": 555,
+      "MultiPolygon": 8
+    },
+    "duplicate_geometries": 0
+  }
+]

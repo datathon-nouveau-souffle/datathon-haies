@@ -1,0 +1,91 @@
+[
+  {
+    "source": "bd-haie",
+    "title": "BD HAIE",
+    "producer": "Institut national de l'information géographique et forestière",
+    "fiche": "https://www.data.gouv.fr/datasets/bd-haie",
+    "licence_lue": "lov2",
+    "preuve": "https://www.data.gouv.fr/api/1/datasets/bd-haie/",
+    "date_consultation": "2026-11-07",
+    "sha256_fiche_archivee_localement": "393ad29cc228a7daf724cd8e54b70a323f5117aa15be43b48f867aed000eb907"
+  },
+  {
+    "source": "bd-topo-r",
+    "title": "BD TOPO®",
+    "producer": "Institut national de l'information géographique et forestière",
+    "fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+    "licence_lue": "lov2",
+    "preuve": "https://www.data.gouv.fr/api/1/datasets/bd-topo-r/",
+    "date_consultation": "2026-11-07",
+    "sha256_fiche_archivee_localement": "794e3891fd974012df8f98932adfb1b1fde5c29eee5c11e5d9433364d5949801"
+  },
+  {
+    "source": "bd-foret-r",
+    "title": "BD Forêt®",
+    "producer": "Institut national de l'information géographique et forestière",
+    "fiche": "https://www.data.gouv.fr/datasets/bd-foret-r",
+    "licence_lue": "lov2",
+    "preuve": "https://www.data.gouv.fr/api/1/datasets/bd-foret-r/",
+    "date_consultation": "2026-11-07",
+    "sha256_fiche_archivee_localement": "f2fe3e227e6b034e46bb8e87f3161dd71399361dcbfc451366699c32a0f9f19a"
+  },
+  {
+    "source": "MOS61",
+    "title": "Mode d'occupation du sol à grande échelle de la région Normandie (14, 50, 61) en 2015-2016 - Orne",
+    "producer": "Établissement Public Foncier de Normandie",
+    "fiche": "https://www.datanormandie.fr/visualisation/information/?id=b362594f-cd73-486d-96e5-1c77a88f3c7d",
+    "licence_lue": "Licence Ouverte v2.0 (Etalab)",
+    "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+    "date_consultation": "2026-11-07",
+    "note": "isopen=false technique en contradiction avec licence et contraintes explicites LO2",
+    "sha256_schema_archive_localement": "8c9cfeb53fd52947f4998735d05f86a7ddefaa8511288e36e931dfeda069ad2b"
+  },
+  {
+    "source": "H11_archive",
+    "title": "Haies et Zones boisées du site Natura 2000 FR2502014 Bocages et vergers du sud Pays d'Auge - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T19:19:22.870298+00:00"
+  },
+  {
+    "source": "natura",
+    "title": "Natura 2000 Directive \"Habitats\" - ZSC SIC pSIC - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/natura-2000-directive-habitats-zsc-sic-psic-normandie",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T18:39:23.594475+00:00"
+  },
+  {
+    "source": "grain",
+    "title": "Grain bocager 5m 4 classes 2023 Orne Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T18:39:46.755137+00:00"
+  },
+  {
+    "source": "humides",
+    "title": "Zones Humides - Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/zones-humides-normandie",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T18:40:36.245477+00:00"
+  },
+  {
+    "source": "habitats",
+    "title": "Carte de synthèse des habitats dans les sites Natura 2000 de Normandie occidentale (14-50-61) version 20260325",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T18:43:34.042524+00:00"
+  },
+  {
+    "source": "tvb2",
+    "title": "SRCE - Corridors - Basse-Normandie",
+    "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-corridors-basse-normandie",
+    "licence": "lov2",
+    "download_utc": "2026-11-07T18:42:51.452342+00:00"
+  }
+]
