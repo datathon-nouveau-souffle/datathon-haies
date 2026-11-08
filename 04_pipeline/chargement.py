@@ -97,6 +97,7 @@ def charger(racine, params, journal=print):
             rapport["alertes"].append(f"{annee} : aucune couche de haies (lignes) trouvée")
             continue
         haies = pd.concat(lignes, ignore_index=True)
+        toutes = gpd.GeoDataFrame(haies.copy(), crs=epsg)   # toutes natures, pour le bilan par nature
         c = _col(haies, "Nature")
         if c is not None:
             avant = len(haies)
@@ -115,7 +116,7 @@ def charger(racine, params, journal=print):
             bois = bois.explode(index_parts=False)
             bois = bois[bois.geom_type.isin(["Polygon", "MultiPolygon"])].reset_index(drop=True)
         couches[annee] = {"haies": gpd.GeoDataFrame(haies, crs=epsg),
-                          "bois": gpd.GeoDataFrame(bois, crs=epsg)}
+                          "bois": gpd.GeoDataFrame(bois, crs=epsg), "lignes": toutes}
     for a in params["annees"]:
         if a not in couches:
             rapport["alertes"].append(f"{a} : année absente des données")
@@ -129,3 +130,51 @@ def charger_contexte(chemin, epsg):
     g = gpd.read_file(chemin)
     g = g.set_crs(epsg) if g.crs is None else g.to_crs(epsg)
     return g[g.geometry.notna() & ~g.geometry.is_empty].reset_index(drop=True)
+
+
+# Couches du socle de Rayan (02_donnees/preparees/, GeoPackages Lambert-93 produits par
+# 03_scripts/preparer_socle.py et harmoniser.py). Clé -> nom de fichier.
+COUCHES_SOCLE = {
+    "routes": "IGN_troncon_de_route.gpkg",
+    "bati": "IGN_batiment.gpkg",
+    "eau": "IGN_troncon_hydrographique.gpkg",
+    "humides": "humides_emprise.gpkg",
+    "mos": "MOS61.gpkg",
+    "ign_haie": "IGN_haie.gpkg",
+    "site": "site_FR2502014.gpkg",
+}
+
+
+def charger_socle(dossier, params, journal=print):
+    """Charge les couches de contexte présentes dans dossier. Renvoie (ctx, rapport).
+
+    Filtres appliqués (et écrits dans le rapport) :
+      routes : natures de params["routes_natures_obstacle"], au sol (position 0), en service ;
+      eau    : tronçons hydrographiques hors « Conduit buse » ;
+      mos    : seulement le champ params["mos_champ"].
+    """
+    ctx, rapport = {}, {}
+    if not dossier:
+        return ctx, rapport
+    dossier = Path(dossier)
+    epsg = params["epsg_calcul"]
+    for cle, nom in COUCHES_SOCLE.items():
+        f = dossier / nom
+        if not f.exists():
+            rapport[cle] = "absent"
+            continue
+        cols = [params["mos_champ"]] if cle == "mos" else None
+        g = gpd.read_file(f, columns=cols) if cols else gpd.read_file(f)
+        g = g.set_crs(epsg) if g.crs is None else g.to_crs(epsg)
+        n0 = len(g)
+        if cle == "routes":
+            g = g[g["nature"].isin(params["routes_natures_obstacle"])
+                  & (g["position_par_rapport_au_sol"].astype(str) == "0")
+                  & (g["etat_de_l_objet"] == "En service")]
+        elif cle == "eau" and "nature" in g.columns:
+            g = g[g["nature"] != "Conduit buse"]
+        g = g[g.geometry.notna() & ~g.geometry.is_empty].reset_index(drop=True)
+        ctx[cle] = g
+        rapport[cle] = {"fichier": nom, "objets_lus": n0, "objets_gardes": len(g)}
+        journal(f"  contexte {cle} : {len(g)} objets gardés sur {n0} ({nom})")
+    return ctx, rapport

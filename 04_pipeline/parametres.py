@@ -39,6 +39,9 @@ PARAMS = {
     "dmax_m": 500.0,
     # Probabilité de passage à dmax : 0,05 par convention [Non vérifié]
     "k_proba": 0.05,
+    # Pourcentages exprimés par rapport à la connectivité ENTRE zones boisées ("inter") ou au PC
+    # total ("total", dPC classique). Même classement ; "inter" est plus lisible [Hypothèse].
+    "dpc_reference": "inter",
     # Au-delà de cutoff_facteur × dmax, la probabilité est négligée (calcul plus rapide).
     # 3 × dmax ⇒ probabilité 0,05³ ≈ 0,0001 [Fait, calcul]
     "cutoff_facteur": 3.0,
@@ -48,14 +51,32 @@ PARAMS = {
     # sinon (champ absent), si moins de part_retrouvee_min de sa longueur est à moins de
     # tolerance_appariement_m d'une haie actuelle [Hypothèse].
     "tolerance_appariement_m": 5.0,
+    # Valeurs de annee_disp acceptées comme dates de disparition. Les autres (vide, « 2000 » porté par
+    # un objet encore présent en 2010) sont traitées par appariement géométrique [Fait : contrôle du 08/11 ;
+    # CHAMPS_UTILISATION.md signale l'anomalie « 2000 » comme à trancher en équipe].
+    "dates_disp_valides": [2010, 2012, 2016],
     "part_retrouvee_min": 0.5,
     # Évaluer aussi les chaînes de haies disparues contiguës (une liaison = plusieurs tronçons) [Hypothèse]
     "regrouper_liaisons": True,
     "taille_max_groupe": 30,
 
     # --- Couches de contexte optionnelles (BD TOPO, non téléchargées) -------
-    # Seuil « proche de l'eau » (critère 8, indicateur séparé de la biodiversité) [Hypothèse]
+    # Seuil « proche de l'eau / d'une zone humide » (critère 8, indicateur séparé) [Hypothèse]
     "distance_eau_m": 20.0,
+    # Routes comptées comme obstacle : natures BD TOPO revêtues, au sol (position 0) ; ponts et tunnels
+    # exclus, chemins et routes empierrées exclus (une haie les longe souvent) [Hypothèse]
+    "routes_natures_obstacle": ["Route à 1 chaussée", "Route à 2 chaussées", "Type autoroutier",
+                                "Bretelle", "Rond-point"],
+    # Un bâtiment à moins de tampon_bati_m du tracé d'une liaison disparue = obstacle [Hypothèse]
+    "tampon_bati_m": 3.0,
+    # C5 : nombre de classes d'occupation du sol (MOS niveau 3) à moins de tampon_voisinage_m [Hypothèse]
+    "tampon_voisinage_m": 25.0,
+    "mos_champ": "libocc_n3",
+    # Présence dans la BD TOPO haie récente (base modifiée 2023-2024) : part de longueur à moins de
+    # tolerance_ign_m d'une haie IGN [Hypothèse ; date de base ≠ date d'observation]
+    "tolerance_ign_m": 10.0,
+    # Maille de l'évolution 1947 → 2016 (m)
+    "maille_evolution_m": 1000,
 
     # --- Score multicritère -------------------------------------------------
     # Aucun poids figé par l'équipe : par défaut, poids égaux entre les critères calculés.

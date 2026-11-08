@@ -58,13 +58,19 @@ class Connectivite:
                      for i in self.hab}
         self.num = sum(self.hab[i] * self.hab[j] * math.exp(-self.alpha * d)
                        for i, di in self.dist.items() for j, d in di.items() if j in self.hab)
+        # Référence des pourcentages. "inter" : part de la connectivité ENTRE zones boisées
+        # (on retire les termes ai², intérieurs à chaque bois, qu'aucune haie ne peut changer) ;
+        # "total" : dPC classique de Saura (souvent < 1 % car dominé par la surface des grands bois).
+        # Le classement des haies est identique dans les deux cas.
+        self.inter = self.num - sum(a * a for a in self.hab.values())
+        self.ref = self.inter if params.get("dpc_reference", "inter") == "inter" else self.num
 
     def _p(self, d):
         return 0.0 if d is None else math.exp(-self.alpha * d)
 
     def perte_retrait(self, k):
         """dPC (%) : perte relative de PC si l'élément k disparaît. 0 si aucun habitat."""
-        if self.num <= 0:
+        if self.ref <= 0:
             return 0.0
         G, hab = self.G, self.hab
         if k not in hab and G.degree(k) < 2:
@@ -88,7 +94,7 @@ class Connectivite:
                     continue                # terme ai² inchangé
                 dn = None if (i == k or j == k) else nouveau.get(j)
                 delta += hab[i] * hab[j] * (self._p(ancien.get(j)) - self._p(dn))
-        return 100.0 * delta / self.num
+        return 100.0 * delta / self.ref
 
     def gain_ajout(self, nouveaux, aretes):
         """Gain de PC (%) si l'on ajoute des éléments (liaison restaurée).
@@ -96,7 +102,7 @@ class Connectivite:
         nouveaux : {id: {"type", "longueur", "aire"}} ; aretes : [(u, v, ecart)] (u ou v nouveau).
         Le graphe est remis dans son état d'origine à la fin.
         """
-        if self.num <= 0:
+        if self.ref <= 0:
             return 0.0
         G = self.G
         for n, attrs in nouveaux.items():
@@ -119,7 +125,7 @@ class Connectivite:
                         continue
                     da = None if (i in hab_new or j in hab_new) else ancien.get(j)
                     gain += hab[i] * hab[j] * (self._p(nouveau.get(j)) - self._p(da))
-            return 100.0 * gain / self.num
+            return 100.0 * gain / self.ref
         finally:
             G.remove_nodes_from(list(nouveaux))
 

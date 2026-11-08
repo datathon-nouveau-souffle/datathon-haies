@@ -2,9 +2,9 @@
 
 Numéros = critères du Google Doc (00_PROJET_HAIES_reference.md §2). Seuls les critères calculables
 avec les données disponibles sont produits ; les autres sont listés comme « non calculés ».
-Par défaut, C2 (habitats reliés) et C8 (eau) sont AFFICHÉS mais pas dans le score :
+Par défaut, C2 (habitats reliés), C5 (milieux voisins) et C8 (eau) sont AFFICHÉS mais pas dans le score :
 C2 est déjà le poids des nœuds de C1 (double compte), C8 est un service, pas un effet biodiversité
-(fichier critères, étape 2). Le paramètre poids_* permet de les y mettre si l'équipe le décide.
+(fichier critères, étape 2) ; C5 a une preuve faible. Le paramètre poids_* permet de les y mettre si l'équipe le décide.
 """
 import geopandas as gpd
 import networkx as nx
@@ -17,23 +17,29 @@ from graphe import Connectivite, composantes
 
 # nom: (libellé, sens, famille, dans le score par défaut)
 CRITERES_PRESERVER = {
-    "c1_dpc": ("C1+C3 Connexions perdues si la haie disparaît (dPC, %)", 1, "connexion", True),
+    "c1_dpc": ("C1+C3 Connexions entre bois perdues si la haie disparaît (%)", 1, "connexion", True),
     "c3_liaison_unique": ("C3 Liaison unique : sa disparition coupe le réseau (0/1)", 1, "info", False),
     "c2_bois_relie_ha": ("C2 Surface boisée de l'ensemble connecté (ha)", 1, "autre", False),
+    "c5_milieux_voisins": ("C5 Types d'occupation du sol à moins de X m (MOS 2016)", 1, "autre", False),
     "c6_anciennete": ("C6 Haie déjà présente en 1947 (0/1)", 1, "autre", True),
-    "c8_eau": ("C8 À moins de X m d'un cours d'eau (0/1)", 1, "autre", False),
+    "c8_eau": ("C8 À moins de Y m d'un cours d'eau (0/1)", 1, "autre", False),
+    "c8_zone_humide": ("C8 À moins de Y m d'une zone humide inventoriée (0/1)", 1, "autre", False),
+    "presente_ign": ("Encore dans la BD TOPO haie récente (0/1)", 1, "info", False),
 }
 CRITERES_RESTAURER = {
-    "c1_gain": ("C1 Connexions regagnées si on replante (gain de PC, %)", 1, "connexion", True),
-    "c9_gain_par_m": ("C9 Gain par mètre replanté (% de PC pour 100 m)", 1, "connexion", True),
+    "c1_gain": ("C1 Connexions entre bois regagnées si on replante (%)", 1, "connexion", True),
+    "c9_gain_par_m": ("C9 Gain par mètre replanté (% pour 100 m)", 1, "connexion", True),
     "n_ensembles_relies": ("C3 Nombre d'ensembles de haies reliés", 1, "info", False),
     "c2_bois_relie_ha": ("C2 Surface boisée rendue accessible (ha)", 1, "autre", False),
-    "c7_obstacles": ("C7 Routes traversées par le tracé (nombre)", -1, "autre", True),
-    "c8_eau": ("C8 À moins de X m d'un cours d'eau (0/1)", 1, "autre", False),
+    "c7_obstacles": ("C7 Obstacles sur le tracé : routes + bâtiments (nombre)", -1, "autre", True),
+    "c7_routes": ("C7 Routes revêtues traversées (nombre)", -1, "info", False),
+    "c7_bati": ("C7 Bâtiments sur le tracé (nombre)", -1, "info", False),
+    "c8_eau": ("C8 À moins de Y m d'un cours d'eau (0/1)", 1, "autre", False),
+    "c8_zone_humide": ("C8 À moins de Y m d'une zone humide inventoriée (0/1)", 1, "autre", False),
+    "deja_haie_ign": ("Une haie existe déjà ici dans la BD TOPO récente (0/1)", -1, "info", False),
 }
 NON_CALCULES = {
-    "C4 Espèces à enjeux": "ODIN public à la maille 5 km, licence non nommée : bloqué au niveau de la haie",
-    "C5 Diversité des milieux voisins": "occupation du sol non téléchargée, licence OSCOM non lue",
+    "C4 Espèces à enjeux": "ODIN public à la maille 5 km, aucun export : bloqué au niveau de la haie",
 }
 
 
@@ -53,7 +59,7 @@ def part_recouverte(geoms, ref_geoms, tol):
 
 
 def _proche(geoms, couche, seuil):
-    if couche is None:
+    if couche is None or len(couche) == 0:
         return None
     tree = STRtree(list(couche.geometry))
     a, _ = tree.query(list(geoms), predicate="dwithin", distance=seuil)
@@ -62,19 +68,53 @@ def _proche(geoms, couche, seuil):
     return r
 
 
-def _croisements(geoms, couche):
-    if couche is None:
+def _compter(geoms, couche, tampon=0.0):
+    """Nombre d'objets de la couche qui touchent chaque géométrie (avec un tampon éventuel)."""
+    if couche is None or len(couche) == 0:
         return None
-    lignes = list(couche.geometry)
-    tree = STRtree(lignes)
-    a, b = tree.query(list(geoms), predicate="intersects")
+    tree = STRtree(list(couche.geometry))
+    if tampon > 0:
+        a, _ = tree.query(list(geoms), predicate="dwithin", distance=tampon)
+    else:
+        a, _ = tree.query(list(geoms), predicate="intersects")
     r = np.zeros(len(geoms), dtype=int)
     np.add.at(r, a, 1)
     return r
 
 
-def volet_preserver(haies, bois, G, conn, haies_anciennes, params, eau=None, journal=print):
-    """Une ligne par haie actuelle."""
+def _classes_voisines(geoms, mos, champ, tampon):
+    if mos is None or len(mos) == 0 or champ not in mos.columns:
+        return None
+    tree = STRtree(list(mos.geometry))
+    a, b = tree.query(list(geoms), predicate="dwithin", distance=tampon)
+    val = mos[champ].astype(str).str.strip().str.capitalize().values
+    s = pd.DataFrame({"i": a, "v": val[b]}).groupby("i")["v"].nunique()
+    r = np.zeros(len(geoms), dtype=int)
+    r[s.index.values] = s.values
+    return r
+
+
+def _occupation_majoritaire(geoms, mos, champ):
+    """Classe MOS qui porte la plus grande part du tracé (texte), None si pas de MOS."""
+    if mos is None or len(mos) == 0 or champ not in mos.columns:
+        return None
+    tree = STRtree(list(mos.geometry))
+    a, b = tree.query(list(geoms), predicate="intersects")
+    cand = pd.Series(b).groupby(a).apply(list).to_dict()
+    out = []
+    for i, g in enumerate(geoms):
+        best, lmax = "hors MOS", 0.0
+        for j in cand.get(i, []):
+            L = g.intersection(mos.geometry.iloc[j]).length
+            if L > lmax:
+                best, lmax = str(mos[champ].iloc[j]).strip().capitalize(), L
+        out.append(best)
+    return out
+
+
+def volet_preserver(haies, bois, G, conn, haies_anciennes, params, ctx=None, journal=print):
+    """Une ligne par haie actuelle. ctx = couches de contexte optionnelles (voir chargement.charger_socle)."""
+    ctx = ctx or {}
     comp, bois_comp = composantes(G)
     ponts = set(nx.articulation_points(G))
     n = len(haies)
@@ -85,36 +125,57 @@ def volet_preserver(haies, bois, G, conn, haies_anciennes, params, eau=None, jou
             journal(f"    dPC : {i}/{n} haies")
     t = haies[["geometry"]].copy()
     t["longueur_m"] = haies.length.round(1)
-    t["c1_dpc"] = dpc.round(4)
+    t["c1_dpc"] = dpc.round(5)
     t["c3_liaison_unique"] = [int(("h", i) in ponts) for i in range(n)]
     t["c2_bois_relie_ha"] = [round(bois_comp[comp[("h", i)]], 2) for i in range(n)]
+    v = _classes_voisines(haies.geometry, ctx.get("mos"), params["mos_champ"], params["tampon_voisinage_m"])
+    if v is not None:
+        t["c5_milieux_voisins"] = v
     if haies_anciennes is not None:
         part = part_recouverte(list(haies.geometry), list(haies_anciennes.geometry),
                                params["tolerance_appariement_m"])
         t["c6_anciennete"] = (part >= params["part_retrouvee_min"]).astype(int)
-    e = _proche(haies.geometry, eau, params["distance_eau_m"])
-    if e is not None:
-        t["c8_eau"] = e
+    for col, cle in (("c8_eau", "eau"), ("c8_zone_humide", "humides")):
+        e = _proche(haies.geometry, ctx.get(cle), params["distance_eau_m"])
+        if e is not None:
+            t[col] = e
+    if ctx.get("ign_haie") is not None:
+        part = part_recouverte(list(haies.geometry), list(ctx["ign_haie"].geometry), params["tolerance_ign_m"])
+        t["presente_ign"] = (part >= params["part_retrouvee_min"]).astype(int)
     return gpd.GeoDataFrame(t, crs=haies.crs)
 
 
 def haies_disparues(anciennes, actuelles, params):
-    """Haies de l'année ancienne absentes de l'année actuelle.
+    """Haies de l'année ancienne absentes de l'année actuelle. Renvoie (gdf, méthode, détail).
 
-    Si le champ annee_disp existe : disparue si 0 < annee_disp ≤ annee_actuelle (dates vérifiées
-    cohérentes sur H11). Sinon : appariement géométrique (les id H11 ne sont pas stables).
+    Champ annee_disp présent : disparue si sa valeur est une date valide (dates_disp_valides, dates
+    vérifiées cohérentes sur H11) ; pour les autres valeurs (vide, « 2000 »), appariement géométrique.
+    Champ absent : appariement géométrique seul (les id H11 ne sont pas stables entre années).
     """
     col = next((c for c in anciennes.columns if c.lower() == "annee_disp"), None)
+    part = None
+
+    def geo(masque_cand):
+        nonlocal part
+        if part is None:
+            part = part_recouverte(list(anciennes.geometry), list(actuelles.geometry),
+                                   params["tolerance_appariement_m"])
+        return masque_cand & (part < params["part_retrouvee_min"])
+
     if col is not None:
-        d = pd.to_numeric(anciennes[col], errors="coerce").fillna(0)
-        masque = (d > 0) & (d <= params["annee_actuelle"])
-        methode = "champ annee_disp"
+        d = pd.to_numeric(anciennes[col], errors="coerce")
+        valides = d.isin(params["dates_disp_valides"]).values
+        douteux = ~(valides | (d == 0).values)          # vide, 2000 ou autre valeur inattendue
+        par_geo = geo(douteux) if douteux.any() else np.zeros(len(anciennes), bool)
+        masque = valides | par_geo
+        methode = "champ annee_disp (+ géométrie pour les valeurs douteuses)"
+        detail = {"par_date": int(valides.sum()), "valeurs_douteuses": int(douteux.sum()),
+                  "douteuses_retenues_par_geometrie": int(par_geo.sum())}
     else:
-        part = part_recouverte(list(anciennes.geometry), list(actuelles.geometry),
-                               params["tolerance_appariement_m"])
-        masque = part < params["part_retrouvee_min"]
+        masque = geo(np.ones(len(anciennes), bool))
         methode = "appariement géométrique"
-    return anciennes[np.asarray(masque)].reset_index(drop=True), methode
+        detail = {"par_geometrie": int(masque.sum())}
+    return anciennes[np.asarray(masque)].reset_index(drop=True), methode, detail
 
 
 def _groupes(disparues, params):
@@ -132,8 +193,9 @@ def _groupes(disparues, params):
     return out
 
 
-def volet_restaurer(disparues, haies, bois, G, conn, params, routes=None, eau=None, journal=print):
+def volet_restaurer(disparues, haies, bois, G, conn, params, ctx=None, journal=print):
     """Une ligne par liaison disparue (une haie ou une chaîne contiguë)."""
+    ctx = ctx or {}
     tol = params["tolerance_m"]
     larg = params["largeur_haie_habitat_m"]
     comp, bois_comp = composantes(G)
@@ -163,8 +225,8 @@ def volet_restaurer(disparues, haies, bois, G, conn, params, routes=None, eau=No
             "geometry": unary_union([geoms_d[m] for m in membres]),
             "nb_troncons": len(membres),
             "longueur_m": round(L, 1),
-            "c1_gain": round(gain, 4),
-            "c9_gain_par_m": round(100 * gain / L, 4) if L > 0 else 0.0,
+            "c1_gain": round(gain, 5),
+            "c9_gain_par_m": round(100 * gain / L, 5) if L > 0 else 0.0,
             "n_ensembles_relies": len(touches),
             "c2_bois_relie_ha": round(sum(surfaces[1:]), 2),
         })
@@ -173,12 +235,24 @@ def volet_restaurer(disparues, haies, bois, G, conn, params, routes=None, eau=No
     t = gpd.GeoDataFrame(lignes, geometry="geometry", crs=haies.crs) if lignes else \
         gpd.GeoDataFrame(columns=["geometry"], geometry="geometry", crs=haies.crs)
     if len(t):
-        r = _croisements(t.geometry, routes)
+        r = _compter(t.geometry, ctx.get("routes"))
+        bt = _compter(t.geometry, ctx.get("bati"), params["tampon_bati_m"])
         if r is not None:
-            t["c7_obstacles"] = r
-        e = _proche(t.geometry, eau, params["distance_eau_m"])
-        if e is not None:
-            t["c8_eau"] = e
+            t["c7_routes"] = r
+        if bt is not None:
+            t["c7_bati"] = bt
+        if r is not None or bt is not None:
+            t["c7_obstacles"] = (r if r is not None else 0) + (bt if bt is not None else 0)
+        for col, cle in (("c8_eau", "eau"), ("c8_zone_humide", "humides")):
+            e = _proche(t.geometry, ctx.get(cle), params["distance_eau_m"])
+            if e is not None:
+                t[col] = e
+        occ = _occupation_majoritaire(list(t.geometry), ctx.get("mos"), params["mos_champ"])
+        if occ is not None:
+            t["occupation_2016"] = occ
+        if ctx.get("ign_haie") is not None:
+            part = part_recouverte(list(t.geometry), list(ctx["ign_haie"].geometry), params["tolerance_ign_m"])
+            t["deja_haie_ign"] = (part >= params["part_retrouvee_min"]).astype(int)
     return t
 
 

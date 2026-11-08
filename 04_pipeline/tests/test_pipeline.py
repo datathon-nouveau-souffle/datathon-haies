@@ -20,7 +20,7 @@ from graphe import Connectivite, construire_graphe, pc_complet  # noqa: E402
 from parametres import PARAMS  # noqa: E402
 
 L93 = 2154
-P = dict(PARAMS, dmax_m=500.0, tolerance_m=5.0)
+P = dict(PARAMS, dmax_m=500.0, tolerance_m=5.0, dpc_reference="total")
 
 
 def reseau_trois_cas():
@@ -108,8 +108,8 @@ def test_restaurer_liaison_qui_reconnecte_en_tete():
         LineString([(100, 50), (180, 50)]),        # toujours là
     ], crs=L93)
     p = dict(P, regrouper_liaisons=False)
-    disp, methode = haies_disparues(anciennes, actuelles, p)
-    assert methode == "champ annee_disp" and len(disp) == 2
+    disp, methode, _ = haies_disparues(anciennes, actuelles, p)
+    assert methode.startswith("champ annee_disp") and len(disp) == 2
     G = construire_graphe(actuelles, bois, p)
     c = Connectivite(G, p)
     r = volet_restaurer(disp, actuelles, bois, G, c, p)
@@ -117,12 +117,33 @@ def test_restaurer_liaison_qui_reconnecte_en_tete():
     assert r.loc[0, "n_ensembles_relies"] == 2
 
 
+def test_date_douteuse_traitee_par_geometrie():
+    """« 2000 » ou vide (anomalies H11) : on ne croit pas la date, on regarde la géométrie."""
+    actuelles = gpd.GeoDataFrame(geometry=[LineString([(0, 0), (100, 0)])], crs=L93)
+    anciennes = gpd.GeoDataFrame({"annee_disp": [2000, None, 2010]}, geometry=[
+        LineString([(0, 1), (100, 1)]),          # date douteuse mais toujours là → pas disparue
+        LineString([(0, 80), (100, 80)]),        # vide et absente → disparue
+        LineString([(0, 40), (100, 40)]),        # date valide → disparue
+    ], crs=L93)
+    disp, _, detail = haies_disparues(anciennes, actuelles, P)
+    assert len(disp) == 2 and detail["valeurs_douteuses"] == 2 and detail["douteuses_retenues_par_geometrie"] == 1
+
+
 def test_disparues_par_geometrie_sans_champ():
     actuelles = gpd.GeoDataFrame(geometry=[LineString([(0, 0), (100, 0)])], crs=L93)
     anciennes = gpd.GeoDataFrame(geometry=[LineString([(0, 1), (100, 1)]), LineString([(0, 50), (100, 50)])], crs=L93)
-    disp, methode = haies_disparues(anciennes, actuelles, P)
+    disp, methode, _ = haies_disparues(anciennes, actuelles, P)
     assert methode == "appariement géométrique" and len(disp) == 1
     assert disp.geometry.iloc[0].coords[0][1] == 50
+
+
+def test_reference_inter_meme_classement():
+    haies, bois = reseau_trois_cas()
+    G = construire_graphe(haies, bois, P)
+    tot = Connectivite(G, P)
+    inter = Connectivite(G, dict(P, dpc_reference="inter"))
+    for k in [("h", 0), ("h", 2)]:
+        assert inter.perte_retrait(k) == pytest.approx(tot.perte_retrait(k) * tot.num / tot.inter)
 
 
 def test_pipeline_complet_fictif(tmp_path):
