@@ -1,0 +1,12 @@
+{
+  "release": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+  "bytes": 242274808,
+  "sha256": "ac372d8139d1e75f994e7ed20d4ca0f7de4e55fa1a22f0ef2823c1fb056de27b",
+  "zip_crc": "OK",
+  "extraction": "dossier neuf, chemins contrôlés",
+  "verification_script_text_identical_after_line_endings": true,
+  "offline_verification_sources": 13,
+  "offline_verification_passed": true,
+  "H11_individual_files_checked": 43,
+  "H11_individual_hashes_match": 43
+}

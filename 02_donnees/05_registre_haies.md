@@ -1,5 +1,7 @@
 # Datathon 2026 — Registre des sources « haies » (v2, 20/10/2026)
 
+Complément régional du 08/11 : [réceptions, fiches de licence et blocages](collecte_regionale/README.md). Les statuts de collecte de cette session sont distincts des contrôles historiques ci-dessous ; la liste D01–D49 reste le périmètre de collecte demandé.
+
 > Mise à jour du 8 novembre (repris de la PR n°4 de Rayan) : ce registre liste les jeux haies **candidats** ; ce qui est réellement reçu et contrôlé est dans [06_registre_socle_recu.md](06_registre_socle_recu.md). Les mentions « H11 seul jeu ouvert » ou « à télécharger » ci-dessous décrivent l'état antérieur au socle.
 
 Statut : **inventaire au service du projet haies** (problématique choisie le 07/11, voir `00_PROJET_HAIES_reference.md`).

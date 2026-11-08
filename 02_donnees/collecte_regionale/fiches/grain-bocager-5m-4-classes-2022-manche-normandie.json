@@ -1,0 +1,30 @@
+{
+  "id": "68b91c07a974f8b7867243f1",
+  "title": "Grain bocager 5m 4 classes 2022 Manche Normandie",
+  "page": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2022-manche-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/grain-bocager-5m-4-classes-2022-manche-normandie/",
+  "metadata_sha256": "23b244ff5330b5e74cd347a1c8a8cbd63ec8b29eae585ac7b755801a716e2bb8",
+  "consulted_utc": "2026-11-08T11:57:58.215280+00:00",
+  "resources": [
+    {
+      "id": "3299a24f-c225-44dd-a682-5eab8a1a2531",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=a0482739-bdd5-42ea-b890-614f3357b9f3&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2025-09-04T04:56:39.296000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "61faa343-c715-45f0-90f5-a24bcba45082",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/a0482739-bdd5-42ea-b890-614f3357b9f3.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2025-09-04T04:56:39.296000+00:00",
+      "type": "api"
+    }
+  ]
+}

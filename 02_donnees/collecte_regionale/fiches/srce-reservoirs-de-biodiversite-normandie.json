@@ -1,0 +1,30 @@
+{
+  "id": "67373dca8cf405ef3cc253fc",
+  "title": "SRCE - Réservoirs de Biodiversité - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/srce-reservoirs-de-biodiversite-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/srce-reservoirs-de-biodiversite-normandie/",
+  "metadata_sha256": "48639fd2b7daab21251a257cac6037b8b6e127c5f8813f31737d59a65c7e2025",
+  "consulted_utc": "2026-11-08T11:57:58.674531+00:00",
+  "resources": [
+    {
+      "id": "c6e90e56-421d-45b3-9457-1c9a19962633",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=79a57dcb-2c51-451b-92f3-e9a74bb07549&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:46.345000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1e218b1d-fe6c-4d53-8c82-d5a6c3e96398",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/79a57dcb-2c51-451b-92f3-e9a74bb07549.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:25:46.348000+00:00",
+      "type": "api"
+    }
+  ]
+}

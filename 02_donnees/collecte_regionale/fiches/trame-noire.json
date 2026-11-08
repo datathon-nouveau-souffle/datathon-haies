@@ -1,0 +1,30 @@
+{
+  "id": "66df8cad7fce098d04227709",
+  "title": "Trame noire",
+  "page": "https://www.data.gouv.fr/datasets/trame-noire",
+  "licence": "lov2",
+  "producer": "Métropole d'Aix-Marseille-Provence",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/trame-noire/",
+  "metadata_sha256": "91d7108762ba397177f97e4ca09847925ca12174157bff2fc7976fbe76e0ba4d",
+  "consulted_utc": "2026-11-08T11:57:58.730175+00:00",
+  "resources": [
+    {
+      "id": "5a573c64-6062-4d14-b456-b1e674441055",
+      "title": "trame-noire-mdata.csv",
+      "url": "https://data.ampmetropole.fr/api/explore/v2.1/catalog/datasets/trame-noire-mdata/exports/csv?use_labels=true",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2024-08-22T14:05:30+00:00",
+      "type": "main"
+    },
+    {
+      "id": "92f3de7f-08ea-4fc5-9101-f37cd20e800a",
+      "title": "trame-noire-mdata.json",
+      "url": "https://data.ampmetropole.fr/api/explore/v2.1/catalog/datasets/trame-noire-mdata/exports/json",
+      "format": "json",
+      "filesize": null,
+      "last_modified": "2024-08-22T14:05:30+00:00",
+      "type": "main"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "559a6bb1c751df57a5390bd3",
+  "title": "INPN - Données du programme Natura 2000",
+  "page": "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-natura-2000",
+  "licence": "fr-lo",
+  "producer": "Muséum National d'Histoire Naturelle",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/inpn-donnees-du-programme-natura-2000/",
+  "metadata_sha256": "8d6801e2798033f28b01dcb42c48823b45bc483162c654929951ce8698bf28fd",
+  "consulted_utc": "2026-11-08T11:57:58.317082+00:00",
+  "resources": [
+    {
+      "id": "939f828d-b070-44b4-843c-a465b6b2e440",
+      "title": "Contours géographiques des sites classés au titre de la Directive Habitats : périmètre transmis à la CE (ZSC/pSIC/SIC)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/sic.zip",
+      "format": "shapefile",
+      "filesize": 40400000,
+      "last_modified": "2026-10-08T04:55:24+00:00",
+      "type": "main"
+    },
+    {
+      "id": "879e29aa-75a4-42ff-88e7-d2e9b3f9e715",
+      "title": "Contours géograhiques des de Zones de protection spéciale (ZPS)",
+      "url": "https://inpn.mnhn.fr/docs/Shape/zps.zip",
+      "format": "shapefile",
+      "filesize": 7640111,
+      "last_modified": "2026-10-08T03:16:27+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0c085fd2-79d8-4afe-aed8-6db3226ea4b3",
+      "title": "Base de données au format Access",
+      "url": "https://inpn.mnhn.fr/docs/natura2000/FRANCE1509.zip",
+      "format": "autre",
+      "filesize": 6843854,
+      "last_modified": "2026-10-08T11:29:29+00:00",
+      "type": "main"
+    }
+  ]
+}

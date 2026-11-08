@@ -1,0 +1,30 @@
+{
+  "id": "67373d558cf405ef3cc2539e",
+  "title": "Densité des Haies de Normandie BD Haie - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/densite-des-haies-de-normandie-bd-haie-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/densite-des-haies-de-normandie-bd-haie-normandie/",
+  "metadata_sha256": "1a0bf354fd14b840fd1ffce87ac5136c3e18ec85b6f3d6227a4222e6fef1ef08",
+  "consulted_utc": "2026-11-08T11:57:58.163530+00:00",
+  "resources": [
+    {
+      "id": "596b7d84-50d6-4bfb-8cc7-8b0666b456d0",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=adec22de-c47d-47c0-b2b4-722bb1431744&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:23:49.360000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "795d8c72-8f50-4cd9-8743-2f93d2d13aec",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/adec22de-c47d-47c0-b2b4-722bb1431744.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:23:49.362000+00:00",
+      "type": "api"
+    }
+  ]
+}

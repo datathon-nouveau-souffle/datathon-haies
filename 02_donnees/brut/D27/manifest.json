@@ -1,0 +1,27 @@
+{
+  "id": "D27",
+  "fiche": "https://www.data.gouv.fr/datasets/perimetres-du-parc-geoparc-normandie-maine",
+  "licence": "lov2",
+  "metadata_file": "02_donnees/collecte_regionale/fiches/perimetres-du-parc-geoparc-normandie-maine.json",
+  "status": "reçu",
+  "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250616-144812/perimetre-2025.7z",
+  "resource_id": "ca36db36-f9aa-46f7-b26c-b6dc98699ba2",
+  "file": "02_donnees/brut/D27/perimetre_2025.7z",
+  "final_url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250616-144812/perimetre-2025.7z",
+  "bytes": 142391,
+  "sha256": "2493ae98fc2dbd653ad37b38d08c862fa5c15a3873fd9a852d87fdcdf61f028c",
+  "downloaded_utc": "2026-11-08T11:59:29.836963+00:00",
+  "checks": {
+    "archive_crc": "OK",
+    "shapefile_objects": 1,
+    "fields": [
+      "id",
+      "periodes",
+      "perimetre",
+      "source",
+      "area_ha",
+      "area_km2"
+    ],
+    "scope": "Périmètre PNR Normandie-Maine 2025 ; déborde hors Normandie"
+  }
+}

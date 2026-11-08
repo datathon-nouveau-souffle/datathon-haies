@@ -1,5 +1,7 @@
 # Datathon Normandie 2026 — Haies et biodiversité
 
+Collecte régionale du 08/11 : [fichiers effectivement reçus, licences et blocages](02_donnees/collecte_regionale/README.md). Premier lot partiel : périmètre PNR Normandie-Maine et tableau de couverture LiDAR avec extrait de 2 644 communes normandes. Ce lot ne remplace pas le socle pilote décrit ci-dessous.
+
 > **Quelles haies ont le plus d'impact sur la biodiversité normande, et où les préserver ou les restaurer en priorité ?**
 
 Équipe de 4, Datathon Normandie 2026 (thème : biodiversité et environnement × impact des activités humaines).

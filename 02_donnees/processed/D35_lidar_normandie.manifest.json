@@ -1,0 +1,16 @@
+{
+  "file": "02_donnees/processed/D35_lidar_normandie.csv",
+  "source_file": "02_donnees/brut/D35/date_acquisition_lidar_france.csv",
+  "source_sha256": "ed0eb1c0ee3011fa2c5600cbcd8fcf6bfa8a63fc72cf3d89c2438de1c24dd5eb",
+  "sha256": "8f62773276896048cfbece68c08b50279d5d91951741eb98b123bee0b54e031a",
+  "rows": 2644,
+  "department_counts": {
+    "14": 526,
+    "27": 585,
+    "50": 445,
+    "61": 381,
+    "76": 707
+  },
+  "transformation": "Filtre exact code_departement dans 14,27,50,61,76 ; colonnes conservées, aucune interpolation.",
+  "limitation": "Couverture LiDAR déclarée par cette source ; ne remplace pas la vérification des dalles et ne mesure pas la hauteur des haies."
+}

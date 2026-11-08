@@ -1,0 +1,777 @@
+{
+  "id": "5d8341258b4c414709e809e9",
+  "title": "Achats de pesticides par code postal",
+  "page": "https://www.data.gouv.fr/datasets/achats-de-pesticides-par-code-postal",
+  "licence": "lov2",
+  "producer": "Système d'Information sur l'Eau",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/achats-de-pesticides-par-code-postal/",
+  "metadata_sha256": "f2d7cd43ef3260bd2fef2f266fb14a3913a8dcc0181eb7548455bfc324c394d1",
+  "consulted_utc": "2026-11-08T11:57:58.050195+00:00",
+  "resources": [
+    {
+      "id": "b4fa10fd-81d2-4721-a33e-350a1e775e9b",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2015.csv.gz",
+      "url": "https://static.data.gouv.fr/resources/achats-de-pesticides-par-code-postal/20260422-062957/bnvd-tracabilite-20251125-achat-cp-produit-2015.csv.gz",
+      "format": "csv.gz",
+      "filesize": 5774279,
+      "last_modified": "2026-04-22T06:29:58.199000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "c60feed1-3294-428d-ad5e-df185eebf34b",
+      "title": "Accès aux données d'achats sur le site BNV-D Traçabilité",
+      "url": "https://ventes-produits-phytopharmaceutiques.eaufrance.fr/search",
+      "format": "www:link-1.0-http--link",
+      "filesize": null,
+      "last_modified": "2026-06-24T09:09:10+00:00",
+      "type": "other"
+    },
+    {
+      "id": "17e0fc48-6974-41a6-8fac-54e64de1396b",
+      "title": "BNVD_2024_ACHAT_2019-2023.zip",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_2024_ACHAT_2019-2023.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2025-05-07T07:22:28+00:00",
+      "type": "other"
+    },
+    {
+      "id": "9e954525-9580-4216-afad-4f8acaa3e2c5",
+      "title": "BNVD_2024_ACHAT_2013-2018.zip",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_2024_ACHAT_2013-2018.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2025-05-07T07:22:11+00:00",
+      "type": "other"
+    },
+    {
+      "id": "15f5fbde-961e-4fd3-b75e-92c0c3ff4386",
+      "title": "BNVD_2023_ACHAT_2018-2022.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2023_ACHAT_2018-2022.zip",
+      "format": "csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2025-05-07T07:23:15+00:00",
+      "type": "other"
+    },
+    {
+      "id": "458eec1b-3ea8-4334-9ce7-79dc6b8067f6",
+      "title": "BNVD_2023_ACHAT_2013-2017.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2023_ACHAT_2013-2017.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-07-10T13:46:41+00:00",
+      "type": "other"
+    },
+    {
+      "id": "03b1babe-b624-4dbc-af46-2a220f91f76a",
+      "title": "BNVD_2022_ACHAT_2018-2021.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2022_ACHAT_2018-2021.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-07-10T12:27:11+00:00",
+      "type": "other"
+    },
+    {
+      "id": "5654d7e4-56c3-41d7-a0f8-e95e91359b9b",
+      "title": "BNVD_2022_ACHAT_2013-2017.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2022_ACHAT_2013-2017.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-07-10T12:26:57+00:00",
+      "type": "other"
+    },
+    {
+      "id": "c4eb7c0c-739a-4cae-8dfe-3b4bb64ed2ca",
+      "title": "BNVD_2021_ACHAT.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2021_ACHAT.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-07-10T12:26:29+00:00",
+      "type": "other"
+    },
+    {
+      "id": "2d5c216c-b436-40f6-af90-87e7d8b9a6d4",
+      "title": "BNVD_2020_ACHAT.zip",
+      "url": "https://data.ofb.fr/catalogue/Donnees-geographiques-OFB/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2020_ACHAT.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2024-07-10T12:26:07+00:00",
+      "type": "other"
+    },
+    {
+      "id": "5b50c5a3-9b1f-49cc-82f1-5979407c5b67",
+      "title": "bnvd_eaufrance_metadonnees_achat_20251125.pdf",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/bnvd_eaufrance_metadonnees_achat_20251125.pdf",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:42:58+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "2ba803eb-6bdf-4d29-848b-c1287c27cc48",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:55+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1c321e57-2768-464c-946c-77ad2f1feab5",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b806915c-2af2-455d-89a0-8fa9994fc185",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5164ec1f-c1ea-440e-bf15-a8ad835ddafe",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "feaafa29-0262-4239-9da7-cd7990729461",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d18d947f-e878-4939-86f4-83a236bbfc95",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "af88f879-116c-45cc-a7fc-ec3ba359113a",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "159468c6-d884-46c6-8334-ca7cdaf2c5da",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5fb809df-6628-4049-914f-7f469ba476df",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "bfa10b2a-1ab9-4c2a-9f14-097224edc160",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "2af364b4-2380-462f-b0cc-e82f5e889a73",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_PRODUIT_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:56+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d953395d-99d7-45af-8425-8b1757fcd26a",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:57+00:00",
+      "type": "main"
+    },
+    {
+      "id": "a0a1b60f-f8c8-425c-acc1-22a35554af66",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:47:05+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1ff67975-e0d8-4e4d-9640-4976c92fbaa5",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2015.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2015.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:47:04+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e43ca155-62a6-469c-b8fc-102749603dbd",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ad11753e-3bb9-4563-ba0e-adf0a61297d1",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "a15b737e-c2e8-4fcc-90c8-9726100288b7",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e34d4a39-20b6-4c38-a790-1556d893df81",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "97d85a1d-6bfc-4010-979f-d015613626ca",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "11b461cf-e38e-467f-b2d5-82fda6d1984a",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "12299eb4-705b-4f6e-8af0-1b9d381d8105",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "f24ada1f-c252-4ed7-ab3c-892e330d5007",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d3bb0c7e-8ce6-43dc-a17a-256198cccea5",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_CP_SUBSTANCE_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:58+00:00",
+      "type": "main"
+    },
+    {
+      "id": "2c09c483-ab3d-4494-97c9-056331f9ec83",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "f5020648-1ff7-4273-82a4-67ea3de5cecc",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:29+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0502cdb3-52f1-45ab-85f5-7d18b7c7955e",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2015.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2015.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:29+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ef6e91e6-3fe6-48ee-8ce2-a1d96c4c4fdb",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:29+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b7c92796-7648-474d-9ffd-93e3433302d0",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "176e72ea-b621-49e2-955f-2b899d926fe2",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:29+00:00",
+      "type": "main"
+    },
+    {
+      "id": "51f85bfe-792d-4c57-8102-3cb8c338670c",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ac39d237-c778-4bad-a9ed-c112a891bda3",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:29+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5d6b3691-9651-4d05-8861-d8c986ea6a94",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "2a57a8a0-d8ea-4a78-bdbe-0695cabb6fb8",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "8c795d04-3098-4292-b3f1-2c0b73639803",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e1688a9d-6b20-4b0e-a2c8-89c20b24b084",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_PRODUIT_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "6229b568-690b-405b-8e50-ce511cb58106",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d34315a4-ab2c-4217-a40d-715ee6e34e55",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "08e13858-c09b-4d86-a841-c8828db159e7",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2015.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2015.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:03+00:00",
+      "type": "main"
+    },
+    {
+      "id": "45f5a0e3-d3d4-4b34-8b46-a14b9156fb39",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:03+00:00",
+      "type": "main"
+    },
+    {
+      "id": "4649b82a-33b3-4ff3-8135-0c1b5c99f392",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:03+00:00",
+      "type": "main"
+    },
+    {
+      "id": "688b6e23-0fcd-4afa-b3a6-97c8263f65c2",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "6fd53e95-a373-44d8-a4d4-f6f60f8cd086",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:03+00:00",
+      "type": "main"
+    },
+    {
+      "id": "634981ce-c679-4b90-b829-455a1b789748",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "60fb69e5-9946-4f99-bcbb-cc255b7bef26",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "081fdff3-07fb-4ca0-93fb-0be0109357f3",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "a5626937-cead-488d-82f8-2c45b3702fe7",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e28c0cdc-f2a2-48cf-9eb0-d9178ace7be7",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_DPT_SUBSTANCE_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:53:03+00:00",
+      "type": "main"
+    },
+    {
+      "id": "fb2a4726-8e44-4a55-a798-b19092c47fe3",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "214f6066-cdc5-423d-a21d-36bf132cd2b4",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5bb0bda9-db4d-4f70-9e68-e994ae790d0f",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2015.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2015.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1df9a10e-1c18-4617-bb2c-49e867f76719",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b3476ace-80c4-4d9c-b1de-51cb8d470a64",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "4af2cd2d-d153-4ce4-b5d0-87d82336e346",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5e77238a-a11a-46d3-b772-7d6e64531678",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "23e07c43-00f4-4fd4-9459-5104d52b68eb",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "501a9504-6d34-4455-90bd-d1e0ad44d897",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "146b01f3-87c1-4f0f-b720-791fbd43aec8",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "58cf9d15-12cb-47be-8315-43512eeb5013",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "7626eea5-1229-4887-a601-53f5765a54f7",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_PRODUIT_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "831fb7f6-eeb8-4b9c-8254-8d23f2a931e2",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2013.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2013.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "7a20dc76-165a-4cae-aa19-104e75dcaa1d",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2014.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2014.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "34e5e657-962b-4be9-bdc9-c17df7d46a86",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2015.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2015.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "134b5b21-087d-40f2-adce-7b3cb416c314",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2016.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2016.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "e11cac98-aada-403c-b243-aca9f54d8b32",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2017.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2017.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d77284b3-0fb0-46ef-9bee-a4da3c3d536c",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2018.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2018.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "c3c8a3c6-c905-43cd-bf59-f6d5c4f4732c",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2019.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2019.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "5dbe7f6f-73dc-4a15-93e9-224005c9db02",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2020.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2020.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "1e75f4a3-2c9a-404e-84bb-df7203cf4112",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2021.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2021.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:53+00:00",
+      "type": "main"
+    },
+    {
+      "id": "3a3cefb5-e934-45d6-bcba-52ad7d42e670",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2022.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2022.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:52:34+00:00",
+      "type": "main"
+    },
+    {
+      "id": "17107e0a-03f8-442d-9164-f349a3b2b255",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2023.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2023.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:46:54+00:00",
+      "type": "main"
+    },
+    {
+      "id": "01d15122-2871-42cb-9ae2-abeb377d2583",
+      "title": "BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2024.csv.gz",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_TRACABILITE_20251125_ACHAT_FR_SUBSTANCE_2024.csv.gz",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T14:52:14+00:00",
+      "type": "main"
+    },
+    {
+      "id": "38f975fa-e4e9-4f44-aea0-062528060551",
+      "title": "BNVD_2025_ACHAT_2013-2018.csv.gz.zip",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2025_ACHAT_2013-2018.csv.gz.zip",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T15:19:53+00:00",
+      "type": "other"
+    },
+    {
+      "id": "294664da-d643-4dd9-8753-f1731c59604a",
+      "title": "BNVD_2025_ACHAT_2019-2024.csv.gz.zip",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2025_ACHAT_2019-2024.csv.gz.zip",
+      "format": "www:download:csv (encodage utf8, séparateur point-virgule)",
+      "filesize": null,
+      "last_modified": "2026-04-21T15:20:12+00:00",
+      "type": "other"
+    },
+    {
+      "id": "347782b7-7712-40b6-aee5-30fefd3eb990",
+      "title": "BNVD_2023_ACHAT_2018-2022.zip",
+      "url": "https://data.ofb.fr/catalogue/data-eaufrance/api/records/a69c8e76-13e1-4f87-9f9d-1705468b7221/attachments/BNVD_2023_ACHAT_2018-2022.zip",
+      "format": null,
+      "filesize": null,
+      "last_modified": "2025-05-07T07:23:15+00:00",
+      "type": "main"
+    }
+  ]
+}

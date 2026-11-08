@@ -1,0 +1,84 @@
+{
+  "id": "6749f20df6ac7f793660e61a",
+  "title": "Périmètres du Parc & Géoparc Normandie-Maine",
+  "page": "https://www.data.gouv.fr/datasets/perimetres-du-parc-geoparc-normandie-maine",
+  "licence": "lov2",
+  "producer": "Parc & Géoparc Normandie-Maine",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/perimetres-du-parc-geoparc-normandie-maine/",
+  "metadata_sha256": "576987362ff58ffed23a6d3f216fd3f0fd2b892624012a8e860e1925d8447798",
+  "consulted_utc": "2026-11-08T11:57:58.545295+00:00",
+  "resources": [
+    {
+      "id": "eb177722-faac-484e-b083-bed11f9c63f4",
+      "title": "Décret de classement 2025",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250505-102931/joe-20250423-0096-0018.pdf",
+      "format": "pdf",
+      "filesize": 145282,
+      "last_modified": "2025-05-05T10:30:34.043000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "ca36db36-f9aa-46f7-b26c-b6dc98699ba2",
+      "title": "perimetre-2025.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250616-144812/perimetre-2025.7z",
+      "format": "7z",
+      "filesize": 142391,
+      "last_modified": "2025-06-16T14:49:27.685000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "70b59e06-a39d-4ab0-946f-40a172ecb4c8",
+      "title": "perimetre-2024-potentiel.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111326/perimetre-2024-potentiel.7z",
+      "format": "7z",
+      "filesize": 8997,
+      "last_modified": "2024-12-02T11:15:43.448000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "a714267f-4d51-4408-aa92-22a6894e4c15",
+      "title": "perimetre-2008.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111259/perimetre-2008.7z",
+      "format": "7z",
+      "filesize": 137868,
+      "last_modified": "2024-12-02T11:15:52.412000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "ef2e77c3-72a7-42c4-acbe-4681dd55656e",
+      "title": "perimetre-1996.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111254/perimetre-1996.7z",
+      "format": "7z",
+      "filesize": 166401,
+      "last_modified": "2024-12-02T11:15:58.942000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "2145698f-fdff-424c-a9d4-51fae4f933bb",
+      "title": "perimetre-1975.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111248/perimetre-1975.7z",
+      "format": "7z",
+      "filesize": 168161,
+      "last_modified": "2024-12-02T11:16:07.352000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "9ce8581f-c5ef-42e4-a8e4-3616f62b70b0",
+      "title": "perimetre-2024-geoparc.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111319/perimetre-2024-geoparc.7z",
+      "format": "7z",
+      "filesize": 132789,
+      "last_modified": "2024-12-02T11:16:20.391000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "dc4c0eea-73a3-43c4-b925-cb01a935fa7e",
+      "title": "perimetre-2019-candidatgeoparc.7z",
+      "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20241202-111303/perimetre-2019-candidatgeoparc.7z",
+      "format": "7z",
+      "filesize": 159440,
+      "last_modified": "2024-12-02T11:16:50.831000+00:00",
+      "type": "main"
+    }
+  ]
+}

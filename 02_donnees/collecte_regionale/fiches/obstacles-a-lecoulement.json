@@ -1,0 +1,21 @@
+{
+  "id": "667174670e507823632c6817",
+  "title": "Obstacles à l'écoulement",
+  "page": "https://www.data.gouv.fr/datasets/obstacles-a-lecoulement",
+  "licence": "lov2",
+  "producer": "Agence de l'eau Seine-Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/obstacles-a-lecoulement/",
+  "metadata_sha256": "890bbf003a55237c5c1e46c6f0054ea5d69c62522ba3a45ef8c13d52e670533a",
+  "consulted_utc": "2026-11-08T11:57:58.505139+00:00",
+  "resources": [
+    {
+      "id": "e9d7ab3e-59d7-4733-a741-a0d23e0173d7",
+      "title": "Registre des obstacles à l'écoulement",
+      "url": "https://www.sandre.eaufrance.fr/atlas/srv/fre/catalog.search#/metadata/070df464-73d3-4c00-be2f-93f2a97ef8f5",
+      "format": "url",
+      "filesize": null,
+      "last_modified": "2024-06-18T11:50:30.435000+00:00",
+      "type": "main"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "675871b56e60265b46ab3564",
+  "title": "BD HAIE",
+  "page": "https://www.data.gouv.fr/datasets/bd-haie",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/bd-haie/",
+  "metadata_sha256": "a9c1376469f4ac387eecde0ec27fba040aa43d9b5a3fa89b25f681655cd4d4dc",
+  "consulted_utc": "2026-11-08T11:57:57.995738+00:00",
+  "resources": [
+    {
+      "id": "e3a0335b-9cbc-4cf6-9d55-a18fe0ca0b0b",
+      "title": "hedge.hedge",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T14:44:02.916241+00:00",
+      "type": "api"
+    },
+    {
+      "id": "48b7d2c7-bab1-494e-a8d4-9930650212ab",
+      "title": "IGNF_BD-HAIE-V1_2020",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-30T01:36:51.584535+00:00",
+      "type": "api"
+    },
+    {
+      "id": "15c969e9-89c1-4832-92a3-e5e90681c640",
+      "title": "BDTOPO_V3:haie",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-19T05:38:34.674282+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5879e405-796d-4118-933c-5b31524d3e6d",
+      "title": "hedge.hedge",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T15:44:28.341841+00:00",
+      "type": "api"
+    }
+  ]
+}

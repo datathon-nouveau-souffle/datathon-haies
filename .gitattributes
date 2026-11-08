@@ -1,0 +1,4 @@
+# Les empreintes des données doivent rester identiques après clonage Windows/Linux.
+02_donnees/brut/** -text
+02_donnees/processed/** -text
+02_donnees/collecte_regionale/normandie_2154.geojson -text

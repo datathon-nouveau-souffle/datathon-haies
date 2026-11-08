@@ -1,0 +1,48 @@
+{
+  "id": "63781d8f930e34ec6a06e83f",
+  "title": "HAIES - Couche nationale de référence des haies",
+  "page": "https://www.data.gouv.fr/datasets/haies-couche-nationale-de-reference-des-haies",
+  "licence": "lov2",
+  "producer": "Plateforme Open Data ZABAL",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/haies-couche-nationale-de-reference-des-haies/",
+  "metadata_sha256": "735384e1be1bbbf67ebaade43e1252e81b8a14cf802db01924952413437ab589",
+  "consulted_utc": "2026-11-08T11:57:58.240287+00:00",
+  "resources": [
+    {
+      "id": "6048e9de-95a5-42ea-b412-e75d1c9a6a23",
+      "title": "haie_pole.csv",
+      "url": "https://zabal-agriculture.opendata-paysbasque.fr/api/explore/v2.1/catalog/datasets/haie_pole/exports/csv?use_labels=true",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2022-11-18T09:02:12+00:00",
+      "type": "main"
+    },
+    {
+      "id": "d1813a21-ab1e-4f7e-afd2-1f9ebce890af",
+      "title": "haie_pole.json",
+      "url": "https://zabal-agriculture.opendata-paysbasque.fr/api/explore/v2.1/catalog/datasets/haie_pole/exports/json",
+      "format": "json",
+      "filesize": null,
+      "last_modified": "2022-11-18T09:02:12+00:00",
+      "type": "main"
+    },
+    {
+      "id": "3c2fa774-1461-4e01-a5db-a89f6fd0b8ce",
+      "title": "haie_pole.geojson",
+      "url": "https://zabal-agriculture.opendata-paysbasque.fr/api/explore/v2.1/catalog/datasets/haie_pole/exports/geojson",
+      "format": "json",
+      "filesize": null,
+      "last_modified": "2022-11-18T09:02:12+00:00",
+      "type": "main"
+    },
+    {
+      "id": "48eb7c73-767c-4d84-a8a0-15ed093e78f9",
+      "title": "haie_pole.zip",
+      "url": "https://zabal-agriculture.opendata-paysbasque.fr/api/explore/v2.1/catalog/datasets/haie_pole/exports/shp",
+      "format": "zip",
+      "filesize": null,
+      "last_modified": "2022-11-18T09:02:12+00:00",
+      "type": "main"
+    }
+  ]
+}

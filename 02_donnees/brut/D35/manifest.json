@@ -1,0 +1,19 @@
+{
+  "id": "D35",
+  "fiche": "https://www.data.gouv.fr/datasets/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france",
+  "licence": "lov2",
+  "metadata_file": "02_donnees/collecte_regionale/fiches/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france.json",
+  "status": "reçu",
+  "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100628/date-acquisition-lidar-hd-par-commune.csv",
+  "resource_id": "ff7ab4c2-bf38-45be-beda-d9bd9d71df5e",
+  "header": "code_insee,nom_commune,code_departement,population,superficie_km2,couverture_pct,annee_acquisition_dominante,part_annee_dominante_pct,date_acquisition_debut,date_acquisition_fin,annee_plus_ancienne,annee_plus_recente,mission_dominante,nombre_missions,nombre_dalles,capteur_dominant,prestataire_dominant,classification_dominante,densite_points_par_m2,age_lidar_ans,date_diffusion_plus_recente,date_extraction",
+  "file": "02_donnees/brut/D35/date_acquisition_lidar_france.csv",
+  "final_url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100628/date-acquisition-lidar-hd-par-commune.csv",
+  "bytes": 5468214,
+  "sha256": "ed0eb1c0ee3011fa2c5600cbcd8fcf6bfa8a63fc72cf3d89c2438de1c24dd5eb",
+  "downloaded_utc": "2026-11-08T11:59:30.116861+00:00",
+  "checks": {
+    "csv_read": "UTF-8, lu intégralement",
+    "scope": "France, extrait Normandie dérivé publié séparément"
+  }
+}

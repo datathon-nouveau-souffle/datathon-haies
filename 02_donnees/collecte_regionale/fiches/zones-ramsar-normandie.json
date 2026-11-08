@@ -1,0 +1,30 @@
+{
+  "id": "67373d968cf405ef3cc253db",
+  "title": "Zones Ramsar - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/zones-ramsar-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/zones-ramsar-normandie/",
+  "metadata_sha256": "440ea8878f09e285ea8103d31c43cc4c216913b6f6dfe64a0dc1ce5e39ba2bc6",
+  "consulted_utc": "2026-11-08T11:57:58.818016+00:00",
+  "resources": [
+    {
+      "id": "63846205-962a-4867-b81c-2b9ccc19a705",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=0eb1e74b-2ea5-4f27-94df-26210e4d7a2a&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:24:54.377000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "390b7548-768f-4fdf-809b-a0665b7b4cbb",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/0eb1e74b-2ea5-4f27-94df-26210e4d7a2a.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:24:54.379000+00:00",
+      "type": "api"
+    }
+  ]
+}

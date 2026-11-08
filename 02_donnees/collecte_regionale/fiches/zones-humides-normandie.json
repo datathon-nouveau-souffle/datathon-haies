@@ -1,0 +1,39 @@
+{
+  "id": "67373d198cf405ef3cc25379",
+  "title": "Zones Humides - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/zones-humides-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/zones-humides-normandie/",
+  "metadata_sha256": "33bea430139bdef853cd1c8515e786eb91f44671e5c653bdb700c6da87f2b9d6",
+  "consulted_utc": "2026-11-08T11:57:58.763446+00:00",
+  "resources": [
+    {
+      "id": "6c6b7588-6627-4e13-9c62-25b9f04f9218",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=be433f7d-cb7a-426a-92c5-491a6a155a62&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:22:49.360000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "bc5a2ca0-78d1-4f25-acfa-c5cc70a83f9a",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/be433f7d-cb7a-426a-92c5-491a6a155a62.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:22:49.362000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "965e092a-613a-47e7-9f03-5ab9b5e8dded",
+      "title": "URL du GetCapabilities du service wms sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/be433f7d-cb7a-426a-92c5-491a6a155a62.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2025-12-04T04:57:03.043000+00:00",
+      "type": "api"
+    }
+  ]
+}

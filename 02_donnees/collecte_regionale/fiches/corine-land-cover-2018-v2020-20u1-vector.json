@@ -1,0 +1,11 @@
+{
+  "id": "6666f652cf80263c9317dd20",
+  "title": "Corine Land Cover 2018 V2020_20u1 vector",
+  "page": "https://www.data.gouv.fr/datasets/corine-land-cover-2018-v2020-20u1-vector",
+  "licence": "other-at",
+  "producer": "Modélisation forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/corine-land-cover-2018-v2020-20u1-vector/",
+  "metadata_sha256": "875ce0d6448371aaa65586189e9460d58ec2a1f46650ca173c25c904ca4bf3f7",
+  "consulted_utc": "2026-11-08T11:57:58.090582+00:00",
+  "resources": []
+}

@@ -1,0 +1,18 @@
+{
+  "id": "D18_prairies_2024",
+  "status": "copie dérivée sans identifiants préparée",
+  "reason": "PACAGE non masqué présent ; archive retirée de la Release. Original conservé localement, aucune valeur identifiante copiée dans les manifestes.",
+  "next": "Publier uniquement le ZIP sans_identifiants ; original non diffusé.",
+  "fields_kept": [
+    "bio",
+    "cat_cult_p",
+    "code_cultu",
+    "cond_bio",
+    "couv_foret",
+    "culture_d1",
+    "culture_d2",
+    "elig_iae"
+  ],
+  "selected": 198430,
+  "geometry_changes": "aucun"
+}

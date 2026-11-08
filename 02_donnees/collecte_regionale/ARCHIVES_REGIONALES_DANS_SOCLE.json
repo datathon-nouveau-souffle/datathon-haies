@@ -1,0 +1,103 @@
+[
+  {
+    "id": "D01",
+    "title": "Haies et Zones boisées du site Natura 2000 FR2502014 Bocages et vergers du sud Pays d'Auge - Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate",
+    "bytes": 3406508,
+    "sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/H11_archive/source.zip",
+    "shapefiles": [
+      "6cb85ed5-42b3-4249-86a8-972a9764fcae/drealnorm_haies_n2000_fr2502014_2010_l_061.shp",
+      "9f71882a-800f-41c9-96a9-620d882d6d33/drealnorm_haies_n2000_fr2502014_1947_l_061.shp",
+      "903190e1-5c32-467d-b74f-dc0d1bb28836/drealnorm_zboisees_n2000_fr2502014_2016_s_061.shp",
+      "50275642-c168-48b2-99c5-3cacbacb3559/drealnorm_zboisees_n2000_fr2502014_2010_s_061.shp",
+      "9705ab49-6929-42df-be7b-82aca186ac62/drealnorm_haies_n2000_fr2502014_2016_l_061.shp",
+      "6335a40f-3a5b-407b-91c6-3f8e55df9915/drealnorm_zboisees_n2000_fr2502014_1947_s_061.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  },
+  {
+    "id": "D06_61",
+    "title": "Grain bocager 5m 4 classes 2023 Orne Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=28532c57-b63a-49d1-a502-6d76a8ea5711&dataType=dataset",
+    "bytes": 18281230,
+    "sha256": "8cfda49cd384514037322b6fd4835ca6dbcc0a865366d9f7bc3a143e2b3362ef",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/grain/source.zip",
+    "shapefiles": [
+      "dataset/drealnorm_grain_bocager_5m_4classes_2023_061.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  },
+  {
+    "id": "D20",
+    "title": "Carte de synthèse des habitats dans les sites Natura 2000 de Normandie occidentale (14-50-61) version 20260325",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=9292fdc3-6ff8-4340-af56-9f30f0bc7536&dataType=dataset",
+    "bytes": 45987216,
+    "sha256": "caeb67435db16968903f56aef6cbffd0561d051f5cf2a1f5636013eff54dec01",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/habitats/source.zip",
+    "shapefiles": [
+      "dataset/drealnorm_cbn_habitats_n2000_s_r25_20260325.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  },
+  {
+    "id": "D05",
+    "title": "Zones Humides - Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/zones-humides-normandie",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=be433f7d-cb7a-426a-92c5-491a6a155a62&dataType=dataset",
+    "bytes": 118535808,
+    "sha256": "4d17477d0c0bb5d621dbdba9873403140ddd4613258ddb6f5349fbfa76cffa94",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/humides/source.zip",
+    "shapefiles": [
+      "dataset/drealnorm_zh_s_r28.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  },
+  {
+    "id": "D22",
+    "title": "Natura 2000 Directive \"Habitats\" - ZSC SIC pSIC - Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/natura-2000-directive-habitats-zsc-sic-psic-normandie",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=c1e85290-a56f-4b8d-930b-5726a532eb29&dataType=dataset",
+    "bytes": 3334871,
+    "sha256": "ff75f602ab42db91d6b9ea31d6e789609d9b2922b8ccdd976fe0c84295791a81",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/natura/source.zip",
+    "shapefiles": [
+      "dataset/drealnorm_n2000_zsc_sic_psic_s_r28.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  },
+  {
+    "id": "D25_BN",
+    "title": "SRCE - Corridors - Basse-Normandie",
+    "licence": "lov2",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-corridors-basse-normandie",
+    "source_url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=6da6efe7-60c5-4fd6-a095-52ece95578db&dataType=dataset",
+    "bytes": 19757409,
+    "sha256": "9f8ab6b025c09163f77ee567e83df946b68153c463ad26a0d39ddad84d994afb",
+    "delivery": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07",
+    "member_in_delivery_zip": "02_donnees/brut/tvb2/source.zip",
+    "shapefiles": [
+      "dataset/drealnorm_srce_corridor_s_r25.shp"
+    ],
+    "scope": "Archive producteur régionale complète reçue dans le socle ; couverture géographique réelle et exhaustivité biologique non déduites.",
+    "checks": "SHA-256 conforme au manifeste et CRC ZIP correct ; pas de nouveau téléchargement ni de réupload."
+  }
+]

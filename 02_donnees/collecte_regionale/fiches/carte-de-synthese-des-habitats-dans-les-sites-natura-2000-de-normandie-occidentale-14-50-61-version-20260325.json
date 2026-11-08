@@ -1,0 +1,30 @@
+{
+  "id": "69c4bc6d8820b72611414ff2",
+  "title": "Carte de synthèse des habitats dans les sites Natura 2000 de Normandie occidentale (14-50-61) version 20260325",
+  "page": "https://www.data.gouv.fr/datasets/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325/",
+  "metadata_sha256": "3bbb8ecf6f13a27335dddaafc748f222b1d7010d4732b1fbfd2da89e0f3970b9",
+  "consulted_utc": "2026-11-08T11:57:57.981374+00:00",
+  "resources": [
+    {
+      "id": "aff4d615-3235-40e1-95b9-e0bfb00940fa",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=9292fdc3-6ff8-4340-af56-9f30f0bc7536&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2026-03-26T04:56:13.097000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b3539d4c-8d1a-431c-86cb-48c6a3cc387a",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/9292fdc3-6ff8-4340-af56-9f30f0bc7536.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-29T04:57:04.110288+00:00",
+      "type": "api"
+    }
+  ]
+}

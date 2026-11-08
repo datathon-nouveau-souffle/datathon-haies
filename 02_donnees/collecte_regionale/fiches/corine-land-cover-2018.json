@@ -1,0 +1,48 @@
+{
+  "id": "662156e9f479194e3436e16a",
+  "title": "Corine Land Cover (2018)",
+  "page": "https://www.data.gouv.fr/datasets/corine-land-cover-2018",
+  "licence": "lov2",
+  "producer": "Dijon métropole",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/corine-land-cover-2018/",
+  "metadata_sha256": "0dfbed0686fc648530057e0e5567c9e8ae77424d1fbf4a46d9b71949388ec6f9",
+  "consulted_utc": "2026-11-08T11:57:58.113531+00:00",
+  "resources": [
+    {
+      "id": "5f2fc092-b53e-4f90-a840-1e6c32934640",
+      "title": "corine-land-cover-dijon-metropole-et-alentours.csv",
+      "url": "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/corine-land-cover-dijon-metropole-et-alentours/exports/csv?use_labels=true",
+      "format": "csv",
+      "filesize": null,
+      "last_modified": "2022-10-10T15:16:59+00:00",
+      "type": "main"
+    },
+    {
+      "id": "bae3c610-18e9-4cb5-b148-9f0c0479fbc9",
+      "title": "corine-land-cover-dijon-metropole-et-alentours.json",
+      "url": "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/corine-land-cover-dijon-metropole-et-alentours/exports/json",
+      "format": "json",
+      "filesize": null,
+      "last_modified": "2022-10-10T15:16:59+00:00",
+      "type": "main"
+    },
+    {
+      "id": "fd8ce47a-8291-4142-85e8-fae8e180d80a",
+      "title": "corine-land-cover-dijon-metropole-et-alentours.geojson",
+      "url": "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/corine-land-cover-dijon-metropole-et-alentours/exports/geojson",
+      "format": "json",
+      "filesize": null,
+      "last_modified": "2022-10-10T15:16:59+00:00",
+      "type": "main"
+    },
+    {
+      "id": "34096c1f-19ad-4830-a28f-f1d6d751c90b",
+      "title": "corine-land-cover-dijon-metropole-et-alentours.zip",
+      "url": "https://data.metropole-dijon.fr/api/explore/v2.1/catalog/datasets/corine-land-cover-dijon-metropole-et-alentours/exports/shp",
+      "format": "zip",
+      "filesize": null,
+      "last_modified": "2022-10-10T15:16:59+00:00",
+      "type": "main"
+    }
+  ]
+}

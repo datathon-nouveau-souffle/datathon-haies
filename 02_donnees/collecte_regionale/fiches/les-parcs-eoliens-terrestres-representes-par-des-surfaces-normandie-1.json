@@ -1,0 +1,39 @@
+{
+  "id": "67373e208cf405ef3cc2544a",
+  "title": "Les parcs éoliens terrestres représentés par des surfaces - Normandie",
+  "page": "https://www.data.gouv.fr/datasets/les-parcs-eoliens-terrestres-representes-par-des-surfaces-normandie-1",
+  "licence": "lov2",
+  "producer": "Direction régionale de l'Environnement, de l'Aménagement et du Logement de Normandie",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/les-parcs-eoliens-terrestres-representes-par-des-surfaces-normandie-1/",
+  "metadata_sha256": "4d80485b6d95a8ff48590f0f199d7f5f437863c8338238e87462cbc4340345f3",
+  "consulted_utc": "2026-11-08T11:57:58.345437+00:00",
+  "resources": [
+    {
+      "id": "9cefff9e-551f-4910-9613-5dfcfd7a8737",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=73c7f028-b1b7-4bf8-816f-3f9d6a5df173&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:27:12.091000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0cd14b32-72da-473d-be05-e034ccf0b91e",
+      "title": "URL du GetCapabilities du service wms sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/73c7f028-b1b7-4bf8-816f-3f9d6a5df173.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:27:12.092000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9967656b-1cbd-41d9-8934-e6ed4ce19b05",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/73c7f028-b1b7-4bf8-816f-3f9d6a5df173.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2024-11-15T12:27:12.092000+00:00",
+      "type": "api"
+    }
+  ]
+}

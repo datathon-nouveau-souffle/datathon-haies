@@ -1,0 +1,66 @@
+{
+  "id": "6835e1ebb63a9d35e785897d",
+  "title": "Prélocalisation des zones humides potentielles dans le bassin Seine-Normandie",
+  "page": "https://www.data.gouv.fr/datasets/prelocalisation-des-zones-humides-potentielles-dans-le-bassin-seine-normandie",
+  "licence": "lov2",
+  "producer": "Direction régionale et interdépartementale de l’environnement, de l’aménagement et des transports d'Île-de-France",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/prelocalisation-des-zones-humides-potentielles-dans-le-bassin-seine-normandie/",
+  "metadata_sha256": "5487d44d0c63a06afeb2b211768c3a9167740893436ff14fa7395ba3552fe8e8",
+  "consulted_utc": "2026-11-08T11:57:58.585739+00:00",
+  "resources": [
+    {
+      "id": "066e6f1c-de29-440c-a208-3fdc283cda47",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via internet",
+      "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=9862dccc-5e18-496b-9e0a-b03262b0fed5&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.195000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "8a858319-1e9c-482c-8670-41dba0362b32",
+      "title": "Téléchargement simple (Atom) du jeu et des documents associés via intranet",
+      "url": "https://atom.geo-ide.e2.rie.gouv.fr/atomArchive/GetResource?id=9862dccc-5e18-496b-9e0a-b03262b0fed5&dataType=dataset",
+      "format": "esri shapefile (shp)",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.197000+00:00",
+      "type": "main"
+    },
+    {
+      "id": "355ae7a7-8bca-4b93-8fbc-8f3a79875594",
+      "title": "URL du GetCapabilities du service wms sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_3954051/9862dccc-5e18-496b-9e0a-b03262b0fed5.internet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.199000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b6bc2785-d9b9-4f40-857d-18a39ec8db04",
+      "title": "URL du GetCapabilities du service wfs sur internet",
+      "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_3954051/9862dccc-5e18-496b-9e0a-b03262b0fed5.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.201000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9f936493-464d-4c59-a6a1-221096874970",
+      "title": "URL du GetCapabilities du service wms sur intranet",
+      "url": "https://ogc.geo-ide.e2.rie.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_3954051/9862dccc-5e18-496b-9e0a-b03262b0fed5.intranet.map&SERVICE=WMS&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.203000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0e11a3d0-9439-41ea-8019-62ac18b5f319",
+      "title": "URL du GetCapabilities du service wfs sur intranet",
+      "url": "https://ogc.geo-ide.e2.rie.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_3954051/9862dccc-5e18-496b-9e0a-b03262b0fed5.intranet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2025-05-27T16:01:47.205000+00:00",
+      "type": "api"
+    }
+  ]
+}

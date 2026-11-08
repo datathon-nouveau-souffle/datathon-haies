@@ -1,0 +1,39 @@
+{
+  "id": "570e59e5c751df6242ac9326",
+  "title": "INPN - Données d'observation et de suivi sur les espèces",
+  "page": "https://www.data.gouv.fr/datasets/inpn-donnees-dobservation-et-de-suivi-sur-les-especes",
+  "licence": "other-open",
+  "producer": "Muséum National d'Histoire Naturelle",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/inpn-donnees-dobservation-et-de-suivi-sur-les-especes/",
+  "metadata_sha256": "707fefb9c9d592d39fc2ce3571f6d32dffb9fa22275428c6c4dd05fceb248179",
+  "consulted_utc": "2026-11-08T11:57:58.280609+00:00",
+  "resources": [
+    {
+      "id": "1b0b3741-5ce0-4765-bba0-4c3f6243d3b6",
+      "title": "STANDARDS POUR L'ÉCHANGE DES DONNÉES ET DES MÉTADONNÉES",
+      "url": "https://inpn.mnhn.fr/programme/donnees-observations-especes/references/standard-echange",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-10-08T11:28:12.976779+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "0ddd1031-577f-497d-a591-9a1441605a91",
+      "title": "Catalogue de métadonnées",
+      "url": "https://inpn.mnhn.fr/mtd",
+      "format": "xml",
+      "filesize": null,
+      "last_modified": "2026-10-08T05:26:00.399304+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "e3b9c9ae-6ed0-4317-86e1-770cb88c167e",
+      "title": "Données d'observation sur les espèces ",
+      "url": "https://openobs.mnhn.fr",
+      "format": "standard sinp",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:56:21.467558+00:00",
+      "type": "other"
+    }
+  ]
+}

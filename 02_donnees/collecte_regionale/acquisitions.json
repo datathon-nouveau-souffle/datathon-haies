@@ -1,0 +1,198 @@
+[
+  {
+    "id": "D01",
+    "fiche": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate",
+    "resource_id": "ca324397-00b3-4d55-a32d-a72f7dd7bedc",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D05",
+    "fiche": "https://www.data.gouv.fr/datasets/zones-humides-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/zones-humides-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=be433f7d-cb7a-426a-92c5-491a6a155a62&dataType=dataset",
+    "resource_id": "6c6b7588-6627-4e13-9c62-25b9f04f9218",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D06_14",
+    "fiche": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2020-calvados-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/grain-bocager-5m-4-classes-2020-calvados-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=c57e8261-882b-415d-8313-56ee161fbe55&dataType=dataset",
+    "resource_id": "a6952a03-a525-4d93-aca2-52a7476b2bc9",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D06_50",
+    "fiche": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2022-manche-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/grain-bocager-5m-4-classes-2022-manche-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=a0482739-bdd5-42ea-b890-614f3357b9f3&dataType=dataset",
+    "resource_id": "3299a24f-c225-44dd-a682-5eab8a1a2531",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D06_61",
+    "fiche": "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/grain-bocager-5m-4-classes-2023-orne-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=28532c57-b63a-49d1-a502-6d76a8ea5711&dataType=dataset",
+    "resource_id": "a9a605a4-7736-4ef8-aeb6-01d5a7302b6a",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D09",
+    "fiche": "https://www.data.gouv.fr/datasets/densite-des-haies-de-normandie-bd-haie-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/densite-des-haies-de-normandie-bd-haie-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=adec22de-c47d-47c0-b2b4-722bb1431744&dataType=dataset",
+    "resource_id": "596b7d84-50d6-4bfb-8cc7-8b0666b456d0",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D20",
+    "fiche": "https://www.data.gouv.fr/datasets/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325",
+    "licence": "lov2",
+    "metadata_file": "fiches/carte-de-synthese-des-habitats-dans-les-sites-natura-2000-de-normandie-occidentale-14-50-61-version-20260325.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=9292fdc3-6ff8-4340-af56-9f30f0bc7536&dataType=dataset",
+    "resource_id": "aff4d615-3235-40e1-95b9-e0bfb00940fa",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D22",
+    "fiche": "https://www.data.gouv.fr/datasets/natura-2000-directive-habitats-zsc-sic-psic-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/natura-2000-directive-habitats-zsc-sic-psic-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=c1e85290-a56f-4b8d-930b-5726a532eb29&dataType=dataset",
+    "resource_id": "83e511f8-927e-41a5-9bde-48a8127858ab",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D24",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-reservoirs-de-biodiversite-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/srce-reservoirs-de-biodiversite-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=79a57dcb-2c51-451b-92f3-e9a74bb07549&dataType=dataset",
+    "resource_id": "c6e90e56-421d-45b3-9457-1c9a19962633",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D25_BN",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-corridors-basse-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/srce-corridors-basse-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=6da6efe7-60c5-4fd6-a095-52ece95578db&dataType=dataset",
+    "resource_id": "e9c69c04-02bd-459b-9821-3ffe70360aae",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D25_HN",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-corridors-haute-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/srce-corridors-haute-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=d909949e-952a-442c-8e40-5843db4c2dd0&dataType=dataset",
+    "resource_id": "677ae608-7c05-4e44-b75c-2df20ee4aa2a",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D25_eau",
+    "fiche": "https://www.data.gouv.fr/datasets/srce-cours-deau-basse-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/srce-cours-deau-basse-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=61deccfc-198a-4a50-8e8d-214276231b0f&dataType=dataset",
+    "resource_id": "641e2ad4-9c26-4ad5-9708-02fd02e23c54",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D27",
+    "fiche": "https://www.data.gouv.fr/datasets/perimetres-du-parc-geoparc-normandie-maine",
+    "licence": "lov2",
+    "metadata_file": "02_donnees/collecte_regionale/fiches/perimetres-du-parc-geoparc-normandie-maine.json",
+    "status": "reçu",
+    "url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250616-144812/perimetre-2025.7z",
+    "resource_id": "ca36db36-f9aa-46f7-b26c-b6dc98699ba2",
+    "file": "02_donnees/brut/D27/perimetre_2025.7z",
+    "final_url": "https://static.data.gouv.fr/resources/perimetres-du-parc-geoparc-normandie-maine/20250616-144812/perimetre-2025.7z",
+    "bytes": 142391,
+    "sha256": "2493ae98fc2dbd653ad37b38d08c862fa5c15a3873fd9a852d87fdcdf61f028c",
+    "downloaded_utc": "2026-11-08T11:59:29.836963+00:00",
+    "checks": {
+      "archive_crc": "OK",
+      "shapefile_objects": 1,
+      "fields": [
+        "id",
+        "periodes",
+        "perimetre",
+        "source",
+        "area_ha",
+        "area_km2"
+      ],
+      "scope": "Périmètre PNR Normandie-Maine 2025 ; déborde hors Normandie"
+    }
+  },
+  {
+    "id": "D30",
+    "fiche": "https://www.data.gouv.fr/datasets/zones-ramsar-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/zones-ramsar-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=0eb1e74b-2ea5-4f27-94df-26210e4d7a2a&dataType=dataset",
+    "resource_id": "63846205-962a-4867-b81c-2b9ccc19a705",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D32_76",
+    "fiche": "https://www.data.gouv.fr/datasets/milieux-predisposes-a-la-presence-de-zones-humides-en-seine-maritime-normandie",
+    "licence": "lov2",
+    "metadata_file": "fiches/milieux-predisposes-a-la-presence-de-zones-humides-en-seine-maritime-normandie.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=6461740a-9843-4fbd-a280-c8efe1adecf3&dataType=dataset",
+    "resource_id": "d81c2d99-ae3e-477c-9786-2e2ba5783765",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "id": "D35",
+    "fiche": "https://www.data.gouv.fr/datasets/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france",
+    "licence": "lov2",
+    "metadata_file": "02_donnees/collecte_regionale/fiches/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france.json",
+    "status": "reçu",
+    "url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100628/date-acquisition-lidar-hd-par-commune.csv",
+    "resource_id": "ff7ab4c2-bf38-45be-beda-d9bd9d71df5e",
+    "header": "code_insee,nom_commune,code_departement,population,superficie_km2,couverture_pct,annee_acquisition_dominante,part_annee_dominante_pct,date_acquisition_debut,date_acquisition_fin,annee_plus_ancienne,annee_plus_recente,mission_dominante,nombre_missions,nombre_dalles,capteur_dominant,prestataire_dominant,classification_dominante,densite_points_par_m2,age_lidar_ans,date_diffusion_plus_recente,date_extraction",
+    "file": "02_donnees/brut/D35/date_acquisition_lidar_france.csv",
+    "final_url": "https://static.data.gouv.fr/resources/carte-du-lidar-hd-de-lign-par-commune-date-du-vol-et-couverture-en-france/20260907-100628/date-acquisition-lidar-hd-par-commune.csv",
+    "bytes": 5468214,
+    "sha256": "ed0eb1c0ee3011fa2c5600cbcd8fcf6bfa8a63fc72cf3d89c2438de1c24dd5eb",
+    "downloaded_utc": "2026-11-08T11:59:30.116861+00:00",
+    "checks": {
+      "csv_read": "UTF-8, lu intégralement",
+      "scope": "France, extrait Normandie dérivé publié séparément"
+    }
+  },
+  {
+    "id": "D44",
+    "fiche": "https://www.data.gouv.fr/datasets/les-parcs-eoliens-terrestres-representes-par-des-surfaces-normandie-1",
+    "licence": "lov2",
+    "metadata_file": "fiches/les-parcs-eoliens-terrestres-representes-par-des-surfaces-normandie-1.json",
+    "status": "non reçu",
+    "url": "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=73c7f028-b1b7-4bf8-816f-3f9d6a5df173&dataType=dataset",
+    "resource_id": "9cefff9e-551f-4910-9613-5dfcfd7a8737",
+    "error": "HTTP Error 503: Service Unavailable"
+  }
+]

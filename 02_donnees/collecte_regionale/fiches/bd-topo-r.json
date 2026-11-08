@@ -1,0 +1,1389 @@
+{
+  "id": "61489083dc4223219e50cc35",
+  "title": "BD TOPO®",
+  "page": "https://www.data.gouv.fr/datasets/bd-topo-r",
+  "licence": "lov2",
+  "producer": "Institut national de l'information géographique et forestière",
+  "metadata_url": "https://www.data.gouv.fr/api/1/datasets/bd-topo-r/",
+  "metadata_sha256": "566953ed93fb9d2a6771f161add2c87fffb8abe815cce5c73a1e260117458260",
+  "consulted_utc": "2026-11-08T11:57:58.108132+00:00",
+  "resources": [
+    {
+      "id": "3fddafc2-2a14-4d28-9fbb-9466f671d312",
+      "title": "BD TOPO® - Contrôle qualité",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/RCQ_BDTOPO.zip",
+      "format": "zip",
+      "filesize": null,
+      "last_modified": "2025-09-15T09:56:16.882000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "62daa1a2-465d-4581-bc69-7a8a21ea19fa",
+      "title": "BD TOPO® EXPLORER - Descriptif de contenu ",
+      "url": "https://bdtopoexplorer.ign.fr/",
+      "format": "html",
+      "filesize": null,
+      "last_modified": "2026-10-11T17:28:12.880413+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "e5eeb459-2742-4019-b301-dbeedf10c1f2",
+      "title": "BD TOPO® Explorer - Manuel utilisateur",
+      "url": "https://data.geopf.fr/annexes/ressources/documentation/manuel_bdtopo_explorer.pdf",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2025-09-12T15:23:03.479000+00:00",
+      "type": "documentation"
+    },
+    {
+      "id": "3f38ca6f-c412-4b8e-bdac-9a08350522cd",
+      "title": "Fiche produit BD TOPO®",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "format": "html",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "96617c85-7eb5-453a-9e19-afe3121170d0",
+      "title": "Documentation BD TOPO®",
+      "url": "https://geoservices.ign.fr/documentation/donnees/vecteur/bdtopo",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "b400369c-b2c4-4ec3-a2a3-97a7bd9e3f2b",
+      "title": "Télécharger BD TOPO® dernière édition par département format Shapefile",
+      "url": "https://geoservices.ign.fr/telechargement?bdd%5B0%5D=233&bdd%5B1%5D=233",
+      "format": "shapefile",
+      "filesize": null,
+      "last_modified": "2026-10-05T14:10:42+00:00",
+      "type": "main"
+    },
+    {
+      "id": "8b13cf3c-ad8e-4afc-8545-9eea4a4c59d3",
+      "title": "Télécharger BD TOPO® régions, France entière format SQL et GeoPacKage",
+      "url": "https://geoservices.ign.fr/bdtopo#telechargementshpreg",
+      "format": "shapfile",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "59734483-d43b-417b-954f-42f70d868cdc",
+      "title": "Documentation BD TOPO® thème transport",
+      "url": "https://geoservices.ign.fr/documentation/donnees/vecteur/bdtopo",
+      "format": "pdf",
+      "filesize": null,
+      "last_modified": "2026-09-10T14:20:08+00:00",
+      "type": "main"
+    },
+    {
+      "id": "0d8c9e78-f86b-4d8c-979a-c0518f4ba59d",
+      "title": "BDTOPO-DIFF-ZONE_ACTIVITES",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T13:47:14.329054+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a397ff58-da2f-4bc7-be94-0312209721c3",
+      "title": "Tuiles vectorielles",
+      "url": "https://data.geopf.fr/tms/1.0.0",
+      "format": "html",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:43:06.061310+00:00",
+      "type": "api"
+    },
+    {
+      "id": "315fd979-2f11-4897-a4a5-0f2e9edb8f48",
+      "title": "BDTOPO-GEOPO-ZONE-ACTIVITES_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T15:12:58.268108+00:00",
+      "type": "api"
+    },
+    {
+      "id": "232ce44e-2061-4312-98e2-0093784b8361",
+      "title": "BDTOPO_V3_DIFF:zone_de_vegetation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-03-19T03:45:20.227654+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4c41dc27-1718-4d52-8c10-f76c5661a0b7",
+      "title": "BDTOPO-DIFF-ZONE_ACTIVITES",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-30T06:49:21.777920+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c90f530f-c998-4387-b9d2-b90b9d2539ea",
+      "title": "BUILDINGS.BUILDINGS",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-29T16:20:54.661400+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6af81633-7583-4dda-831c-12f1226677a1",
+      "title": "GEOGRAPHICALNAMES.NAMES",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-29T14:23:29.750675+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f68cdcee-e1ac-4d96-b74c-fc9e9f0aa75c",
+      "title": "hedge.hedge",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-30T02:50:09.656302+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e50fbf1f-fc2f-469b-8434-cb7deca54189",
+      "title": "UTILITYANDGOVERNMENTALSERVICES.ALL",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-07T18:15:01.022326+00:00",
+      "type": "api"
+    },
+    {
+      "id": "34131b11-c7c4-4502-b6be-ffd4e274cb27",
+      "title": "TRANSPORTNETWORKS.RUNWAYS",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-08T02:46:10.620879+00:00",
+      "type": "api"
+    },
+    {
+      "id": "78309dec-b90f-4491-af71-2a537217714e",
+      "title": "TRANSPORTNETWORK.COMMONTRANSPORTELEMENTS.MARKERPOST",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-07T13:56:24.004412+00:00",
+      "type": "api"
+    },
+    {
+      "id": "52d691fa-5919-4f4b-91f6-c3848d00ff79",
+      "title": "TRANSPORTNETWORKS.RAILWAYS",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-30T02:55:37.253132+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2088caf0-2e0d-42d0-b032-c8715d417c06",
+      "title": "HYDROGRAPHY.HYDROGRAPHY",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T17:25:47.891132+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cb5dc1fe-8e5e-43f4-a442-b15a20032350",
+      "title": "TRANSPORTNETWORKS.ROADS",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:45:40.272033+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4fcfe738-dcdc-45d1-b6b1-5a6efce26d97",
+      "title": "BDTOPO-DIFF-BATI",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-11-07T20:48:04.504025+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c99a9677-4ee1-4597-bbf4-e72466564b79",
+      "title": "BDTOPO-DIFF-HYDROGRAPHIE",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-29T17:06:08.047909+00:00",
+      "type": "api"
+    },
+    {
+      "id": "1b7f09ae-6d91-4313-a42a-132e79a2c5ce",
+      "title": "BDTOPO-DIFF-RESEAU_ROUTIER",
+      "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetCapabilities",
+      "format": "wmts",
+      "filesize": null,
+      "last_modified": "2026-10-27T16:23:15.204188+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c7d56d8a-cb26-4fc1-a997-26a39d8e6539",
+      "title": "IGNF_HYDROGRAPHY.HYDROGRAPHY",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T17:55:06.681162+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4c3fb86f-dc55-4f1c-b3c9-f75c4cca5d44",
+      "title": "IGNF_TRANSPORTNETWORKS.RAILWAYS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T18:25:47.858345+00:00",
+      "type": "api"
+    },
+    {
+      "id": "7525fbd4-3397-42a7-bcf1-7bc1be3a41b1",
+      "title": "IGNF_TRANSPORTNETWORKS.ROADS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T12:57:18.262156+00:00",
+      "type": "api"
+    },
+    {
+      "id": "dd9c874e-6ff2-4dc0-80c2-e99ff0e43ac2",
+      "title": "BDTOPO-DIFF-BATI",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T16:53:37.153355+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ea86d726-cd06-4922-b5fa-b2a9264063ae",
+      "title": "BDTOPO-DIFF-HYDROGRAPHIE",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T21:56:14.004305+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c99e015b-5a34-4184-b742-235e656284f3",
+      "title": "BDTOPO-DIFF-RESEAU_ROUTIER",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-10-29T21:03:06.117987+00:00",
+      "type": "api"
+    },
+    {
+      "id": "11bd1b63-492f-42da-abb9-425e8dcdf55f",
+      "title": "BDTOPO-GEOPO-BATI_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T03:44:38.154580+00:00",
+      "type": "api"
+    },
+    {
+      "id": "359651c0-7b9c-441a-b436-56eae2bae690",
+      "title": "hedge.hedge",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T13:59:01.200826+00:00",
+      "type": "api"
+    },
+    {
+      "id": "01cb0dca-66ca-4202-b76c-b6ad6b095bc1",
+      "title": "BDTOPO-GEOPO-HYDROGRAPHIE_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T03:50:20.749907+00:00",
+      "type": "api"
+    },
+    {
+      "id": "db66bcb5-00de-4bea-807a-cc73a7e2f152",
+      "title": "BDTOPO-GEOPO-OROGRAPHIE_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T14:10:42.840252+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d1d214a5-5ed6-4e63-9c96-c5bbb9305756",
+      "title": "UTILITYANDGOVERNMENTALSERVICES.MININT.POI.ACCUEIL_POLICE-GENDARMERIE",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T13:39:04.789188+00:00",
+      "type": "api"
+    },
+    {
+      "id": "06fb8158-b5c1-4dbc-a767-2e9cc3ccf9d9",
+      "title": "TRANSPORTNETWORK.COMMONTRANSPORTELEMENTS.MARKERPOST",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T14:26:00.332277+00:00",
+      "type": "api"
+    },
+    {
+      "id": "33107305-69d1-4f1a-99be-d961320e3c54",
+      "title": "BDTOPO-GEOPO-RESEAU_ROUTIER_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T13:06:37.671765+00:00",
+      "type": "api"
+    },
+    {
+      "id": "62813330-12da-4664-8642-431cf5ff6297",
+      "title": "BDTOPO-GEOPO-TRANSPORT_ENERGIE_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T05:49:55.640938+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2432e774-5a0b-4a45-abc1-cdc2adf3afc3",
+      "title": "BDTOPO-GEOPO-VEGETATION_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T17:37:15.188481+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b48ad4bc-f385-4529-a295-fc0c8ba1a516",
+      "title": "BDTOPO-GEOPO-TRANSPORT_VOIES_FERREES_WLD_WGS84G",
+      "url": "https://data.geopf.fr/wms-v/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-09-11T10:17:13.631175+00:00",
+      "type": "api"
+    },
+    {
+      "id": "24780b41-7e76-4705-ac7f-89d9796331f2",
+      "title": "BDTOPO_V3:aerodrome",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.821000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "86a4e43e-575d-48c5-a6e0-17fb19ed441f",
+      "title": "BDTOPO_V3:arrondissement",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.821000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "dd665837-4043-44cf-97ee-8cd77bd11581",
+      "title": "BDTOPO_V3:arrondissement_municipal",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.822000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d187e481-304e-4cd5-8842-4a2538034fcb",
+      "title": "BDTOPO_V3:bassin_versant_topographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.822000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ce56c7a2-cbc2-4759-9a4e-52c968472668",
+      "title": "BDTOPO_V3:batiment",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.823000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d3a68639-e52e-475f-ae9e-28a8ac01979d",
+      "title": "BDTOPO_V3:canalisation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.824000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "852a5839-8cfa-4829-bf44-e6bf07971b90",
+      "title": "BDTOPO_V3:cimetiere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.824000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "89831754-f711-4946-97e3-063de49dc21d",
+      "title": "BDTOPO_V3:collectivite_territoriale",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.825000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6e0df36b-cd7e-449f-b9e4-bdb4e427ee5f",
+      "title": "BDTOPO_V3:commune",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.825000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "de8dbf03-bb4c-403e-b1da-d1a5b5d1f961",
+      "title": "BDTOPO_V3:commune_associee_ou_deleguee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.826000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b9f0f662-fb0f-4e72-aea8-0a0c61222a52",
+      "title": "BDTOPO_V3:condominium",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.826000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "aebcc0c7-ed02-4afd-a951-449274c9b663",
+      "title": "BDTOPO_V3:construction_lineaire",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.827000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cb58acc2-687a-4e45-9368-34719e98b5aa",
+      "title": "BDTOPO_V3:construction_ponctuelle",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.828000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cbee92a5-7e36-412c-bad0-0df3344df15a",
+      "title": "BDTOPO_V3:construction_surfacique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.828000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0d96b15e-42ed-4f55-a55c-1d8c7dff84b9",
+      "title": "BDTOPO_V3:cours_d_eau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.829000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2b453022-0e21-4172-966a-91e265036874",
+      "title": "BDTOPO_V3:departement",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.829000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ef78aef9-d326-4209-b34e-76e4bbdb6daa",
+      "title": "BDTOPO_V3:detail_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.830000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "94b08571-df4f-4529-8092-f531885fc440",
+      "title": "BDTOPO_V3:detail_orographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.831000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "95416d58-99a0-4253-bbc1-5e01da7c469f",
+      "title": "BDTOPO_V3:epci",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.831000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "97ba0930-c247-4965-bb05-c879dcfe8b4e",
+      "title": "BDTOPO_V3:equipement_de_transport",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.832000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9bee5c17-9c64-4bf4-ac4c-492ae809022c",
+      "title": "BDTOPO_V3:erp",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.832000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a15acb10-58ae-41b6-9429-dd96ecc2cbd9",
+      "title": "BDTOPO_V3:foret_publique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.833000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e23125be-8086-4388-a0f0-4a7f0c88c07e",
+      "title": "BDTOPO_V3:haie",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.834000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0bccd3ee-d6a1-4f84-a7e3-d621c4587f41",
+      "title": "BDTOPO_V3:itineraire_autre",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.834000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "973f1448-9ead-4172-873e-b120cb31cca9",
+      "title": "BDTOPO_V3:lieu_dit_non_habite",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.835000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "98fb63e3-f880-460c-8173-df10c43e7b3f",
+      "title": "BDTOPO_V3:ligne_electrique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.836000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cb57244e-caf2-4fd8-baf2-d8233f03f31e",
+      "title": "BDTOPO_V3:ligne_orographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.836000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "96363093-48cb-4e72-93de-185d94b28633",
+      "title": "BDTOPO_V3:limite_terre_mer",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.837000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "81d8a165-a49c-4686-8870-34a7a4cb0a03",
+      "title": "BDTOPO_V3:noeud_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.837000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "526ef89d-c828-45ef-99b0-e2bfe7e409bc",
+      "title": "BDTOPO_V3:non_communication",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.838000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "be2332d2-da36-43b1-8f85-5cfaebbb5b38",
+      "title": "BDTOPO_V3:parc_ou_reserve",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.839000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cfd279b6-b794-4432-a7bb-214a0612111b",
+      "title": "BDTOPO_V3:piste_d_aerodrome",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.839000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b368d89d-5232-41b6-a677-c18cceee8aea",
+      "title": "BDTOPO_V3:plan_d_eau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.840000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6af7bb1b-1cb0-47ad-9811-0fe1ff1c4814",
+      "title": "BDTOPO_V3:point_de_repere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.841000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d59748d1-e03d-4c1e-b55b-8a8523757dc0",
+      "title": "BDTOPO_V3:point_du_reseau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.841000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a28900c6-952a-4436-b49f-f5aab0ceaa00",
+      "title": "BDTOPO_V3:poste_de_transformation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.842000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "7b26bcb9-4d92-4a65-a96a-ecee92263ad0",
+      "title": "BDTOPO_V3:pylone",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.842000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "1308bfad-3a39-4353-91a2-b59122661faa",
+      "title": "BDTOPO_V3:region",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.843000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "87e87efa-5bba-4966-9b03-d281c25447a5",
+      "title": "BDTOPO_V3:reservoir",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.844000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e9aab41c-707a-482c-a19b-70908829147d",
+      "title": "BDTOPO_V3:route_numerotee_ou_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.844000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b7c8f987-a11a-4f00-9434-4701461ee344",
+      "title": "BDTOPO_V3:section_de_points_de_repere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.845000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "857a6621-1929-4993-8ca1-14bbee9b47c2",
+      "title": "BDTOPO_V3:surface_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.846000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d2407acd-e4b3-46a3-b504-a832baf86fe5",
+      "title": "BDTOPO_V3:terrain_de_sport",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.846000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "44df2b59-0f69-432a-b055-f485813b62f0",
+      "title": "BDTOPO_V3:toponymie_bati",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.847000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e7629943-9bdf-42f6-a34f-7f497634d260",
+      "title": "BDTOPO_V3:toponymie_hydrographie",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.848000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9dd2dc54-6880-4a25-a021-9067b891d677",
+      "title": "BDTOPO_V3:toponymie_lieux_nommes",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.848000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a8bec06e-47ba-46d9-9b67-004e20f191f8",
+      "title": "BDTOPO_V3:toponymie_services_et_activites",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.849000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b77c6c12-4bce-4aa2-ae80-26cd596649b8",
+      "title": "BDTOPO_V3:toponymie_transport",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.849000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f3d3ad67-7ed3-405f-b3da-a43672d69d20",
+      "title": "BDTOPO_V3:toponymie_zones_reglementees",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.850000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "808aa2a5-3705-4730-a147-2ad48c679278",
+      "title": "BDTOPO_V3:transport_par_cable",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.851000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9bc11de5-e161-432d-a273-b31b0878e0e1",
+      "title": "BDTOPO_V3:troncon_de_route",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.851000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ce7c45cd-2bb1-4e6c-a577-a59f4002f76e",
+      "title": "BDTOPO_V3:troncon_de_voie_ferree",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.852000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "abee9ee8-95e9-4500-99a2-02ff49de9261",
+      "title": "BDTOPO_V3:troncon_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.853000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "86ee3a8d-34ca-4070-a6d9-b1fd33917093",
+      "title": "BDTOPO_V3:voie_ferree_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.853000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6f28274d-2880-4b87-9c07-f032893925e3",
+      "title": "BDTOPO_V3:voie_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.854000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e5f038ab-3467-40e7-b47a-9bdffa843fb4",
+      "title": "BDTOPO_V3:zone_d_activite_ou_d_interet",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.855000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "53b66ac3-78cd-4dbe-82c3-e6d9002be823",
+      "title": "BDTOPO_V3:zone_d_estran",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.855000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9c4cf006-4182-472b-a1fb-93b72d083b66",
+      "title": "BDTOPO_V3:zone_d_habitation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.856000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "89b7c58f-48ae-4d82-ac9b-25b6a609c43e",
+      "title": "BDTOPO_V3:zone_de_vegetation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.857000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d516f05d-97ca-448e-ac04-e65e0cdb4c86",
+      "title": "BDTOPO_V3_DIFF:adresse_ban",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.857000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "49f65dc6-2749-46d4-a5cd-5231980e2e64",
+      "title": "BDTOPO_V3_DIFF:aerodrome",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.858000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "710acf78-c428-4127-ab9b-d7332a92a1e9",
+      "title": "BDTOPO_V3_DIFF:arrondissement",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.859000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "34756e24-649f-4875-8caf-b077110e140a",
+      "title": "BDTOPO_V3_DIFF:batiment",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.859000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "13c40b84-af95-413b-8005-30a72562d995",
+      "title": "BDTOPO_V3_DIFF:batiment_rnb_lien_bdtopo",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.860000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cb7741f9-8fbd-4596-ae96-750277dc9b9c",
+      "title": "BDTOPO_V3_DIFF:canalisation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.861000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0b16e075-2b80-47b7-9b05-65547a762b0d",
+      "title": "BDTOPO_V3_DIFF:canton",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.861000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8c5bbcb5-e21e-47f1-b44a-f05a32fd31b3",
+      "title": "BDTOPO_V3_DIFF:cimetiere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.862000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4062111f-2c5d-4593-aa55-2d340bf175b8",
+      "title": "BDTOPO_V3_DIFF:collectivite_territoriale",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.863000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "0e33e4e2-6a83-4077-8c71-051cd5da9b7f",
+      "title": "BDTOPO_V3_DIFF:commune",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.863000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6bcb48d8-f219-4944-bce9-5695bfd9bce0",
+      "title": "BDTOPO_V3_DIFF:commune_associee_ou_deleguee B",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.864000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8ae7ac88-7a5b-4b1b-a099-1d3142f679e5",
+      "title": "BDTOPO_V3_DIFF:construction_lineaire",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.865000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5e51d48e-fc1b-4f49-bcbb-c32dafd2a401",
+      "title": "BDTOPO_V3_DIFF:construction_ponctuelle",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.865000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ea2be9d0-69d0-46e2-8eea-ff3a515b5084",
+      "title": "BDTOPO_V3_DIFF:construction_surfacique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.866000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e06e8aff-62c1-4aec-ad81-508096db5ad6",
+      "title": "BDTOPO_V3_DIFF:cours_d_eau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.867000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d5abc6ba-285a-4690-aabe-c6b8c1ba5909",
+      "title": "BDTOPO_V3_DIFF:departement",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.867000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b492bd69-6f4b-4220-8cbd-3a7bb6d68b10",
+      "title": "BDTOPO_V3_DIFF:detail_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.868000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ec9ee8ae-6a25-4aac-942a-b6063a8da3f7",
+      "title": "BDTOPO_V3_DIFF:detail_orographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.869000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "aec4501d-6d10-46dd-bec4-b3c23718a7ac",
+      "title": "BDTOPO_V3_DIFF:equipement_de_transport",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.870000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "439105e3-9d3b-40b1-b9dc-2265daa91bf7",
+      "title": "BDTOPO_V3_DIFF:epci",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.870000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "dafc4871-6860-45f8-926b-18524cb667f1",
+      "title": "BDTOPO_V3_DIFF:erp",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.871000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "46c0336b-14f7-475f-af8e-5e8e37c391e6",
+      "title": "BDTOPO_V3_DIFF:itineraire_autre",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.872000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "4cd8fee5-b58c-46b6-a1a5-4a7aa9f822f6",
+      "title": "BDTOPO_V3_DIFF:lieu_dit_non_habite",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.872000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "08f16ce2-8484-45bf-ab77-daca41eb5927",
+      "title": "BDTOPO_V3_DIFF:ligne_electrique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.873000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "783dcb65-9cbd-4f84-a843-21b57ee0dd78",
+      "title": "BDTOPO_V3_DIFF:ligne_orographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.874000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8342722f-0d87-44a7-831c-61b428d0ae51",
+      "title": "BDTOPO_V3_DIFF:limite_terre_mer",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.874000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "8de4a2aa-4c22-42fc-bb62-1133888e55fd",
+      "title": "BDTOPO_V3_DIFF:noeud_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.875000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e5dc51d9-c0a3-477f-9890-95c15753dbf5",
+      "title": "BDTOPO_V3_DIFF:non_communication",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.876000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "32fcaf19-d1b2-4d98-985a-8dc464b4fc53",
+      "title": "BDTOPO_V3_DIFF:piste_d_aerodrome",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.877000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e8541541-2bb4-4637-886b-64243c377b3f",
+      "title": "BDTOPO_V3_DIFF:plan_d_eau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.877000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d53c56f0-59c3-476c-ba30-ffe7565e4f01",
+      "title": "BDTOPO_V3_DIFF:point_de_repere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.878000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "6a09be45-240c-4d50-8e4f-08afd9873dda",
+      "title": "BDTOPO_V3_DIFF:point_du_reseau",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.879000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ed6377db-24ec-456a-be86-2400bdc462a3",
+      "title": "BDTOPO_V3_DIFF:poste_de_transformation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.879000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2b4069db-dae2-46ca-8000-87c5ce0b267a",
+      "title": "BDTOPO_V3_DIFF:pylone",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.880000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "b9034829-7da9-4155-b4c1-e963497bd737",
+      "title": "BDTOPO_V3_DIFF:region",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.881000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "045cc94b-1674-4100-b6d2-6ee0f06c70cc",
+      "title": "BDTOPO_V3_DIFF:reservoir",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.882000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "a244d8aa-fd3e-4f4e-a9e0-e61000ded66e",
+      "title": "BDTOPO_V3_DIFF:route_numerotee_ou_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.882000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2ed36bae-a6fe-412f-b912-26e2ae47c566",
+      "title": "BDTOPO_V3_DIFF:section_de_points_de_repere",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.883000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "9d1a33fa-750f-4334-854c-5eebe9c414e1",
+      "title": "BDTOPO_V3_DIFF:surface_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.884000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "5573e987-c7ea-49a5-9dfa-1b2af55b1fde",
+      "title": "BDTOPO_V3_DIFF:terrain_de_sport",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.885000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d3507a97-3f49-4320-b426-615c1d800f44",
+      "title": "BDTOPO_V3_DIFF:transport_par_cable",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.885000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "caa67d12-490b-423d-a5a9-43f134f32596",
+      "title": "BDTOPO_V3_DIFF:troncon_de_route",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.886000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "537de820-ec99-4838-a8bf-a061473bb20f",
+      "title": "BDTOPO_V3_DIFF:troncon_de_voie_ferree",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.887000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "946b7b95-d56e-415f-8668-1b654e54846e",
+      "title": "BDTOPO_V3_DIFF:troncon_hydrographique",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.887000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "cb30cd03-09ba-4dec-b438-b2b2d4ffc3fb",
+      "title": "BDTOPO_V3_DIFF:voie_ferree_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.888000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "f8a3e865-9e85-42ee-aee1-4c5db42e599d",
+      "title": "BDTOPO_V3_DIFF:voie_nommee",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.889000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "84dfaf90-eb09-4004-ad65-210a6d5770c4",
+      "title": "BDTOPO_V3_DIFF:zone_d_activite_ou_d_interet",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.890000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "d7df747c-01ae-4dec-80a9-b4851c989c33",
+      "title": "BDTOPO_V3_DIFF:zone_d_estran",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.890000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "2e1b5dc1-6f9a-45af-ad12-70cc388c5cba",
+      "title": "BDTOPO_V3_DIFF:zone_d_habitation",
+      "url": "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+      "format": "wfs",
+      "filesize": null,
+      "last_modified": "2026-05-13T00:07:37.891000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "917e0b9d-e9e1-4660-ac1e-8a944c43a375",
+      "title": "IGNF_BUILDINGS.BUILDINGS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T00:07:21.679000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "c41b1e60-2de7-4f08-ae90-3c7d41ff8985",
+      "title": "IGNF_GEOGRAPHICALNAMES.NAMES",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T00:07:21.680000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "ab8090b4-d5fa-4ab4-a13c-7d4b91c45313",
+      "title": "IGNF_UTILITYANDGOVERNMENTALSERVICES.ALL",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T00:07:21.680000+00:00",
+      "type": "api"
+    },
+    {
+      "id": "e392cd66-4cbe-4fd6-98c6-28965affe90d",
+      "title": "IGNF_TRANSPORTNETWORKS.RUNWAYS",
+      "url": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities",
+      "format": "wms",
+      "filesize": null,
+      "last_modified": "2026-11-07T00:07:21.680000+00:00",
+      "type": "api"
+    }
+  ]
+}
