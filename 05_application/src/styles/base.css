@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; }
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 1rem/1.6 var(--font-body);
+}
+main { max-width: 52rem; margin: 0 auto; padding: clamp(24px, 6vw, 64px) var(--space-6); }
+p { max-width: 65ch; margin: 0 0 var(--space-4); }
+.project-name { color: var(--color-accent); font-weight: 600; margin-bottom: var(--space-8); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; font-weight: 600; text-wrap: balance; margin: 0 0 var(--space-8); }
+h2 { font-size: 1.125rem; line-height: 1.4; margin: 0 0 var(--space-3); }
+section { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.notice { margin: 0; color: var(--color-text-secondary); }
+.scope { margin-top: var(--space-6); color: var(--color-text-secondary); font-size: 0.875rem; }

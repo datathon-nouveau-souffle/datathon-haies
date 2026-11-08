@@ -1,21 +1,22 @@
 {
   "schema_version": "1",
-  "next_step": 1,
+  "next_step": 2,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
       "number": 1,
       "title": "Établir la base technique reproductible",
-      "status": "a_faire",
+      "status": "controle_a_relire",
       "features": [],
       "lot": "C0",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex",
+      "branch": "codex/etape-01-base-technique",
+      "commit": "b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9",
+      "proof": "npm ci, typecheck, build ; 2 tests Vitest et 2 tests Chromium production réussis ; développement ouvert dans Chromium ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
-      "spec": "etapes/01.md"
+      "next_action": "Relire la PR #17 (empilée sur #16), puis attendre la demande explicite de Rayan avant l’étape 2.",
+      "spec": "etapes/01.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17"
     },
     {
       "number": 2,
