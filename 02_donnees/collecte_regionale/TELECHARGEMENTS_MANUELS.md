@@ -4,6 +4,8 @@
 
 Collecte demandée sur toute la Normandie : Calvados (14), Eure (27), Manche (50), Orne (61), Seine-Maritime (76). Conserver les archives d'origine et noter URL, date et SHA-256. Une fiche n'est pas une preuve qu'un fichier est reçu.
 
+**Réceptions supplémentaires :** haies IGN, routes BD TOPO, parcelles et prairies permanentes RPG 2024 sont reçues. Les prairies sont diffusées uniquement dans une copie sans identifiants d’exploitation, avec géométries intégralement comparées ; ne pas republier leur original contenant PACAGE. Le bâti IGN reste en collecte. Les liens IGN ci-dessous servent aux autres composantes, aux archives intégrales ou à d’autres millésimes ; ils ne demandent pas de télécharger ces quatre couches en double.
+
 ## Priorité : archive H11 déjà chez Rayan
 
 **Mise à jour : aucune récupération manuelle de H11 nécessaire maintenant.** Rayan a publié le [ZIP du socle](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07). Il a été téléchargé ici (242 274 808 octets), son SHA-256 et les 43 fichiers H11 sont conformes ; la vérification hors réseau des 13 sources réussit. Les liens producteurs suivants restent utiles pour une nouvelle version, pas pour télécharger en double le cliché déjà reçu.

@@ -37,7 +37,7 @@
       "https://www.data.gouv.fr/datasets/bd-topo"
     ],
     "initial_licence": "LO 2.0",
-    "status": "hydrographie et rail livrés ; routes et bâtiments en cours",
+    "status": "hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments en cours",
     "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
     "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
@@ -241,7 +241,7 @@
       "https://www.data.gouv.fr/datasets/rpg"
     ],
     "initial_licence": "LO 2.0",
-    "status": "prairies 2024 reçues, copie sans identifiants contrôlée ; parcelles en archivage ; autres composantes non reçues",
+    "status": "prairies 2024 sans identifiants (198 430 objets) et parcelles 2024 (528 950 objets) reçues ; autres composantes non reçues",
     "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
     "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },

@@ -20,13 +20,13 @@ D45 : douze extraits BNV-D 2013–2024, 1 366 139 lignes agrégées au total, re
 
 Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; le tableau ci-dessous distingue les réceptions actuelles des acquisitions encore ouvertes. Les premiers essais d’archives restent dans `acquisitions.json` ; leurs erreurs historiques ne remplacent pas les réceptions ultérieures.
 
-Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. La collecte reste partielle ; le socle H11 est reçu, les trois MOS et les dix couches départementales de haies sont livrés. Les trois gros lots IGN en cours ne sont pas encore livrés.
+Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. La collecte reste partielle ; le socle H11 est reçu, les trois MOS et les dix couches départementales de haies sont livrés. Haies IGN et routes sont reçues ; le bâti IGN reste en cours.
 
 | ID | Jeu | État de ce lot |
 |---|---|---|
 | D01 | Haies et zones boisées Natura 2000 FR2502014 (1947, 2010, 2016) | reçu dans le socle de Rayan, 43/43 empreintes H11 conformes |
 | D02 | BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole) | BDTOPO_V3:haie reçu : 2 059 653 objets sélectionnés ; autres versions BD Haie non assimilées à cette couche |
-| D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | hydrographie et rail livrés ; routes et bâtiments en cours |
+| D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | hydrographie et rail livrés ; routes reçues (986 983 objets sélectionnés) ; bâtiments en cours |
 | D04 | BD Forêt V2 IGN (habitats boisés) | livré : 65 800 objets sélectionnés |
 | D05 | Zones humides Normandie (inventaire DREAL) | archive producteur reçue dans le socle de Rayan |
 | D06 | Grain bocager 5 m, 4 classes : Orne 2023, Calvados 2020, Manche 2022 | archive Orne reçue dans le socle ; Calvados/Manche restent à récupérer |
@@ -41,7 +41,7 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 | D15 | Haies financées, haies d'instruction réglementaire | à instruire ; aucun fichier publié dans ce lot |
 | D16 | OCS GE (IGN) occupation du sol à grande échelle | à instruire ; aucun fichier publié dans ce lot |
 | D17 | Mode d'occupation du sol 2009, Eure et Seine-Maritime (27, 76) | à instruire ; aucun fichier publié dans ce lot |
-| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | prairies 2024 reçues, copie sans identifiants contrôlée ; parcelles en archivage ; autres composantes non reçues |
+| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | prairies 2024 sans identifiants (198 430 objets) et parcelles 2024 (528 950 objets) reçues ; autres composantes non reçues |
 | D19 | Corine Land Cover 2018 | à instruire ; aucun fichier publié dans ce lot |
 | D20 | Cartographie des habitats Natura 2000, Normandie occidentale | archive producteur occidentale reçue dans le socle |
 | D21 | Unités paysagères de Normandie | à instruire ; aucun fichier publié dans ce lot |
