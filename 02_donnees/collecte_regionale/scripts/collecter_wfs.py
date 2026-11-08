@@ -34,7 +34,8 @@ def get(url):
             time.sleep(attempt+1)
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--workers',type=int,default=5);ap.add_argument('--only',nargs='*');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--workers',type=int,default=5);ap.add_argument('--only',nargs='*');ap.add_argument('--prefetch',type=int,default=1);args=ap.parse_args()
+    if not 1<=args.prefetch<=4:ap.error('--prefetch doit être entre 1 et 4')
     jobs=json.loads((META/'wfs_jobs.json').read_text(encoding='utf-8'))
     region=json.loads((META/'normandie_2154.geojson').read_text(encoding='utf-8'))
     polygon=shape(region['features'][0]['geometry']);region_prepared=prep(polygon)
@@ -55,13 +56,12 @@ def main():
                 'scope':'Objets entiers intersectant le contour ADMIN EXPRESS COG 2026 de Normandie ; pas un découpage à la frontière.'}
         ids=set();start=0;matched=None;failed=False
         output=folder/'selection';output.mkdir(exist_ok=True)
-        try:
-            while True:
+        def read_page(offset):
                 params=dict(service='WFS',version='2.0.0',request='GetFeature',typenames=job['layer'],
-                            srsName='EPSG:2154',outputFormat='application/json',count=5000,startIndex=start)
+                            srsName='EPSG:2154',outputFormat='application/json',count=5000,startIndex=offset)
                 if not job.get('whole_layer'):params['bbox']=bbox
                 url=job['service']+'?'+urllib.parse.urlencode(params)
-                page=folder/f'page_{start:09d}.geojson.gz';receipt=page.with_suffix('.receipt.json')
+                page=folder/f'page_{offset:09d}.geojson.gz';receipt=page.with_suffix('.receipt.json')
                 if page.exists() and receipt.exists():
                     raw=gzip.decompress(page.read_bytes());data=json.loads(raw)
                     provenance=json.loads(receipt.read_text(encoding='utf-8'))
@@ -69,14 +69,24 @@ def main():
                 else:
                     raw,data=get(url)
                     if data.get('type')!='FeatureCollection':raise ValueError('Réponse non FeatureCollection')
-                    page.write_bytes(gzip.compress(raw,mtime=0))
+                    temporary=page.with_suffix('.tmp');temporary.write_bytes(gzip.compress(raw,mtime=0));temporary.replace(page)
                     provenance={'url':url,'received_utc':datetime.now(timezone.utc).isoformat(),'raw_sha256':hashlib.sha256(raw).hexdigest()}
-                    receipt.write_text(json.dumps(provenance,indent=2),encoding='utf-8')
+                    temporary=receipt.with_suffix('.tmp');temporary.write_text(json.dumps(provenance,indent=2),encoding='utf-8');temporary.replace(receipt)
+                return raw,data,provenance
+        readers=concurrent.futures.ThreadPoolExecutor(max_workers=args.prefetch)
+        pending={}
+        try:
+            while True:
+                future=pending.pop(start,None)
+                raw,data,provenance=future.result() if future is not None else read_page(start)
                 crs=((data.get('crs') or {}).get('properties') or {}).get('name','')
                 if '2154' not in crs:raise ValueError('Projection de réponse non confirmée : '+crs)
                 features=data['features'];current=data.get('numberMatched')
                 if matched is None:matched=int(current) if str(current).isdigit() else None
                 elif str(current).isdigit() and int(current)!=matched:raise ValueError('Total serveur change pendant la pagination')
+                if matched is not None and len(features)==5000:
+                    for offset in range(start+5000,min(matched,start+5000*(args.prefetch+1)),5000):
+                        if offset not in pending:pending[offset]=readers.submit(read_page,offset)
                 selected=[]
                 for feature in features:
                     uid=feature.get('id')
@@ -123,6 +133,8 @@ def main():
             result['status']='échec';result['error']=str(error);result['property_fields']=sorted(result['property_fields'])
             (folder/'echec.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
             print(key,'ECHEC',str(error),flush=True)
+        finally:
+            readers.shutdown(wait=True,cancel_futures=True)
         return result
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         results=list(pool.map(collect,jobs))

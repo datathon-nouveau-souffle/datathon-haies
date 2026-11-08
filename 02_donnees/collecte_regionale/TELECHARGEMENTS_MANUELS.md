@@ -11,7 +11,7 @@ Collecte demandée sur toute la Normandie : Calvados (14), Eure (27), Manche (50
 - [H11 — fiche officielle, six couches 1947/2010/2016](https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie).
 - [H11 — téléchargement direct du lot](https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=fr-120066022-orphan-01add05c-fed6-4238-84fb-662ff75a8b75&dataType=datasetAggregate).
 
-Cet accès a renvoyé HTTP 503 pendant notre collecte. Le navigateur peut rencontrer la même panne. La solution immédiate est de récupérer auprès de Rayan les 43 fichiers originaux déjà contrôlés et leurs empreintes. Les conserver ensemble dans `02_donnees/brut/H11/` ; ne pas envoyer uniquement le .shp sans .dbf/.shx/.prj et métadonnées.
+Cet accès a renvoyé HTTP 503 pendant notre collecte. Le navigateur peut rencontrer la même panne. Les 43 fichiers originaux ont depuis été reçus dans la livraison de Rayan et contrôlés. Pour une copie supplémentaire, les conserver ensemble dans `02_donnees/brut/H11/` ; ne pas envoyer uniquement le .shp sans .dbf/.shx/.prj et métadonnées.
 
 ## Gros jeux IGN — téléchargements par département
 
