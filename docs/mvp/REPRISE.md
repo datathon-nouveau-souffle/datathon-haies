@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-**Étape 6** ([etapes/06.md](etapes/06.md)), sur une branche partant de `main`. Ordre des 18 étapes : [ORDRE_DEVELOPPEMENT.md](ORDRE_DEVELOPPEMENT.md) ; état courant : [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Petite amélioration en attente (non faite) : le champ de recherche ne cherche que dans les identifiants techniques ; renommer son libellé et son aide en conséquence.
+**Étape 6 en cours** sur `codex/etape-06-recherche-secteurs`, depuis `main` après fusion de #23 (`ff6a5e5`). Ordre des 18 étapes : [ORDRE_DEVELOPPEMENT.md](ORDRE_DEVELOPPEMENT.md) ; état courant : [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Petite amélioration en attente (non faite) : le champ de recherche ne cherche que dans les identifiants techniques ; renommer son libellé et son aide en conséquence.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "next_step": 6,
-  "mode": "une étape par demande explicite de Rayan",
+  "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
   "steps": [
     {
       "number": 1,
@@ -88,18 +88,18 @@
     {
       "number": 6,
       "title": "Ajouter recherche et indicateurs de secteur",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F02",
         "F06"
       ],
       "lot": "C1/C2",
-      "owner": null,
-      "branch": null,
-      "commit": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-06-recherche-secteurs",
+      "commit": "ff6a5e5",
       "proof": null,
       "blocker": null,
-      "next_action": "À lancer par le Codex de Rayan (mode push/PR automatiques, voir REPRISE).",
+      "next_action": "Préparer communes et statistiques contrôlées, recherche et secteur partagé.",
       "spec": "etapes/06.md"
     },
     {
