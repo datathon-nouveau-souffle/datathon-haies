@@ -27,7 +27,8 @@ def verify(root):
     assert {p.name.upper() for p in (app / 'src/features').iterdir() if p.is_dir()} == expected
     for path in structure['feature_entrypoints'].values():
         assert (app / path).is_file(), path
-    files = list(docs.rglob('*.md')) + list(app.rglob('README.md'))
+    ignores = {'node_modules', 'dist', 'test-results', 'playwright-report'}  # dépendances et sorties générées
+    files = list(docs.rglob('*.md')) + [f for f in app.rglob('README.md') if not ignores & set(f.relative_to(app).parts)]
     files += [root / 'DEMARRER_ICI.md']
     errors = []
     for file in files:

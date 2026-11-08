@@ -1,10 +1,10 @@
 # Application Haies — base technique
 
-Étape 1 implémentée et contrôlée le 8 novembre 2026 ; revue humaine et fusion encore attendues. Écran de démarrage uniquement. Les 19 modules métier restent réservés ; aucun contrat de l’étape 2 ni calcul scientifique ajouté.
+Étape 1 (PR #17) et étape 2 (contrats, chargement, état commun) implémentées le 8 novembre 2026 ; revue humaine et fusion encore attendues. Écran de démarrage, plus un panneau de contrôle du paquet (`?paquet=`). Aucun écran métier ni calcul scientifique.
 
 ## Environnement reproductible
 
-Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** : versions réellement utilisées sur macOS arm64. `.npmrc` refuse un moteur différent ; installer ces versions avec votre gestionnaire Node avant `npm ci`. Aucun changement des environnements Python.
+Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** sont les versions de référence utilisées sur macOS arm64. `package.json` accepte Node `>=24.16.0 <25` et npm `>=11.13.0 <12` (assoupli le 8 novembre : la valeur exacte bloquait `npm ci` sur les autres 24.x). `.npmrc` (`engine-strict`) refuse toute version hors de cette plage. Le lockfile fige toutes les dépendances. Aucun changement des environnements Python.
 
 Dépendances directes exactes et transitives verrouillées par `package-lock.json` : TypeScript 7.0.2, Vite 8.3.6, Vitest 5.1.0, Playwright 1.65.0, jsdom 31.0.0, Leaflet **1.9.4**, types Leaflet 1.9.22 et Node 24.19.2. Pas de framework, police distante ou CDN. Leaflet est installé pour la carte future, mais pas chargé sur cet écran qui ne présente aucune carte.
 
@@ -39,6 +39,36 @@ Poids mesurés après build : HTML/CSS/JS **3 317 octets**, **1 744 octets gzip*
 
 Les captures, dépendances et sorties sont ignorées par Git. `tokens.css` et l’arborescence préparée sont réutilisés sans réécriture ; les autres branches sont seulement relues (carte Axel avec CDN, contrats #14 et exports L2 #15), aucune fusion. Skills externes playwright/frontend-design/web-design-guidelines déjà présents et conformes au manifeste, vérifiés par `python3 docs/mvp/preparer_skills.py --role interface --check` depuis la racine. Instructions et dépendances applicatives restent séparées.
 
+## Étape 2 — contrats, chargement et état commun
+
+Ce qui est livré : contrat v0.2 typé et validé à l’exécution, extensions v0.3 **proposées**, fixtures fictives, état partagé (actions et sélecteurs purs), logique F22. Détails, règles et exemples d’API dans [contracts/README.md](contracts/README.md).
+
+| Dossier | Contenu |
+|---|---|
+| `src/core/contracts/` | Types v0.2, v0.3, modèle interne gelé, port carte `MapPort` |
+| `src/core/data/` | `valider.ts` (règles), `charger.ts` (absent / échec / invalide / partiel), empreinte, contrôles géométriques |
+| `src/core/errors/` | Codes de problèmes stables, messages en français |
+| `src/core/state/` | État, réducteur pur, sélecteurs mémorisés, magasin minimal |
+| `src/features/f22/` | Libellés de statut, bannière fictive, disponibilité des entrées par fonction |
+| `src/app/controle-paquet.ts` | Panneau provisoire `?paquet=<dossier>`, chargé à la demande |
+| `fixtures/` | 16 cas générés par `npm run fixtures` (voir son README) |
+
+Commandes supplémentaires, réellement exécutées :
+
+```sh
+npm run fixtures          # régénère fixtures/ (déterministe)
+npm test                  # 63 tests Vitest unitaires + intégration (fixtures, pannes, erreurs partielles)
+HAIES_PAQUET_REEL=<dossier contenant les 4 exports L2> npm test   # + paquet réel, en lecture seule
+npm run dev:fixtures      # puis http://127.0.0.1:5173/?paquet=valid/complet/
+npm run test:smoke        # 10 tests navigateur (5 × bureau/mobile)
+```
+
+Paquet réel L2 (branche `l2/diagnostic-h11-2016`, `0c5cfb9`), copié hors du dépôt et relu en lecture seule : accepté, 15 520 tronçons et 610 boisements, 0 avertissement (longueurs et surfaces cohérentes à 10 % près avec la géométrie), empreinte des paramètres identique, F09/F13 « indisponibles » (indicateur null, aucun scénario). Chargement en 145 ms sous Node, disque local ; ce n’est pas une mesure réseau ni navigateur.
+
+Poids après build : accueil HTML+CSS+JS ≈ 5,7 Ko bruts (le contrôle du paquet n’y est pas chargé) ; module de contrôle 29,9 Ko bruts / 10,2 Ko gzip, chargé seulement avec `?paquet=`.
+
+Environnement de cette vérification : Linux x64, Node 24.22.1 / npm 11.19.1, `npm ci` strict (après assouplissement de la plage de versions). Les tests navigateur ont tourné sur Chromium headless shell 1243 préinstallé, le navigateur de Playwright 1.65 n’étant pas téléchargeable dans cet environnement. Non vérifié : macOS, Firefox, WebKit.
+
 ## Reprise
 
-Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Après revue de l’étape 1, attendre la demande explicite de Rayan avant l’étape 2. Données, contrats, Python et calculs existants préservés.
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 sur la branche `claude/etape-02-contrats`, empilée sur #17. Attendre la demande explicite avant l’étape 3. Données, contrats, Python et calculs existants préservés.

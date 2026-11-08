@@ -1,0 +1,115 @@
+/**
+ * Extensions v0.3 — PROPOSITION C0 (étape 2), à relire par C1/Rayan avant production réelle.
+ * Règle de compatibilité : v0.3 est purement additive. Les quatre fichiers du cœur restent
+ * en v0.2, inchangés. Un dossier sans `paquet.json` est lu comme un paquet v0.2 « hérité » :
+ * toutes les extensions sont alors `absente`, sans erreur.
+ */
+import type { CollectionGeo, PolygoneGeo } from './v0_2';
+
+export const VERSION_EXTENSIONS = '0.3' as const;
+export const NOM_MANIFESTE = 'paquet.json' as const;
+
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes'] as const;
+export type NomExtension = (typeof EXTENSIONS)[number];
+
+/** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
+export interface Manifeste {
+  readonly schema_version: typeof VERSION_EXTENSIONS;
+  readonly contrat_coeur: '0.2';
+  /** Doit être identique à `metadata.fictif`. */
+  readonly fictif: boolean;
+  readonly fichiers: {
+    readonly troncons: string;
+    readonly boisements: string;
+    readonly scenarios: string;
+    readonly metadata: string;
+  } & { readonly [E in NomExtension]?: string };
+}
+
+// ── Provenance (F21, F19) ────────────────────────────────────────────────
+export const STATUTS_SOURCE = ['controlee', 'candidate'] as const;
+export type StatutSource = (typeof STATUTS_SOURCE)[number];
+
+export interface Source {
+  readonly source_id: string;
+  readonly titre: string;
+  readonly producteur: string;
+  readonly licence: string;
+  /** `controlee` : licence lue et jeu contrôlé ; `candidate` : repérée seulement. */
+  readonly statut: StatutSource;
+  readonly url: string;
+  readonly millesime: number | null;
+  /** Date de récupération (≠ millésime), AAAA-MM-JJ. */
+  readonly date_recuperation: string | null;
+  readonly empreinte_sha256: string | null;
+  readonly transformations: readonly string[];
+}
+
+export interface FichierSources {
+  readonly schema_version: typeof VERSION_EXTENSIONS;
+  readonly sources: readonly Source[];
+}
+
+// ── Communes du pilote (F02, F06) ────────────────────────────────────────
+export const COUVERTURES = ['complete', 'partielle'] as const;
+export type Couverture = (typeof COUVERTURES)[number];
+
+export interface Commune {
+  readonly type: 'Feature';
+  readonly properties: { readonly code: string; readonly nom: string; readonly couverture: Couverture };
+  readonly geometry: PolygoneGeo;
+}
+
+export interface FichierCommunes extends CollectionGeo<Commune> {
+  readonly schema_version: typeof VERSION_EXTENSIONS;
+}
+
+// ── Historique et appariements (F07, F12) — dépend de D02 ────────────────
+export const STATUTS_APPARIEMENT = ['apparie', 'ambigu', 'apparu', 'disparu'] as const;
+export type StatutAppariement = (typeof STATUTS_APPARIEMENT)[number];
+
+export interface Appariement {
+  readonly groupe_id: string;
+  /** Les identifiants H11 ne persistent pas entre années : un membre = (année, source_uid). */
+  readonly membres: readonly { readonly annee: number; readonly source_uid: string }[];
+  readonly statut: StatutAppariement;
+}
+
+export interface FichierHistorique {
+  readonly schema_version: typeof VERSION_EXTENSIONS;
+  readonly annees: readonly number[];
+  readonly methode: { readonly id: string; readonly description: string; readonly tolerance_m: number | null };
+  readonly appariements: readonly Appariement[];
+}
+
+// ── Variantes de sensibilité (F17) — dépend de D03 ───────────────────────
+export interface ValeurVariante {
+  readonly source_uid: string;
+  readonly valeur: number | null;
+  /** Rang non arrondi ; `null` si non classé. Un rang exige une valeur. */
+  readonly rang: number | null;
+}
+
+export interface Variante {
+  readonly variante_id: string;
+  readonly libelle: string;
+  readonly parametres: Readonly<Record<string, unknown>>;
+  readonly parametres_hash: string;
+  readonly valeurs: readonly ValeurVariante[];
+}
+
+export interface FichierVariantes {
+  readonly schema_version: typeof VERSION_EXTENSIONS;
+  readonly metric_id: string;
+  /** Une seule unité pour toutes les variantes : comparaison sans conversion. */
+  readonly unite: string;
+  readonly reference_id: string;
+  readonly variantes: readonly Variante[];
+}
+
+export interface FichiersExtensions {
+  readonly sources: FichierSources;
+  readonly communes: FichierCommunes;
+  readonly historique: FichierHistorique;
+  readonly variantes: FichierVariantes;
+}
