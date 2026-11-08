@@ -11,6 +11,7 @@ Dossier d'un jeu : brut/H5/  contient le(s) fichier(s) d'origine + (optionnel) m
   {"id":"H5","nom":"BD Haie nationale","role":"haie","licence":"Licence Ouverte 2.0",
    "licence_lue":true,"filiation":"BD TOPO + RPG","millesime":"2022"}
 role = haie | foret | routes | bati | eau | ocsol | habitat | autre (sinon deduit du nom).
+Options meta.json : "roles_par_motif": {"zboisees":"foret","haies":"haie"} (role selon le nom du fichier) ; "historique": true (jeu a plusieurs millesimes).
 Sans meta.json ou sans licence_lue=true, le jeu est signale "NON UTILISABLE (licence non lue)".
 
 Limites assumees (a dire au jury) :
@@ -183,6 +184,9 @@ def main():
         for f in files:
             for lay, g in read_layers(f):
                 role = meta.get("role") or guess_role(d.name, f.stem, lay)
+                for motif, r in (meta.get("roles_par_motif") or {}).items():  # ex. {"zboisees":"foret","haies":"haie"}
+                    if motif.lower() in f.stem.lower():
+                        role = r
                 fiche, gm = profile(lay, g, role, a.tol, a.trou_max)
                 lic_ok = bool(meta.get("licence_lue"))
                 fiche.update({"jeu": d.name, "fichier": f.name, "poids_mo": poids,
@@ -201,7 +205,7 @@ def main():
                     val = gm.area.values
                 else:
                     val = np.ones(len(gm))
-                df = pd.DataFrame({"cx": cx, "cy": cy, "val": val, "role": role, "jeu": d.name})
+                df = pd.DataFrame({"cx": cx, "cy": cy, "val": val, "role": role, "jeu": d.name, "hist": bool(meta.get("historique"))})
                 cellules.append(df)
 
     fdf = pd.DataFrame(fiches)
@@ -223,7 +227,7 @@ def main():
                 piv[r] = 0.0
         piv["nb_roles_presents"] = (piv[ROLES] > 0).sum(axis=1)
         piv["haie_m_par_km2"] = (piv["haie"] / ((a.maille / 1000) ** 2)).round(0)
-        has_hist = cdf[cdf.jeu.str.upper().str.startswith("H11")].groupby(["cx", "cy"]).size()
+        has_hist = cdf[cdf["hist"]].groupby(["cx", "cy"]).size()  # jeu marqué "historique": true dans son meta.json
         piv["histo_H11"] = piv.index.map(lambda k: k in has_hist.index)
         piv = piv.reset_index()
         piv["x_centre_l93"] = (piv.cx + 0.5) * a.maille

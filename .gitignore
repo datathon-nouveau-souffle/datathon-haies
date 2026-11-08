@@ -1,9 +1,49 @@
-# Données brutes : jamais committées sans accord (AGENTS.md, fichiers volumineux)
-02_donnees/brut/*
-!02_donnees/brut/.gitkeep
-# Sorties du pipeline sur vraies données (régénérables)
-04_pipeline/sorties/
-# Jeu fictif d'entrée (régénéré par pipeline.py --fictif)
-04_pipeline/demo_fictive/brut_FICTIF/
+# --- Secrets et configuration locale (ne jamais versionner) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Environnements et caches Python ---
+.venv/
+.venv-*/
+venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.ipynb_checkpoints/
+
+# --- Données : par défaut les originaux ne sont PAS versionnés (fichiers lourds, licences à lire) ---
+# Le socle est reconstitué par 03_scripts/telecharger.py (voir GUIDE_SOCLE.md).
+# Dans brut/, seuls les dossiers, les manifest.json, les meta.json et les .gitkeep sont versionnés.
+02_donnees/brut/**
+!02_donnees/brut/**/
+!02_donnees/brut/**/manifest.json
+!02_donnees/brut/**/meta.json
+!02_donnees/brut/**/.gitkeep
+!02_donnees/brut/_modele_meta.json
+# Exception prévue : H11 (≈ 12 Mo, Licence Ouverte 2.0 lue dans les XML). À versionner pour la remise
+# (règlement §4 : données utilisées remises avec le code). Retirer le # ci-dessous le jour du dépôt.
+# !02_donnees/brut/H11/**
+# Copies de travail GeoPackage (≈ 1 Go au total) et archives de contrôle : générées localement
+02_donnees/preparees/
+02_donnees/archives_controle/
+02_donnees/profil/
+*.gpkg
+04_controles/*_anomalies.gpkg
+
+# --- Archives locales (recherche de sujet, documents remplacés) : jamais versionnées ---
+_archives_reflexion/
+
+# --- Éditeurs et système ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+*.log
+
+# --- Pipeline 04_pipeline : sorties régénérables ---
+04_pipeline/sorties/
+04_pipeline/demo_fictive/brut_FICTIF/

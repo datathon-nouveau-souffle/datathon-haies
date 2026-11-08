@@ -1,6 +1,6 @@
 # Projet Haies — Fiche de référence
 
-À jour au 07/11/2026 (soir). **C'est le document de base du projet.** Le sujet est arrêté par l'équipe ; les documents de recherche de sujet (audits de problématiques, observatoire « Bocage et prairies 2030 », friches…) ne sont pas dans ce dépôt (archivés en local chez Marius).
+À jour au 08/11/2026 (intégration du socle de données de Rayan). **C'est le document de base du projet.** Le sujet est arrêté par l'équipe ; les documents de recherche de sujet (audits de problématiques, observatoire « Bocage et prairies 2030 », friches…) ne sont pas dans ce dépôt (archivés en local chez Marius).
 Tags : **Fait** = lu dans une source ou un document de l'équipe ; **Inférence** = analyse ; **Reco** = conseil ; **Non vérifié** = pas encore contrôlé.
 
 ## 1. Problématique (choisie par l'équipe)
@@ -64,7 +64,7 @@ Observatoire à trois modules, « communes qui résistent », friches, suivi aut
 ## 7. Décisions ouvertes (dans l'ordre)
 
 1. **Territoire pilote** : candidat naturel = site Natura 2000 du sud Pays d'Auge (H11), **non confirmé par l'équipe**. Les 6 shapefiles H11 ont été ouverts le 07/11 (voir `03_methode_et_veille/H11_controle_resultats.md`) : emprise ≈ 32 × 18 km, ≈ 12 Mo, 0 géométrie invalide, Licence Ouverte 2.0 lue dans les métadonnées. **Fait** (mesuré par Claude sur les fichiers reçus de Rayan ; les fichiers restent chez Rayan, non versionnés). Topologie, comparabilité 1947/2010/2016 et aucun graphe encore calculé : **Non vérifié**.
-2. **Données réellement utilisables sur ce pilote** : haies, habitats, obstacles, eau (couverture, millésime, licence).
+2. **Données réellement utilisables sur ce pilote** : haies, habitats, obstacles, eau (couverture, millésime, licence). **Avancée du 08/11 (Fait d'après Rayan, non revérifié par Claude)** : 19 couches préparées sur le pilote + ≈ 2 km (voir `GUIDE_SOCLE.md`, `02_donnees/06_registre_socle_recu.md`, `04_controles/RESULTATS_CONTROLES.md`). MOS Orne : 100 % du pilote couvert ; grain bocager : 100 % ; zones humides inventoriées : 7,82 % de la surface ; habitats Natura 2000 détaillés : 0,00455 % seulement (inutilisables comme inventaire du pilote). Haies IGN : hauteur, largeur, dates d’apparition et de confirmation entièrement vides ; dates de création/modification en base présentes. ODIN : authentification requise, aucun export. **À décider en équipe** : le socle couvre le pilote seulement, alors que la décision du 07/11 était de récupérer toute la Normandie puis de trier.
 3. **Tolérance géométrique**, puis profil écologique sourcé.
 4. **Un ou deux indicateurs.**
 5. **Garder ou non l'historique**, après contrôle de comparabilité (1947 / 2010 / 2016).
@@ -84,9 +84,12 @@ Observatoire à trois modules, « communes qui résistent », friches, suivi aut
 | `00_PROJET_HAIES_reference.md` | Ce document : la base commune |
 | `DATATHON_2026_journal_decisions.md` | Journal daté des décisions |
 | `01_reglement_et_cadrage/` | Règlement, slides de lancement, descriptif, catalogue officiel des données, audit des règles |
-| `02_donnees/05_registre_haies.md` | Registre des sources haies (licences, liens) |
-| `02_donnees/complement_repertoire_B.md`, `liste_telechargement_priorisee.md` | Répertoire B01–B20 (licences lues) et ordre de téléchargement |
-| `02_donnees/03_catalogue_donnees.xlsx`, `chercher.py`, `telecharger.py`, `profil_donnees.py`, `sources.csv`, `registre_telechargements.csv` | Accès, téléchargement et contrôle des données |
+| `GUIDE_SOCLE.md` | Mode d'emploi du socle de données du pilote (Rayan) : quel fichier pour quel besoin, reconstitution |
+| `02_donnees/05_registre_haies.md` | Registre des sources haies candidates (licences, liens) |
+| `02_donnees/06_registre_socle_recu.md`, `registre_telechargements.json`, `DICTIONNAIRE.md`, `CHAMPS_UTILISATION.md` | Jeux reçus et contrôlés, manifestes (URL, dates, SHA-256), champs et précautions de calcul |
+| `03_scripts/`, `04_controles/` | Chaîne de téléchargement / préparation / contrôle du socle et ses résultats |
+| `02_donnees/DATATHON_2026_LISTE_DONNEES_A_TELECHARGER.md` | Liste de tous les jeux (D01–D49), liens et ordre conseillé |
+| `02_donnees/03_catalogue_donnees.xlsx`, `chercher.py`, `telecharger.py`, `profil_donnees.py`, `sources.csv` | Recherche et téléchargement de nouveaux jeux hors socle, profilage |
 | `03_methode_et_veille/DATATHON_2026_criteres_haie_bien_placee.md`, `sensibilite.py` | Critères d'une haie « bien placée » et test de sensibilité (réseau synthétique) |
 | `03_methode_et_veille/H11_controle_resultats.md`, `analyse_h11.py` | Contrôle des vrais fichiers H11 (pilote candidat) |
 | `03_methode_et_veille/DATATHON_2026_enjeux_biodiversite_normandie.md` | Contexte et chiffres pour l'accroche (à revérifier) |
