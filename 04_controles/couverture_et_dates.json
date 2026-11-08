@@ -1,0 +1,932 @@
+{
+  "site_bbox_m": [
+    485118.9676999971,
+    6842398.129799999,
+    517211.15829999745,
+    6860745.0207
+  ],
+  "site_area_m2": 215109092.64902115,
+  "acquisition_bbox_m": [
+    482988.0,
+    6840414.0,
+    519317.0,
+    6862776.0
+  ],
+  "layers": [
+    {
+      "layer": "H11_bois_1947",
+      "count": 341,
+      "intersects_pilot": 319,
+      "geom_types": {
+        "MultiPolygon": 341
+      },
+      "field_summary": {
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "1947",
+          "max_lexical": "1947",
+          "counts": {
+            "1947": 341
+          }
+        },
+        "annee_disp": {
+          "nulls": 325,
+          "unique": 1,
+          "min_lexical": "2010.0",
+          "max_lexical": "2010.0",
+          "counts": {
+            "2010.0": 16
+          }
+        }
+      }
+    },
+    {
+      "layer": "H11_bois_2010",
+      "count": 603,
+      "intersects_pilot": 571,
+      "geom_types": {
+        "MultiPolygon": 603
+      },
+      "field_summary": {
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 2,
+          "min_lexical": "1947",
+          "max_lexical": "2010",
+          "counts": {
+            "1947": 325,
+            "2010": 278
+          }
+        },
+        "annee_disp": {
+          "nulls": 603,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        }
+      }
+    },
+    {
+      "layer": "H11_bois_2016",
+      "count": 610,
+      "intersects_pilot": 577,
+      "geom_types": {
+        "MultiPolygon": 610
+      },
+      "field_summary": {
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 3,
+          "min_lexical": "1947",
+          "max_lexical": "2016",
+          "counts": {
+            "1947": 325,
+            "2010": 278,
+            "2016": 7
+          }
+        },
+        "annee_disp": {
+          "nulls": 610,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        }
+      }
+    },
+    {
+      "layer": "H11_haies_1947",
+      "count": 21400,
+      "intersects_pilot": 20553,
+      "geom_types": {
+        "LineString": 21400
+      },
+      "field_summary": {
+        "Nature": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "CR",
+          "max_lexical": "zb",
+          "counts": {
+            "haie": 18780,
+            "CR": 1634,
+            "ZB": 984,
+            "zb": 2
+          }
+        },
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "1947",
+          "max_lexical": "1947",
+          "counts": {
+            "1947": 21400
+          }
+        },
+        "annee_disp": {
+          "nulls": 14,
+          "unique": 5,
+          "min_lexical": "0",
+          "max_lexical": "2016",
+          "counts": {
+            "0": 15422,
+            "2010": 5448,
+            "2016": 346,
+            "2012": 169,
+            "2000": 1
+          }
+        }
+      }
+    },
+    {
+      "layer": "H11_haies_2010",
+      "count": 18761,
+      "intersects_pilot": 18036,
+      "geom_types": {
+        "LineString": 18761
+      },
+      "field_summary": {
+        "Nature": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "CR",
+          "max_lexical": "zb",
+          "counts": {
+            "haie": 16134,
+            "CR": 1628,
+            "ZB": 997,
+            "zb": 2
+          }
+        },
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 2,
+          "min_lexical": "1947",
+          "max_lexical": "2010",
+          "counts": {
+            "1947": 15677,
+            "2010": 3084
+          }
+        },
+        "annee_disp": {
+          "nulls": 15,
+          "unique": 4,
+          "min_lexical": "0",
+          "max_lexical": "2016",
+          "counts": {
+            "0": 18108,
+            "2016": 431,
+            "2012": 206,
+            "2000": 1
+          }
+        }
+      }
+    },
+    {
+      "layer": "H11_haies_2016",
+      "count": 18117,
+      "intersects_pilot": 17410,
+      "geom_types": {
+        "LineString": 18117
+      },
+      "field_summary": {
+        "Nature": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "CR",
+          "max_lexical": "zb",
+          "counts": {
+            "haie": 15520,
+            "CR": 1591,
+            "ZB": 1005,
+            "zb": 1
+          }
+        },
+        "annee_appa": {
+          "nulls": 0,
+          "unique": 3,
+          "min_lexical": "1947",
+          "max_lexical": "2016",
+          "counts": {
+            "1947": 15137,
+            "2010": 2952,
+            "2016": 28
+          }
+        },
+        "annee_disp": {
+          "nulls": 25,
+          "unique": 1,
+          "min_lexical": "0",
+          "max_lexical": "0",
+          "counts": {
+            "0": 18092
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_batiment",
+      "count": 36955,
+      "intersects_pilot": 8719,
+      "geom_types": {
+        "MultiPolygon": 36955
+      },
+      "field_summary": {
+        "date_creation": {
+          "nulls": 0,
+          "unique": 1336,
+          "min_lexical": "2006-09-19 14:22:08.837000+00:00",
+          "max_lexical": "2026-02-24 16:15:28.082000+00:00"
+        },
+        "date_modification": {
+          "nulls": 2667,
+          "unique": 3259,
+          "min_lexical": "2015-04-29 17:33:07.908000+00:00",
+          "max_lexical": "2026-03-18 14:47:20.216000+00:00"
+        },
+        "date_d_apparition": {
+          "nulls": 22674,
+          "unique": 326,
+          "min_lexical": "1300/01/01",
+          "max_lexical": "2017/01/01"
+        },
+        "date_de_confirmation": {
+          "nulls": 35156,
+          "unique": 7,
+          "min_lexical": "2010-07-01",
+          "max_lexical": "2025-05-26",
+          "counts": {
+            "2016-07-01": 946,
+            "2024-09-09": 385,
+            "2010-07-01": 201,
+            "2013-07-01": 147,
+            "2025-05-23": 64,
+            "2025-05-26": 47,
+            "2024-04-25": 9
+          }
+        },
+        "hauteur": {
+          "nulls": 682,
+          "unique": 185,
+          "min_lexical": "1.0",
+          "max_lexical": "9.9"
+        },
+        "precision_planimetrique": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "10.0",
+          "max_lexical": "5.0",
+          "counts": {
+            "3.0": 29319,
+            "5.0": 4372,
+            "2.5": 3263,
+            "10.0": 1
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_formation_vegetale",
+      "count": 2035,
+      "intersects_pilot": 498,
+      "geom_types": {
+        "MultiPolygon": 2035
+      },
+      "field_summary": {
+        "essence": {
+          "nulls": 0,
+          "unique": 14,
+          "min_lexical": "Chênes décidus",
+          "max_lexical": "Sapin, épicéa",
+          "counts": {
+            "Feuillus": 1104,
+            "Mixte": 218,
+            "NR": 169,
+            "Peuplier": 107,
+            "Sapin, épicéa": 104,
+            "Chênes décidus": 98,
+            "NC": 76,
+            "Douglas": 57,
+            "Conifères": 43,
+            "Pin sylvestre": 27,
+            "Pin laricio, pin noir": 17,
+            "Hêtre": 6,
+            "Pins mélangés": 6,
+            "Mélèze": 3
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_haie",
+      "count": 65121,
+      "intersects_pilot": 21331,
+      "geom_types": {
+        "LineString": 65121
+      },
+      "field_summary": {
+        "date_creation": {
+          "nulls": 0,
+          "unique": 2,
+          "min_lexical": "2021-05-17 16:15:17.982000+00:00",
+          "max_lexical": "2024-03-15 14:02:59.065000+00:00",
+          "counts": {
+            "2021-05-17 16:15:17.982000+00:00": 62990,
+            "2024-03-15 14:02:59.065000+00:00": 2131
+          }
+        },
+        "date_modification": {
+          "nulls": 2081,
+          "unique": 3,
+          "min_lexical": "2023-08-25 10:31:07.676000+00:00",
+          "max_lexical": "2024-03-16 12:22:51.847000+00:00",
+          "counts": {
+            "2023-08-25 10:31:07.676000+00:00": 41756,
+            "2024-03-15 14:02:59.065000+00:00": 21030,
+            "2024-03-16 12:22:51.847000+00:00": 254
+          }
+        },
+        "date_d_apparition": {
+          "nulls": 65121,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "date_de_confirmation": {
+          "nulls": 65121,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "hauteur": {
+          "nulls": 65121,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "largeur": {
+          "nulls": 65121,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "precision_planimetrique": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "3",
+          "max_lexical": "3",
+          "counts": {
+            "3": 65121
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_troncon_de_route",
+      "count": 20617,
+      "intersects_pilot": 5033,
+      "geom_types": {
+        "LineString": 20617
+      },
+      "field_summary": {
+        "date_creation": {
+          "nulls": 0,
+          "unique": 1129,
+          "min_lexical": "2006-09-19 14:22:08.837000+00:00",
+          "max_lexical": "2026-07-24 14:11:51.541000+00:00"
+        },
+        "date_modification": {
+          "nulls": 988,
+          "unique": 1859,
+          "min_lexical": "2007-10-10 03:01:55.082000+00:00",
+          "max_lexical": "2026-09-18 12:18:11.745000+00:00"
+        },
+        "date_d_apparition": {
+          "nulls": 20617,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "date_de_confirmation": {
+          "nulls": 20439,
+          "unique": 6,
+          "min_lexical": "2008-01-01",
+          "max_lexical": "2013-07-01",
+          "counts": {
+            "2013-07-01": 76,
+            "2010-07-01": 63,
+            "2009-07-01": 24,
+            "2010-11-01": 11,
+            "2008-01-01": 2,
+            "2011-03-01": 2
+          }
+        },
+        "precision_planimetrique": {
+          "nulls": 0,
+          "unique": 5,
+          "min_lexical": "10.0",
+          "max_lexical": "5.0",
+          "counts": {
+            "2.5": 16387,
+            "10.0": 2721,
+            "3.0": 1354,
+            "5.0": 133,
+            "20.0": 22
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_troncon_de_voie_ferree",
+      "count": 91,
+      "intersects_pilot": 13,
+      "geom_types": {
+        "LineString": 91
+      },
+      "field_summary": {
+        "date_creation": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "2006-09-19 14:22:08.837000+00:00",
+          "max_lexical": "2013-08-14 08:50:18.023000+00:00",
+          "counts": {
+            "2006-09-19 14:22:08.837000+00:00": 78,
+            "2013-01-30 19:11:43.281000+00:00": 6,
+            "2013-08-14 08:50:18.023000+00:00": 5,
+            "2008-05-19 11:56:50.521000+00:00": 2
+          }
+        },
+        "date_modification": {
+          "nulls": 0,
+          "unique": 14,
+          "min_lexical": "2021-09-21 17:48:08.546000+00:00",
+          "max_lexical": "2025-09-18 21:11:05.677000+00:00",
+          "counts": {
+            "2022-11-24 10:50:29.525000+00:00": 63,
+            "2025-09-18 21:11:05.677000+00:00": 8,
+            "2021-09-21 17:48:09.839000+00:00": 3,
+            "2021-09-21 17:48:10.852000+00:00": 3,
+            "2021-09-21 17:48:10.413000+00:00": 2,
+            "2021-09-21 17:48:11.553000+00:00": 2,
+            "2021-09-21 17:48:12.139000+00:00": 2,
+            "2021-09-21 17:48:26.057000+00:00": 2,
+            "2021-09-21 17:48:08.546000+00:00": 1,
+            "2021-09-21 17:48:09.132000+00:00": 1,
+            "2021-09-21 17:48:18.846000+00:00": 1,
+            "2021-09-21 17:48:20.287000+00:00": 1,
+            "2021-09-21 17:48:22.981000+00:00": 1,
+            "2021-09-21 17:48:26.586000+00:00": 1
+          }
+        },
+        "date_d_apparition": {
+          "nulls": 91,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "date_de_confirmation": {
+          "nulls": 91,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "largeur": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "Normale",
+          "max_lexical": "Normale",
+          "counts": {
+            "Normale": 91
+          }
+        },
+        "precision_planimetrique": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "2.5",
+          "max_lexical": "2.5",
+          "counts": {
+            "2.5": 91
+          }
+        }
+      }
+    },
+    {
+      "layer": "IGN_troncon_hydrographique",
+      "count": 3160,
+      "intersects_pilot": 768,
+      "geom_types": {
+        "LineString": 3160
+      },
+      "field_summary": {
+        "date_creation": {
+          "nulls": 0,
+          "unique": 81,
+          "min_lexical": "2006-09-19 14:22:08.837000+00:00",
+          "max_lexical": "2024-03-15 14:22:00.886000+00:00",
+          "counts": {
+            "2006-09-19 14:22:08.837000+00:00": 2670,
+            "2021-01-30 09:33:53.553000+00:00": 98,
+            "2019-07-16 15:55:47.487000+00:00": 83,
+            "2019-07-17 08:08:15.071000+00:00": 51,
+            "2013-08-14 08:50:18.023000+00:00": 25,
+            "2014-01-20 16:34:14.060000+00:00": 23,
+            "2019-07-17 15:41:39.305000+00:00": 21,
+            "2019-07-17 14:35:09.734000+00:00": 20,
+            "2022-06-08 10:11:50.789000+00:00": 13,
+            "2008-05-19 11:56:50.521000+00:00": 9,
+            "2008-05-20 11:30:40.445000+00:00": 7,
+            "2018-07-18 08:53:09.942000+00:00": 7,
+            "2008-06-12 11:37:49.690000+00:00": 6,
+            "2019-11-15 08:27:24.006000+00:00": 5,
+            "2008-05-16 11:31:56.692000+00:00": 5,
+            "2008-06-12 09:42:17.975000+00:00": 4,
+            "2008-05-19 10:23:21.119000+00:00": 4,
+            "2012-09-07 08:42:07.718000+00:00": 4,
+            "2008-05-28 07:13:31.006000+00:00": 4,
+            "2017-05-09 16:31:47.918000+00:00": 4,
+            "2012-09-07 08:48:15.313000+00:00": 3,
+            "2019-11-15 08:27:16.905000+00:00": 3,
+            "2008-05-21 10:14:37.397000+00:00": 3,
+            "2019-11-15 12:45:58.154000+00:00": 3,
+            "2008-05-20 06:55:13.120000+00:00": 3,
+            "2019-04-23 14:12:25.011000+00:00": 3,
+            "2012-09-07 08:46:03.228000+00:00": 3,
+            "2012-09-07 08:44:01.230000+00:00": 3,
+            "2017-05-09 16:35:17.807000+00:00": 3,
+            "2012-12-20 10:35:54.640000+00:00": 2,
+            "2022-01-06 16:26:04.247000+00:00": 2,
+            "2013-02-11 10:01:36.993000+00:00": 2,
+            "2012-02-10 12:32:16.398000+00:00": 2,
+            "2012-09-07 08:26:21.043000+00:00": 2,
+            "2024-03-15 14:22:00.886000+00:00": 2,
+            "2019-11-13 08:54:36.775000+00:00": 2,
+            "2009-07-16 11:47:42.084000+00:00": 2,
+            "2021-08-12 07:47:38.770000+00:00": 2,
+            "2023-12-07 18:07:45.936000+00:00": 2,
+            "2021-08-12 07:47:10.387000+00:00": 2,
+            "2012-02-08 13:07:36.207000+00:00": 2,
+            "2008-05-20 04:50:03.877000+00:00": 2,
+            "2019-11-12 15:40:07.322000+00:00": 2,
+            "2019-11-15 12:44:33.699000+00:00": 2,
+            "2012-02-08 14:40:06.667000+00:00": 2,
+            "2022-01-06 16:25:59.220000+00:00": 2,
+            "2022-01-06 16:10:55.777000+00:00": 2,
+            "2019-11-15 08:27:30.805000+00:00": 1,
+            "2012-02-10 07:13:05.349000+00:00": 1,
+            "2019-11-15 08:30:00.673000+00:00": 1,
+            "2022-01-06 16:10:44.670000+00:00": 1,
+            "2008-05-21 07:04:18.292000+00:00": 1,
+            "2012-02-08 11:14:36.207000+00:00": 1,
+            "2022-01-06 16:13:48.080000+00:00": 1,
+            "2008-05-19 06:42:38.970000+00:00": 1,
+            "2012-09-07 08:49:16.627000+00:00": 1,
+            "2022-01-06 16:25:52.158000+00:00": 1,
+            "2022-01-07 07:09:04.494000+00:00": 1,
+            "2021-08-11 11:18:11.968000+00:00": 1,
+            "2016-09-29 09:19:07.300000+00:00": 1,
+            "2019-11-15 08:24:33.241000+00:00": 1,
+            "2012-02-10 10:27:03.657000+00:00": 1,
+            "2016-05-13 13:56:44.613000+00:00": 1,
+            "2013-03-19 16:16:53.074000+00:00": 1,
+            "2022-01-06 16:13:09.009000+00:00": 1,
+            "2022-01-06 16:13:53.924000+00:00": 1,
+            "2019-11-18 12:59:30.597000+00:00": 1,
+            "2008-07-29 09:29:53.855000+00:00": 1,
+            "2012-02-08 11:12:56.219000+00:00": 1,
+            "2021-08-12 07:48:08.484000+00:00": 1,
+            "2016-05-23 08:16:15.166000+00:00": 1,
+            "2008-07-29 09:34:32.884000+00:00": 1,
+            "2022-01-06 16:13:21.713000+00:00": 1,
+            "2012-02-10 14:14:29.517000+00:00": 1,
+            "2012-02-08 11:14:42.938000+00:00": 1,
+            "2012-02-10 10:26:52.951000+00:00": 1,
+            "2012-03-01 10:17:45.037000+00:00": 1,
+            "2022-01-07 07:08:56.583000+00:00": 1,
+            "2012-02-08 14:40:18.393000+00:00": 1,
+            "2019-11-15 08:33:35.522000+00:00": 1,
+            "2012-02-08 14:40:27.271000+00:00": 1
+          }
+        },
+        "date_modification": {
+          "nulls": 0,
+          "unique": 11,
+          "min_lexical": "2024-12-07 16:35:20.521000+00:00",
+          "max_lexical": "2025-10-17 15:31:18.692000+00:00",
+          "counts": {
+            "2024-12-07 16:35:20.521000+00:00": 2288,
+            "2025-08-21 15:01:33.005000+00:00": 602,
+            "2025-08-21 08:30:57.733000+00:00": 111,
+            "2025-08-21 08:25:43.206000+00:00": 60,
+            "2025-08-21 14:10:20.912000+00:00": 56,
+            "2025-08-21 15:13:51.212000+00:00": 23,
+            "2025-10-17 15:31:18.692000+00:00": 10,
+            "2025-06-21 16:35:23.485000+00:00": 4,
+            "2025-08-13 09:24:14.111000+00:00": 3,
+            "2025-08-21 12:40:28.890000+00:00": 2,
+            "2025-01-06 16:04:20.827000+00:00": 1
+          }
+        },
+        "date_d_apparition": {
+          "nulls": 3160,
+          "unique": 0,
+          "min_lexical": null,
+          "max_lexical": null,
+          "counts": {}
+        },
+        "date_de_confirmation": {
+          "nulls": 3140,
+          "unique": 2,
+          "min_lexical": "2010-07-01",
+          "max_lexical": "2016-07-01",
+          "counts": {
+            "2010-07-01": 14,
+            "2016-07-01": 6
+          }
+        },
+        "precision_planimetrique": {
+          "nulls": 0,
+          "unique": 5,
+          "min_lexical": "10.0",
+          "max_lexical": "5.0",
+          "counts": {
+            "2.5": 1548,
+            "10.0": 1209,
+            "20.0": 267,
+            "3.0": 135,
+            "5.0": 1
+          }
+        }
+      }
+    },
+    {
+      "layer": "MOS61",
+      "count": 32498,
+      "intersects_pilot": 8931,
+      "geom_types": {
+        "MultiPolygon": 32498
+      },
+      "pilot_surface_covered_pct": 99.99999999999994,
+      "field_summary": {
+        "millesime": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "2016-01-01",
+          "max_lexical": "2016-01-01",
+          "counts": {
+            "2016-01-01": 32498
+          }
+        },
+        "typocc_n1": {
+          "nulls": 0,
+          "unique": 2,
+          "min_lexical": "CS1",
+          "max_lexical": "CS2",
+          "counts": {
+            "CS1": 21818,
+            "CS2": 10680
+          }
+        },
+        "libocc_n5": {
+          "nulls": 0,
+          "unique": 22,
+          "min_lexical": "Autres formations arbustives",
+          "max_lexical": "Zones à matériaux minéraux",
+          "counts": {
+            "Autres zones bâties": 13321,
+            "Autres zones non bâties": 7171,
+            "Pelouses et prairies urbaines": 4489,
+            "Peuplements de feuillus": 2795,
+            "Prairies naturelles": 1567,
+            "Terres arables": 1220,
+            "Zones à matériaux minéraux": 929,
+            "Plans d'eau": 282,
+            "Peuplements de conifères": 142,
+            "Fourrés": 115,
+            "Autres peuplements mixtes": 109,
+            "Stationnements et zones non bâties": 92,
+            "Pelouses naturelles": 80,
+            "Coupes et autres travaux forestiers": 60,
+            "Forêt et végétation arbustive en mutation": 33,
+            "Landes": 20,
+            "Formations arbustives basses linéaires ou organisées": 19,
+            "Autres formations arbustives": 19,
+            "Bassins d'eau continentale": 15,
+            "Autres formations herbacées": 12,
+            "Voies d'eau naturelles": 6,
+            "Serres": 2
+          }
+        },
+        "libus_n6": {
+          "nulls": 0,
+          "unique": 47,
+          "min_lexical": "Activités d'extraction",
+          "max_lexical": "Zones de transition (ou de construction)",
+          "counts": {
+            "Résidentiel permanent individuel Tissu diffus": 8901,
+            "Transport routier": 7168,
+            "Elevage": 4485,
+            "Résidentiel permanent individuel Tissu lâche": 3551,
+            "Résidentiel permanent individuel Bâtiment isolé": 1599,
+            "Autres espaces de culture": 1573,
+            "Autre sylviculture": 1384,
+            "Vergers hautes tiges": 567,
+            "Sans usage": 554,
+            "Résidentiel permanent individuel Tissu dense": 520,
+            "Autre production secondaire (industrie, fabrication)": 447,
+            "Résidentiel mixé à d'autres usages compatibles Tissu diffus": 301,
+            "Autres services communautaires": 188,
+            "Transport ferré": 157,
+            "Résidentiel mixé à d'autres usages compatibles Tissu lâche": 155,
+            "Services éducatifs": 103,
+            "Peupleraie": 102,
+            "Services religieux": 76,
+            "Autre commerce et hôtellerie, réparation, entretien": 76,
+            "Autres infrastructures sportives": 74,
+            "Résidentiel permanent individuel Tissu compact": 70,
+            "Usage inconnu": 56,
+            "Résidentiel permanent collectif Tissu compact": 34,
+            "Résidentiel mixé à d'autres usages compatibles Tissu dense": 31,
+            "Santé et services sociaux": 31,
+            "Défense, sécurité, justice et incendie": 30,
+            "Terrain de plein air et zones de loisirs": 27,
+            "Services culturels": 26,
+            "Eau et au traitement de l'eau": 26,
+            "Autres vergers": 22,
+            "Maraîchage": 22,
+            "Services de logistique et de stockage": 21,
+            "Résidentiel mixé à d'autres usages compatibles Tissu compact": 18,
+            "Résidentiel permanent collectif Tissu dense": 18,
+            "Déchets, traitement et recyclage": 13,
+            "Autre sylviculture à courte rotation": 13,
+            "Activités d'extraction": 12,
+            "Résidentiel permanent collectif Tissu lâche": 10,
+            "Production pour autoconsommation": 6,
+            "Zones de transition (ou de construction)": 5,
+            "Camping": 5,
+            "Autres service de loisirs": 5,
+            "Résidentiel mixé à d'autres usages compatibles Bâtiment isolé": 4,
+            "Services de transport et de distribution d'électricité, de gaz et de pétrole": 4,
+            "Résidentiel permanent collectif Tissu diffus": 3,
+            "Pépinières": 3,
+            "Autre Sylviculture": 2
+          }
+        }
+      }
+    },
+    {
+      "layer": "MOS61_vergers_hautes_tiges",
+      "count": 567,
+      "intersects_pilot": 208,
+      "geom_types": {
+        "MultiPolygon": 567
+      },
+      "field_summary": {
+        "millesime": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "2016-01-01",
+          "max_lexical": "2016-01-01",
+          "counts": {
+            "2016-01-01": 567
+          }
+        },
+        "typocc_n1": {
+          "nulls": 0,
+          "unique": 2,
+          "min_lexical": "CS1",
+          "max_lexical": "CS2",
+          "counts": {
+            "CS2": 525,
+            "CS1": 42
+          }
+        },
+        "libocc_n5": {
+          "nulls": 0,
+          "unique": 4,
+          "min_lexical": "Autres zones bâties",
+          "max_lexical": "Prairies naturelles",
+          "counts": {
+            "Peuplements de feuillus": 372,
+            "Prairies naturelles": 153,
+            "Autres zones bâties": 41,
+            "Plans d'eau": 1
+          }
+        },
+        "libus_n6": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "Vergers hautes tiges",
+          "max_lexical": "Vergers hautes tiges",
+          "counts": {
+            "Vergers hautes tiges": 567
+          }
+        }
+      }
+    },
+    {
+      "layer": "grain_emprise",
+      "count": 977,
+      "intersects_pilot": 343,
+      "geom_types": {
+        "MultiPolygon": 977
+      },
+      "pilot_surface_covered_pct": 100.00000000000037,
+      "field_summary": {}
+    },
+    {
+      "layer": "habitats_emprise",
+      "count": 3187,
+      "intersects_pilot": 35,
+      "geom_types": {
+        "MultiPolygon": 3187
+      },
+      "pilot_surface_covered_pct": 0.004550221102942314,
+      "field_summary": {
+        "datedebut": {
+          "nulls": 0,
+          "unique": 5,
+          "min_lexical": "2006-01-01",
+          "max_lexical": "2022-07-27",
+          "counts": {
+            "2010-01-01": 3134,
+            "2006-07-01": 35,
+            "2022-07-27": 10,
+            "2022-06-27": 5,
+            "2006-01-01": 3
+          }
+        },
+        "datefin": {
+          "nulls": 0,
+          "unique": 5,
+          "min_lexical": "2006-01-01",
+          "max_lexical": "2022-07-27",
+          "counts": {
+            "2012-12-31": 3134,
+            "2006-07-01": 35,
+            "2022-07-27": 10,
+            "2022-06-27": 5,
+            "2006-01-01": 3
+          }
+        }
+      }
+    },
+    {
+      "layer": "humides_emprise",
+      "count": 12331,
+      "intersects_pilot": 3250,
+      "geom_types": {
+        "MultiPolygon": 12331
+      },
+      "pilot_surface_covered_pct": 7.8222180565345365,
+      "field_summary": {}
+    },
+    {
+      "layer": "site_FR2502014",
+      "count": 1,
+      "intersects_pilot": 1,
+      "geom_types": {
+        "Polygon": 1
+      },
+      "field_summary": {}
+    },
+    {
+      "layer": "tvb2_emprise",
+      "count": 563,
+      "intersects_pilot": 195,
+      "geom_types": {
+        "MultiPolygon": 563
+      },
+      "field_summary": {
+        "CLASS_CORR": {
+          "nulls": 0,
+          "unique": 3,
+          "min_lexical": "Matrice fragile, fortement sensible à la fragmentation",
+          "max_lexical": "Matrice très robuste, peu sensible à la fragmentation",
+          "counts": {
+            "Matrice fragile, fortement sensible à la fragmentation": 337,
+            "Matrice robuste, mais restant sensible à la fragmentation": 225,
+            "Matrice très robuste, peu sensible à la fragmentation": 1
+          }
+        },
+        "MILMAJ_REG": {
+          "nulls": 0,
+          "unique": 1,
+          "min_lexical": "-",
+          "max_lexical": "-",
+          "counts": {
+            "-": 563
+          }
+        }
+      }
+    }
+  ]
+}

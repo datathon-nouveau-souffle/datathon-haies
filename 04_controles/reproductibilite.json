@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-07",
+  "scope": "Deux acquisitions indépendantes H11 et rail WFS, puis préparation H11 ; pas de second téléchargement régional complet",
+  "checks": [
+    {
+      "layer": "H11_bois_1947",
+      "objects": 341,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "H11_bois_2010",
+      "objects": 603,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "H11_bois_2016",
+      "objects": 610,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "H11_haies_1947",
+      "objects": 21400,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "H11_haies_2010",
+      "objects": 18761,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "H11_haies_2016",
+      "objects": 18117,
+      "geometry_equal": true,
+      "attributes_equal": true
+    },
+    {
+      "layer": "IGN_troncon_de_voie_ferree",
+      "objects": 91,
+      "features_equal": true
+    }
+  ]
+}

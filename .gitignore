@@ -1,14 +1,42 @@
-# Données : par défaut les originaux ne sont PAS versionnés (fichiers lourds, licences à lire).
-# Sont versionnés : les dossiers, les meta.json, les .gitkeep et les jeux listés en exception ci-dessous.
+# --- Secrets et configuration locale (ne jamais versionner) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Environnements et caches Python ---
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Données : par défaut les originaux ne sont PAS versionnés (fichiers lourds, licences à lire) ---
+# Le socle est reconstitué par 03_scripts/telecharger.py (voir GUIDE_SOCLE.md).
+# Dans brut/, seuls les dossiers, les manifest.json, les meta.json et les .gitkeep sont versionnés.
 02_donnees/brut/**
 !02_donnees/brut/**/
+!02_donnees/brut/**/manifest.json
 !02_donnees/brut/**/meta.json
 !02_donnees/brut/**/.gitkeep
 !02_donnees/brut/_modele_meta.json
-# Exception : petit jeu (≈ 12 Mo), Licence Ouverte 2.0 lue dans le XML de métadonnées
-!02_donnees/brut/D01_haies_N2000/**
-# Sorties du profilage (recalculables)
+# Exception prévue : H11 (≈ 12 Mo, Licence Ouverte 2.0 lue dans les XML). À versionner pour la remise
+# (règlement §4 : données utilisées remises avec le code). Retirer le # ci-dessous le jour du dépôt.
+# !02_donnees/brut/H11/**
+# Copies de travail GeoPackage (≈ 1 Go au total) et archives de contrôle : générées localement
+02_donnees/preparees/
+02_donnees/archives_controle/
 02_donnees/profil/
-__pycache__/
+*.gpkg
+04_controles/*_anomalies.gpkg
+
+# --- Éditeurs et système ---
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
 ~$*
+*.log

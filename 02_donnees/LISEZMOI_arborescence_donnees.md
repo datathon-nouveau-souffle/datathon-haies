@@ -1,34 +1,37 @@
-# Où mettre les données (07/11/2026)
+# Où mettre les données (mis à jour le 08/11/2026)
+
+Depuis le 08/11, l'arborescence de `brut/` suit le **socle de Rayan** : ses scripts (`03_scripts/`) téléchargent, vérifient (SHA-256) et préparent les données à ces emplacements. Mode d'emploi complet : `GUIDE_SOCLE.md` à la racine.
 
 ```
 02_donnees/
-├── brut/                  originaux téléchargés, jamais modifiés (un dossier par jeu)
-│   ├── D01_haies_N2000/   H11 : 6 shapefiles (1947, 2010, 2016) + XML + meta.json   → versionné (≈ 12 Mo, LO 2.0)
-│   ├── D02_bd_haie_ign/   BD Haie IGN (WFS)          → non versionné
-│   ├── D03_bd_topo/       BD TOPO : routes, bâti, eau → non versionné
-│   ├── D04_bd_foret/      BD Forêt V2                 → non versionné
-│   ├── D05_zones_humides/
-│   ├── D06_grain_bocager/
-│   ├── D07_occupation_sol/  occupation du sol 2015-2016 (Orne, Calvados)
-│   └── _modele_meta.json  modèle à copier dans chaque dossier
-├── processed/             extraits légers pour le site (GeoJSON de la zone pilote), versionnés
-├── echantillons/          1 000 objets par jeu pour tester vite, versionnés
-├── profil/                sorties du script de profilage (ignoré par git)
+├── brut/                          originaux, jamais modifiés, NON versionnés (sauf manifest.json / meta.json)
+│   ├── H11/                       6 shapefiles 1947/2010/2016 + XML (43 fichiers)   ← D01
+│   ├── H11_archive/               ZIP officiel + manifest.json
+│   ├── IGN/<couche>/              pages WFS GeoJSON + manifest.json : haie, formation_vegetale,
+│   │                              troncon_de_route, troncon_de_voie_ferree, batiment, troncon_hydrographique  ← D02, D03, D04
+│   ├── MOS61/                     MOS Orne 2015-2016, pages WFS + manifest.json   ← D07
+│   ├── natura/ habitats/ humides/ grain/ tvb2/   source.zip + manifest.json   ← D22, D20, D05, D06, D25
+│   └── _modele_meta.json          modèle pour un NOUVEAU jeu hors socle
+├── preparees/                     19 GeoPackages EPSG:2154 (généré, non versionné, ≈ 1 Go avec les bruts)
+├── processed/, echantillons/      extraits légers versionnés pour le site et les tests rapides
+├── profil/                        sorties de profil_donnees.py (non versionné)
+├── metadonnees/                   PROVENANCE.json (licences lues, preuves) ; meta_H11.json (pour profil_donnees.py)
+├── registre_telechargements.json  URL exactes, dates UTC, SHA-256, effectifs par page (entrée de 03_scripts/telecharger.py)
+├── 05_registre_haies.md           catalogue des jeux haies candidats (H1–H16)
+├── 06_registre_socle_recu.md      ce qui est reçu et contrôlé (socle du pilote)
+├── DICTIONNAIRE.md, CHAMPS_UTILISATION.md   champs réellement présents et précautions de calcul
 ├── DATATHON_2026_LISTE_DONNEES_A_TELECHARGER.md   liens de tous les jeux (D01–D49)
-├── 05_registre_haies.md, registre_telechargements.csv, sources.csv   registres
-└── chercher.py, telecharger.py, profil_donnees.py   scripts
+└── chercher.py, telecharger.py, sources.csv, profil_donnees.py   outils d'exploration (nouveaux jeux)
 ```
 
-Les autres jeux de la liste (D08 à D49) : créer le dossier `brut/D<numéro>_<nom_court>/` au moment du téléchargement.
+## Deux outils de téléchargement, deux usages
+- **Socle du pilote** : `python 03_scripts/telecharger.py` (Rayan). Testé sur les vrais portails le 07/11. Refuse d'écraser ; `--actualiser` pour un nouveau cliché (les WFS changent), `--verification` pour contrôler sans réseau.
+- **Nouveau jeu hors socle** : `02_donnees/chercher.py` puis `02_donnees/telecharger.py sources.csv` (testés seulement contre un faux serveur local). Créer `brut/<id>_<nom_court>/`, y copier `_modele_meta.json` en `meta.json` (`licence_lue: true` seulement après lecture sur la fiche officielle), puis ajouter le jeu au registre.
 
-## Correspondance des identifiants
-D01 = H11 (B01) · D02 = BD Haie IGN (B02) · D03 = BD TOPO (B04) · D04 = BD Forêt (B03) · D05 = zones humides (B10) · D06 = grain bocager (H4, B11) · D07 = occupation du sol (B05) · D08 = BD Haie couche nationale (H5) · D09 = densité DREAL (B12) · D10 = linéaire DRAAF (H3) · D11 = densité DRAAF (H1, H2) · D12 = BD Haie DREAL (H6, H7).
+## Profilage d'un jeu
+Après téléchargement du socle, copier `metadonnees/meta_H11.json` en `brut/H11/meta.json` (après l'extraction, sinon `telecharger.py` saute l'extraction), puis `python3 02_donnees/profil_donnees.py --racine 02_donnees`.
 
-## Pour chaque jeu téléchargé
-1. Créer/ouvrir son dossier dans `brut/`, y mettre les fichiers d'origine.
-2. Copier `_modele_meta.json` en `meta.json`, le remplir. `licence_lue` passe à `true` seulement après lecture de la licence sur la fiche officielle.
-3. Ajouter une ligne dans `registre_telechargements.csv` (ou lancer `telecharger.py`).
-4. Lancer `python3 02_donnees/profil_donnees.py --racine 02_donnees` : fiche de contrôle dans `02_donnees/profil/`.
-5. Versionner seulement : le `meta.json` et le registre. Un jeu lourd ne se committe pas (AGENTS.md : demander avant). Un petit jeu à licence lue se versionne en ajoutant une ligne `!02_donnees/brut/<dossier>/**` dans `.gitignore`.
+## Ce qui se versionne
+Scripts, manifestes, registres, contrôles et cartes. Pas les gros fichiers (AGENTS.md : demander avant). Exception prévue pour la remise : H11 (≈ 12 Mo, LO 2.0), ligne commentée dans `.gitignore`.
 
 Plafond GitHub : 100 Mo par fichier, 25 Mo par envoi via le navigateur.
