@@ -2,6 +2,8 @@
 
 Date : 8 novembre 2026. Auteur : Codex, pour Rayan.
 
+**Dernière avancée exécutée :** segmentation réelle aux jonctions dans `segmentation_reference/` : 16 694 segments, 17 344 nœuds, 2 089 relations aux boisements. Partition complète inchangée (1 374 composantes avec boisements), 22 tests réussis et fichiers relus. Lire `RESEAU_SEGMENTS.md`. Cette copie de calcul ne remplace pas les objets entiers du contrat v0.2 ; sources et exports de l'interface inchangés.
+
 ## 1. Lecture rapide et périmètre
 
 Lire `AGENTS.md`, l'issue du lot, puis les sections utiles de `PLAN_MVP.md`. Pour reprendre L2, lire ensuite :
@@ -27,7 +29,7 @@ Ne pas relire tout le catalogue ni relancer la collecte pour reprendre ce lot. L
 
 **Ordre prévu : #14 puis #15.** Vérifier à nouveau leurs états et leurs branches avant toute fusion. Si #14 est fusionnée, réaligner si nécessaire la base de #15 sur `main`. Conserver les entrées de toutes les branches dans le journal commun ; ne pas les remplacer par une seule version.
 
-Branche L2 : `l2/diagnostic-h11-2016`. Dernier commit de calcul/contrôle avant ce rapport : `606b340` ; il suit les exports v0.2 et l'alignement des contrats. Vérifier le HEAD distant au moment de reprendre.
+Branche L2 : `l2/diagnostic-h11-2016`. Ce rapport accompagne maintenant le calcul de segmentation ; vérifier le HEAD distant au moment de reprendre. PR14 et PR15 ont été revérifiées ouvertes avant cette livraison ; aucune fusion effectuée pendant cette étape.
 
 ## 3. Décisions et conventions
 
@@ -80,6 +82,15 @@ L5 peut afficher ces géométries. **Ne pas afficher null comme zéro** et ne pa
 
 Les couches de contrôle ne font pas partie du contrat de données de L5. Les GeoPackages peuvent être ouverts ensemble dans QGIS et reliés par les identifiants.
 
+### Réseau segmenté — nouvelle copie de calcul
+
+- `noder_reseau.py` : découpe aux contacts exacts, segments enfants avec parent `source_uid`, conservation des longueurs et de la partition complète des composantes.
+- `segmentation_reference/reseau_segments.gpkg` : segments et nœuds Lambert-93 ; `parents.csv` pour les longueurs source/support et les trois retracés corrigés dans cette seule copie ; `contacts_bois.csv` pour les relations aux boisements.
+- `segmentation_reference/resume.json`, `verification.json`, `manifest.json` : mesures, empreintes des sources et des sorties, vérification des fichiers relus.
+- `verifier_segments.py`, `test_nodage.py`, `RESEAU_SEGMENTS.md` : reproduction, contrôles et limites.
+
+Les onze paires en recouvrement conservent des parents distincts ; le linéaire total n'est pas une longueur d'union spatiale dédoublonnée. Les boisements ne définissent pas de distance de traversée. Aucun raccord d'écart interlignes, aucune distance écologique et aucun indicateur ne sont ajoutés.
+
 ## 5. Résultats réellement mesurés
 
 Graphe de référence sans CR : 15 520 haies et 610 boisements, soit 16 130 objets. À contact exact : 21 165 relations et 1 374 composantes. À 5 m : 1 192 composantes ; à 20 m : 709. Ces comparaisons ne définissent pas une distance de déplacement d'espèce.
@@ -92,7 +103,9 @@ Les trois lignes non simples parcourent deux fois le même support. Les copies c
 
 ## 6. Tests et vérifications
 
-**15 tests automatisés réussis :** six structurels, quatre tests négatifs de contrat et cinq tests de contrôle des raccordements. Ils couvrent notamment liaison unique/alternative/isolée, égalité des contacts avec recherche exhaustive, exclusion de la propre haie dans la recherche d'extrémités, refus d'un dPC=0 avant L3, refus d'un dmax non validé, référence de restauration absente et préservation du support lors du retrait d'un retracé.
+**22 tests automatisés réussis :** six structurels, quatre tests négatifs de contrat, cinq tests de contrôle des raccordements et sept tests de segmentation. Ils couvrent notamment liaison unique/alternative/isolée, égalité des contacts avec recherche exhaustive, exclusion de la propre haie dans la recherche d'extrémités, refus d'un dPC=0 avant L3, refus d'un dmax non validé, référence de restauration absente, préservation du support lors du retrait d'un retracé, jonctions X/T, boucle, recouvrement et écart de 1 µm non raccordé.
+
+La segmentation réelle conserve les longueurs de chaque support parent à 1e-6 m ; après relecture, erreur maximale de 3,06e-11 m. Erreur maximale de coordonnées d'un nœud : 8,44e-9 m. Les empreintes des sources H11 sont inchangées. Contrôles géométriques et de cohérence, sans validation écologique.
 
 Contrôles supplémentaires sur les fichiers réellement écrits :
 
@@ -115,9 +128,13 @@ python -m unittest discover -s 04_pipeline/l2 -p 'test_*.py' -v
 python 04_pipeline/l2/valider_exports.py --data 05_application/data --reseau 04_pipeline/l2/export_minimal/reseau.gpkg
 python 04_pipeline/l2/diagnostic.py --h11 02_donnees/brut/H11 --sortie 04_pipeline/l2/sorties_reprise
 python 04_pipeline/l2/qa_raccords.py --h11 02_donnees/brut/H11 --sortie 04_pipeline/l2/sorties_qa_reprise
+python 04_pipeline/l2/noder_reseau.py --h11 02_donnees/brut/H11 --sortie 04_pipeline/l2/sorties_segments_reprise
+python 04_pipeline/l2/verifier_segments.py --h11 02_donnees/brut/H11 --dossier 04_pipeline/l2/sorties_segments_reprise
 ```
 
-Les deux dossiers de sortie doivent être neufs : les scripts refusent de les écraser. La dépendance additionnelle du lot est networkx 3.2.1. Les autres versions sont dans les requirements du socle.
+Les dossiers de calcul doivent être neufs : les scripts refusent de les écraser. La dépendance additionnelle du lot est networkx 3.2.1. Les autres versions sont dans les requirements du socle.
+
+L'environnement réellement testé pour L2 utilise Python 3.9.6 / Shapely 2.0.7. Le pipeline complet d'Axel demandant Shapely 2.1 n'a pas été exécuté ni validé ici : ne pas assimiler ces 22 tests L2 à sa validation intégrale.
 
 Les dossiers locaux `sorties_*` sont ignorés par Git ; leurs contenus utiles ont été copiés dans les livrables de référence identifiés ci-dessus. Ne pas confondre une sortie d'essai ancienne avec l'export livré.
 
@@ -126,14 +143,16 @@ Les dossiers locaux `sorties_*` sont ignorés par Git ; leurs contenus utiles on
 1. Relire/fusionner les contrats #14 puis l'export/contrôles #15, en vérifiant les changements concurrents et le journal.
 2. Examiner les trois copies sans retracé et décider de leur intégration explicite ; conserver longueur source, transformation et id parent.
 3. Séparer une éventuelle tolérance technique de coordonnées d'un choix de raccord métrique, avec justification et tests.
-4. Préparer les jonctions et segments nécessaires aux distances de trajet. Préserver source_uid comme parent si de nouveaux segments sont créés.
+4. Relire le réseau de segments maintenant livré, avant de retenir une méthode de distance de trajet et le traitement des recouvrements. `source_uid` est conservé comme parent des nouveaux segments.
 5. Convenir du rôle des CR et de la traversée des boisements. Examiner les franchissements avant scénarios.
 6. Seulement ensuite, valider la méthode L3 et ses paramètres ; préparer les scénarios L4 après vérification des dates/candidats historiques.
 
-Le graphe actuel est un graphe de **contacts entre objets entiers**. Les poids par demi-longueurs présents chez Axel ne sont pas utilisés dans ces mesures. Une composante ne prouve ni un trajet effectivement suivi ni un effet biologique. Le pilote ne représente pas toute la Normandie.
+Le graphe du contrat de l'interface reste un graphe de **contacts entre objets entiers** ; la nouvelle sortie de calcul contient des segments aux jonctions. Les poids par demi-longueurs présents chez Axel ne sont pas utilisés dans ces mesures. Une composante ne prouve ni un trajet effectivement suivi ni un effet biologique. Le pilote ne représente pas toute la Normandie.
 
 ## 9. Coordination
 
 Périmètre modifié : `04_pipeline/l2/`, les seuls exports réels contractuels dans `05_application/data/` et le journal commun. Aucune modification de la collecte de Yann, des fixtures `05_application/fixtures/`, du code de site de Marius ou de la branche d'Axel.
+
+Pour la dernière étape de segmentation, seuls `04_pipeline/l2/` et une nouvelle entrée du journal sont modifiés. Les fichiers de `05_application/data/` et les contrats v0.2 sont inchangés. Marius garde L5–L7, Yann garde L1. Ne pas modifier L2 en parallèle sans coordination. Séries régionales et pilote restent séparés ; l'écart Eure reste non expliqué. Le ZIP RPG et son champ `id_parcel` n'ont pas été examinés par ce lot : ne pas déduire une conformité ou une sensibilité du seul nom du champ.
 
 Le bâti IGN n'est pas nécessaire pour reproduire ces contrôles ; il sera utile aux contraintes de futurs scénarios. Vérifier les manifestes de Yann avant de télécharger un complément et ne pas déduire de son message que tous les D01–D49 sont reçus ou validés.

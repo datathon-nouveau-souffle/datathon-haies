@@ -1,0 +1,27 @@
+[
+  {
+    "file": "contacts_bois.csv",
+    "bytes": 122813,
+    "sha256": "a1cf43c167d3bae360cdc3665a35f7877f57b76eb0d1e822fef44f4425a11184"
+  },
+  {
+    "file": "parents.csv",
+    "bytes": 1699383,
+    "sha256": "8a8270d9285db8484f200e8385c3ebc40bb274612916479205ec92ed4e92937b"
+  },
+  {
+    "file": "reseau_segments.gpkg",
+    "bytes": 6897664,
+    "sha256": "cb23e09368e5eed542bfaef84bc060d3ec05b3c11204afca13425315e8713c42"
+  },
+  {
+    "file": "resume.json",
+    "bytes": 2740,
+    "sha256": "6fabacbd9e8460290037250dc8fed4f0c44de1ee3bcace6e34d62cb98e68d338"
+  },
+  {
+    "file": "verification.json",
+    "bytes": 359,
+    "sha256": "a5244ca5988c6842047bdeafc32b9271d05d69377241e3116c0db1584aea2a7d"
+  }
+]
