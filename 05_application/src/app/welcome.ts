@@ -1,6 +1,7 @@
 /** Écran de démarrage uniquement ; aucun chargement de données métier. */
 export function mountWelcome(root: HTMLElement): void {
   const main = document.createElement('main');
+  main.className = 'page';
   main.innerHTML = `
     <p class="project-name">Haies / Bocage normand</p>
     <h1>Comprendre les connexions du bocage</h1>

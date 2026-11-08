@@ -45,3 +45,5 @@ Focus visible, zones d’action confortables, boutons nommés, ordre clavier coh
 ## Moment de validation
 
 Étape 3 : présenter disposition et composants avant les fonctions détaillées. Une retouche par Rayan est intégrée à cette étape et aux variables communes. Étapes suivantes : ajustements locaux avec contrôles ciblés, sans nouvelle direction graphique implicite.
+
+**Étape 3 réalisée (8 novembre, Claude/C0).** Tokens dans `05_application/src/styles/tokens.css` (palette ci-dessus inchangée, plus `accent-strong` #3a5246, `warning-soft` #f6efeb et quatre teintes de couches). Contrastes remesurés par test à chaque `npm test`. Composants et disposition visibles sur `?composants` et `?paquet=<dossier>`. Une retouche demandée passe par les tokens et les composants communs.
