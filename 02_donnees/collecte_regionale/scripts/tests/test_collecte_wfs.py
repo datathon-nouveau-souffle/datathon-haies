@@ -16,7 +16,7 @@ assert TEST_TMP.is_relative_to(SCRIPT.parent.parent.resolve())
 TEST_TMP.mkdir(parents=True,exist_ok=True)
 
 class PaginationTests(unittest.TestCase):
-    def run_collection(self,folder,prefetch,duplicate=False):
+    def run_collection(self,folder,prefetch,duplicate=False,personal=False):
         spec=importlib.util.spec_from_file_location('wfs_transport_test',SCRIPT)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         root=Path(folder);assert root.resolve().is_relative_to(TEST_TMP)
@@ -28,6 +28,7 @@ class PaginationTests(unittest.TestCase):
             start=int(urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)['startIndex'][0])
             if start==5000:time.sleep(.05)
             features=[{'type':'Feature','id':str(1 if duplicate and i==10000 else i),'properties':{},'geometry':{'type':'Point','coordinates':[1,1]}} for i in range(start,min(start+5000,10001))]
+            if personal:features[0]['properties']['pacage']='IDENTIFIANT_FICTIF'
             obj={'type':'FeatureCollection','crs':{'properties':{'name':'EPSG:2154'}},'numberMatched':10001,'features':features}
             raw=json.dumps(obj).encode();return raw,obj
         module.get=fake_get
@@ -53,5 +54,12 @@ class PaginationTests(unittest.TestCase):
             self.assertFalse((result/'result.json').exists())
             error=json.loads((result/'echec.json').read_text(encoding='utf-8'))
             self.assertIn('deux fois',error['error'])
+
+    def test_pacage_prevents_raw_delivery(self):
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as folder:
+            result=self.run_collection(folder,1,personal=True)
+            self.assertFalse((result/'result.json').exists())
+            error=json.loads((result/'echec.json').read_text(encoding='utf-8'))
+            self.assertIn('personnel',error['error'])
 
 if __name__=='__main__':unittest.main()

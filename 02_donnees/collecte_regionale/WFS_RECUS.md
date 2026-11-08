@@ -4,6 +4,7 @@ Les paquets contiennent des GeoJSON métriques sélectionnés par intersection a
 
 | Couche | Géométries conservées | Octets ZIP | Géométries invalides | Géométries absentes | Fichier |
 |---|---:|---:|---:|---:|---|
+| D02_haie | 2059653 | 145182222 | 0 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D02_haie_normandie_20261108.zip) |
 | D03_hydro | 135751 | 34443786 | 0 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D03_hydro_normandie_20261108.zip) |
 | D03_rail | 5044 | 869550 | 0 | 0 | [ZIP](../../processed/collecte_regionale/D03_rail_normandie_20261108.zip) |
 | D04_foret | 65800 | 72110729 | 6 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D04_foret_normandie_20261108.zip) |
@@ -20,6 +21,7 @@ Les paquets contiennent des GeoJSON métriques sélectionnés par intersection a
 | D10_61_2022 | 135648 | 154571461 | None | 2 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D10_61_2022_departement_complet_20261108.zip) |
 | D10_76_2016 | 64902 | 55333830 | None | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D10_76_2016_departement_complet_20261108.zip) |
 | D10_76_2022 | 68309 | 55811124 | None | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D10_76_2022_departement_complet_20261108.zip) |
+| D18_prairies_2024 | 198430 | 79714131 | 72 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D18_prairies_2024_normandie_sans_identifiants_20261108.zip) |
 | D23_znieff1 | 1707 | 4664006 | 0 | 0 | [ZIP](../../processed/collecte_regionale/D23_znieff1_normandie_20261108.zip) |
 | D23_znieff2 | 197 | 5613710 | 0 | 0 | [ZIP](../../processed/collecte_regionale/D23_znieff2_normandie_20261108.zip) |
 

@@ -12,6 +12,8 @@ Trois archives D14 de dynamique bocagère déjà présentes dans la copie histor
 
 Les deux CSV D11 de densité de haies 2016/2022 sont reçus intégralement : 30 966 lignes chacun, licence LO2 confirmée séparément, champs contrôlés, empreintes et URL dans [D11_RECEPTION.json](D11_RECEPTION.json). Ces agrégats ne remplacent pas des lignes de haies et ne prouvent pas la comparabilité temporelle des sources.
 
+RPG 2024 : les prairies permanentes sont livrées sous forme d’une **copie dérivée sans identifiants d’exploitation**. L’archive brute, brièvement publiée puis retirée après revue du champ PACAGE, reste locale. Les 198 430 géométries livrées ont été comparées une à une aux sélections sources : toutes identiques ; seuls huit attributs de cultures/couverture/bio/éligibilité sont conservés, avec de nouveaux identifiants séquentiels. Aucun PACAGE, numéro d’îlot, de parcelle ou IUP source n’est conservé dans les objets livrés. Voir [la revue des champs](D18_REVUE_CHAMPS.json) et [le contrôle de la copie](D18_CONTROLE_DERIVE.json). La catégorie agricole ne mesure pas la qualité biologique d’une prairie.
+
 D45 : douze extraits BNV-D 2013–2024, 1 366 139 lignes agrégées au total, reçus depuis la source OFB en LO2 et filtrés par code postal acheteur. Les originaux nationaux restent locaux ; leurs empreintes et les transformations sont documentées dans [D45_RECEPTION.json](D45_RECEPTION.json). Les fichiers normands conservent les masques et valeurs sources. Le code postal d'achat n'est ni la parcelle ni la quantité effectivement appliquée ; aucun effet biologique ou lien causal avec les haies n'est calculé.
 
 **Écart de source à examiner avant comparaison temporelle :** le service nommé Eure 2016 annonce 2 731 569 enregistrements, contre 52 293 pour Eure 2022. Les réceptions sont contrôlées contre ces comptes, sans les traduire en évolution réelle. Le jeu 2016 contient aussi des géométries invalides et vides signalées dans son manifeste ; aucun nettoyage arbitraire n'a été effectué. Les limites géographiques précises, la segmentation et les éventuels doublons doivent être examinés avant exploitation de cette série.
@@ -23,7 +25,7 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 | ID | Jeu | État de ce lot |
 |---|---|---|
 | D01 | Haies et zones boisées Natura 2000 FR2502014 (1947, 2010, 2016) | reçu dans le socle de Rayan, 43/43 empreintes H11 conformes |
-| D02 | BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole) | BDTOPO_V3:haie en cours ; autres versions BD Haie non assimilées à cette couche |
+| D02 | BD Haie IGN, V1 2020 et V2 mars 2024 (lignes, métropole) | BDTOPO_V3:haie reçu : 2 059 653 objets sélectionnés ; autres versions BD Haie non assimilées à cette couche |
 | D03 | BD TOPO IGN (routes, bâti, voies ferrées, hydrographie) | hydrographie et rail livrés ; routes et bâtiments en cours |
 | D04 | BD Forêt V2 IGN (habitats boisés) | livré : 65 800 objets sélectionnés |
 | D05 | Zones humides Normandie (inventaire DREAL) | archive producteur reçue dans le socle de Rayan |
@@ -39,7 +41,7 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 | D15 | Haies financées, haies d'instruction réglementaire | à instruire ; aucun fichier publié dans ce lot |
 | D16 | OCS GE (IGN) occupation du sol à grande échelle | à instruire ; aucun fichier publié dans ce lot |
 | D17 | Mode d'occupation du sol 2009, Eure et Seine-Maritime (27, 76) | à instruire ; aucun fichier publié dans ce lot |
-| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | parcelles et prairies permanentes 2024 en cours ; autres composantes non reçues |
+| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | prairies 2024 reçues, copie sans identifiants contrôlée ; parcelles en archivage ; autres composantes non reçues |
 | D19 | Corine Land Cover 2018 | à instruire ; aucun fichier publié dans ce lot |
 | D20 | Cartographie des habitats Natura 2000, Normandie occidentale | archive producteur occidentale reçue dans le socle |
 | D21 | Unités paysagères de Normandie | à instruire ; aucun fichier publié dans ce lot |

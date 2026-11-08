@@ -1,0 +1,9 @@
+{
+  "id": "D18_prairies_2024",
+  "features_checked": 198430,
+  "geometry_equality": "toutes identiques à la sélection source",
+  "attributes": "uniquement la liste autorisée ; valeurs conservées",
+  "identifiers": "nouveaux identifiants séquentiels uniques ; aucun identifiant source dans les objets livrés",
+  "zip_crc": "OK",
+  "archive_sha256": "bfde2b3033691d7f8f1a56b1793315ef87adc1ddd9de88fe9c32a57b59955ef4"
+}

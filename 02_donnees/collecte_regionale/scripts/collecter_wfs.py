@@ -95,7 +95,7 @@ def main():
                     ids.add(uid)
                     props=feature.get('properties') or {}
                     result['property_fields'].update(props)
-                    if any(any(word in p.lower() for word in ['observateur','email','courriel','proprietaire','nom_exploitant']) for p in props):
+                    if any(any(word in p.lower() for word in ['observateur','email','courriel','proprietaire','nom_exploitant','pacage']) for p in props):
                         raise ValueError('Attribut personnel possible : revue requise avant publication')
                     if feature.get('geometry') is None:
                         result['missing_geometries']+=1;continue

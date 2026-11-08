@@ -26,7 +26,7 @@
       "https://geoservices.ign.fr/bdhaie"
     ],
     "initial_licence": "LO 2.0",
-    "status": "BDTOPO_V3:haie en cours ; autres versions BD Haie non assimilées à cette couche",
+    "status": "BDTOPO_V3:haie reçu : 2 059 653 objets sélectionnés ; autres versions BD Haie non assimilées à cette couche",
     "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
     "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
@@ -241,7 +241,7 @@
       "https://www.data.gouv.fr/datasets/rpg"
     ],
     "initial_licence": "LO 2.0",
-    "status": "parcelles et prairies permanentes 2024 en cours ; autres composantes non reçues",
+    "status": "prairies 2024 reçues, copie sans identifiants contrôlée ; parcelles en archivage ; autres composantes non reçues",
     "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
     "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
