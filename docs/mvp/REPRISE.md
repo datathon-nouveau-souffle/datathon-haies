@@ -28,7 +28,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes 1–2 terminées (fusion #16→#17→#18 à faire) ; étape 3 en cours | Claude (pour Marius) | branche d’étape 3 empilée sur #18 | design et composants de base |
+| C0 | étapes 1–3 terminées (fusion #16→#17→#18→étape 3 à faire) | Claude (pour Marius) | `claude/etape-03-design` empilée sur #18 | étape 4 : carte, liste et fiche |
 | C1 | contrat v0.2 + extensions v0.3 prêts (PR #18) | coordonner avec responsables existants | export L2 accepté tel quel par le validateur | produire les extensions v0.3 réelles ; décisions D01–D03 |
 | C2 | contrat C0 prêt (PR #18) | non réservé | F01–F08 spécifiées ; fixtures `valid/complet` | lecture fixture, carte/liste via magasin et MapPort |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
@@ -45,10 +45,9 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0, étape 2, statut `termine` ; intégration dans `main` par fusion humaine des PR #16, #17 puis #18. Réservation `5d21a75` ; **commit de réalisation `da7c3891d1bd7e8974093a6d581c2162ea1271d6`** ; commit de relais documentaire ensuite (`git log -1`). Branche `claude/etape-02-contrats`, [PR #18](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/18) vers `codex/etape-01-base-technique`.
-- Fichiers : `05_application/src/core/{contracts,data,state,errors}/`, `src/features/f22/index.ts`, `src/app/controle-paquet.ts`, `src/main.ts` (chargement à la demande), `base.css`, `scripts/generer-fixtures.mjs`, `fixtures/` (16 cas + `attendus.json`), `tests/unit/f22/`, `tests/integration/`, `tests/smoke/paquet.spec.ts`, `contracts/README.md`, `schemas/README.md`, `vite.fixtures.config.ts`, `vitest.config.ts`, `package.json` (scripts seulement, aucune dépendance ajoutée).
-- Vérifications exécutées (Linux x64, Node 24.22.1, `npm ci --engine-strict=false`) : typecheck, build, `npm test` 63 réussis (+1 ignoré sans paquet réel), test réel `HAIES_PAQUET_REEL` réussi sur l’export L2 `0c5cfb9` copié hors dépôt (15 520 tronçons, 610 bois, 0 avertissement, 145 ms Node), 10 tests Playwright sur Chromium headless 1243 préinstallé, captures bureau/mobile inspectées, `git diff --check`.
-- Résultat : `?paquet=<dossier>` affiche bannière fictive, résumé et disponibilité des entrées des 19 fonctions ; paquet invalide refusé avec message lisible. Accueil ≈ 5,7 Ko ; module de contrôle 29,9 Ko (10,2 Ko gzip) chargé à la demande.
-- Limites : secteur stocké mais pas encore appliqué aux filtres (appartenance spatiale à fournir par C1/F06) ; persistance de la sélection personnelle à l’étape 10 ; contrats couches/statistiques/mailles/priorités à leurs étapes ; macOS/Firefox/WebKit non vérifiés. Corrigés avant fusion : statut de l’étape 1 (`controle_a_relire`, non autorisé) remplacé par `termine` ; `verifier_preparation.py` ignore `node_modules/` ; plage Node assouplie (`npm ci` strict vérifié sur 24.22.1).
-- Préservation : exports L2, Python, PR #2/#5/#14/#15 non touchés ; aucune fusion.
-- Prochaine action : étape 3 (`etapes/03.md`).
+- Lot C0, étape 3, statut `termine`. Branche `claude/etape-03-design`, empilée sur `claude/etape-02-contrats` (PR #18). [PR #19](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19), commit de réalisation `3e8f28d`. Les PR sont à fusionner dans l’ordre #16 → #17 → #18 → #19, par un humain, car l’outil de l’IA refuse de fusionner sans relecture.
+- Fichiers : `src/styles/{tokens,base,layout,print}.css`, `src/shared/ui/` (dom, controles, onglets, affichage), `src/shared/format/nombres.ts`, `src/app/{coquille,galerie}.ts` (le panneau provisoire `controle-paquet.ts` de l’étape 2 est supprimé, son contenu va dans l’onglet Données), `src/main.ts`, `welcome.ts` (classe `page`), `tests/smoke/paquet.spec.ts`, `tests/unit/design/contrastes.test.ts`, README.
+- Vérifications : typecheck, build, 86 tests Vitest (22 contrastes), 22 tests d’intégration avec le paquet réel, 16 tests Playwright (Chromium headless 1243), captures inspectées, `verifier_preparation.py`, `git diff --check`.
+- Résultat : `?paquet=<dossier>` affiche la disposition finale (bannière fictive, en-tête, onglets Haies/Données, recherche et filtres branchés sur l’état, liste ≤ 200 lignes, légende, état « Carte en préparation ») ; `?composants` affiche la galerie.
+- Limites : pas encore de carte, de sélection ni de fiche (étape 4) ; liste plafonnée à 200 lignes sans virtualisation ; Firefox, WebKit et lecteurs d’écran non vérifiés.
+- Prochaine action : étape 4 (`etapes/04.md`), sur une branche empilée sur l’étape 3 tant que les fusions ne sont pas faites.

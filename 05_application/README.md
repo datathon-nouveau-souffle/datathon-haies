@@ -1,6 +1,6 @@
 # Application Haies — base technique
 
-Étape 1 (PR #17) et étape 2 (contrats, chargement, état commun) implémentées le 8 novembre 2026 ; revue humaine et fusion encore attendues. Écran de démarrage, plus un panneau de contrôle du paquet (`?paquet=`). Aucun écran métier ni calcul scientifique.
+Étapes 1 (PR #17), 2 (PR #18) et 3 (design et composants) réalisées le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). La carte, la sélection et la fiche arrivent à l’étape 4. Aucun calcul scientifique.
 
 ## Environnement reproductible
 
@@ -50,7 +50,7 @@ Ce qui est livré : contrat v0.2 typé et validé à l’exécution, extensions 
 | `src/core/errors/` | Codes de problèmes stables, messages en français |
 | `src/core/state/` | État, réducteur pur, sélecteurs mémorisés, magasin minimal |
 | `src/features/f22/` | Libellés de statut, bannière fictive, disponibilité des entrées par fonction |
-| `src/app/controle-paquet.ts` | Panneau provisoire `?paquet=<dossier>`, chargé à la demande |
+| `src/app/coquille.ts` | Application `?paquet=<dossier>` (étape 3 ; remplace le panneau provisoire de l’étape 2), chargée à la demande |
 | `fixtures/` | 16 cas générés par `npm run fixtures` (voir son README) |
 
 Commandes supplémentaires, réellement exécutées :
@@ -59,8 +59,8 @@ Commandes supplémentaires, réellement exécutées :
 npm run fixtures          # régénère fixtures/ (déterministe)
 npm test                  # 63 tests Vitest unitaires + intégration (fixtures, pannes, erreurs partielles)
 HAIES_PAQUET_REEL=<dossier contenant les 4 exports L2> npm test   # + paquet réel, en lecture seule
-npm run dev:fixtures      # puis http://127.0.0.1:5173/?paquet=valid/complet/
-npm run test:smoke        # 10 tests navigateur (5 × bureau/mobile)
+npm run dev:fixtures      # puis http://127.0.0.1:5173/?paquet=valid/complet/ ou /?composants
+npm run test:smoke        # tests navigateur bureau/mobile (voir étape 3)
 ```
 
 Paquet réel L2 (branche `l2/diagnostic-h11-2016`, `0c5cfb9`), copié hors du dépôt et relu en lecture seule : accepté, 15 520 tronçons et 610 boisements, 0 avertissement (longueurs et surfaces cohérentes à 10 % près avec la géométrie), empreinte des paramètres identique, F09/F13 « indisponibles » (indicateur null, aucun scénario). Chargement en 145 ms sous Node, disque local ; ce n’est pas une mesure réseau ni navigateur.
@@ -69,6 +69,18 @@ Poids après build : accueil HTML+CSS+JS ≈ 5,7 Ko bruts (le contrôle du paque
 
 Environnement de cette vérification : Linux x64, Node 24.22.1 / npm 11.19.1, `npm ci` strict (après assouplissement de la plage de versions). Les tests navigateur ont tourné sur Chromium headless shell 1243 préinstallé, le navigateur de Playwright 1.65 n’étant pas téléchargeable dans cet environnement. Non vérifié : macOS, Firefox, WebKit.
 
+## Étape 3 — design et composants de base
+
+Ce qui est livré : direction de DESIGN.md appliquée (tokens, typographie système, échelle 13/14/16/18/22 px, espacements 4–32 px), composants communs (`src/shared/ui/`), disposition (barre haute, panneau latéral à onglets Haies/Données, zone de carte avec légende ; bascule explicite carte/liste sur mobile), impression, et galerie `?composants`. La liste et les filtres sont branchés sur l’état partagé de l’étape 2. Au-delà de 200 lignes, la liste invite à affiner la recherche ; la virtualisation viendra avec F01/F04. La zone de carte affiche un état « Carte en préparation » honnête jusqu’à l’étape 4.
+
+Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
+- `npm test` : 86 tests réussis, dont **22 mesures de contraste WCAG** calculées depuis `tokens.css`. Exemples : texte 12,69:1 ; texte secondaire sur sélection 4,97:1 ; bouton principal 6,41:1 ; bannière fictive 6,16:1 ; bord de contrôle 3,44:1 ; pointillés de chemin 3,44:1. Le séparateur pâle (1,35:1) n’est que décoratif.
+- Playwright, 16 tests réussis et 2 ignorés volontairement (bureau/mobile, Chromium headless 1243) : disposition, bannière, recherche, filtres, état vide avec action, onglet Données, légende avec couche indisponible, bascule mobile, lien d’évitement, onglets au clavier (flèches, Début), anneau de focus présent, paquet refusé, échec réseau avec « Réessayer », adresse externe refusée, impression (contrôles masqués, provenance visible, fond blanc), galerie sans erreur, absence de défilement horizontal.
+- Captures bureau et mobile inspectées. Deux défauts trouvés et corrigés : débordement du panneau latéral et provenance absente à l’impression.
+- Paquet réel L2 servi au navigateur (test temporaire hors dépôt) : liste affichée en 591 ms, 200 lignes sur 15 520, aucune erreur console.
+
+Poids après build : accueil HTML+CSS+JS 15,6 Ko bruts (CSS 11,5 Ko / 2,9 Ko gzip) ; application chargée à la demande 34,8 Ko + 5,5 Ko JS (14,2 Ko gzip). Non vérifié : Firefox, WebKit, lecteurs d’écran réels, impression papier physique.
+
 ## Reprise
 
-Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 sur la branche `claude/etape-02-contrats`, empilée sur #17. Attendre la demande explicite avant l’étape 3. Données, contrats, Python et calculs existants préservés.
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 : branche `claude/etape-02-contrats` (PR #18). Étape 3 : branche `claude/etape-03-design`, empilée sur #18. Données, contrats, Python et calculs existants préservés.
