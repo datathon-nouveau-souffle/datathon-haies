@@ -53,18 +53,18 @@
     {
       "number": 4,
       "title": "Livrer carte, liste et fiche sur un jeu d’essai",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F01",
         "F04"
       ],
       "lot": "C2/C3",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-04-carte-fiche",
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Adaptateur Leaflet (MapPort), F01 carte, F04 fiche, sélection synchronisée, tests e2e exploration.",
       "spec": "etapes/04.md"
     },
     {
