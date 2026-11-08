@@ -11,11 +11,12 @@
       "lot": "C0",
       "owner": "Codex",
       "branch": "codex/etape-01-base-technique",
-      "commit": "dfbcc65",
+      "commit": "b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9",
       "proof": "npm ci, typecheck, build ; 2 tests Vitest et 2 tests Chromium production réussis ; développement ouvert dans Chromium ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Publier la PR de l’étape 1 puis attendre la revue et la demande explicite de Rayan avant l’étape 2.",
-      "spec": "etapes/01.md"
+      "next_action": "Relire la PR #17 (empilée sur #16), puis attendre la demande explicite de Rayan avant l’étape 2.",
+      "spec": "etapes/01.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17"
     },
     {
       "number": 2,

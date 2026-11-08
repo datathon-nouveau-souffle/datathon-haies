@@ -41,4 +41,4 @@ Les captures, dépendances et sorties sont ignorées par Git. `tokens.css` et l�
 
 ## Reprise
 
-Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Voir [REPRISE](../docs/mvp/REPRISE.md) pour commit et PR courants. Après revue de l’étape 1, attendre la demande explicite de Rayan avant l’étape 2. Données, contrats, Python et calculs existants préservés.
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Après revue de l’étape 1, attendre la demande explicite de Rayan avant l’étape 2. Données, contrats, Python et calculs existants préservés.
