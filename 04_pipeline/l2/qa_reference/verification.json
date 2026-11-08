@@ -1,0 +1,9 @@
+{
+  "cas_valides": 717,
+  "references_sources_valides": true,
+  "copies_corrigees": 3,
+  "support_geometrique_inchange": true,
+  "difference_longueur_retraces_m": 233.06464838635884,
+  "exports_application_modifies": false,
+  "tests_reussis": 15
+}

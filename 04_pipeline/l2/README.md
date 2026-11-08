@@ -1,5 +1,7 @@
 # L2 — diagnostic structurel réel de H11 2016
 
+Suite sur les données déjà livrées : [contrôles des raccordements et copies corrigées](QA_RACCORDEMENTS.md), avec 717 cas localisés, atlas et mesures submillimétriques. Ces contrôles restent séparés des exports du site.
+
 Répond à l'issue #8. Ce sous-dossier appartient au lot de Rayan ; aucun fichier d'Axel, de collecte de Yann ou d'interface de Marius n'est modifié. Le premier export réel v0.2 est fourni dans `05_application/data/`, sans modifier les fixtures ni le code de L5.
 
 ## Reproduire

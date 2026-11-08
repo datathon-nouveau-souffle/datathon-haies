@@ -1,0 +1,37 @@
+[
+  {
+    "file": "atlas_controles.png",
+    "bytes": 298127,
+    "sha256": "b1914ceaddba57385f51178d3109ae0e62a70d94757b8250b2227e1a7c8c1d75"
+  },
+  {
+    "file": "cas_a_examiner.csv",
+    "bytes": 119225,
+    "sha256": "238a70e0d371cde27310f2cd6e5dcdd4c8a286c925d272db61249878f3d0de67"
+  },
+  {
+    "file": "cas_a_examiner.geojson",
+    "bytes": 362831,
+    "sha256": "37c77b4c9f80e46ff2d2d720bbb3a027ecd1c08056b721b65f738b67ee32f309"
+  },
+  {
+    "file": "cas_a_examiner.gpkg",
+    "bytes": 315392,
+    "sha256": "d558dc8a333f7580849749b5d69af49e5125e522febd7e309a8d434476bd7044"
+  },
+  {
+    "file": "resume.json",
+    "bytes": 5001,
+    "sha256": "1ece37710c4f6423b616bc98d611199cd81aef4ce4fd6cb1fb9a50cb868ae64e"
+  },
+  {
+    "file": "retraces_corriges.gpkg",
+    "bytes": 98304,
+    "sha256": "358004ac6658c56ac3c42eec1e5c466b73adb30e56a99bcc31478b779560bce2"
+  },
+  {
+    "file": "verification.json",
+    "bytes": 247,
+    "sha256": "fd56dc2d3ad132a3962ff604608dafbd5fa22dedca1809aff6f088b8a6a85d53"
+  }
+]
