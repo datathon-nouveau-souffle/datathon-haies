@@ -1,0 +1,347 @@
+{
+  "titre": "Haies : préserver et restaurer les connexions",
+  "donnees_fictives": false,
+  "donnees": "Natura 2000 « Bocages et vergers du sud Pays d'Auge »",
+  "sources": "Haies et zones boisées H11, DREAL Normandie; routes et bâtiments BD TOPO, IGN; cours d'eau BD TOPO, IGN; zones humides, DREAL Normandie; occupation du sol MOS 2016, EPF Normandie; haies BD TOPO récente, IGN (Licence Ouverte 2.0)",
+  "date_calcul": "2026-11-08",
+  "annees": [
+    1947,
+    2010,
+    2016
+  ],
+  "annee_actuelle": 2016,
+  "annee_ancienne": 1947,
+  "parametres": {
+    "annees": [
+      1947,
+      2010,
+      2016
+    ],
+    "annee_actuelle": 2016,
+    "annee_ancienne": 1947,
+    "natures_haie": [
+      "haie"
+    ],
+    "epsg_calcul": 2154,
+    "tolerance_m": 5.0,
+    "largeur_haie_habitat_m": 0.0,
+    "dmax_m": 500.0,
+    "k_proba": 0.05,
+    "dpc_reference": "inter",
+    "cutoff_facteur": 3.0,
+    "tolerance_appariement_m": 5.0,
+    "dates_disp_valides": [
+      2010,
+      2012,
+      2016
+    ],
+    "part_retrouvee_min": 0.5,
+    "regrouper_liaisons": true,
+    "taille_max_groupe": 30,
+    "distance_eau_m": 20.0,
+    "routes_natures_obstacle": [
+      "Route à 1 chaussée",
+      "Route à 2 chaussées",
+      "Type autoroutier",
+      "Bretelle",
+      "Rond-point"
+    ],
+    "tampon_bati_m": 3.0,
+    "tampon_voisinage_m": 25.0,
+    "mos_champ": "libocc_n3",
+    "tolerance_ign_m": 10.0,
+    "maille_evolution_m": 1000,
+    "poids_preserver": null,
+    "poids_restaurer": null,
+    "part_top": 0.1,
+    "ponderations_test": {
+      "connexion_dominante": {
+        "connexion": 0.7
+      },
+      "equilibre": {
+        "connexion": 0.4
+      },
+      "egal": {}
+    },
+    "simplification_m": 1.0,
+    "decimales_geojson": 5
+  },
+  "controle": {
+    "dossier": "02_donnees/brut/H11",
+    "couches": [
+      {
+        "couche": "6335a40f-3a5b-407b-91c6-3f8e55df9915/drealnorm_zboisees_n2000_fr2502014_1947_s_061.shp",
+        "objets": 341,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "surface_ha": 1372.3,
+        "type": "surfaces"
+      },
+      {
+        "couche": "9f71882a-800f-41c9-96a9-620d882d6d33/drealnorm_haies_n2000_fr2502014_1947_l_061.shp",
+        "objets": 21400,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "longueur_km": 2114.6,
+        "ratio_median_champ_longueur_vs_geometrie": 1.0,
+        "nature": {
+          "haie": 18780,
+          "CR": 1634,
+          "ZB": 984,
+          "zb": 2
+        },
+        "type": "lignes"
+      },
+      {
+        "couche": "50275642-c168-48b2-99c5-3cacbacb3559/drealnorm_zboisees_n2000_fr2502014_2010_s_061.shp",
+        "objets": 603,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "surface_ha": 1955.6,
+        "type": "surfaces"
+      },
+      {
+        "couche": "6cb85ed5-42b3-4249-86a8-972a9764fcae/drealnorm_haies_n2000_fr2502014_2010_l_061.shp",
+        "objets": 18761,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "longueur_km": 1865.9,
+        "ratio_median_champ_longueur_vs_geometrie": 1.0,
+        "nature": {
+          "haie": 16134,
+          "CR": 1628,
+          "ZB": 997,
+          "zb": 2
+        },
+        "type": "lignes"
+      },
+      {
+        "couche": "903190e1-5c32-467d-b74f-dc0d1bb28836/drealnorm_zboisees_n2000_fr2502014_2016_s_061.shp",
+        "objets": 610,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "surface_ha": 1964.0,
+        "type": "surfaces"
+      },
+      {
+        "couche": "9705ab49-6929-42df-be7b-82aca186ac62/drealnorm_haies_n2000_fr2502014_2016_l_061.shp",
+        "objets": 18117,
+        "crs": "PROJCS[\"RGF93 Lambert 93\",GEOGCS[\"RGF93 geographiques (dms)\",DATUM[\"Reseau_Geodesique_Francais_1993_v1\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6171\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IGNF\",\"RGF93G\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",46.5],PARAMETER[\"central_meridian\",3],PARAMETER[\"standard_parallel_1\",44],PARAMETER[\"standard_parallel_2\",49],PARAMETER[\"false_easting\",700000],PARAMETER[\"false_northing\",6600000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"IGNF\",\"LAMB93\"]]",
+        "geometries_vides": 0,
+        "geometries_invalides": 0,
+        "doublons_exacts": 0,
+        "longueur_km": 1796.3,
+        "ratio_median_champ_longueur_vs_geometrie": 1.0,
+        "nature": {
+          "haie": 15520,
+          "CR": 1591,
+          "ZB": 1005,
+          "zb": 1
+        },
+        "type": "lignes"
+      }
+    ],
+    "alertes": []
+  },
+  "contexte": {
+    "routes": {
+      "fichier": "IGN_troncon_de_route.gpkg",
+      "objets_lus": 20617,
+      "objets_gardes": 9822
+    },
+    "bati": {
+      "fichier": "IGN_batiment.gpkg",
+      "objets_lus": 36955,
+      "objets_gardes": 36955
+    },
+    "eau": {
+      "fichier": "IGN_troncon_hydrographique.gpkg",
+      "objets_lus": 3160,
+      "objets_gardes": 3123
+    },
+    "humides": {
+      "fichier": "humides_emprise.gpkg",
+      "objets_lus": 12331,
+      "objets_gardes": 12331
+    },
+    "mos": {
+      "fichier": "MOS61.gpkg",
+      "objets_lus": 32498,
+      "objets_gardes": 32498
+    },
+    "ign_haie": {
+      "fichier": "IGN_haie.gpkg",
+      "objets_lus": 65121,
+      "objets_gardes": 65121
+    },
+    "site": {
+      "fichier": "site_FR2502014.gpkg",
+      "objets_lus": 1,
+      "objets_gardes": 1
+    }
+  },
+  "evolution": {
+    "km_par_nature": {
+      "1947": {
+        "cr": 23.2,
+        "haie": 2015.9,
+        "zb": 75.5
+      },
+      "2010": {
+        "cr": 22.6,
+        "haie": 1767.0,
+        "zb": 76.4
+      },
+      "2016": {
+        "cr": 22.2,
+        "haie": 1697.5,
+        "zb": 76.6
+      }
+    },
+    "bois_ha": {
+      "1947": 1372.3,
+      "2010": 1955.6,
+      "2016": 1964.0
+    },
+    "km_haies": {
+      "1947": 2015.9,
+      "2010": 1767.0,
+      "2016": 1697.5
+    },
+    "variation_nette_km": -318.4,
+    "variation_nette_pct": -15.8,
+    "disparues_km": 630.4,
+    "disparues_km_par_date": {
+      "2010": 573.9,
+      "2012": 18.0,
+      "2016": 38.4,
+      "2000": 0.1
+    },
+    "apparues_km_par_date": {
+      "2010": 309.4,
+      "2016": 3.4
+    }
+  },
+  "graphe": {
+    "noeuds": 16137,
+    "liens": 21812,
+    "habitats": 617,
+    "haies_liaison_unique": 4028
+  },
+  "preserver": {
+    "haies": 15520,
+    "haies_dpc_positif": 932,
+    "robustes": 93,
+    "poids_utilises": {
+      "c1_dpc": 0.5,
+      "c6_anciennete": 0.5
+    },
+    "ponderations_test": {
+      "connexion_dominante": {
+        "c1_dpc": 0.7,
+        "c6_anciennete": 0.30000000000000004
+      },
+      "equilibre": {
+        "c1_dpc": 0.4,
+        "c6_anciennete": 0.6
+      },
+      "egal": {
+        "c1_dpc": 0.5,
+        "c6_anciennete": 0.5
+      }
+    },
+    "classes": 932,
+    "taille_top": 93,
+    "libelles": {
+      "c1_dpc": "C1+C3 Connexions entre bois perdues si la haie disparaît (%)",
+      "c3_liaison_unique": "C3 Liaison unique : sa disparition coupe le réseau (0/1)",
+      "c2_bois_relie_ha": "C2 Surface boisée de l'ensemble connecté (ha)",
+      "c5_milieux_voisins": "C5 Types d'occupation du sol à moins de 25 m (MOS 2016)",
+      "c6_anciennete": "C6 Haie déjà présente en 1947 (0/1)",
+      "c8_eau": "C8 À moins de 20 m d'un cours d'eau (0/1)",
+      "c8_zone_humide": "C8 À moins de 20 m d'une zone humide inventoriée (0/1)",
+      "presente_ign": "Encore dans la BD TOPO haie récente (0/1)"
+    }
+  },
+  "restaurer": {
+    "haies_disparues": 5912,
+    "methode": "champ annee_disp (+ géométrie pour les valeurs douteuses)",
+    "detail_methode": {
+      "par_date": 5911,
+      "valeurs_douteuses": 1,
+      "douteuses_retenues_par_geometrie": 1
+    },
+    "liaisons": 2693,
+    "liaisons_gain_positif": 134,
+    "robustes": 14,
+    "poids_utilises": {
+      "c1_gain": 0.3333333333333333,
+      "c9_gain_par_m": 0.3333333333333333,
+      "c7_obstacles": 0.3333333333333333
+    },
+    "ponderations_test": {
+      "connexion_dominante": {
+        "c1_gain": 0.35,
+        "c9_gain_par_m": 0.35,
+        "c7_obstacles": 0.30000000000000004
+      },
+      "equilibre": {
+        "c1_gain": 0.2,
+        "c9_gain_par_m": 0.2,
+        "c7_obstacles": 0.6
+      },
+      "egal": {
+        "c1_gain": 0.3333333333333333,
+        "c9_gain_par_m": 0.3333333333333333,
+        "c7_obstacles": 0.3333333333333333
+      }
+    },
+    "classes": 135,
+    "taille_top": 14,
+    "libelles": {
+      "c1_gain": "C1 Connexions entre bois regagnées si on replante (%)",
+      "c9_gain_par_m": "C9 Gain par mètre replanté (% pour 100 m)",
+      "n_ensembles_relies": "C3 Nombre d'ensembles de haies reliés",
+      "c2_bois_relie_ha": "C2 Surface boisée rendue accessible (ha)",
+      "c7_obstacles": "C7 Obstacles sur le tracé : routes + bâtiments (nombre)",
+      "c7_routes": "C7 Routes revêtues traversées (nombre)",
+      "c7_bati": "C7 Bâtiments sur le tracé (nombre)",
+      "c8_eau": "C8 À moins de 20 m d'un cours d'eau (0/1)",
+      "c8_zone_humide": "C8 À moins de 20 m d'une zone humide inventoriée (0/1)",
+      "deja_haie_ign": "Une haie existe déjà ici dans la BD TOPO récente (0/1)"
+    }
+  },
+  "criteres_non_calcules": {
+    "C4 Espèces à enjeux": "ODIN public à la maille 5 km, aucun export : bloqué au niveau de la haie"
+  },
+  "reserves": [
+    "Connectivité POTENTIELLE : une liaison sur la carte ne prouve pas qu'une espèce l'utilise.",
+    "Réseau de 2016, pas d'aujourd'hui : vérifier sur le terrain ou la BD TOPO récente avant d'agir.",
+    "Toutes les haies sont traitées comme équivalentes (hauteur, largeur, arbres : pas de donnée ouverte).",
+    "Une liaison disparue n'est pas forcément replantable (bâti, route, usage actuel).",
+    "Les mètres replantés ne sont pas des euros."
+  ],
+  "poids_octets": {
+    "bois_1947.geojson": 301966,
+    "bois_2010.geojson": 381616,
+    "bois_2016.geojson": 383989,
+    "evolution_mailles.geojson": 92095,
+    "haies_1947.geojson": 2919490,
+    "haies_2010.geojson": 2311648,
+    "preserver_haies_2016.geojson": 6087898,
+    "restaurer_liaisons.geojson": 1465804,
+    "carte/donnees.js": 1865035,
+    "carte/index.html": 19581
+  },
+  "poids_carte_octets": 1884616
+}
