@@ -1,0 +1,9 @@
+# Données brutes : jamais committées sans accord (AGENTS.md, fichiers volumineux)
+02_donnees/brut/*
+!02_donnees/brut/.gitkeep
+# Sorties du pipeline sur vraies données (régénérables)
+04_pipeline/sorties/
+# Jeu fictif d'entrée (régénéré par pipeline.py --fictif)
+04_pipeline/demo_fictive/brut_FICTIF/
+__pycache__/
+.pytest_cache/
