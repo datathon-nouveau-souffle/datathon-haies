@@ -166,5 +166,21 @@
     "licence": "licence-ouverte-v2-etalab",
     "licence_fiche": "https://www.datanormandie.fr/visualisation/information/?id=b362594f-cd73-486d-96e5-1c77a88f3c7d",
     "whole_layer": true
+  },
+  {
+    "id": "D18_rpg_2024",
+    "layer": "RPG.2024:parcelles_graphiques",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/rpg",
+    "whole_layer": false
+  },
+  {
+    "id": "D18_prairies_2024",
+    "layer": "IGNF_RPG_PRAIRIES-PERMANENTES_2024:prairies_permanentes_2024",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/rpg",
+    "whole_layer": false
   }
 ]

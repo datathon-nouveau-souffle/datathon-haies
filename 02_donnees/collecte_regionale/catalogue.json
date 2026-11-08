@@ -6,8 +6,10 @@
       "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie"
     ],
     "initial_licence": "LO 2.0",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "reçu dans le socle de Rayan, 43/43 empreintes H11 conformes",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D01",
         "status": "non reçu",
@@ -24,7 +26,9 @@
       "https://geoservices.ign.fr/bdhaie"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "BDTOPO_V3:haie en cours ; autres versions BD Haie non assimilées à cette couche",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D03",
@@ -33,7 +37,9 @@
       "https://www.data.gouv.fr/datasets/bd-topo"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "hydrographie et rail livrés ; routes et bâtiments en cours",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D04",
@@ -42,7 +48,9 @@
       "https://www.data.gouv.fr/datasets/bd-foret-r"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "livré : 65 800 objets sélectionnés",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D05",
@@ -52,8 +60,10 @@
       "https://www.data.gouv.fr/datasets/zones-humides-normandie-1"
     ],
     "initial_licence": "LO 2.0",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "archive producteur reçue dans le socle de Rayan",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D05",
         "status": "non reçu",
@@ -69,8 +79,10 @@
       "https://www.data.gouv.fr/datasets/grain-bocager-5m-4-classes-2023-orne-normandie"
     ],
     "initial_licence": "LO 2.0 (Orne lue)",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "archive Orne reçue dans le socle ; Calvados/Manche restent à récupérer",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D06_14",
         "status": "non reçu",
@@ -98,7 +110,9 @@
       "https://www.datanormandie.fr/visualisation/information/?id=a3e99327-c895-4ffc-81f4-f618e7f9c53a"
     ],
     "initial_licence": "LO 2.0 (Manche)",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "MOS 14/50/61 complets livrés ; licences LO2 relues séparément",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D08",
@@ -107,7 +121,9 @@
       "https://www.data.gouv.fr/datasets/haies-couche-nationale-de-reference-des-haies"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D09",
@@ -118,7 +134,9 @@
     ],
     "initial_licence": "LO 2.0",
     "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D09",
         "status": "non reçu",
@@ -134,7 +152,9 @@
       "https://carto.datanormandie.fr/geoserver/wfs"
     ],
     "initial_licence": "14-2016 LO 2.0 ; 9 fiches à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "dix couches 2016/2022 livrées ; anomalie de compte Eure 2016 signalée",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D11",
@@ -144,7 +164,9 @@
       "https://www.datanormandie.fr/sites/default/files/dataset/cad/80fe4-980b-41b8-a26f-15a173461859/l_haie_hexa1km2_r28_2016_2.csv"
     ],
     "initial_licence": "2022 LO ; 2016 à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "deux CSV complets reçus : 30 966 lignes par millésime",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D12",
@@ -154,7 +176,9 @@
       "https://atom.geo-ide.developpement-durable.gouv.fr/atomArchive/GetResource?id=93ec7cda-6efa-4fa0-bde1-b64adbf61bee&dataType=dataset"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D13",
@@ -163,7 +187,9 @@
       "https://land.copernicus.eu/en/products/high-resolution-layer-small-woody-features"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D14",
@@ -172,14 +198,18 @@
       "https://www.trameverteetbleuenormandie.fr/IMG/pdf/fic_bocage_etude-evolution_201611.pdf"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "trois archives historiques réutilisées et contrôlées ; autres inventaires non reçus",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D15",
     "name": "Haies financées, haies d'instruction réglementaire",
     "links": [],
     "initial_licence": "contradictoire / non nommée",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D16",
@@ -189,7 +219,9 @@
       "https://geoservices.ign.fr/ocsge"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D17",
@@ -198,7 +230,9 @@
       "https://www.data.gouv.fr/en/datasets/mode-doccupation-du-sol-de-la-region-normandie-27-76-en-2009/"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D18",
@@ -207,7 +241,9 @@
       "https://www.data.gouv.fr/datasets/rpg"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "parcelles et prairies permanentes 2024 en cours ; autres composantes non reçues",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D19",
@@ -217,15 +253,19 @@
       "https://www.data.gouv.fr/datasets/corine-land-cover-2018-v2020-20u1-vector"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D20",
     "name": "Cartographie des habitats Natura 2000, Normandie occidentale",
     "links": [],
     "initial_licence": "à lire",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "archive producteur occidentale reçue dans le socle",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D20",
         "status": "non reçu",
@@ -239,7 +279,9 @@
     "name": "Unités paysagères de Normandie",
     "links": [],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D22",
@@ -250,8 +292,10 @@
       "https://www.data.gouv.fr/datasets/zone-speciale-de-conservation-zsc-site-dimportance-communautaire-sic-et-proposition-site-dimportance-communautaire-psic-dans-le-departement-de-lorne-en-2022"
     ],
     "initial_licence": "à lire",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "archive Natura Habitats reçue dans le socle ; ne pas présumer tous les autres périmètres",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D22",
         "status": "non reçu",
@@ -267,7 +311,9 @@
       "https://www.data.gouv.fr/datasets/inpn-donnees-du-programme-znieff"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "ZNIEFF I et II livrées",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D24",
@@ -277,7 +323,9 @@
     ],
     "initial_licence": "à lire",
     "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D24",
         "status": "non reçu",
@@ -295,8 +343,10 @@
       "https://www.data.gouv.fr/datasets/srce-cours-deau-basse-normandie"
     ],
     "initial_licence": "à lire",
-    "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status": "archive Basse-Normandie reçue dans le socle ; autres composantes restent à récupérer",
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D25_BN",
         "status": "non reçu",
@@ -324,7 +374,9 @@
       "https://www.normandie.developpement-durable.gouv.fr/la-trame-verte-et-bleue-en-normandie-a3621.html"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D27",
@@ -334,7 +386,9 @@
     ],
     "initial_licence": "à lire",
     "status": "reçu",
-    "acquisitions": [
+    "status_initial_2026_11_08": "reçu",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D27",
         "status": "reçu",
@@ -350,7 +404,9 @@
       "https://www.data.gouv.fr/datasets/reserves-naturelles-regionales-normandie"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D29",
@@ -359,7 +415,9 @@
       "https://www.normandie.developpement-durable.gouv.fr/IMG/pdf/atlas-06_ens-cd14.pdf"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D30",
@@ -369,7 +427,9 @@
     ],
     "initial_licence": "à lire",
     "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D30",
         "status": "non reçu",
@@ -386,7 +446,9 @@
       "https://www.data.gouv.fr/datasets/obstacles-a-lecoulement"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D32",
@@ -397,7 +459,9 @@
     ],
     "initial_licence": "à lire",
     "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D32_76",
         "status": "non reçu",
@@ -414,7 +478,9 @@
       "https://geoservices.ign.fr/rgealti"
     ],
     "initial_licence": "LO 2.0",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D34",
@@ -425,7 +491,9 @@
       "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_NUAGES-DE-POINTS-LIDAR-HD"
     ],
     "initial_licence": "LO 2.0 (MNH)",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D35",
@@ -436,7 +504,9 @@
     ],
     "initial_licence": "LO 2.0",
     "status": "reçu",
-    "acquisitions": [
+    "status_initial_2026_11_08": "reçu",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D35",
         "status": "reçu",
@@ -453,7 +523,9 @@
       "https://odin.anbdd.fr/static_pages/tutoriels"
     ],
     "initial_licence": "non nommée (charte ODIN)",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D37",
@@ -463,7 +535,9 @@
       "https://openobs.mnhn.fr"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D38",
@@ -472,21 +546,27 @@
       "https://www.gbif.org"
     ],
     "initial_licence": "variable par jeu",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D39",
     "name": "Données de déplacement de grand rhinolophe (Pinaud et al. 2018, dépôt Dryad) pour valider une distance",
     "links": [],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D40",
     "name": "Catalogue ONF : données naturalistes et réserves biologiques (cité dans les slides)",
     "links": [],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D41",
@@ -497,7 +577,9 @@
       "https://www.data.gouv.fr/datasets/nature-trame-noire-enjeux-de-la-pollution-lumineuse-sur-la-trame-verte"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D42",
@@ -507,7 +589,9 @@
       "https://www.normandie.fr/sites/default/files/2026-04/bilan_enaf_2025.pdf"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D43",
@@ -517,7 +601,9 @@
       "https://www.geoportail-urbanisme.gouv.fr/"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D44",
@@ -527,7 +613,9 @@
     ],
     "initial_licence": "à lire",
     "status": "échec accès ou réception partielle",
-    "acquisitions": [
+    "status_initial_2026_11_08": "échec accès ou réception partielle",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés",
+    "acquisitions_initiales": [
       {
         "id": "D44",
         "status": "non reçu",
@@ -543,7 +631,9 @@
       "https://www.data.gouv.fr/datasets/achats-de-pesticides-par-code-postal"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "douze extraits BNV-D 2013–2024 reçus ; filtre par code postal acheteur, pas par lieu d’application",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D46",
@@ -552,7 +642,9 @@
       "https://geoservices.ign.fr/adminexpress"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D47",
@@ -561,7 +653,9 @@
       "https://cadastre.data.gouv.fr"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D48",
@@ -571,7 +665,9 @@
       "https://remonterletemps.ign.fr"
     ],
     "initial_licence": "à lire",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   },
   {
     "id": "D49",
@@ -580,6 +676,8 @@
       "https://cartes.gouv.fr"
     ],
     "initial_licence": "variable",
-    "status": "à instruire ; aucun fichier publié dans ce lot"
+    "status": "à instruire ; aucun fichier publié dans ce lot",
+    "status_initial_2026_11_08": "à instruire ; aucun fichier publié dans ce lot",
+    "status_reference": "README.md ; réceptions détaillées dans WFS_RECUS.md et les manifestes nommés"
   }
 ]

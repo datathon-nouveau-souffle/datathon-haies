@@ -16,7 +16,7 @@ D45 : douze extraits BNV-D 2013–2024, 1 366 139 lignes agrégées au total, re
 
 **Écart de source à examiner avant comparaison temporelle :** le service nommé Eure 2016 annonce 2 731 569 enregistrements, contre 52 293 pour Eure 2022. Les réceptions sont contrôlées contre ces comptes, sans les traduire en évolution réelle. Le jeu 2016 contient aussi des géométries invalides et vides signalées dans son manifeste ; aucun nettoyage arbitraire n'a été effectué. Les limites géographiques précises, la segmentation et les éventuels doublons doivent être examinés avant exploitation de cette série.
 
-Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [21 couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; le tableau ci-dessous distingue les réceptions actuelles des acquisitions encore ouvertes.
+Voir aussi [les couches WFS entièrement reçues](WFS_RECUS.md), [les liens de téléchargement manuel](TELECHARGEMENTS_MANUELS.md) et les [couches configurées](wfs_jobs.json). Les couches en cours ne sont pas des réceptions complètes. Une première vérification des licences DataNormandie confirme les dix linéaires de haies 2016/2022 et MOS 14/50/61 ; le tableau ci-dessous distingue les réceptions actuelles des acquisitions encore ouvertes. Les premiers essais d’archives restent dans `acquisitions.json` ; leurs erreurs historiques ne remplacent pas les réceptions ultérieures.
 
 Périmètre demandé par Yann : collecte large sur les cinq départements normands, centralisée dans ce dépôt. La collecte reste partielle ; le socle H11 est reçu, les trois MOS et les dix couches départementales de haies sont livrés. Les trois gros lots IGN en cours ne sont pas encore livrés.
 
@@ -39,7 +39,7 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 | D15 | Haies financées, haies d'instruction réglementaire | à instruire ; aucun fichier publié dans ce lot |
 | D16 | OCS GE (IGN) occupation du sol à grande échelle | à instruire ; aucun fichier publié dans ce lot |
 | D17 | Mode d'occupation du sol 2009, Eure et Seine-Maritime (27, 76) | à instruire ; aucun fichier publié dans ce lot |
-| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | à instruire ; aucun fichier publié dans ce lot |
+| D18 | RPG (parcelles agricoles, prairies, surfaces non agricoles ≈ haies/arbres autour des parcelles) | parcelles et prairies permanentes 2024 en cours ; autres composantes non reçues |
 | D19 | Corine Land Cover 2018 | à instruire ; aucun fichier publié dans ce lot |
 | D20 | Cartographie des habitats Natura 2000, Normandie occidentale | archive producteur occidentale reçue dans le socle |
 | D21 | Unités paysagères de Normandie | à instruire ; aucun fichier publié dans ce lot |
