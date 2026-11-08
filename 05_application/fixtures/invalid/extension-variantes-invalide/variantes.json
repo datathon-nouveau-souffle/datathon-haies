@@ -1,0 +1,73 @@
+{
+ "schema_version": "0.3",
+ "metric_id": "demo_fictif",
+ "unite": "sans_unite",
+ "reference_id": "reference",
+ "variantes": [
+  {
+   "variante_id": "reference",
+   "libelle": "Référence fictive",
+   "parametres": {
+    "tolerance_raccord_m": 0
+   },
+   "parametres_hash": "7bdfae55887829bbcf1fb65169b9dc0b7621a6de270babc0439a4999ef25bb84",
+   "valeurs": [
+    {
+     "source_uid": "fixture_haies:0",
+     "valeur": 0.12,
+     "rang": 2
+    },
+    {
+     "source_uid": "fixture_haies:1",
+     "valeur": 0.31,
+     "rang": 1
+    },
+    {
+     "source_uid": "fixture_haies:2",
+     "valeur": 0.12,
+     "rang": 2
+    },
+    {
+     "source_uid": "fixture_haies:3",
+     "valeur": 0.04,
+     "rang": 4
+    },
+    {
+     "source_uid": "fixture_haies:4",
+     "valeur": 0,
+     "rang": 5
+    }
+   ]
+  },
+  {
+   "variante_id": "tolerance_5m",
+   "libelle": "Tolérance 5 m (fictive)",
+   "parametres": {
+    "tolerance_raccord_m": 5
+   },
+   "parametres_hash": "56a1f980a6c067bc90b98ee2aa85112c31743751abbde50e2d6c916530ce8f4e",
+   "valeurs": [
+    {
+     "source_uid": "fixture_haies:0",
+     "valeur": 0.11,
+     "rang": 3
+    },
+    {
+     "source_uid": "fixture_haies:1",
+     "valeur": 0.29,
+     "rang": 1
+    },
+    {
+     "source_uid": "fixture_haies:2",
+     "valeur": 0.13,
+     "rang": 2
+    },
+    {
+     "source_uid": "fixture_haies:3",
+     "valeur": 0.05,
+     "rang": 4
+    }
+   ]
+  }
+ ]
+}

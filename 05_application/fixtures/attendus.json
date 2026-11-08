@@ -1,0 +1,89 @@
+{
+  "valid/complet": {
+    "etat": "pret"
+  },
+  "valid/sans-indicateur": {
+    "etat": "pret"
+  },
+  "empty/vide": {
+    "etat": "pret"
+  },
+  "invalid/id-duplique": {
+    "etat": "invalide",
+    "codes": [
+      "id_duplique"
+    ]
+  },
+  "invalid/scenario-orphelin": {
+    "etat": "invalide",
+    "codes": [
+      "reference_orpheline"
+    ]
+  },
+  "invalid/etat-incompatible": {
+    "etat": "invalide",
+    "codes": [
+      "etat_incompatible"
+    ]
+  },
+  "invalid/longueur-en-km": {
+    "etat": "invalide",
+    "codes": [
+      "unite_incoherente"
+    ]
+  },
+  "invalid/unites-scenarios": {
+    "etat": "invalide",
+    "codes": [
+      "unite_incoherente"
+    ]
+  },
+  "invalid/empreinte-incoherente": {
+    "etat": "invalide",
+    "codes": [
+      "empreinte_incoherente"
+    ]
+  },
+  "invalid/dpc-sans-indicateur": {
+    "etat": "invalide",
+    "codes": [
+      "valeur_sans_indicateur"
+    ]
+  },
+  "invalid/fictif-mal-signale": {
+    "etat": "invalide",
+    "codes": [
+      "fictif_mal_signale"
+    ]
+  },
+  "invalid/coordonnees-lambert93": {
+    "etat": "invalide",
+    "codes": [
+      "coordonnees_hors_lonlat"
+    ]
+  },
+  "invalid/champ-manquant": {
+    "etat": "invalide",
+    "codes": [
+      "champ_manquant"
+    ]
+  },
+  "invalid/manifeste-chemin-externe": {
+    "etat": "invalide",
+    "codes": [
+      "valeur_interdite"
+    ]
+  },
+  "invalid/extension-variantes-invalide": {
+    "etat": "pret",
+    "extensions": {
+      "variantes": "invalide"
+    }
+  },
+  "invalid/extension-sources-absente": {
+    "etat": "pret",
+    "extensions": {
+      "sources": "erreur"
+    }
+  }
+}
