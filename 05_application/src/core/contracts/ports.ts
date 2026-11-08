@@ -1,0 +1,37 @@
+/**
+ * Frontière carte (implémentée à l’étape 4 dans `src/map/`, avec Leaflet 1.9.4).
+ * Les fonctions appellent ce port ; aucune n’importe Leaflet directement.
+ */
+
+/** [ouest, sud, est, nord] en degrés, EPSG:4326. */
+export type Emprise = readonly [number, number, number, number];
+
+export interface MapPort {
+  cadrer(emprise: Emprise): void;
+  /** `null` efface la sélection. Identifiants inconnus ignorés par l’adaptateur. */
+  selectionner(id: string | null): void;
+  surligner(ids: readonly string[]): void;
+  activerCouche(coucheId: string, active: boolean): void;
+  liberer(): void;
+}
+
+/** Couches activables par l’interface. `fond` est facultatif et distant (désactivé par défaut). */
+export type CoucheCarte = 'troncons' | 'boisements' | 'fond';
+
+export type EtatFond = 'inactif' | 'chargement' | 'affiche' | 'indisponible';
+
+/**
+ * Extension additive de MapPort (étape 4) : chargement du paquet, filtre visuel et cadrage initial.
+ * Les fonctions dépendent de cette interface, jamais de Leaflet.
+ */
+export interface CarteInteractive extends MapPort {
+  /** Dessine le paquet et cadre sur son emprise (cadrage initial mémorisé). */
+  afficher(paquet: import('./modele').PaquetDonnees): void;
+  /** `null` : tout est visible ; sinon les autres objets sont atténués (même ensemble que la liste). */
+  filtrer(idsVisibles: ReadonlySet<string> | null): void;
+  /** Rend l’objet visible : aucun mouvement s’il est déjà dans la vue à un zoom lisible ; sinon cadrage sur lui. */
+  montrer(id: string): void;
+  cadrerInitial(): void;
+  /** Recalcule la taille après un changement de disposition (bascule mobile). */
+  redimensionner(): void;
+}

@@ -1,0 +1,57 @@
+/*
+ * Tokens de design (DESIGN.md) — seule source des couleurs, tailles et espacements.
+ * Contrastes mesurés par tests/unit/design/contrastes.test.ts (formule WCAG 2.x).
+ */
+:root {
+  /* Couleurs — palette sobre, peu saturée */
+  --color-background: #f7f8f6;
+  --color-surface: #ffffff;
+  --color-text: #24312e;
+  --color-text-secondary: #5b6761;
+  --color-accent: #486557;
+  --color-accent-strong: #3a5246; /* survol / appui de l’accent */
+  --color-accent-soft: #e7ede8;
+  --color-border: #d9dfda; /* séparateur décoratif uniquement */
+  --color-control-border: #7b8981; /* bord fonctionnel d’un contrôle */
+  --color-water: #5d7584;
+  --color-warning: #7b4e3d;
+  --color-warning-soft: #f6efeb;
+  --color-on-accent: #ffffff;
+
+  /* Couches cartographiques : tons proches, différenciés par trait et densité */
+  --map-haie: #3f5a4d;
+  --map-bois: #8fa596;
+  --map-candidat: #486557;
+  --map-chemin: #7b8981;
+
+  /* Typographie système locale, échelle courte (rapport ≈ 1,125) */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.8125rem; /* 13 px : mentions de provenance */
+  --text-sm: 0.875rem; /* 14 px : libellés */
+  --text-md: 1rem; /* 16 px : texte courant */
+  --text-lg: 1.125rem; /* 18 px : titres de panneau */
+  --text-xl: 1.375rem; /* 22 px : titre de page */
+  --leading-body: 1.55;
+  --leading-tight: 1.25;
+  --weight-regular: 400;
+  --weight-strong: 600;
+
+  /* Espacements 4/8/12/16/24/32 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Formes */
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --border-width: 1px;
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+  --control-height: 40px; /* zone d’action confortable (≥ 24 px WCAG 2.5.8) */
+
+  /* Disposition */
+  --header-height: 56px;
+  --sidebar-width: 400px;
+}

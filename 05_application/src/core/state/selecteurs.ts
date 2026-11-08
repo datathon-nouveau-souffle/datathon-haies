@@ -1,0 +1,125 @@
+/**
+ * Sélecteurs purs. Ils construisent des vues dérivées (nouvelles listes) sans jamais
+ * modifier le paquet source, qui est gelé au chargement.
+ */
+import type { PaquetDonnees } from '../contracts/modele';
+import type { Emprise } from '../contracts/ports';
+import type { Boisement, Scenario, Troncon } from '../contracts/v0_2';
+import { empriseDe } from '../data/geometrie';
+import type { EtatApplication, Filtres, VueScenario } from './etat';
+import { paquetDe } from './reducteur';
+
+export { paquetDe as selectPaquet };
+
+const cacheFiltre = new WeakMap<PaquetDonnees, WeakMap<Filtres, readonly Troncon[]>>();
+
+/** Tronçons visibles après filtres, ordre du catalogue. Mémorisé par (paquet, filtres). */
+export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[] {
+  const p = paquetDe(etat);
+  if (!p) return [];
+  const f = etat.filtres;
+  let parFiltres = cacheFiltre.get(p);
+  if (!parFiltres) cacheFiltre.set(p, (parFiltres = new WeakMap()));
+  const deja = parFiltres.get(f);
+  if (deja) return deja;
+  const texte = f.texte.toLowerCase();
+  const resultat = Object.freeze(
+    p.troncons.filter(
+      t =>
+        (f.natures.length === 0 || f.natures.includes(t.properties.nature)) &&
+        (f.etats.length === 0 || f.etats.includes(t.properties.etat)) &&
+        (f.composanteId === null || t.properties.composante_id === f.composanteId) &&
+        (texte === '' || t.properties.id.toLowerCase().includes(texte)),
+    ),
+  );
+  parFiltres.set(f, resultat);
+  return resultat;
+}
+
+export function selectIdsFiltres(etat: EtatApplication): readonly string[] {
+  return selectTronconsFiltres(etat).map(t => t.properties.id);
+}
+
+export const selectFiltresActifs = (etat: EtatApplication): boolean =>
+  etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
+
+export type ObjetSelectionne =
+  | { readonly genre: 'troncon'; readonly objet: Troncon }
+  | { readonly genre: 'boisement'; readonly objet: Boisement };
+
+export function selectObjetSelectionne(etat: EtatApplication): ObjetSelectionne | null {
+  const p = paquetDe(etat);
+  if (!p || etat.objetId === null) return null;
+  const t = p.index.troncons.get(etat.objetId);
+  if (t) return { genre: 'troncon', objet: t };
+  const b = p.index.boisements.get(etat.objetId);
+  return b ? { genre: 'boisement', objet: b } : null;
+}
+
+export interface ScenarioActif {
+  readonly scenario: Scenario;
+  readonly vue: VueScenario;
+  readonly troncons: readonly Troncon[];
+  /** Valeur affichable pour la vue courante ; `null` = non calculée (jamais remplacée par 0). */
+  readonly valeur: number | null;
+}
+
+export function selectScenarioActif(etat: EtatApplication): ScenarioActif | null {
+  const p = paquetDe(etat);
+  const id = etat.scenario.id;
+  if (!p || id === null) return null;
+  const s = p.index.scenarios.get(id);
+  if (!s) return null;
+  return {
+    scenario: s,
+    vue: etat.scenario.vue,
+    troncons: s.troncons_ids.map(i => p.index.troncons.get(i)).filter((t): t is Troncon => t !== undefined),
+    valeur: etat.scenario.vue === 'avant' ? s.indicateur_avant : s.indicateur_apres,
+  };
+}
+
+/** Emprise d’un ensemble d’identifiants (tronçons ou boisements) ; `null` si vide ou inconnus. */
+export function selectEmprise(p: PaquetDonnees, ids: readonly string[]): Emprise | null {
+  const geoms: unknown[] = [];
+  for (const id of ids) {
+    const o = p.index.troncons.get(id) ?? p.index.boisements.get(id);
+    if (o) geoms.push(o.geometry.coordinates);
+  }
+  return empriseDe(geoms);
+}
+
+export interface SelectionPersonnelle {
+  readonly connus: readonly string[];
+  /** Identifiants absents du paquet courant (version différente) : signalés, jamais devinés. */
+  readonly inconnus: readonly string[];
+}
+
+export function selectSelectionPersonnelle(etat: EtatApplication): SelectionPersonnelle {
+  const p = paquetDe(etat);
+  if (!p) return { connus: [], inconnus: [...etat.selectionPersonnelle] };
+  const connu = (id: string): boolean => p.index.troncons.has(id) || p.index.boisements.has(id) || p.index.scenarios.has(id);
+  return {
+    connus: etat.selectionPersonnelle.filter(connu),
+    inconnus: etat.selectionPersonnelle.filter(id => !connu(id)),
+  };
+}
+
+/** Périmètre d’export (F19) : toujours accompagné de la version et du caractère fictif. */
+export interface ExportScope {
+  readonly mode: 'selection' | 'filtered';
+  readonly ids: readonly string[];
+  readonly idsInconnus: readonly string[];
+  readonly fictif: boolean;
+  readonly version: PaquetDonnees['version'];
+  readonly filtres: Filtres | null;
+}
+
+export function selectExportScope(etat: EtatApplication, mode: ExportScope['mode']): ExportScope | null {
+  const p = paquetDe(etat);
+  if (!p) return null;
+  if (mode === 'selection') {
+    const s = selectSelectionPersonnelle(etat);
+    return { mode, ids: s.connus, idsInconnus: s.inconnus, fictif: p.fictif, version: p.version, filtres: null };
+  }
+  return { mode, ids: selectIdsFiltres(etat), idsInconnus: [], fictif: p.fictif, version: p.version, filtres: etat.filtres };
+}

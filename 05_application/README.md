@@ -1,0 +1,109 @@
+# Application Haies — base technique
+
+Étapes 1 (PR #17), 2 (PR #18), 3 (PR #19) et 4 (carte, liste, fiche) réalisées le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). Étape 4 : carte Leaflet, liste cliquable et fiche, même identifiant partout. Aucun calcul scientifique.
+
+## Environnement reproductible
+
+Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** sont les versions de référence utilisées sur macOS arm64. `package.json` accepte Node `>=24.16.0 <25` et npm `>=11.13.0 <12` (assoupli le 8 novembre : la valeur exacte bloquait `npm ci` sur les autres 24.x). `.npmrc` (`engine-strict`) refuse toute version hors de cette plage. Le lockfile fige toutes les dépendances. Aucun changement des environnements Python.
+
+Dépendances directes exactes et transitives verrouillées par `package-lock.json` : TypeScript 7.0.2, Vite 8.3.6, Vitest 5.1.0, Playwright 1.65.0, jsdom 31.0.0, Leaflet **1.9.4**, types Leaflet 1.9.22 et Node 24.19.2. Pas de framework, police distante ou CDN. Leaflet est installé pour la carte future, mais pas chargé sur cet écran qui ne présente aucune carte.
+
+Compatibilités vérifiées via les métadonnées npm (`npm view`) : Vite exige Node ^20.19 ou >=22.12 ; Vitest accepte Vite ^6.4/^7/^8 et Node ^22.12/^24/>=26 ; jsdom exige notamment Node ^24.15 ; Playwright exige Node >=20. Node 24.16.0 satisfait ces plages. Références : [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/). Les versions exactes du manifeste priment sur les guides en ligne évolutifs.
+
+## Commandes exécutées avec succès
+
+```sh
+npm ci
+npm run dev -- --port 5173
+npm run typecheck
+npm run build
+npm test
+npm run browsers:install
+npm run test:smoke
+```
+
+- `npm ci` : installation depuis le lockfile, audit npm à 0 vulnérabilité signalée au moment du contrôle.
+- Développement : ouverture réelle de `http://127.0.0.1:5173/` dans Chromium, titre et écran présents, aucune erreur JavaScript.
+- Types : mode strict, source et configurations/tests inclus ; contrôle sans émission.
+- Build : `dist/` statique avec chemins relatifs pour hébergement en sous-répertoire. `build` inclut le contrôle des types.
+- Unités : **2 tests Vitest réussis**, remplacement de l’attente par un écran explicite sur l’absence de données et remontage sans doublon ni modification du voisinage.
+- Navigateur : `browsers:install` installe le Chromium associé à la version Playwright verrouillée. `test:smoke` construit puis lance lui-même `npm run preview -- --port 4173` et l’arrête à la fin. **2 tests réussis**, Chromium ordinateur et Pixel 7 émulé : écran visible, CSS effectivement chargé, absence de débordement horizontal, d’erreur JavaScript/console/HTTP et de requête distante. Ne pas occuper le port 4173 : aucun serveur existant n’est réutilisé.
+
+Installation initiale et téléchargement du navigateur nécessitent Internet. Sous Linux, les bibliothèques système Chromium peuvent être nécessaires ; cet environnement n’a pas été vérifié. `npm run test:watch` est disponible, mais non exécuté pendant cette livraison.
+
+## Preuves et limites
+
+Captures générées dans `test-results/*/demarrage.png`, inspectées sur ordinateur (1280 × 720) et mobile (393 × 851 pixels CSS). Pas d’action interactive sur cet écran : aucun parcours clavier métier à prétendre validé. Revue du HTML sémantique et des styles avec les [guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md) : pas d’écart applicable retenu sur ce périmètre minimal ; ce n’est pas une certification d’accessibilité.
+
+Poids mesurés après build : HTML/CSS/JS **3 317 octets**, **1 744 octets gzip** (compression locale, pas mesure réseau). Total `dist/` **4 366 octets**, incluant les README des emplacements publics préparés. Leaflet, les données et les écrans futurs ne sont pas inclus dans cette mesure. Aucun benchmark métier, Firefox/WebKit, fonctionnement hors connexion F24 ou calcul écologique vérifié.
+
+Les captures, dépendances et sorties sont ignorées par Git. `tokens.css` et l’arborescence préparée sont réutilisés sans réécriture ; les autres branches sont seulement relues (carte Axel avec CDN, contrats #14 et exports L2 #15), aucune fusion. Skills externes playwright/frontend-design/web-design-guidelines déjà présents et conformes au manifeste, vérifiés par `python3 docs/mvp/preparer_skills.py --role interface --check` depuis la racine. Instructions et dépendances applicatives restent séparées.
+
+## Étape 2 — contrats, chargement et état commun
+
+Ce qui est livré : contrat v0.2 typé et validé à l’exécution, extensions v0.3 **proposées**, fixtures fictives, état partagé (actions et sélecteurs purs), logique F22. Détails, règles et exemples d’API dans [contracts/README.md](contracts/README.md).
+
+| Dossier | Contenu |
+|---|---|
+| `src/core/contracts/` | Types v0.2, v0.3, modèle interne gelé, port carte `MapPort` |
+| `src/core/data/` | `valider.ts` (règles), `charger.ts` (absent / échec / invalide / partiel), empreinte, contrôles géométriques |
+| `src/core/errors/` | Codes de problèmes stables, messages en français |
+| `src/core/state/` | État, réducteur pur, sélecteurs mémorisés, magasin minimal |
+| `src/features/f22/` | Libellés de statut, bannière fictive, disponibilité des entrées par fonction |
+| `src/app/coquille.ts` | Application `?paquet=<dossier>` (étape 3 ; remplace le panneau provisoire de l’étape 2), chargée à la demande |
+| `fixtures/` | 16 cas générés par `npm run fixtures` (voir son README) |
+
+Commandes supplémentaires, réellement exécutées :
+
+```sh
+npm run fixtures          # régénère fixtures/ (déterministe)
+npm test                  # 63 tests Vitest unitaires + intégration (fixtures, pannes, erreurs partielles)
+HAIES_PAQUET_REEL=<dossier contenant les 4 exports L2> npm test   # + paquet réel, en lecture seule
+npm run dev:fixtures      # puis http://127.0.0.1:5173/?paquet=valid/complet/ ou /?composants
+npm run test:smoke        # tests navigateur bureau/mobile (voir étape 3)
+```
+
+Paquet réel L2 (branche `l2/diagnostic-h11-2016`, `0c5cfb9`), copié hors du dépôt et relu en lecture seule : accepté, 15 520 tronçons et 610 boisements, 0 avertissement (longueurs et surfaces cohérentes à 10 % près avec la géométrie), empreinte des paramètres identique, F09/F13 « indisponibles » (indicateur null, aucun scénario). Chargement en 145 ms sous Node, disque local ; ce n’est pas une mesure réseau ni navigateur.
+
+Poids après build : accueil HTML+CSS+JS ≈ 5,7 Ko bruts (le contrôle du paquet n’y est pas chargé) ; module de contrôle 29,9 Ko bruts / 10,2 Ko gzip, chargé seulement avec `?paquet=`.
+
+Environnement de cette vérification : Linux x64, Node 24.22.1 / npm 11.19.1, `npm ci` strict (après assouplissement de la plage de versions). Les tests navigateur ont tourné sur Chromium headless shell 1243 préinstallé, le navigateur de Playwright 1.65 n’étant pas téléchargeable dans cet environnement. Non vérifié : macOS, Firefox, WebKit.
+
+## Étape 3 — design et composants de base
+
+Ce qui est livré : direction de DESIGN.md appliquée (tokens, typographie système, échelle 13/14/16/18/22 px, espacements 4–32 px), composants communs (`src/shared/ui/`), disposition (barre haute, panneau latéral à onglets Haies/Données, zone de carte avec légende ; bascule explicite carte/liste sur mobile), impression, et galerie `?composants`. La liste et les filtres sont branchés sur l’état partagé de l’étape 2. Au-delà de 200 lignes, la liste invite à affiner la recherche ; la virtualisation viendra avec F01/F04. La zone de carte affiche un état « Carte en préparation » honnête jusqu’à l’étape 4.
+
+Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
+- `npm test` : 86 tests réussis, dont **22 mesures de contraste WCAG** calculées depuis `tokens.css`. Exemples : texte 12,69:1 ; texte secondaire sur sélection 4,97:1 ; bouton principal 6,41:1 ; bannière fictive 6,16:1 ; bord de contrôle 3,44:1 ; pointillés de chemin 3,44:1. Le séparateur pâle (1,35:1) n’est que décoratif.
+- Playwright, 16 tests réussis et 2 ignorés volontairement (bureau/mobile, Chromium headless 1243) : disposition, bannière, recherche, filtres, état vide avec action, onglet Données, légende avec couche indisponible, bascule mobile, lien d’évitement, onglets au clavier (flèches, Début), anneau de focus présent, paquet refusé, échec réseau avec « Réessayer », adresse externe refusée, impression (contrôles masqués, provenance visible, fond blanc), galerie sans erreur, absence de défilement horizontal.
+- Captures bureau et mobile inspectées. Deux défauts trouvés et corrigés : débordement du panneau latéral et provenance absente à l’impression.
+- Paquet réel L2 servi au navigateur (test temporaire hors dépôt) : liste affichée en 591 ms, 200 lignes sur 15 520, aucune erreur console.
+
+Poids après build : accueil HTML+CSS+JS 15,6 Ko bruts (CSS 11,5 Ko / 2,9 Ko gzip) ; application chargée à la demande 34,8 Ko + 5,5 Ko JS (14,2 Ko gzip). Non vérifié : Firefox, WebKit, lecteurs d’écran réels, impression papier physique.
+
+## Étape 4 — carte, liste et fiche
+
+Premier parcours métier complet : charger un paquet, voir haies et bois, sélectionner depuis la liste **ou** la carte, lire la fiche, la fermer et retrouver le cadrage.
+
+| Fichier | Rôle |
+|---|---|
+| `src/map/adaptateur-leaflet.ts` | Seul import de Leaflet ; implémente `CarteInteractive` (MapPort étendu de façon additive) |
+| `src/features/f01/index.ts` | Branche l’état sur la carte (paquet, sélection, filtres = mêmes IDs que la liste) ; testé avec une fausse carte |
+| `src/features/f04/index.ts` | `contenuFiche` (pur) et `construireFiche` : attributs source / résultats calculés / provenance, référence datée, « non calculé » ≠ « 0 (calculé) », réseau associé, sélection personnelle, Échap pour fermer |
+| `src/app/coquille.ts` | Liste à identifiants cliquables, fiche à la place de la liste, focus rendu au déclencheur, bascule mobile, Leaflet chargé à la demande |
+
+Comportements : clic sur la carte = sélection sans déplacement ; sélection depuis la liste = objet rendu visible (zoom seulement s’il est invisible) ; « Recentrer sur le pilote » ; **aucun fond distant par défaut** (aucune requête externe) ; « Fond IGN » facultatif, et son échec laisse les couches affichées.
+
+Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
+- `npm test` : 98 tests réussis (dont fiche F04 et branchement F01 avec fausse carte) ; intégration avec le paquet réel : 22 réussis.
+- Playwright, 31 tests réussis et 3 ignorés volontairement (bureau/mobile, Chromium headless 1243), dont 16 tests du parcours `tests/e2e/exploration/` (voir son README).
+- Paquet réel L2 servi au navigateur (test temporaire hors dépôt) : carte affichée en 882 ms, sélection → fiche en 59 ms, recherche en 117 ms (95 résultats), tas JS ≈ 157 Mo, aucune erreur console ; captures inspectées.
+- Captures bureau et mobile inspectées. Trois défauts trouvés et corrigés : filtres visibles sous la fiche (`[hidden]` écrasé), fond gris de Leaflet, chevauchements sur mobile. Deux améliorations ajoutées : zoom sur une haie trop petite pour être vue, total formaté.
+
+Constat sur les données réelles, signalé à C1 et non modifié ici : `composante_id` vaut par exemple `c('h', 10)`, c’est-à-dire l’affichage brut d’un tuple Python. Il s’affiche tel quel dans la fiche.
+
+Poids : Leaflet et sa feuille de style ≈ 45 Ko + 6 Ko gzip, chargés seulement avec `?paquet=` ; l’accueil n’en charge rien. Limites : objets non sélectionnables au clavier directement sur la carte (la liste couvre ce parcours) ; contour officiel du pilote absent du contrat (cadrage sur l’emprise des données) ; Firefox et WebKit non vérifiés.
+
+## Reprise
+
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 : branche `claude/etape-02-contrats` (PR #18). Étape 3 : `claude/etape-03-design` (PR #19). Étape 4 : `claude/etape-04-carte-fiche`, empilée sur #19. Données, contrats, Python et calculs existants préservés.

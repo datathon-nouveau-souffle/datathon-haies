@@ -1,0 +1,76 @@
+{
+ "type": "FeatureCollection",
+ "schema_version": "0.3",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "99001",
+    "nom": "Commune fictive A",
+    "couverture": "complete"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.458,
+       48.663
+      ],
+      [
+       0.465,
+       48.663
+      ],
+      [
+       0.465,
+       48.673
+      ],
+      [
+       0.458,
+       48.673
+      ],
+      [
+       0.458,
+       48.663
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "99002",
+    "nom": "Commune fictive B",
+    "couverture": "partielle"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.465,
+       48.663
+      ],
+      [
+       0.472,
+       48.663
+      ],
+      [
+       0.472,
+       48.673
+      ],
+      [
+       0.465,
+       48.673
+      ],
+      [
+       0.465,
+       48.663
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "schema_version": "0.2",
+ "scenarios": [
+  {
+   "id": "fixture_retrait_1",
+   "type": "retrait",
+   "troncons_ids": [
+    "fixture_haies:1"
+   ],
+   "longueur_m": 220.3,
+   "indicateur_avant": 1,
+   "indicateur_apres": 0.82,
+   "unite": "sans_unite",
+   "statut": "fictif"
+  },
+  {
+   "id": "fixture_restauration_0",
+   "type": "restauration",
+   "troncons_ids": [
+    "fixture_candidats:0"
+   ],
+   "longueur_m": 528.12,
+   "indicateur_avant": 1,
+   "indicateur_apres": 1.09,
+   "unite": "m",
+   "statut": "fictif"
+  }
+ ]
+}

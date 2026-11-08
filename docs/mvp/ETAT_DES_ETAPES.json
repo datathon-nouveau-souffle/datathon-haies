@@ -1,0 +1,296 @@
+{
+  "schema_version": "1",
+  "next_step": 5,
+  "mode": "une étape par demande explicite de Rayan",
+  "steps": [
+    {
+      "number": 1,
+      "title": "Établir la base technique reproductible",
+      "status": "termine",
+      "features": [],
+      "lot": "C0",
+      "owner": "Codex",
+      "branch": "codex/etape-01-base-technique",
+      "commit": "b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9",
+      "proof": "npm ci, typecheck, build ; 2 tests Vitest et 2 tests Chromium production réussis ; développement ouvert dans Chromium ; captures inspectées. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Terminée ; fusion de #16 puis #17 dans main par un humain.",
+      "spec": "etapes/01.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17"
+    },
+    {
+      "number": 2,
+      "title": "Stabiliser contrats, chargement et état commun",
+      "status": "termine",
+      "features": [
+        "F22"
+      ],
+      "lot": "C0/C1",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-02-contrats",
+      "commit": "da7c3891d1bd7e8974093a6d581c2162ea1271d6",
+      "proof": "typecheck, build ; 63 tests Vitest (unitaires + intégration sur 16 fixtures) ; paquet réel L2 accepté (HAIES_PAQUET_REEL, 15 520 tronçons, 0 avertissement) ; 10 tests Playwright bureau/mobile (Chromium headless 1243). Voir 05_application/README.md et contracts/README.md. Plage Node assouplie : npm ci strict vérifié sur Node 24.22.1.",
+      "blocker": null,
+      "next_action": "Terminée ; fusion de #18 dans main après #16 et #17 (par un humain).",
+      "spec": "etapes/02.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/18"
+    },
+    {
+      "number": 3,
+      "title": "Fixer le design et les composants de base",
+      "status": "termine",
+      "features": [],
+      "lot": "C0/C2",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-03-design",
+      "commit": "3e8f28d",
+      "proof": "86 tests Vitest dont 22 contrastes WCAG mesurés ; 16 tests Playwright bureau/mobile (clavier, impression, erreurs, galerie) ; captures inspectées ; paquet réel affiché en 591 ms. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Fusionner la PR de l’étape 3 après #16, #17 et #18 ; étape 4 ensuite.",
+      "spec": "etapes/03.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19"
+    },
+    {
+      "number": 4,
+      "title": "Livrer carte, liste et fiche sur un jeu d’essai",
+      "status": "termine",
+      "features": [
+        "F01",
+        "F04"
+      ],
+      "lot": "C2/C3",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-04-carte-fiche",
+      "commit": "50fc045",
+      "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Fusionner la PR de l’étape 4 après #16→#19 ; étape 5 ensuite.",
+      "spec": "etapes/04.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20"
+    },
+    {
+      "number": 5,
+      "title": "Brancher le socle réel et les sources",
+      "status": "a_faire",
+      "features": [
+        "F21"
+      ],
+      "lot": "C1/C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/05.md"
+    },
+    {
+      "number": 6,
+      "title": "Ajouter recherche et indicateurs de secteur",
+      "status": "a_faire",
+      "features": [
+        "F02",
+        "F06"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/06.md"
+    },
+    {
+      "number": 7,
+      "title": "Relier les couches de contexte et le réseau associé",
+      "status": "a_faire",
+      "features": [
+        "F03",
+        "F05"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/07.md"
+    },
+    {
+      "number": 8,
+      "title": "Construire l’exploration historique contrôlée",
+      "status": "a_faire",
+      "features": [
+        "F07"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/08.md"
+    },
+    {
+      "number": 9,
+      "title": "Calculer et afficher l’évolution par maille",
+      "status": "a_faire",
+      "features": [
+        "F08"
+      ],
+      "lot": "C1/C2",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/09.md"
+    },
+    {
+      "number": 10,
+      "title": "Stabiliser filtres et sélection personnelle",
+      "status": "a_faire",
+      "features": [
+        "F15",
+        "F18"
+      ],
+      "lot": "C3/C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/10.md"
+    },
+    {
+      "number": 11,
+      "title": "Valider la méthode de priorité avant les classements",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C1",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/11.md"
+    },
+    {
+      "number": 12,
+      "title": "Afficher priorités et explications vérifiables",
+      "status": "a_faire",
+      "features": [
+        "F09",
+        "F10"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/12.md"
+    },
+    {
+      "number": 13,
+      "title": "Préparer les liaisons candidates à restaurer",
+      "status": "a_faire",
+      "features": [
+        "F12"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/13.md"
+    },
+    {
+      "number": 14,
+      "title": "Afficher les scénarios de restauration précalculés",
+      "status": "a_faire",
+      "features": [
+        "F13"
+      ],
+      "lot": "C1/C4",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/14.md"
+    },
+    {
+      "number": 15,
+      "title": "Rendre la sensibilité aux hypothèses consultable",
+      "status": "a_faire",
+      "features": [
+        "F17"
+      ],
+      "lot": "C1/C3",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/15.md"
+    },
+    {
+      "number": 16,
+      "title": "Livrer exports et impression fiables",
+      "status": "a_faire",
+      "features": [
+        "F19"
+      ],
+      "lot": "C5",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/16.md"
+    },
+    {
+      "number": 17,
+      "title": "Finaliser consultation hors connexion et performances",
+      "status": "a_faire",
+      "features": [
+        "F24"
+      ],
+      "lot": "C6",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/17.md"
+    },
+    {
+      "number": 18,
+      "title": "Faire la recette complète et préparer la livraison",
+      "status": "a_faire",
+      "features": [],
+      "lot": "C6",
+      "owner": null,
+      "branch": null,
+      "commit": null,
+      "proof": null,
+      "blocker": null,
+      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "spec": "etapes/18.md"
+    }
+  ]
+}

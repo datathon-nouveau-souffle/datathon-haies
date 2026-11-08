@@ -1,0 +1,153 @@
+/**
+ * Chargement d’un paquet depuis un dossier (URL relative ou absolue se terminant par « / »).
+ *
+ * 1. `paquet.json` (v0.3) : 404 → paquet v0.2 hérité ; autre échec → `echec`.
+ * 2. Les quatre fichiers du cœur, en parallèle : tout échec → `echec` (rien d’affiché à moitié).
+ * 3. Validation du cœur + empreinte des paramètres : erreur → `invalide`.
+ * 4. Extensions déclarées, indépendamment : échec ou invalidité → disponibilité `erreur`/`invalide`
+ *    pour les seules fonctions qui en dépendent ; le reste du paquet reste utilisable.
+ * 5. Paquet gelé en profondeur et indexé par identifiant.
+ */
+import type { Disponibilite, PaquetDonnees, ResultatChargement } from '../contracts/modele';
+import { NOMS_FICHIERS_COEUR, type Boisement, type FichiersCoeur, type Scenario, type Troncon } from '../contracts/v0_2';
+import { EXTENSIONS, NOM_MANIFESTE, type FichiersExtensions, type Manifeste, type NomExtension } from '../contracts/v0_3';
+import { messageEchec, type EchecChargement, type Probleme } from '../errors/problemes';
+import { empreinteParametres } from './canonique';
+import { validerCoeur, validerExtension, validerManifeste } from './valider';
+
+export type Lecteur = (url: string) => Promise<Response>;
+
+type Lecture = { readonly ok: true; readonly json: unknown } | { readonly ok: false; readonly echec: EchecChargement };
+
+async function lireJson(lecteur: Lecteur, base: string, fichier: string): Promise<Lecture> {
+  let reponse: Response;
+  try {
+    reponse = await lecteur(new URL(fichier, base).href);
+  } catch {
+    return { ok: false, echec: { fichier, cause: 'reseau', statutHttp: null, message: '' } };
+  }
+  if (!reponse.ok) return { ok: false, echec: { fichier, cause: 'http', statutHttp: reponse.status, message: '' } };
+  try {
+    return { ok: true, json: JSON.parse(await reponse.text()) as unknown };
+  } catch {
+    return { ok: false, echec: { fichier, cause: 'json', statutHttp: reponse.status, message: '' } };
+  }
+}
+
+const echec = (e: EchecChargement): ResultatChargement => ({ etat: 'echec', ...e, message: messageEchec(e) });
+
+/** Gel récursif : une vue dérivée ne peut pas modifier le paquet source. */
+export function gelerProfond<T>(valeur: T): T {
+  if (valeur !== null && typeof valeur === 'object' && !Object.isFrozen(valeur)) {
+    Object.freeze(valeur);
+    for (const v of Object.values(valeur)) gelerProfond(v);
+  }
+  return valeur;
+}
+
+async function controleEmpreinte(fichier: string, chemin: string, parametres: Readonly<Record<string, unknown>>, attendu: unknown): Promise<Probleme | null> {
+  const calcule = await empreinteParametres(parametres);
+  if (calcule === null)
+    return { code: 'empreinte_non_verifiable', gravite: 'avertissement', fichier, chemin, message: 'Empreinte des paramètres non vérifiable dans ce navigateur (Web Crypto indisponible hors contexte sécurisé).' };
+  if (calcule !== attendu)
+    return { code: 'empreinte_incoherente', gravite: 'erreur', fichier, chemin, message: `Les paramètres ne correspondent pas à leur empreinte (calculée ${calcule.slice(0, 12)}…, déclarée ${String(attendu).slice(0, 12)}…). Paramètres modifiés sans recalcul ?` };
+  return null;
+}
+
+export interface OptionsChargement {
+  /** `fetch` par défaut ; injectable pour les tests. */
+  readonly lecteur?: Lecteur;
+}
+
+export async function chargerPaquet(base: string, options: OptionsChargement = {}): Promise<ResultatChargement> {
+  const lecteur: Lecteur = options.lecteur ?? ((url: string) => fetch(url));
+  const baseAbs = new URL(base.endsWith('/') ? base : `${base}/`, globalThis.location?.href ?? 'http://localhost/').href;
+
+  // 1. Manifeste facultatif
+  let manifeste: Manifeste | null = null;
+  const lm = await lireJson(lecteur, baseAbs, NOM_MANIFESTE);
+  if (lm.ok) {
+    // Validé AVANT toute lecture : les chemins déclarés ne sortent pas du dossier du paquet.
+    const vm = validerManifeste(lm.json, null);
+    if (!vm.ok || !vm.valeur) return { etat: 'invalide', problemes: vm.problemes };
+    manifeste = vm.valeur;
+  } else if (!(lm.echec.cause === 'http' && lm.echec.statutHttp === 404)) return echec(lm.echec);
+
+  const noms = manifeste?.fichiers ?? NOMS_FICHIERS_COEUR;
+
+  // 2. Cœur
+  const cles = Object.keys(NOMS_FICHIERS_COEUR) as (keyof FichiersCoeur)[];
+  const lectures = await Promise.all(cles.map(k => lireJson(lecteur, baseAbs, noms[k])));
+  const brut: Record<string, unknown> = {};
+  for (const [i, l] of lectures.entries()) {
+    if (!l.ok) return echec(l.echec);
+    brut[cles[i]!] = l.json;
+  }
+
+  // 3. Validation
+  const vc = validerCoeur(brut as unknown as FichiersCoeur);
+  const problemes: Probleme[] = [...vc.problemes];
+  if (manifeste) problemes.push(...validerManifeste(manifeste, vc.valeur?.metadata.fictif ?? null).problemes.filter(p => p.code === 'fictif_mal_signale'));
+  if (problemes.some(p => p.gravite === 'erreur') || !vc.valeur) return { etat: 'invalide', problemes };
+  const coeur = vc.valeur;
+  const pe = await controleEmpreinte(NOMS_FICHIERS_COEUR.metadata, 'parametres.parametres_hash', coeur.metadata.parametres, coeur.metadata.parametres.parametres_hash);
+  if (pe) problemes.push(pe);
+  if (pe?.gravite === 'erreur') return { etat: 'invalide', problemes };
+
+  const index = {
+    troncons: new Map<string, Troncon>(coeur.troncons.features.map(f => [f.properties.id, f])),
+    boisements: new Map<string, Boisement>(coeur.boisements.features.map(f => [f.properties.id, f])),
+    scenarios: new Map<string, Scenario>(coeur.scenarios.scenarios.map(s => [s.id, s])),
+  };
+
+  // 4. Extensions, indépendamment
+  const extensions = {} as { [E in NomExtension]: Disponibilite<FichiersExtensions[E]> };
+  await Promise.all(
+    EXTENSIONS.map(async nom => {
+      const fichier = manifeste?.fichiers[nom];
+      if (!fichier) {
+        extensions[nom] = { etat: 'absente', raison: manifeste ? `Extension « ${nom} » non fournie par ce paquet.` : 'Paquet v0.2 sans paquet.json : extension non disponible.' } as never;
+        return;
+      }
+      const l = await lireJson(lecteur, baseAbs, fichier);
+      if (!l.ok) {
+        extensions[nom] = { etat: 'erreur', message: messageEchec(l.echec) } as never;
+        return;
+      }
+      const v = validerExtension(nom, fichier, l.json, index.troncons, coeur.metadata.millesime);
+      const ps = [...v.problemes];
+      if (v.ok && nom === 'variantes') {
+        const fv = v.valeur as FichiersExtensions['variantes'];
+        for (const [i, va] of fv.variantes.entries()) {
+          const p = await controleEmpreinte(fichier, `variantes[${i}].parametres_hash`, va.parametres, va.parametres_hash);
+          if (p) ps.push(p);
+        }
+      }
+      const enErreur = ps.some(p => p.gravite === 'erreur');
+      extensions[nom] = (enErreur ? { etat: 'invalide', problemes: ps } : { etat: 'disponible', donnees: v.valeur }) as never;
+      if (!enErreur) problemes.push(...ps);
+    }),
+  );
+
+  // 5. Gel et index
+  gelerProfond(coeur);
+  for (const e of Object.values(extensions)) gelerProfond(e);
+  const paquet: PaquetDonnees = gelerProfond({
+    version: {
+      coeur: '0.2',
+      manifeste: manifeste ? '0.3' : null,
+      parametres_hash: coeur.metadata.parametres.parametres_hash,
+      millesime: coeur.metadata.millesime,
+    },
+    fictif: coeur.metadata.fictif,
+    metadata: coeur.metadata,
+    troncons: coeur.troncons.features,
+    boisements: coeur.boisements.features,
+    scenarios: coeur.scenarios.scenarios,
+    index,
+    extensions,
+    manifeste: manifeste ? gelerProfond(manifeste) : null,
+    avertissements: problemes.filter(p => p.gravite === 'avertissement'),
+  });
+  return { etat: 'pret', paquet };
+}
