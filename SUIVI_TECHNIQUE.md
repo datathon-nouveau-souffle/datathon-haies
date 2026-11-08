@@ -80,4 +80,3 @@ Entrées : [GUIDE_SOCLE.md](GUIDE_SOCLE.md), [registre](02_donnees/REGISTRE.md),
 - Limite : aucun contenu applicatif existant à documenter. Dépôt distant créé via le navigateur. Le push HTTPS local nécessite une authentification ; publication via le navigateur.
 
 <!-- Pour chaque nouvelle session : date et assistant ; tâche ; changements et fichiers ; décisions ; vérifications avec résultats ; limites ; prochaines actions. Mettre aussi à jour les sections d'état ci-dessus. -->
-
