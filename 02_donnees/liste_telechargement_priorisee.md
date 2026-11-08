@@ -1,3 +1,5 @@
+> Mise à jour du 8 novembre : les statuts de ce document exploratoire sont complétés par [le registre du socle contrôlé](REGISTRE.md). Les mentions « H11 seul jeu ouvert » ou « à télécharger » ci-dessous décrivent l’état antérieur à la réunion des travaux.
+
 # Liste de téléchargement priorisée (haies) — 07/11/2026
 
 Principe (décision de Marius) : on récupère large, on trie après, et on choisit le territoire pilote selon la qualité mesurée des données.

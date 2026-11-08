@@ -3,6 +3,8 @@
 À jour au 07/11/2026 (soir). **C'est le document de base du projet.** Le sujet est arrêté par l'équipe ; les documents de recherche de sujet (audits de problématiques, observatoire « Bocage et prairies 2030 », friches…) ne sont pas dans ce dépôt (archivés en local chez Marius).
 Tags : **Fait** = lu dans une source ou un document de l'équipe ; **Inférence** = analyse ; **Reco** = conseil ; **Non vérifié** = pas encore contrôlé.
 
+> Actualisation du 8 novembre : le [socle contrôlé](GUIDE_SOCLE.md) et son [registre](02_donnees/REGISTRE.md) sont maintenant réunis dans ce dépôt. 19 couches préparées localement ; les statuts de disponibilité du 7 novembre ci-dessous doivent être lus avec cette mise à jour. Le pilote et les paramètres écologiques restent à décider par l’équipe.
+
 ## 1. Problématique (choisie par l'équipe)
 
 > **Quelles haies ont le plus d'impact sur la biodiversité normande, et où les préserver ou les restaurer en priorité ?**

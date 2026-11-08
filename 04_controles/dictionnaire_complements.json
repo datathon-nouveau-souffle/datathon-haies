@@ -1,0 +1,1892 @@
+{
+  "IGN_batiment": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "cleabs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "usage_1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "usage_2": {
+      "dtype": "object",
+      "nulls": 34977
+    },
+    "construction_legere": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "etat_de_l_objet": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "date_creation": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_modification": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 2667
+    },
+    "date_d_apparition": {
+      "dtype": "object",
+      "nulls": 22674
+    },
+    "date_de_confirmation": {
+      "dtype": "datetime64[ms]",
+      "nulls": 35156
+    },
+    "sources": {
+      "dtype": "object",
+      "nulls": 36737
+    },
+    "identifiants_sources": {
+      "dtype": "object",
+      "nulls": 15938
+    },
+    "methode_d_acquisition_planimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "methode_d_acquisition_altimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_planimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "precision_altimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "nombre_de_logements": {
+      "dtype": "float64",
+      "nulls": 21044
+    },
+    "nombre_d_etages": {
+      "dtype": "float64",
+      "nulls": 21044
+    },
+    "materiaux_des_murs": {
+      "dtype": "object",
+      "nulls": 21753
+    },
+    "materiaux_de_la_toiture": {
+      "dtype": "object",
+      "nulls": 21753
+    },
+    "hauteur": {
+      "dtype": "float64",
+      "nulls": 682
+    },
+    "altitude_minimale_sol": {
+      "dtype": "float64",
+      "nulls": 19
+    },
+    "altitude_minimale_toit": {
+      "dtype": "float64",
+      "nulls": 3926
+    },
+    "altitude_maximale_toit": {
+      "dtype": "float64",
+      "nulls": 6125
+    },
+    "altitude_maximale_sol": {
+      "dtype": "float64",
+      "nulls": 6197
+    },
+    "origine_du_batiment": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "appariement_fichiers_fonciers": {
+      "dtype": "object",
+      "nulls": 21438
+    },
+    "identifiants_rnb": {
+      "dtype": "object",
+      "nulls": 855
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "IGN_formation_vegetale": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "code_tfv": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "tfv": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "tfv_g11": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "essence": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "IGN_haie": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "cleabs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "date_creation": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_modification": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 2081
+    },
+    "date_d_apparition": {
+      "dtype": "object",
+      "nulls": 65121
+    },
+    "date_de_confirmation": {
+      "dtype": "object",
+      "nulls": 65121
+    },
+    "hauteur": {
+      "dtype": "object",
+      "nulls": 65121
+    },
+    "largeur": {
+      "dtype": "object",
+      "nulls": 65121
+    },
+    "sources": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "identifiants_sources": {
+      "dtype": "object",
+      "nulls": 2131
+    },
+    "methode_d_acquisition_planimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_planimetrique": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "IGN_troncon_de_route": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "cleabs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nom_collaboratif_gauche": {
+      "dtype": "object",
+      "nulls": 5063
+    },
+    "nom_collaboratif_droite": {
+      "dtype": "object",
+      "nulls": 5064
+    },
+    "importance": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "fictif": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "position_par_rapport_au_sol": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "etat_de_l_objet": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "date_creation": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_modification": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 988
+    },
+    "date_d_apparition": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "date_de_confirmation": {
+      "dtype": "datetime64[ms]",
+      "nulls": 20439
+    },
+    "sources": {
+      "dtype": "object",
+      "nulls": 19723
+    },
+    "identifiants_sources": {
+      "dtype": "object",
+      "nulls": 20616
+    },
+    "methode_d_acquisition_planimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_planimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "methode_d_acquisition_altimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_altimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "nombre_de_voies": {
+      "dtype": "float64",
+      "nulls": 10448
+    },
+    "largeur_de_chaussee": {
+      "dtype": "float64",
+      "nulls": 10433
+    },
+    "itineraire_vert": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "prive": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "sens_de_circulation": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "reserve_aux_bus": {
+      "dtype": "object",
+      "nulls": 20614
+    },
+    "urbain": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "vitesse_moyenne_vl": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "acces_vehicule_leger": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "acces_pieton": {
+      "dtype": "object",
+      "nulls": 19203
+    },
+    "periode_de_fermeture": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "nature_de_la_restriction": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "restriction_de_hauteur": {
+      "dtype": "float64",
+      "nulls": 20615
+    },
+    "restriction_de_poids_total": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "restriction_de_poids_par_essieu": {
+      "dtype": "float64",
+      "nulls": 19220
+    },
+    "restriction_de_largeur": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "restriction_de_longueur": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "matieres_dangereuses_interdites": {
+      "dtype": "object",
+      "nulls": 457
+    },
+    "borne_debut_gauche": {
+      "dtype": "object",
+      "nulls": 10381
+    },
+    "borne_debut_droite": {
+      "dtype": "object",
+      "nulls": 10391
+    },
+    "borne_fin_gauche": {
+      "dtype": "object",
+      "nulls": 10372
+    },
+    "borne_fin_droite": {
+      "dtype": "object",
+      "nulls": 10386
+    },
+    "insee_commune_gauche": {
+      "dtype": "object",
+      "nulls": 414
+    },
+    "insee_commune_droite": {
+      "dtype": "object",
+      "nulls": 407
+    },
+    "alias_gauche": {
+      "dtype": "object",
+      "nulls": 13024
+    },
+    "alias_droit": {
+      "dtype": "object",
+      "nulls": 13024
+    },
+    "date_de_mise_en_service": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "liens_vers_route_nommee": {
+      "dtype": "object",
+      "nulls": 9423
+    },
+    "liens_vers_itineraire_autre": {
+      "dtype": "object",
+      "nulls": 20579
+    },
+    "cpx_numero": {
+      "dtype": "object",
+      "nulls": 15969
+    },
+    "cpx_numero_route_europeenne": {
+      "dtype": "object",
+      "nulls": 20578
+    },
+    "cpx_classement_administratif": {
+      "dtype": "object",
+      "nulls": 15515
+    },
+    "cpx_gestionnaire": {
+      "dtype": "object",
+      "nulls": 15969
+    },
+    "cpx_toponyme_route_nommee": {
+      "dtype": "object",
+      "nulls": 20153
+    },
+    "cpx_toponyme_itineraire_cyclable": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "cpx_toponyme_voie_verte": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "cpx_nature_itineraire_autre": {
+      "dtype": "object",
+      "nulls": 20579
+    },
+    "cpx_toponyme_itineraire_autre": {
+      "dtype": "object",
+      "nulls": 20612
+    },
+    "delestage": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "source_voie_ban_gauche": {
+      "dtype": "object",
+      "nulls": 11936
+    },
+    "source_voie_ban_droite": {
+      "dtype": "object",
+      "nulls": 11938
+    },
+    "nom_voie_ban_gauche": {
+      "dtype": "object",
+      "nulls": 11937
+    },
+    "nom_voie_ban_droite": {
+      "dtype": "object",
+      "nulls": 11939
+    },
+    "lieux_dits_ban_gauche": {
+      "dtype": "object",
+      "nulls": 16161
+    },
+    "lieux_dits_ban_droite": {
+      "dtype": "object",
+      "nulls": 16194
+    },
+    "identifiant_voie_ban_gauche": {
+      "dtype": "object",
+      "nulls": 11946
+    },
+    "identifiant_voie_ban_droite": {
+      "dtype": "object",
+      "nulls": 11949
+    },
+    "sens_amenagement_cyclable_gauche": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "sens_amenagement_cyclable_droit": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "amenagement_cyclable_gauche": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "amenagement_cyclable_droit": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "aire_de_retournement_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "gabarit_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "impasse_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "nature_detaillee_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "ouvrage_d_art_limitant_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "pente_maximale_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "piste_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "piste_dfci_debroussaillee": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "piste_dfci_fosses": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "sens_de_circulation_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "tout_terrain_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "vitesse_moyenne_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "zone_de_croisement_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "categorie_dfci": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "vitesse_collaborative": {
+      "dtype": "object",
+      "nulls": 20617
+    },
+    "id_ban_odonyme_droite": {
+      "dtype": "object",
+      "nulls": 13653
+    },
+    "id_ban_odonyme_gauche": {
+      "dtype": "object",
+      "nulls": 13628
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "IGN_troncon_de_voie_ferree": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "cleabs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "position_par_rapport_au_sol": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "etat_de_l_objet": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "date_creation": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_modification": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_d_apparition": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "date_de_confirmation": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "sources": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "identifiants_sources": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "methode_d_acquisition_planimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_planimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "methode_d_acquisition_altimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_altimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "electrifie": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "largeur": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nombre_de_voies": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "usage": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "vitesse_maximale": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "liens_vers_voie_ferree_nommee": {
+      "dtype": "object",
+      "nulls": 20
+    },
+    "cpx_toponyme": {
+      "dtype": "object",
+      "nulls": 91
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "IGN_troncon_hydrographique": {
+    "id": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "cleabs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "code_hydrographique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "code_du_pays": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nature": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "fictif": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "etat_de_l_objet": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "position_par_rapport_au_sol": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "date_creation": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_modification": {
+      "dtype": "datetime64[ms, UTC]",
+      "nulls": 0
+    },
+    "date_d_apparition": {
+      "dtype": "object",
+      "nulls": 3160
+    },
+    "date_de_confirmation": {
+      "dtype": "datetime64[ms]",
+      "nulls": 3140
+    },
+    "sources": {
+      "dtype": "object",
+      "nulls": 3111
+    },
+    "identifiants_sources": {
+      "dtype": "object",
+      "nulls": 2847
+    },
+    "methode_d_acquisition_planimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_planimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "methode_d_acquisition_altimetrique": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "precision_altimetrique": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "mode_d_obtention_des_coordonnees": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "mode_d_obtention_de_l_altitude": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "statut": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "persistance": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "fosse": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "navigabilite": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "salinite": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "numero_d_ordre": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "strategie_de_classement": {
+      "dtype": "object",
+      "nulls": 1342
+    },
+    "origine": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "perimetre_d_utilisation_ou_origine": {
+      "dtype": "object",
+      "nulls": 9
+    },
+    "sens_de_l_ecoulement": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "reseau_principal_coulant": {
+      "dtype": "float64",
+      "nulls": 6
+    },
+    "trace_connu": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "classe_de_largeur": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "type_de_bras": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "commentaire_sur_l_objet_hydro": {
+      "dtype": "object",
+      "nulls": 3111
+    },
+    "code_du_cours_d_eau_bdcarthage": {
+      "dtype": "object",
+      "nulls": 825
+    },
+    "inventaire_police_de_l_eau": {
+      "dtype": "object",
+      "nulls": 3160
+    },
+    "identifiant_police_de_l_eau": {
+      "dtype": "object",
+      "nulls": 3111
+    },
+    "liens_vers_cours_d_eau": {
+      "dtype": "object",
+      "nulls": 118
+    },
+    "lien_vers_noeud_hydrographique_ini": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "lien_vers_noeud_hydrographique_fin": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "liens_vers_surface_hydrographique": {
+      "dtype": "object",
+      "nulls": 2902
+    },
+    "lien_vers_entite_de_transition": {
+      "dtype": "object",
+      "nulls": 3160
+    },
+    "cpx_toponyme_de_cours_d_eau": {
+      "dtype": "object",
+      "nulls": 853
+    },
+    "cpx_toponyme_d_entite_de_transition": {
+      "dtype": "object",
+      "nulls": 3151
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "MOS61": {
+    "id": {
+      "dtype": "object",
+      "nulls": 116
+    },
+    "don_pret": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "typocc_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n6": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n6": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "surface_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "surface_ha": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "millesime": {
+      "dtype": "datetime64[ms]",
+      "nulls": 0
+    },
+    "source": {
+      "dtype": "object",
+      "nulls": 11799
+    },
+    "shape_le_1": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "shape_area": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "MOS61_vergers_hautes_tiges": {
+    "id": {
+      "dtype": "object",
+      "nulls": 3
+    },
+    "don_pret": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "typocc_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typocc_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libocc_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n1": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n2": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n3": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n4": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n5": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "typus_n6": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "libus_n6": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "surface_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "surface_ha": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "millesime": {
+      "dtype": "datetime64[ms]",
+      "nulls": 0
+    },
+    "source": {
+      "dtype": "object",
+      "nulls": 356
+    },
+    "shape_le_1": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "shape_area": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "site_FR2502014": {
+    "id": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "SITECODE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "SITENAME": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "STATUT": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "SCE_GEO": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "SURF_CAL": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "URL_INPN": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_WEB": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_FICHE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_CARTE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_DOCOB": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_COPIL": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_TXTRGL": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "URL_CARMEN": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "grain_emprise": {
+    "DN": {
+      "dtype": "int32",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "humides_emprise": {
+    "pk_zh": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "id_typo": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "typo": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "id_interpr": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "interpr": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "id_organis": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "organism": {
+      "dtype": "object",
+      "nulls": 1535
+    },
+    "id_pk_ze": {
+      "dtype": "float64",
+      "nulls": 1932
+    },
+    "nom_ze": {
+      "dtype": "object",
+      "nulls": 1932
+    },
+    "id_phaseet": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "phaseetude": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "id_diag": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "diag": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "id_source": {
+      "dtype": "float64",
+      "nulls": 1932
+    },
+    "source": {
+      "dtype": "object",
+      "nulls": 1932
+    },
+    "id_echelle": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "echelle": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "id_qualite": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "qualite": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "id_pedo": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "pedo": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "id_bota": {
+      "dtype": "float64",
+      "nulls": 1534
+    },
+    "bota": {
+      "dtype": "object",
+      "nulls": 1534
+    },
+    "url_rappor": {
+      "dtype": "object",
+      "nulls": 12331
+    },
+    "surf_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "sol_ucs": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "sol_famil": {
+      "dtype": "object",
+      "nulls": 115
+    },
+    "sol_type": {
+      "dtype": "object",
+      "nulls": 115
+    },
+    "prob": {
+      "dtype": "float64",
+      "nulls": 17
+    },
+    "leg_simpl": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "habitats_emprise": {
+    "clep": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "typezone": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "echelle_va": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "idreleve": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "idmilieux": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "pourcentag": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "nat2000": {
+      "dtype": "object",
+      "nulls": 3099
+    },
+    "nat2000txt": {
+      "dtype": "object",
+      "nulls": 3099
+    },
+    "nat2000dou": {
+      "dtype": "float64",
+      "nulls": 3099
+    },
+    "cahab": {
+      "dtype": "object",
+      "nulls": 3109
+    },
+    "cahabtxt": {
+      "dtype": "object",
+      "nulls": 3109
+    },
+    "cahabdoute": {
+      "dtype": "float64",
+      "nulls": 3109
+    },
+    "eunis": {
+      "dtype": "object",
+      "nulls": 1846
+    },
+    "eunistxt": {
+      "dtype": "object",
+      "nulls": 1846
+    },
+    "eunisdoute": {
+      "dtype": "float64",
+      "nulls": 1846
+    },
+    "corine": {
+      "dtype": "object",
+      "nulls": 7
+    },
+    "corinetxt": {
+      "dtype": "object",
+      "nulls": 7
+    },
+    "corinedout": {
+      "dtype": "float64",
+      "nulls": 7
+    },
+    "datedebut": {
+      "dtype": "datetime64[ms]",
+      "nulls": 0
+    },
+    "datefin": {
+      "dtype": "datetime64[ms]",
+      "nulls": 0
+    },
+    "idetude": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "maitres_ou": {
+      "dtype": "object",
+      "nulls": 15
+    },
+    "references": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "idpmb": {
+      "dtype": "object",
+      "nulls": 35
+    },
+    "protocole": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "organismes": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "code_site": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "nom_site": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "antenne": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "dpt": {
+      "dtype": "int64",
+      "nulls": 0
+    },
+    "legcorine": {
+      "dtype": "object",
+      "nulls": 7
+    },
+    "legeunis": {
+      "dtype": "object",
+      "nulls": 1713
+    },
+    "legnat2000": {
+      "dtype": "object",
+      "nulls": 3067
+    },
+    "legnat20_1": {
+      "dtype": "object",
+      "nulls": 3067
+    },
+    "legnat20_2": {
+      "dtype": "object",
+      "nulls": 3067
+    },
+    "legcahab": {
+      "dtype": "object",
+      "nulls": 3080
+    },
+    "etatcons": {
+      "dtype": "float64",
+      "nulls": 3172
+    },
+    "degrad_n20": {
+      "dtype": "object",
+      "nulls": 2279
+    },
+    "usages_n20": {
+      "dtype": "object",
+      "nulls": 2038
+    },
+    "degrad_zni": {
+      "dtype": "object",
+      "nulls": 3187
+    },
+    "degrad_fsd": {
+      "dtype": "object",
+      "nulls": 3185
+    },
+    "surface_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  },
+  "tvb2_emprise": {
+    "ID_CORR": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "ID_SRCE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "CLASS_CORR": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "MILMAJ_NAT": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "MILMAJ_REG": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "MILASO_NAT": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "MILASO_REG": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "DELIMIT": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "INTERREG": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "REG_RELIE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "INTERNAT": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "PAYS_RELIE": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "SYM": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "CD_SYM": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "surf_ha": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "source_record": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_file": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_uid": {
+      "dtype": "object",
+      "nulls": 0
+    },
+    "source_invalid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "repair_lowerdim_removed": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "geom_valid": {
+      "dtype": "bool",
+      "nulls": 0
+    },
+    "length_m": {
+      "dtype": "float64",
+      "nulls": 0
+    },
+    "area_m2": {
+      "dtype": "float64",
+      "nulls": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Environnements et caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Dépendances et sorties JavaScript
+node_modules/
+dist/
+build/
+coverage/
+
+# Données et résultats locaux
+data/
+outputs/
+artifacts/
+
+# Éditeurs et système
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Données du socle : reconstituées par les scripts, jamais écrasées
+02_donnees/brut/
+02_donnees/preparees/
+02_donnees/archives_controle/
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.geojson
+*.zip
+.venv-*/

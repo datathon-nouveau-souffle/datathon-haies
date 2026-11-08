@@ -1,3 +1,5 @@
+> Mise à jour du 8 novembre : les statuts de ce document exploratoire sont complétés par [le registre du socle contrôlé](REGISTRE.md). Les mentions « H11 seul jeu ouvert » ou « à télécharger » ci-dessous décrivent l’état antérieur à la réunion des travaux.
+
 # Datathon 2026 — Registre des sources « haies » (v2, 20/10/2026)
 
 Statut : **inventaire au service du projet haies** (problématique choisie le 07/11, voir `00_PROJET_HAIES_reference.md`).

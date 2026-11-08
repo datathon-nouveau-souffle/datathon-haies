@@ -1,3 +1,5 @@
+> Mise à jour du 8 novembre : les statuts de ce document exploratoire sont complétés par [le registre du socle contrôlé](REGISTRE.md). Les mentions « H11 seul jeu ouvert » ou « à télécharger » ci-dessous décrivent l’état antérieur à la réunion des travaux.
+
 # Complément au répertoire B01–B20 (ajouté par un coéquipier dans le Google Doc « Datathon »)
 Rédigé le 07/11/2026. Méthode : fiches officielles relues aujourd'hui via un outil qui RÉSUME les pages (reconfirmer chiffres et licences sur la fiche avant usage). Aucun fichier de données ouvert par moi. Tags : [Fait] lu sur la fiche · [Inférence] · [Reco] · [Non vérifié].
 

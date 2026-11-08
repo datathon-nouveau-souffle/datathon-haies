@@ -5,11 +5,15 @@
 Équipe de 4, Datathon Normandie 2026 (thème : biodiversité et environnement × impact des activités humaines).
 Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et slides se contredisent). Jury : lundi 23/11/2026, Hôtel de Région, Rouen (pitch 5 min + 5 min de questions).
 
-## État au 07/11/2026
-- Sujet choisi par l'équipe (Google Doc « Datathon », propriétaire Rayan) : 9 critères posés, objectif de travail = établir les critères d'une haie « bien placée ».
-- Territoire pilote : candidat = Natura 2000 sud Pays d'Auge (jeu H11), **non confirmé**.
-- Données ouvertes et contrôlées : H11 uniquement (6 shapefiles, ≈ 12 Mo, Licence Ouverte 2.0). Aucun graphe ni indicateur calculé.
-- Données non versionnées ici : les shapefiles H11 sont chez Rayan. Les déposer dans `02_donnees/brut/H11/`.
+## Socle de données partagé — 8 novembre 2026
+
+Les livrables préparés dans `Yann-ensi/Datathon-2026` sont réunis ici avec les travaux de cadrage de l'équipe. **Commencer par [GUIDE_SOCLE.md](GUIDE_SOCLE.md)**, puis [le registre contrôlé](02_donnees/REGISTRE.md) et [les résultats](04_controles/RESULTATS_CONTROLES.md).
+
+19 couches ont été préparées et contrôlées localement chez Rayan. Ce dépôt contient les scripts, manifestes, dictionnaires et cartes pour les reconstituer. Les gros fichiers et les six shapefiles H11 ne sont pas inclus dans ce transfert documentaire ; leurs téléchargements et empreintes sont fournis. Aucun graphe ni classement écologique n'est encore validé.
+
+Les fichiers de cadrage et les scripts de Marius sont conservés. La procédure du socle est dans `03_scripts/` ; les outils exploratoires antérieurs restent dans `02_donnees/` et `03_methode_et_veille/`.
+
+![Carte de contrôle du socle](04_controles/carte_controle.png)
 
 ## Où lire quoi
 | Dossier / fichier | Contenu |
