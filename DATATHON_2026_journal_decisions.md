@@ -120,3 +120,9 @@ Une ligne datée par décision, contrainte ou information nouvelle.
   - Décision C0 : champ facultatif `couches` ajouté aux sources v0.3 (additif).
   - Contrôles : 104 tests Vitest, 24 tests d’intégration réelle, 37 tests Playwright, captures inspectées.
   - Limites : `composante_id` réel au format `c('h', 10)` à normaliser par C1 ; tests Python L2 non rejoués. Publiée : PR #22 vers `main`.
+
+- 2026-11-08 (21:56) — Décision de Marius : passage de relais au Codex de Rayan pour l’étape 6 et les suivantes. Le mode de travail est écrit dans `docs/mvp/REPRISE.md` (section « Mode de travail ») et signalé dans `PROCESSUS_MULTI_IA.md` :
+  - l’IA développeuse pousse automatiquement et ouvre elle-même une PR par étape, toujours vers `main` (jamais empilée) ;
+  - elle fusionne sa PR quand tous les contrôles passent (sinon elle demande un clic à Marius), puis enchaîne l’étape suivante ;
+  - elle s’arrête seulement sur un problème bloquant ou une décision D01–D03.
+  État transmis : `main` = `49e1627` (étapes 1–5, exports L2, sources). Points ouverts : libellé de la recherche (identifiants techniques seulement), `composante_id` au format `c('h', 10)` à normaliser (C1), tests Python L2 à rejouer dans un environnement avec geopandas.

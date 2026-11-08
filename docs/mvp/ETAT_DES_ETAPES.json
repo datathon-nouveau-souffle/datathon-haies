@@ -81,7 +81,7 @@
       "commit": "a336739",
       "proof": "104 tests Vitest (copie réelle au contrat complet : 15 520/610/0, hash cb423ff2…, mesures identiques à data/) ; 24 tests d’intégration avec HAIES_PAQUET_REEL ; 37 tests Playwright (pilote réel par défaut, fiche → source, définitions identiques) ; captures inspectées.",
       "blocker": null,
-      "next_action": "Étape 6 sur demande.",
+      "next_action": "Intégrée dans main (PR #22).",
       "spec": "etapes/05.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/22"
     },
@@ -99,7 +99,7 @@
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "À lancer par le Codex de Rayan (mode push/PR automatiques, voir REPRISE).",
       "spec": "etapes/06.md"
     },
     {
