@@ -1,0 +1,82 @@
+/* Disposition de l’application : barre haute compacte, panneau latéral régulier, carte dominante. */
+.app { display: flex; flex-direction: column; min-height: 100dvh; height: 100dvh; }
+
+.entete {
+  flex: none; display: flex; align-items: center; gap: var(--space-4);
+  min-height: var(--header-height); padding: 0 var(--space-4);
+  background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-border);
+}
+.entete h1 { font-size: var(--text-lg); white-space: nowrap; }
+.entete .contexte { margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entete .actions { margin-left: auto; display: flex; gap: var(--space-2); }
+
+.espace { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+
+.lateral {
+  min-height: 0; display: flex; flex-direction: column;
+  background: var(--color-surface); border-right: var(--border-width) solid var(--color-border);
+}
+.lateral .defilement { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+.lateral .pied { flex: none; padding: var(--space-3) var(--space-4); border-top: var(--border-width) solid var(--color-border); font-size: var(--text-sm); display: flex; align-items: center; gap: var(--space-3); }
+.lateral .pied .compte { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+.zone-carte { position: relative; min-width: 0; min-height: 0; background: var(--color-background); }
+.zone-carte .legende { position: absolute; right: var(--space-4); bottom: var(--space-4); max-width: 16rem; }
+
+.bascule-vue { display: none; }
+
+/* Petit écran : bascule explicite carte / liste, jamais une demi-carte minuscule */
+@media (max-width: 760px) {
+  .entete { flex-wrap: wrap; padding: var(--space-2) var(--space-3); gap: var(--space-2); }
+  .entete .contexte { order: 3; width: 100%; }
+  .bascule-vue { display: flex; flex: none; padding: var(--space-2) var(--space-3); gap: var(--space-2); background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-border); }
+  .bascule-vue .bouton { flex: 1; }
+  .espace { grid-template-columns: minmax(0, 1fr); }
+  .lateral { border-right: 0; }
+  .app[data-vue="carte"] .lateral, .app[data-vue="liste"] .zone-carte { display: none; }
+  .zone-carte .legende { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); max-width: none; }
+}
+
+/* Galerie des composants */
+.galerie { max-width: 72rem; }
+.galerie-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+.galerie-grille .panneau { display: grid; gap: var(--space-3); align-content: start; }
+.rangee { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.defilement-interne { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.onglets, .onglets [role="tabpanel"] { min-width: 0; }
+.aide { font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+/* Étape 4 — carte, outils, fiche */
+.carte-leaflet { position: absolute; inset: 0; background: var(--color-background); }
+.carte-leaflet:focus-visible { box-shadow: inset 0 0 0 3px var(--color-accent); border-radius: 0; }
+.outils-carte { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 500; display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.outils-carte .bouton { box-shadow: 0 1px 2px rgb(36 49 46 / 0.12); }
+.message-carte { position: absolute; inset: auto var(--space-4) auto var(--space-4); top: 30%; z-index: 600; display: flex; justify-content: center; pointer-events: none; }
+.message-carte > * { pointer-events: auto; max-width: 28rem; }
+.message-carte:empty { display: none; }
+.pied-carte { position: absolute; left: var(--space-3); bottom: 34px; z-index: 500; max-width: 60%; }
+.etat-fond { margin: 0; padding: var(--space-1) var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); border-radius: var(--radius-control); }
+.zone-carte .legende { z-index: 500; }
+.carte-leaflet.leaflet-container { font: inherit; background: var(--color-background); }
+.leaflet-control-attribution { font-size: var(--text-xs); }
+.leaflet-bar a { color: var(--color-text); }
+
+.lien-objet { font: inherit; font-weight: var(--weight-strong); color: var(--color-accent); background: none; border: 0; padding: var(--space-1) 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.lien-objet:hover { text-decoration-color: currentColor; }
+.lien-objet[aria-current="true"] { color: var(--color-text); text-decoration-color: currentColor; }
+
+.fiche { display: grid; gap: var(--space-4); }
+.fiche-genre { margin: 0 0 var(--space-1); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.fiche-titre { font-size: var(--text-lg); overflow-wrap: anywhere; }
+.fiche-reference { margin: 0; font-size: var(--text-sm); padding: var(--space-2) var(--space-3); background: var(--color-accent-soft); border-radius: var(--radius-control); }
+.fiche-section h3 { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-2); }
+.fiche-attributs { margin: 0; display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+.fiche-attributs dt { color: var(--color-text-secondary); }
+.fiche-attributs dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lateral .pied { justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .outils-carte { left: 64px; }
+  .pied-carte { bottom: auto; top: 64px; left: 64px; right: var(--space-3); max-width: none; }
+  .zone-carte .legende { bottom: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-2); font-size: var(--text-xs); }
+}

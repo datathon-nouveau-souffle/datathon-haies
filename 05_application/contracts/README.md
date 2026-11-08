@@ -1,0 +1,91 @@
+# Contrats d’échange — v0.2 (cœur) et v0.3 (extensions proposées)
+
+Étape 2, lot C0. Source de vérité exécutable : `src/core/data/valider.ts` (règles) et `src/core/contracts/` (types). Les fixtures de `fixtures/` montrent chaque cas. Ce document explique les choix ; il ne remplace pas les tests.
+
+## Statut des versions
+
+| Version | Fichiers | Statut |
+|---|---|---|
+| **0.2 (cœur)** | `troncons.geojson`, `boisements.geojson`, `scenarios.json`, `metadata.json` | Contrat existant (PLAN_MVP, PR #14 ; exports L2, PR #15). **Inchangé.** |
+| **0.3 (extensions)** | `paquet.json` + `sources.json`, `communes.geojson`, `historique.json`, `variantes.json` | **Proposition C0, à valider par C1/Rayan** avant toute production réelle. |
+
+Compatibilité : la v0.3 est **purement additive**. Un dossier sans `paquet.json` (cas des exports L2 actuels) est lu comme un paquet v0.2 « hérité ». Les quatre extensions y sont `absente` : les fonctions concernées s’affichent « indisponibles », sans erreur. Aucune migration des fichiers v0.2 n’est nécessaire.
+
+## Règles vérifiées à l’exécution (codes dans `src/core/errors/problemes.ts`)
+
+| Règle | Code | Gravité |
+|---|---|---|
+| Clé obligatoire absente (≠ valeur `null`) | `champ_manquant` | erreur |
+| `schema_version` inconnue : migration explicite requise | `version_inattendue` | erreur |
+| Identifiant dupliqué (y compris boisement = tronçon) | `id_duplique` | erreur |
+| `id ≠ source_uid` (objet source entier en v0.2) | `id_different_source` | erreur |
+| Scénario ou extension référençant un tronçon absent | `reference_orpheline` | erreur |
+| Retrait sur candidat / restauration sur existant | `etat_incompatible` | erreur |
+| Longueur/surface incohérente avec la géométrie (> 10 %), plusieurs unités de scénario, unité ≠ indicateur | `unite_incoherente` | erreur |
+| Empreinte SHA-256 des paramètres différente | `empreinte_incoherente` | erreur |
+| `dpc` ou valeur d’indicateur alors que `metadata.indicateur = null` | `valeur_sans_indicateur` | erreur |
+| Scénario non « fictif » dans un paquet fictif, ou l’inverse ; `paquet.json` ≠ `metadata.fictif` | `fictif_mal_signale` | erreur |
+| Coordonnées hors longitude/latitude (EPSG:2154 exporté par erreur) | `coordonnees_hors_lonlat` | erreur |
+| Chemin du manifeste hors du dossier (`..`, `/`, URL) | `valeur_interdite` | erreur |
+| Longueur de scénario ≠ somme des tronçons (> 1 %) | `longueur_scenario_differente` | avertissement |
+| Web Crypto indisponible : empreinte non vérifiée | `empreinte_non_verifiable` | avertissement |
+
+**null, zéro et liste vide sont distincts.** `dpc: null` = non calculé ; `dpc: 0` = résultat calculé nul (n’est accepté que si un indicateur est défini) ; `scenarios: []` = aucun scénario précalculé, ce n’est pas un échec ; une clé absente est une erreur.
+
+**Précision de la v0.2 (proposée)** : `metadata.indicateur` vaut `null` ou un objet `{ id, unite, libelle? }`. Le contrat v0.2 ne fixait pas cette forme. Les exports L2 actuels (`null`) restent valides.
+
+**Empreinte** : JSON canonique (clés triées à tous les niveaux, sans espaces, UTF-8 non échappé), puis SHA-256, le champ `parametres_hash` étant exclu. Le résultat est identique à `json.dumps(..., sort_keys=True, ensure_ascii=False, separators=(',', ':'))` : vérifié sur l’empreinte réelle L2 `cb423ff2…`. Limite : un flottant entier s’écrit `1.0` en Python et `1` en JavaScript, donc éviter les flottants entiers dans les paramètres.
+
+## Extensions v0.3 proposées
+
+```json
+// paquet.json — index : évite de deviner l’existence d’un fichier par des requêtes 404
+{ "schema_version": "0.3", "contrat_coeur": "0.2", "fictif": false,
+  "fichiers": { "troncons": "troncons.geojson", "boisements": "boisements.geojson",
+                "scenarios": "scenarios.json", "metadata": "metadata.json",
+                "sources": "sources.json" } }
+```
+
+| Fichier | Champs | Règles | Consommateurs |
+|---|---|---|---|
+| `sources.json` | `sources[]` : source_id, titre, producteur, licence, statut (`controlee`/`candidate`), url, millesime, date_recuperation (≠ millésime), empreinte_sha256, transformations[] | source_id unique | F21, F19 |
+| `communes.geojson` | FeatureCollection + `schema_version` ; code INSEE (texte, 5 car.), nom, couverture (`complete`/`partielle`) | code unique, lon/lat | F02, F06 |
+| `historique.json` | annees[], methode {id, description, tolerance_m}, appariements[] {groupe_id, membres[{annee, source_uid}], statut `apparie`/`ambigu`/`apparu`/`disparu`} | année déclarée ; membre du millésime présent au catalogue ; **pas d’ID persistant entre années supposé** | F07, F12 (D02) |
+| `variantes.json` | metric_id, unite, reference_id, variantes[] {variante_id, libelle, parametres, parametres_hash, valeurs[{source_uid, valeur, rang}]} | mêmes identifiants dans toutes les variantes ; référence présente ; rang ⇒ valeur ; empreinte vérifiée | F17 (D03) |
+
+Une extension en panne ou invalide n’empêche pas le reste du paquet : seule la fonction qui en dépend passe « en erreur » (erreur partielle). Les autres besoins du tableau de `docs/mvp/CONTRATS_ET_REGLES.md` (catalogue des couches, statistiques de secteur, mailles, priorités, réseau associé) seront ajoutés **à leur étape**, sous la même règle : version, fixture, validateur et test de compatibilité.
+
+## Faire évoluer le contrat
+
+1. Proposer le changement à C0 (PR) avec un exemple et la règle des valeurs absentes.
+2. Nouvelle `schema_version` ; ajouter le cas au générateur `scripts/generer-fixtures.mjs` en conservant l’ancienne version tant que des producteurs l’utilisent.
+3. Règle dans `valider.ts`, avec son code et son test ; mettre à jour ce tableau.
+4. Mettre à jour les consommateurs, puis `npm test` et `npm run test:smoke`.
+
+## API pour les autres lots (exemples exécutés dans les tests)
+
+```ts
+import { chargerPaquet } from './src/core/data/charger';
+import { creerMagasin, chargerDans } from './src/core/state/magasin';
+import { selectIdsFiltres, selectObjetSelectionne, selectScenarioActif, selectEmprise, selectExportScope } from './src/core/state/selecteurs';
+import { entreesFonction, resumerChargement, LIBELLES_STATUT_SCENARIO } from './src/features/f22';
+
+// Chargement seul : 'pret' | 'invalide' (problèmes listés) | 'echec' (fichier, cause réseau/http/json, message)
+const r = await chargerPaquet('./data/');
+if (r.etat === 'pret' && r.paquet.fictif) { /* afficher BANNIERE_FICTIVE partout, exports compris */ }
+
+// État partagé : carte, liste, fiche et export lisent le même magasin
+const m = creerMagasin();
+m.abonner((etat) => rendre(etat));
+await chargerDans(m, './data/');
+m.envoyer({ type: 'objet/selectionne', id: 'fixture_haies:1' });          // identifiant inconnu → ignoré
+m.envoyer({ type: 'filtres/modifies', filtres: { natures: ['haie'], texte: '061' } });
+m.envoyer({ type: 'scenario/choisi', id: 'fixture_retrait_1' });
+m.envoyer({ type: 'scenario/vue', vue: 'apres' });
+selectIdsFiltres(m.lire());          // → string[] (vide ≠ paquet absent)
+selectScenarioActif(m.lire());       // → { scenario, vue, troncons, valeur: number | null }
+selectExportScope(m.lire(), 'filtered'); // → { mode, ids, fictif, version, filtres }
+entreesFonction(paquet, 'F09');      // → { etat: 'indisponibles', raison: 'Indicateur principal non défini (décision D01 ouverte)…' }
+```
+
+La carte (étape 4) implémente `MapPort` (`src/core/contracts/ports.ts`) : cadrer, sélectionner, surligner, activer une couche et libérer. Aucun module n’importe Leaflet directement.

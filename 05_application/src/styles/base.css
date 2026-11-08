@@ -1,0 +1,117 @@
+/* Base et composants communs. Couleurs uniquement via tokens.css. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+:root { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-body) var(--font-body);
+  touch-action: manipulation;
+}
+h1, h2, h3 { line-height: var(--leading-tight); font-weight: var(--weight-strong); text-wrap: balance; margin: 0; }
+p { max-width: 65ch; margin: 0 0 var(--space-4); }
+a { color: var(--color-accent); text-underline-offset: 0.15em; }
+a:hover { color: var(--color-accent-strong); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
+[hidden] { display: none !important; }
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lien-evitement { position: absolute; left: var(--space-2); top: -100px; z-index: 10; padding: var(--space-2) var(--space-3); background: var(--color-surface); color: var(--color-text); }
+.lien-evitement:focus-visible { top: var(--space-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Pages simples (accueil, contrôle du paquet) */
+.page { max-width: 52rem; margin: 0 auto; padding: clamp(24px, 6vw, 64px) var(--space-6); }
+.page .project-name { color: var(--color-accent); font-weight: var(--weight-strong); margin-bottom: var(--space-8); }
+.page h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0 0 var(--space-8); }
+.page h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+.page section { padding: var(--space-6); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); }
+.page .notice { margin: 0; color: var(--color-text-secondary); }
+.page .scope { margin-top: var(--space-6); color: var(--color-text-secondary); font-size: var(--text-sm); }
+
+/* Bouton */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: 0 var(--space-4);
+  font: inherit; font-size: var(--text-sm); font-weight: var(--weight-strong);
+  color: var(--color-accent); background: var(--color-surface);
+  border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control);
+  cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease;
+}
+.bouton:hover { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.bouton--principal { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
+.bouton--principal:hover { background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+.bouton--discret { border-color: transparent; background: transparent; }
+.bouton--discret:hover { border-color: var(--color-control-border); }
+.bouton[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-text); }
+.bouton:disabled { cursor: not-allowed; color: var(--color-text-secondary); background: var(--color-background); border-color: var(--color-border); }
+
+/* Champ */
+.champ { display: grid; gap: var(--space-1); }
+.champ label { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.champ input {
+  min-height: var(--control-height); padding: 0 var(--space-3); width: 100%;
+  font: inherit; color: var(--color-text); background: var(--color-surface);
+  border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control);
+}
+.champ input::placeholder { color: var(--color-text-secondary); }
+.champ .aide { font-size: var(--text-xs); color: var(--color-text-secondary); margin: 0; }
+
+/* Groupe de cases (filtres) */
+.cases { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cases legend { font-size: var(--text-sm); font-weight: var(--weight-strong); padding: 0; margin-bottom: var(--space-1); width: 100%; }
+.case { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-3); font-size: var(--text-sm); border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control); cursor: pointer; background: var(--color-surface); }
+.case:has(input:checked) { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.case:focus-within { box-shadow: var(--focus-ring); }
+.case input { accent-color: var(--color-accent); margin: 0; }
+
+/* Onglets */
+.onglets [role="tablist"] { display: flex; gap: var(--space-1); border-bottom: var(--border-width) solid var(--color-border); }
+.onglets [role="tab"] {
+  min-height: var(--control-height); padding: 0 var(--space-3); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-strong);
+  color: var(--color-text-secondary); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer;
+}
+.onglets [role="tab"]:hover { color: var(--color-text); }
+.onglets [role="tab"][aria-selected="true"] { color: var(--color-text); border-bottom-color: var(--color-accent); }
+.onglets [role="tabpanel"] { padding-top: var(--space-4); }
+.onglets [role="tabpanel"][hidden] { display: none; }
+
+/* Panneau */
+.panneau { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); padding: var(--space-4); }
+.panneau > h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+
+/* Légende : forme du trait + libellé, jamais la couleur seule */
+.legende { margin: 0; padding: var(--space-3); list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-sm); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); }
+.legende li { display: flex; align-items: center; gap: var(--space-2); }
+.legende svg { flex: none; }
+.legende .indisponible { color: var(--color-text-secondary); }
+
+/* Tableau */
+.tableau-conteneur { overflow-x: auto; }
+.tableau { width: 100%; border-collapse: collapse; font-size: var(--text-sm); overflow-wrap: break-word; }
+.tableau caption { text-align: left; font-weight: var(--weight-strong); margin-bottom: var(--space-2); }
+.tableau th, .tableau td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: var(--border-width) solid var(--color-border); }
+.tableau thead th { color: var(--color-text-secondary); font-weight: var(--weight-strong); }
+.tableau .nombre { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tableau .court { white-space: nowrap; }
+.tableau tbody th[scope="row"] { overflow-wrap: anywhere; }
+.tableau tbody tr { content-visibility: auto; contain-intrinsic-size: auto 40px; }
+.valeur-absente { color: var(--color-text-secondary); font-style: italic; }
+
+/* États : chargement, vide, erreur, avertissement */
+.etat { padding: var(--space-4); border-radius: var(--radius-panel); border: var(--border-width) dashed var(--color-control-border); color: var(--color-text); background: var(--color-surface); }
+.etat h3 { font-size: var(--text-md); margin-bottom: var(--space-1); }
+.etat p { margin: 0 0 var(--space-3); color: var(--color-text-secondary); }
+.etat p:last-child { margin-bottom: 0; }
+.etat--erreur { border: var(--border-width) solid var(--color-warning); border-left-width: 4px; background: var(--color-warning-soft); }
+.etat--erreur h3 { color: var(--color-warning); }
+.etat--erreur p { color: var(--color-text); }
+.etat-icone { vertical-align: -2px; margin-right: var(--space-1); }
+
+/* Bannière de données fictives : persistante et explicite */
+.banniere-fictive { max-width: none; margin: 0; padding: var(--space-2) var(--space-4); color: var(--color-warning); background: var(--color-warning-soft); border-bottom: var(--border-width) solid var(--color-warning); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.page .banniere-fictive { border: var(--border-width) solid var(--color-warning); border-left-width: 4px; border-radius: var(--radius-control); margin-bottom: var(--space-4); }
+.banniere-fictive::before { content: "Attention : "; }
+
+ul.liste-problemes { padding-left: var(--space-6); overflow-wrap: anywhere; }

@@ -1,0 +1,137 @@
+// F04 — Fiche détaillée d’une haie ou d’un boisement (docs/mvp/features/F04.md).
+// `contenuFiche` est pur (testable sans navigateur) ; `construireFiche` le rend en DOM.
+// Règles : null → « non calculé » ; 0 calculé → « 0 (calculé) » ; attributs source séparés des résultats ;
+// état de référence daté ; aucune hauteur/largeur inventée ; aucune note de biodiversité.
+import type { PaquetDonnees } from '../../core/contracts/modele';
+import type { Boisement, Troncon } from '../../core/contracts/v0_2';
+import { longueur, nombre, surface } from '../../shared/format/nombres';
+import { bouton, el } from '../../shared/ui';
+
+export type Objet = { readonly genre: 'troncon'; readonly objet: Troncon } | { readonly genre: 'boisement'; readonly objet: Boisement };
+
+export interface Ligne {
+  readonly libelle: string;
+  /** `null` : non calculé / absent, affiché comme tel. */
+  readonly valeur: string | null;
+  /** Valeur exacte (infobulle et export), si différente de l’affichage arrondi. */
+  readonly exacte?: string;
+  readonly absent?: string;
+}
+
+export interface ContenuFiche {
+  readonly titre: string;
+  readonly sousTitre: string;
+  readonly reference: string;
+  readonly source: readonly Ligne[];
+  readonly calcules: readonly Ligne[];
+  readonly provenance: readonly Ligne[];
+  readonly composanteId: string | null;
+}
+
+const NATURES: Record<string, string> = { haie: 'Haie', CR: 'Chemin rural', ZB: 'Zone boisée linéaire' };
+const ETATS: Record<string, string> = { existant: 'Existante dans la référence', candidat_restauration: 'Candidate à la restauration (non existante)' };
+
+/** dPC : null → non calculé ; 0 → « 0 (calculé) » pour ne jamais confondre absence et zéro mesuré. */
+export function valeurCalculee(v: number | null, unite: string | null): string | null {
+  if (v === null) return null;
+  const n = nombre(v, 4) ?? '';
+  return `${v === 0 ? '0 (calculé)' : n}${unite && unite !== 'sans_unite' ? ` ${unite}` : ''}`;
+}
+
+export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
+  const millesime = p.version.millesime;
+  const ind = p.metadata.indicateur;
+  const provenance: Ligne[] = [
+    { libelle: 'Source', valeur: p.metadata.source },
+    { libelle: 'Millésime de référence', valeur: String(millesime) },
+    { libelle: 'Paramètres de calcul', valeur: `${p.version.parametres_hash.slice(0, 12)}…`, exacte: p.version.parametres_hash },
+    { libelle: 'Nature des données', valeur: p.fictif ? 'Fictives (démonstration)' : 'Réelles' },
+  ];
+  if (o.genre === 'boisement') {
+    const b = o.objet.properties;
+    return {
+      titre: `Boisement ${b.id}`,
+      sousTitre: 'Boisement',
+      reference: `Présent dans la référence ${millesime}. Aucune affirmation sur son état actuel.`,
+      source: [
+        { libelle: 'Surface', valeur: surface(b.surface_m2), exacte: `${b.surface_m2} m²` },
+        { libelle: 'Identifiant source', valeur: b.source_uid ?? b.id },
+      ],
+      calcules: [{ libelle: 'Composante de réseau', valeur: b.composante_id ?? null, absent: 'non calculée' }],
+      provenance,
+      composanteId: b.composante_id ?? null,
+    };
+  }
+  const t = o.objet.properties;
+  const candidat = t.etat === 'candidat_restauration';
+  return {
+    titre: `${NATURES[t.nature] ?? t.nature} ${t.id}`,
+    sousTitre: ETATS[t.etat] ?? t.etat,
+    reference: candidat
+      ? 'Tronçon candidat : liaison envisagée, absente de la référence. Ce n’est pas une haie existante.'
+      : `Présente dans la référence ${millesime}. Aucune affirmation sur son état actuel.`,
+    source: [
+      { libelle: 'Nature', valeur: NATURES[t.nature] ?? t.nature },
+      { libelle: 'Longueur', valeur: longueur(t.longueur_m), exacte: `${t.longueur_m} m` },
+      { libelle: 'Identifiant source', valeur: t.source_uid },
+    ],
+    calcules: [
+      { libelle: 'Composante de réseau', valeur: t.composante_id, absent: 'non calculée' },
+      {
+        libelle: ind ? `${ind.libelle ?? ind.id}` : 'Indicateur de connectivité',
+        valeur: valeurCalculee(t.dpc, ind?.unite ?? null),
+        absent: ind ? 'non calculé' : 'non calculé (indicateur non défini, décision D01)',
+        ...(t.dpc !== null ? { exacte: String(t.dpc) } : {}),
+      },
+    ],
+    provenance,
+    composanteId: t.composante_id,
+  };
+}
+
+export interface ActionsFiche {
+  readonly fermer: () => void;
+  readonly afficherReseau: (composanteId: string) => void;
+  readonly basculerSelection: () => void;
+}
+
+function liste(titre: string, lignes: readonly Ligne[]): HTMLElement {
+  const dl = el('dl', { class: 'fiche-attributs' });
+  for (const l of lignes) {
+    dl.append(
+      el('dt', {}, l.libelle),
+      l.valeur === null
+        ? el('dd', { class: 'valeur-absente' }, l.absent ?? 'non calculé')
+        : el('dd', { title: l.exacte, translate: 'no' }, l.valeur),
+    );
+  }
+  return el('section', { class: 'fiche-section', 'aria-label': titre }, el('h3', {}, titre), dl);
+}
+
+export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boolean, actions: ActionsFiche): HTMLElement {
+  const c = contenuFiche(p, o);
+  const titre = el('h2', { tabindex: '-1', class: 'fiche-titre' }, c.titre);
+  const fermer = bouton({ libelle: 'Fermer la fiche', surClic: actions.fermer });
+  const selection = bouton({ libelle: dansSelection ? 'Retirer de ma sélection' : 'Ajouter à ma sélection', presse: dansSelection, surClic: actions.basculerSelection });
+  const reseau = c.composanteId ? bouton({ libelle: 'Voir le réseau associé', variante: 'discret', surClic: () => actions.afficherReseau(c.composanteId!) }) : null;
+  const fiche = el(
+    'article',
+    { class: 'fiche', 'aria-labelledby': '' },
+    el('div', { class: 'fiche-entete' }, el('p', { class: 'fiche-genre' }, c.sousTitre), titre),
+    el('p', { class: 'fiche-reference' }, c.reference),
+    liste('Attributs source', c.source),
+    liste('Résultats calculés', c.calcules),
+    liste('Provenance', c.provenance),
+    el('div', { class: 'rangee fiche-actions' }, selection, reseau, fermer),
+  );
+  const idTitre = `fiche-${o.objet.properties.id}`.replace(/[^\w-]/g, '_');
+  titre.id = idTitre;
+  fiche.setAttribute('aria-labelledby', idTitre);
+  fiche.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      actions.fermer();
+    }
+  });
+  return fiche;
+}

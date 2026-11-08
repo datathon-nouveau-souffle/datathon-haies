@@ -1,0 +1,57 @@
+{
+ "schema_version": "0.3",
+ "annees": [
+  1947,
+  2010,
+  2016
+ ],
+ "methode": {
+  "id": "fixture",
+  "description": "Appariements inventés pour tester l’affichage (D02 ouverte).",
+  "tolerance_m": null
+ },
+ "appariements": [
+  {
+   "groupe_id": "g1",
+   "membres": [
+    {
+     "annee": 1947,
+     "source_uid": "fixture_1947:0"
+    },
+    {
+     "annee": 2016,
+     "source_uid": "fixture_haies:1"
+    }
+   ],
+   "statut": "apparie"
+  },
+  {
+   "groupe_id": "g2",
+   "membres": [
+    {
+     "annee": 1947,
+     "source_uid": "fixture_1947:1"
+    }
+   ],
+   "statut": "disparu"
+  },
+  {
+   "groupe_id": "g3",
+   "membres": [
+    {
+     "annee": 2010,
+     "source_uid": "fixture_2010:0"
+    },
+    {
+     "annee": 2016,
+     "source_uid": "fixture_haies:2"
+    },
+    {
+     "annee": 2016,
+     "source_uid": "fixture_haies:3"
+    }
+   ],
+   "statut": "ambigu"
+  }
+ ]
+}
