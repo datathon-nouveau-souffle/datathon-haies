@@ -1,6 +1,6 @@
 # L2 — diagnostic structurel réel de H11 2016
 
-Répond à l'issue #8. Ce sous-dossier appartient au lot de Rayan ; aucun fichier d'Axel, de collecte de Yann ou d'interface de Marius n'est modifié. Les exports restent ici jusqu'à accord sur leur consommation par le site.
+Répond à l'issue #8. Ce sous-dossier appartient au lot de Rayan ; aucun fichier d'Axel, de collecte de Yann ou d'interface de Marius n'est modifié. Le premier export réel v0.2 est fourni dans `05_application/data/`, sans modifier les fixtures ni le code de L5.
 
 ## Reproduire
 
@@ -60,3 +60,9 @@ Le diagnostic complet comporte 12 graphes réels (six tolérances, avec/sans CR)
 La représentation par objets peut relier deux contacts par un même boisement sans distance interne. Ni sa traversabilité ni celle des croisements n'est démontrée. Routes, passages dénivelés, validité de terrain et profil d'espèce restent hors de ce diagnostic. La prochaine étape est de discuter la tolérance, les CR et la représentation des jonctions avant toute adoption de dPC.
 
 ![Contrôle structurel et sensibilité](carte_diagnostic.png)
+
+## Mise à jour : export minimal v0.2
+
+Voir [le contrat détaillé](CONTRAT_EXPORT_V02.md). Les GeoJSON réels sont maintenant disponibles dans `05_application/data/`, avec `etat`, `nature`, `id=source_uid`, boisements séparés, scénarios vides, dpc et dmax_m null. Le GeoPackage correspondant est livré dans `export_minimal/`, accompagné du manifeste SHA-256 de tous les formats. Le diagnostic conserve une tolérance de contact exacte à 0 m ; aucune distance de dispersion adoptée.
+
+Dix tests réussis (six structurels et quatre contrôles négatifs de contrat) et validation intégrale des données réelles. Commande : `python 04_pipeline/l2/valider_exports.py --data 05_application/data --reseau 04_pipeline/l2/export_minimal/reseau.gpkg`. Les sorties restent dans la PR n°15 pour revue et fusion après les contrats de la n°14.

@@ -92,10 +92,15 @@ def main():
     haies['longueur_m'] = haies.length
     haies['composante_id'] = [components[('h', i)] for i in range(len(haies))]
     haies['dpc'] = None
+    haies['etat'] = 'existant'
+    haies['nature'] = haies.Nature.replace({'zb': 'ZB'})
+    # GeoPackage ne distingue pas Nature/nature : conserver le champ brut sous un autre nom.
+    haies = haies.rename(columns={'Nature': 'nature_source'})
     args.sortie.mkdir(parents=True)
     haies.to_file(args.sortie/'reseau.gpkg', layer='haies_contacts_exacts', driver='GPKG')
     bois = bois.copy().reset_index(drop=True)
     bois['id'] = bois.source_uid
+    bois['surface_m2'] = bois.area
     bois['composante_id'] = [components[('b', i)] for i in range(len(bois))]
     bois.to_file(args.sortie/'reseau.gpkg', layer='boisements', driver='GPKG')
     ids = {**{('h', i): row.id for i, row in haies.iterrows()}, **{('b', i): row.id for i, row in bois.iterrows()}}
@@ -103,11 +108,24 @@ def main():
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['source_id', 'cible_id', 'ecart_m'])
         writer.writerows((ids[u], ids[v], data['ecart']) for u, v, data in baseline.edges(data=True))
-    haies[['id', 'longueur_m', 'composante_id', 'dpc', 'geometry']].to_crs(4326).to_file(args.sortie/'troncons.geojson', driver='GeoJSON')
+    def geojson(frame, filename):
+        value = json.loads(frame.to_crs(4326).to_json(drop_id=True))
+        (args.sortie/filename).write_text(json.dumps(value, ensure_ascii=False, separators=(',', ':')))
+    geojson(haies[['id', 'source_uid', 'etat', 'nature', 'longueur_m', 'composante_id', 'dpc', 'geometry']], 'troncons.geojson')
+    geojson(bois[['id', 'source_uid', 'surface_m2', 'composante_id', 'geometry']], 'boisements.geojson')
+    (args.sortie/'scenarios.json').write_text(json.dumps({'schema_version': '0.2',
+        'scenarios': []}, ensure_ascii=False, indent=2))
     (args.sortie/'diagnostic.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    (args.sortie/'metadata.json').write_text(json.dumps({'schema_version': '0.1', 'fictif': False,
+    parametres = {'tolerance_raccord_m': 0, 'dmax_m': None, 'CR_inclus': False,
+                  'statut': 'diagnostic de contacts exacts, pas choix écologique'}
+    parametres['parametres_hash'] = hashlib.sha256(json.dumps(parametres, sort_keys=True,
+        ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    (args.sortie/'metadata.json').write_text(json.dumps({'schema_version': '0.2', 'fictif': False,
         'millesime': 2016, 'source': 'H11 DREAL', 'projection_calcul': 'EPSG:2154',
-        'parametres': {'tolerance_m': 0, 'CR_inclus': False, 'statut': 'diagnostic de contacts exacts, pas choix écologique'},
+        'unite_troncon': 'un objet linéaire H11 source entier, sans découpe aux jonctions',
+        'identifiants': 'id = source_uid : nom du SHP et numéro de ligne source, stable pour ce cliché seulement',
+        'attribution': 'DREAL Normandie — H11 FR2502014, état 2016 ; Licence Ouverte 2.0 ; récupération 2026-11-07',
+        'parametres': parametres,
         'indicateur': None, 'limites': ['Contacts entre objets entiers', 'Pas de chemin métrique validé',
         'Pas de dPC ni de dispersion', 'Pas de contrôle de terrain', 'CR testé séparément']}, ensure_ascii=False, indent=2))
 

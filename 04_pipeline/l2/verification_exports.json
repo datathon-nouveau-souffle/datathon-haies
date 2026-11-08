@@ -1,10 +1,14 @@
 {
-  "tests_unitaires_reussis": 6,
+  "tests_unitaires_reussis": 10,
   "graphes_reels": 12,
   "haies_exportees": 15520,
   "bois_exportes": 610,
   "contacts_exportes": 21165,
   "composantes_reconstruites_depuis_csv": 1374,
   "dpc_entierement_null": true,
-  "module_axel_identique": true
+  "module_axel_identique": true,
+  "schema_version": "0.2",
+  "boisements_geojson": 610,
+  "scenarios_exportes": 0,
+  "dmax_m_null": true
 }
