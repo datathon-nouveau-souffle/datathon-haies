@@ -1,0 +1,19 @@
+{
+  "id": "D46",
+  "communes": 2644,
+  "departements": [
+    "14",
+    "27",
+    "50",
+    "61",
+    "76"
+  ],
+  "all_region_codes": "28",
+  "unique_insee_codes": true,
+  "sha256_and_zip_crc": "OK",
+  "comparison_to_lidar_table": {
+    "communes_only_admin": [],
+    "communes_only_lidar": []
+  },
+  "limit": "La concordance des codes ne valide ni les dates de vol ni les hauteurs LiDAR."
+}

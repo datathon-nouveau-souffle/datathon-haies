@@ -1,0 +1,38 @@
+[
+  {
+    "id": "D09",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/adec22de-c47d-47c0-b2b4-722bb1431744.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  },
+  {
+    "id": "D24",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/79a57dcb-2c51-451b-92f3-e9a74bb07549.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  },
+  {
+    "id": "D25_HN",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/d909949e-952a-442c-8e40-5843db4c2dd0.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  },
+  {
+    "id": "D25_eau",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/61deccfc-198a-4a50-8e8d-214276231b0f.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  },
+  {
+    "id": "D30",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/0eb1e74b-2ea5-4f27-94df-26210e4d7a2a.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  },
+  {
+    "id": "D44",
+    "url": "https://ogc.geo-ide.developpement-durable.gouv.fr/wxs?map=/opt/data/stack/mapfiles/1.4/org_4930752/73c7f028-b1b7-4bf8-816f-3f9d6a5df173.internet.map&SERVICE=WFS&REQUEST=GetCapabilities",
+    "status": "échec",
+    "error": "no element found: line 1, column 0"
+  }
+]

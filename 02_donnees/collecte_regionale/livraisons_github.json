@@ -15492,5 +15492,99 @@
     "archive_sha256": "2884ecb8ac0ad99a54495d4a4f34cb3ce6a617404d043d31d8380cb210c6edb0",
     "download_url": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D23_znieff2_normandie_20261108.zip",
     "github_asset_id": 723853879
+  },
+  {
+    "id": "D46_commune",
+    "layer": "ADMINEXPRESS-COG.2026:commune",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+    "whole_layer": false,
+    "cql_filter": "code_insee_de_la_region='28'",
+    "status": "complet",
+    "bbox_query": null,
+    "crs": "EPSG:2154",
+    "pages": [
+      {
+        "url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Acommune&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=5000&startIndex=0&CQL_FILTER=code_insee_de_la_region%3D%2728%27",
+        "received_utc": "2026-11-08T13:53:24.741285+00:00",
+        "raw_sha256": "4c756815abad11dc9e1ea9c9f9a1d738e261c4c47c69c4750485ec49f61137bc",
+        "returned": 2644,
+        "selected": 2644,
+        "selection_sha256": "cb4ba4dda47f85f0d7e5d8dd754049aab0179f84f165a2534cb251b9e8094502"
+      }
+    ],
+    "selected": 2644,
+    "returned": 2644,
+    "invalid_geometries": 0,
+    "empty_geometries": 0,
+    "missing_geometries": 0,
+    "property_fields": [
+      "cleabs",
+      "code_insee",
+      "code_insee_de_l_arrondissement",
+      "code_insee_de_la_region",
+      "code_insee_du_canton",
+      "code_insee_du_departement",
+      "code_postal",
+      "code_siren",
+      "codes_siren_des_epci",
+      "date_du_recensement",
+      "nom_officiel",
+      "nom_officiel_en_majuscules",
+      "organisme_recenseur",
+      "population",
+      "statut",
+      "superficie_cadastrale"
+    ],
+    "scope": "Objets entiers intersectant le contour ADMIN EXPRESS COG 2026 de Normandie ; pas un découpage à la frontière.",
+    "matched": 2644,
+    "archive": "02_donnees/collecte_regionale/local/livraisons/D46_commune_normandie_20261108.zip",
+    "archive_bytes": 15493460,
+    "archive_sha256": "2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2",
+    "download_url": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_commune_normandie_20261108.zip",
+    "github_asset_id": 724090090
+  },
+  {
+    "id": "D46_departement",
+    "layer": "ADMINEXPRESS-COG.2026:departement",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+    "whole_layer": false,
+    "cql_filter": "code_insee_de_la_region='28'",
+    "status": "complet",
+    "bbox_query": null,
+    "crs": "EPSG:2154",
+    "pages": [
+      {
+        "url": "https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&typenames=ADMINEXPRESS-COG.2026%3Adepartement&srsName=EPSG%3A2154&outputFormat=application%2Fjson&count=5000&startIndex=0&CQL_FILTER=code_insee_de_la_region%3D%2728%27",
+        "received_utc": "2026-11-08T13:52:59.568573+00:00",
+        "raw_sha256": "5df89ef2bf0cf9b9310dd865a34b0ae7f7cc7389040a3fb28b0139b7cf8f395e",
+        "returned": 5,
+        "selected": 5,
+        "selection_sha256": "e0a6436df056924a81a7bbcfb49fd8c7cff878107e55766020c3ba424b97f62d"
+      }
+    ],
+    "selected": 5,
+    "returned": 5,
+    "invalid_geometries": 0,
+    "empty_geometries": 0,
+    "missing_geometries": 0,
+    "property_fields": [
+      "cleabs",
+      "code_insee",
+      "code_insee_de_la_region",
+      "code_siren",
+      "nom_officiel",
+      "nom_officiel_en_majuscules"
+    ],
+    "scope": "Objets entiers intersectant le contour ADMIN EXPRESS COG 2026 de Normandie ; pas un découpage à la frontière.",
+    "matched": 5,
+    "archive": "02_donnees/collecte_regionale/local/livraisons/D46_departement_normandie_20261108.zip",
+    "archive_bytes": 1891835,
+    "archive_sha256": "7448324c722b3427cb2fc29f0bcafc3b7b148f4c05009b7e58a1c539231feb97",
+    "download_url": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_departement_normandie_20261108.zip",
+    "github_asset_id": 724090143
   }
 ]

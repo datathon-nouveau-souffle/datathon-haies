@@ -26,5 +26,7 @@ Les paquets contiennent des GeoJSON métriques sélectionnés par intersection a
 | D18_rpg_2024 | 528950 | 189979833 | 24 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D18_rpg_2024_normandie_20261108.zip) |
 | D23_znieff1 | 1707 | 4664006 | 0 | 0 | [ZIP](../../processed/collecte_regionale/D23_znieff1_normandie_20261108.zip) |
 | D23_znieff2 | 197 | 5613710 | 0 | 0 | [ZIP](../../processed/collecte_regionale/D23_znieff2_normandie_20261108.zip) |
+| D46_commune | 2644 | 15493460 | 0 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_commune_normandie_20261108.zip) |
+| D46_departement | 5 | 1891835 | 0 | 0 | [Livraison](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_departement_normandie_20261108.zip) |
 
 Les empreintes, URL paginées, licences, dates et champs sont dans [wfs_resultats.json](wfs_resultats.json). Seules les couches dont tous les objets annoncés par le serveur ont été reçus figurent ici. Les pages des couches en cours restent locales et ne sont pas présentées comme des jeux complets.

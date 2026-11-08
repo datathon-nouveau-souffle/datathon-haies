@@ -6,6 +6,8 @@ Collecte demandée sur toute la Normandie : Calvados (14), Eure (27), Manche (50
 
 **Réceptions supplémentaires :** haies IGN, routes BD TOPO, parcelles et prairies permanentes RPG 2024 sont reçues. Les prairies sont diffusées uniquement dans une copie sans identifiants d’exploitation, avec géométries intégralement comparées ; ne pas republier leur original contenant PACAGE. Le bâti IGN reste en collecte. Les liens IGN ci-dessous servent aux autres composantes, aux archives intégrales ou à d’autres millésimes ; ils ne demandent pas de télécharger ces quatre couches en double.
 
+D46 est également reçu : limites des 2 644 communes, des cinq départements et de la région Normandie, ADMIN EXPRESS COG 2026. Aucun téléchargement manuel de ces mêmes couches n’est nécessaire. Pour les accès DREAL encore manquants, six variantes WFS officielles ont aussi renvoyé une réponse vide ; voir [le relevé des essais](SONDAGE_WFS_DREAL.json). Passer du téléchargement Atom au WFS n’a donc pas résolu la panne dans cette session.
+
 ## Priorité : archive H11 déjà chez Rayan
 
 **Mise à jour : aucune récupération manuelle de H11 nécessaire maintenant.** Rayan a publié le [ZIP du socle](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/socle-brut-2026-11-07). Il a été téléchargé ici (242 274 808 octets), son SHA-256 et les 43 fichiers H11 sont conformes ; la vérification hors réseau des 13 sources réussit. Les liens producteurs suivants restent utiles pour une nouvelle version, pas pour télécharger en double le cliché déjà reçu.

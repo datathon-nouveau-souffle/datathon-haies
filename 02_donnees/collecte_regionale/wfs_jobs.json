@@ -182,5 +182,23 @@
     "licence": "lov2",
     "licence_fiche": "https://www.data.gouv.fr/datasets/rpg",
     "whole_layer": false
+  },
+  {
+    "id": "D46_commune",
+    "layer": "ADMINEXPRESS-COG.2026:commune",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+    "whole_layer": false,
+    "cql_filter": "code_insee_de_la_region='28'"
+  },
+  {
+    "id": "D46_departement",
+    "layer": "ADMINEXPRESS-COG.2026:departement",
+    "service": "https://data.geopf.fr/wfs/ows",
+    "licence": "lov2",
+    "licence_fiche": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+    "whole_layer": false,
+    "cql_filter": "code_insee_de_la_region='28'"
   }
 ]

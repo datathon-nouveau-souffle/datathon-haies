@@ -6,6 +6,8 @@ Ce ZIP contient aussi les **archives producteur régionales** des zones humides,
 
 Les scripts complémentaires sont regroupés sous `02_donnees/collecte_regionale/scripts/`, conformément au périmètre L1 proposé dans PLAN_MVP.md (PR #14). Aucun code réseau, indicateur ou application des autres lots n'est développé ici.
 
+Fond administratif D46 : les 2 644 communes et les cinq départements normands ADMIN EXPRESS COG 2026 sont reçus et livrés. Le filtre serveur `code_insee_de_la_region='28'` exclut les territoires voisins ; les objets sont conservés entiers en EPSG:2154. Pas de géométrie invalide, vide ou nulle dans ces deux réceptions. Le contour régional était déjà disponible.
+
 Les archives départementales DataNormandie sont contrôlées contre le nombre annoncé par WFS hits, avec CRC, projection et comptes SHX/DBF ; les types NULL sont comptés. Les réceptions en GeoJSON WFS ont en plus une sélection par intersection avec la Normandie. Ce sont deux formats distincts : lire le champ `scope` du manifeste. La validité géométrique exhaustive et l'unicité inter-tranches ne sont pas vérifiées pour les archives brutes ; une réception complète ne signifie pas que la couche est prête pour un graphe.
 
 Trois archives D14 de dynamique bocagère déjà présentes dans la copie historique sont réutilisées sans modification, avec licence LO2 relue dans leur fiche archivée, CRC et lecture SHP/DBF contrôlés. Ce sont des échantillons/cercles et indicateurs historiques, pas un réseau régional exhaustif. Voir [D14_REPRISE.json](D14_REPRISE.json).
@@ -69,7 +71,7 @@ Périmètre demandé par Yann : collecte large sur les cinq départements norman
 | D43 | Documents de planification en Normandie (WFS) et prescriptions de haies dans les PLU (Géoportail de l'urbanisme) | à instruire ; aucun fichier publié dans ce lot |
 | D44 | Parcs éoliens terrestres Normandie | échec accès ou réception partielle |
 | D45 | Achats de pesticides (BNV-D) par code postal | douze extraits BNV-D 2013–2024 reçus ; filtre par code postal acheteur, pas par lieu d’application |
-| D46 | Admin Express (communes, départements) | à instruire ; aucun fichier publié dans ce lot |
+| D46 | Admin Express (communes, départements) | communes (2 644), départements (5) et région reçus ; édition 2026 |
 | D47 | Cadastre / parcellaire (Etalab) | à instruire ; aucun fichier publié dans ce lot |
 | D48 | BD ORTHO et prises de vues aériennes anciennes (1950-1965) | à instruire ; aucun fichier publié dans ce lot |
 | D49 | Catalogue des systèmes d'information DREAL et catalogue cartes.gouv.fr (cités dans les slides, pour trouver ce qui manque) | à instruire ; aucun fichier publié dans ce lot |

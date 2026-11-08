@@ -50,7 +50,7 @@ def main():
             assert hashlib.sha256(archive.read_bytes()).hexdigest()==previous['archive_sha256']
             print(key,'déjà complet',previous['selected'],flush=True)
             return previous
-        result={**job,'status':'en cours','bbox_query':None if job.get('whole_layer') else bbox,
+        result={**job,'status':'en cours','bbox_query':None if job.get('whole_layer') or job.get('cql_filter') else bbox,
                 'crs':'EPSG:2154','pages':[],'selected':0,'returned':0,'invalid_geometries':0,
                 'empty_geometries':0,'missing_geometries':0,'property_fields':set(),
                 'scope':'Objets entiers intersectant le contour ADMIN EXPRESS COG 2026 de Normandie ; pas un découpage à la frontière.'}
@@ -59,7 +59,8 @@ def main():
         def read_page(offset):
                 params=dict(service='WFS',version='2.0.0',request='GetFeature',typenames=job['layer'],
                             srsName='EPSG:2154',outputFormat='application/json',count=5000,startIndex=offset)
-                if not job.get('whole_layer'):params['bbox']=bbox
+                if job.get('cql_filter'):params['CQL_FILTER']=job['cql_filter']
+                elif not job.get('whole_layer'):params['bbox']=bbox
                 url=job['service']+'?'+urllib.parse.urlencode(params)
                 page=folder/f'page_{offset:09d}.geojson.gz';receipt=page.with_suffix('.receipt.json')
                 if page.exists() and receipt.exists():
