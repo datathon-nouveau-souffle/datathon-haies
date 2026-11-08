@@ -2,6 +2,10 @@
 
 Dernière préparation : 8 novembre 2026, Codex. **Documentation de conception livrée ; code applicatif de ces 19 fiches non commencé par cette mission.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
+## Publication de la conception
+
+[PR de conception et coordination](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/16), branche `docs/conception-mvp-19`. Vérifier son statut avant reprise : publication ne signifie pas fusion dans main. Les repères de calcul ci-dessous sont inchangés.
+
 ## Prochaine action
 
 Prendre C0 : examiner les PR de contrats, d’exports et de pipeline ; choisir le point de départ intégré sans fusion aveugle ; préparer un squelette consommant une fixture v0.2 et un état réel sans indicateur. Les autres interfaces peuvent ensuite avancer sur les contrats figés. Lire [mission C0](missions/C0.md).
