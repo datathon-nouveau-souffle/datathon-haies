@@ -1,15 +1,44 @@
-# Développement de l’application Haies
+# Application Haies — base technique
 
-**État : arborescence préparée, application non démarrable tant que l’étape 1 n’a pas initialisé l’outillage.** Les 19 points d’entrée de fonctions sont des modules réservés sans implémentation. Aucun résultat réel n’a été produit par cet échafaudage.
+Étape 1 implémentée et contrôlée le 8 novembre 2026 ; revue humaine et fusion encore attendues. Écran de démarrage uniquement. Les 19 modules métier restent réservés ; aucun contrat de l’étape 2 ni calcul scientifique ajouté.
 
-[Ordre de développement](../docs/mvp/ORDRE_DEVELOPPEMENT.md) · [Arborescence et frontières](../docs/mvp/ARBORESCENCE.md) · [Design](../docs/mvp/DESIGN.md) · [Reprise](../docs/mvp/REPRISE.md).
+## Environnement reproductible
 
-La structure est décrite dans `structure.json`. TypeScript strict + Vite + Leaflet stable, CSS natif, Vitest et Playwright. Les versions compatibles et le lockfile seront figés et vérifiés à l’étape 1. Les commandes de lancement/build/test seront inscrites ici après exécution ; aucune commande n’est présentée comme opérationnelle avant cela.
+Exécuter les commandes dans `05_application/`. Node **24.16.0** (`.nvmrc`) et npm **11.13.0** : versions réellement utilisées sur macOS arm64. `.npmrc` refuse un moteur différent ; installer ces versions avec votre gestionnaire Node avant `npm ci`. Aucun changement des environnements Python.
 
-L’application consomme `data/` sans réécrire les exports scientifiques. `fixtures/` contient uniquement des jeux d’essai qualifiés. `public/data/` accueillera des copies générées pour distribution. Les calculs métriques/écologiques restent dans `04_pipeline/` avec leurs propriétaires et versions existantes.
+Dépendances directes exactes et transitives verrouillées par `package-lock.json` : TypeScript 7.0.2, Vite 8.3.6, Vitest 5.1.0, Playwright 1.65.0, jsdom 31.0.0, Leaflet **1.9.4**, types Leaflet 1.9.22 et Node 24.19.2. Pas de framework, police distante ou CDN. Leaflet est installé pour la carte future, mais pas chargé sur cet écran qui ne présente aucune carte.
 
-Après initialisation, toutes les fonctions conservent les interfaces communes pour permettre retouche, désactivation si données manquantes et remplacement sans réécriture du reste.
+Compatibilités vérifiées via les métadonnées npm (`npm view`) : Vite exige Node ^20.19 ou >=22.12 ; Vitest accepte Vite ^6.4/^7/^8 et Node ^22.12/^24/>=26 ; jsdom exige notamment Node ^24.15 ; Playwright exige Node >=20. Node 24.16.0 satisfait ces plages. Références : [Vite](https://vite.dev/guide/), [Vitest](https://vitest.dev/guide/). Les versions exactes du manifeste priment sur les guides en ligne évolutifs.
 
-## Étape 1 en cours
+## Commandes exécutées avec succès
 
-Branche `codex/etape-01-base-technique`, base `5d8f1db` de la PR de conception #16 encore ouverte. Revue des autres branches sans fusion. Node 24.16.0 et npm 11.13.0 disponibles ; commandes applicatives à vérifier. Les trois skills interface sont conformes au manifeste (contrôle exécuté).
+```sh
+npm ci
+npm run dev -- --port 5173
+npm run typecheck
+npm run build
+npm test
+npm run browsers:install
+npm run test:smoke
+```
+
+- `npm ci` : installation depuis le lockfile, audit npm à 0 vulnérabilité signalée au moment du contrôle.
+- Développement : ouverture réelle de `http://127.0.0.1:5173/` dans Chromium, titre et écran présents, aucune erreur JavaScript.
+- Types : mode strict, source et configurations/tests inclus ; contrôle sans émission.
+- Build : `dist/` statique avec chemins relatifs pour hébergement en sous-répertoire. `build` inclut le contrôle des types.
+- Unités : **2 tests Vitest réussis**, remplacement de l’attente par un écran explicite sur l’absence de données et remontage sans doublon ni modification du voisinage.
+- Navigateur : `browsers:install` installe le Chromium associé à la version Playwright verrouillée. `test:smoke` construit puis lance lui-même `npm run preview -- --port 4173` et l’arrête à la fin. **2 tests réussis**, Chromium ordinateur et Pixel 7 émulé : écran visible, CSS effectivement chargé, absence de débordement horizontal, d’erreur JavaScript/console/HTTP et de requête distante. Ne pas occuper le port 4173 : aucun serveur existant n’est réutilisé.
+
+Installation initiale et téléchargement du navigateur nécessitent Internet. Sous Linux, les bibliothèques système Chromium peuvent être nécessaires ; cet environnement n’a pas été vérifié. `npm run test:watch` est disponible, mais non exécuté pendant cette livraison.
+
+## Preuves et limites
+
+Captures générées dans `test-results/*/demarrage.png`, inspectées sur ordinateur (1280 × 720) et mobile (393 × 851 pixels CSS). Pas d’action interactive sur cet écran : aucun parcours clavier métier à prétendre validé. Revue du HTML sémantique et des styles avec les [guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md) : pas d’écart applicable retenu sur ce périmètre minimal ; ce n’est pas une certification d’accessibilité.
+
+Poids mesurés après build : HTML/CSS/JS **3 317 octets**, **1 744 octets gzip** (compression locale, pas mesure réseau). Total `dist/` **4 366 octets**, incluant les README des emplacements publics préparés. Leaflet, les données et les écrans futurs ne sont pas inclus dans cette mesure. Aucun benchmark métier, Firefox/WebKit, fonctionnement hors connexion F24 ou calcul écologique vérifié.
+
+Les captures, dépendances et sorties sont ignorées par Git. `tokens.css` et l’arborescence préparée sont réutilisés sans réécriture ; les autres branches sont seulement relues (carte Axel avec CDN, contrats #14 et exports L2 #15), aucune fusion. Skills externes playwright/frontend-design/web-design-guidelines déjà présents et conformes au manifeste, vérifiés par `python3 docs/mvp/preparer_skills.py --role interface --check` depuis la racine. Instructions et dépendances applicatives restent séparées.
+
+## Reprise
+
+Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Voir [REPRISE](../docs/mvp/REPRISE.md) pour commit et PR courants. Après revue de l’étape 1, attendre la demande explicite de Rayan avant l’étape 2. Données, contrats, Python et calculs existants préservés.

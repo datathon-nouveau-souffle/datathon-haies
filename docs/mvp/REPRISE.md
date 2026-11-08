@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Dernière préparation : 8 novembre 2026, Codex. **Étape 1 en cours par Codex sur `codex/etape-01-base-technique`, base `5d8f1db` de la PR #16 encore ouverte. Étapes 2–18 non lancées.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
+Dernière préparation : 8 novembre 2026, Codex. **Étape 1 implémentée et contrôlée par Codex sur `codex/etape-01-base-technique`, base `5d8f1db` de la PR #16 encore ouverte. Étapes 2–18 non lancées.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
 ## Publication de la conception
 
@@ -8,9 +8,9 @@ Dernière préparation : 8 novembre 2026, Codex. **Étape 1 en cours par Codex s
 
 ## Prochaine action
 
-Exécuter uniquement [Étape 1](etapes/01.md), demandée par Rayan ; initialiser puis vérifier la base technique. [Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md) ; état courant dans [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Les étapes se terminent par compte rendu et arrêt, jamais par lancement automatique de la suivante.
+Publier et relire la PR de l’étape 1, puis **attendre la demande explicite de Rayan avant l’étape 2**. [Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md) ; état courant dans [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Les étapes se terminent par compte rendu et arrêt, jamais par lancement automatique de la suivante.
 
-Architecture décidée : TypeScript strict + Vite + Leaflet stable 1.9.4 + CSS natif ; Vitest et Playwright pour les contrôles. Pipeline Python existant préservé. Design sobre et peu saturé dans DESIGN.md. 70 répertoires de développement déjà préparés, 19 modules de fonction réservés ; outillage/configurations à initialiser à l’étape 1.
+Architecture décidée : TypeScript strict + Vite + Leaflet stable 1.9.4 + CSS natif ; Vitest et Playwright pour les contrôles. Pipeline Python existant préservé. Design sobre et peu saturé dans DESIGN.md. 19 modules de fonction réservés ; outillage et écran minimal démarrables, sans fonction métier. Node 24.16.0/npm 11.13.0 figés ; commandes dans `05_application/README.md`.
 
 ## Révisions observées pendant la rédaction
 
@@ -28,7 +28,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étape 1 en cours | Codex | `codex/etape-01-base-technique`, base `5d8f1db` | outillage, écran minimal, contrôles ; étape 2 non autorisée |
+| C0 | étape 1 contrôlée, à relire ; étape 2 non lancée | Codex | `codex/etape-01-base-technique`, base `5d8f1db` | publier la PR puis attendre Rayan |
 | C1 | attend C0 ; travail L2–L4 existant | coordonner avec responsables existants | voir révisions ci-dessus | adaptateur et décisions D01–D03 |
 | C2 | attend contrat C0 | non réservé | F01–F08 spécifiées | lecture fixture, carte/liste |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
@@ -41,12 +41,14 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 - D01 : métrique principale, dénominateur, distances et représentation des bois. Rayan/équipe valident ; C1 prépare comparaison des options. Bloque classement réel F09 et résultats dépendants, pas carte/fiche.
 - D02 : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. C1 documente ; bloque qualification des candidats et certaines variations historiques.
 - D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
-- T01 : pile choisie par le développeur principal ; versions et commandes vérifiées à l’étape 1, API et extensions de contrat stabilisées à l’étape 2. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
+- T01 : pile et versions vérifiées à l’étape 1 ; API et extensions de contrat restent à stabiliser à l’étape 2. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
-## Bilan de cette préparation
+## Passage de relais courant
 
-19 spécifications, 7 missions, processus de coordination, règles communes, manifeste des skills et quatre guides métier dans `.agents/skills/`. Huit skills externes installés sur l’environnement de Rayan uniquement ; les autres IA doivent les préparer elles-mêmes. Ni tests applicatifs ni calculs scientifiques relancés pendant cette rédaction.
-
-## Format du prochain passage de relais
-
-Remplacer ce bloc par le point courant : lot et statut ; branche/dernier commit ; fichiers modifiés/non committés ; résultat observable ; vérifications réellement exécutées ; décision ou erreur restante ; prochaine action exacte et répertoire. L’historique va au journal commun, pas dans des sections datées ajoutées ici.
+- Lot C0, étape 1 contrôlée, revue indépendante non réalisée. Réservation `dfbcc65` ; commit de réalisation à reporter après création.
+- Fichiers : configurations et lockfile de `05_application/`, `index.html`, `src/main.ts`, `src/app/welcome.ts`, `src/styles/base.css`, tests unitaires/démarrage et README ; journal, cette reprise et ligne 1 de l’état des étapes.
+- Vérifications : `npm ci`, `npm run typecheck`, `npm run build`, `npm test` (2), `npm run browsers:install`, `npm run test:smoke` (2), développement ouvert dans Chromium, captures ordinateur/mobile inspectées, `git diff --check`. Détails et versions dans le README.
+- Résultat : écran sobre et explicite sur l’absence de carte et de données. HTML/CSS/JS : 3 317 octets bruts. Ni contrat détaillé, ni science, ni fonction métier.
+- Limites : macOS arm64/Chromium seulement ; pas Firefox/WebKit/Linux, pas recette F24. Aucun blocage technique. L’avertissement NO_COLOR/FORCE_COLOR vient de l’environnement de test et n’affecte pas les résultats.
+- Préservation : worktree séparé ; journal préexistant modifié dans le worktree L2 laissé intact. PR #2/#5/#14/#15 et leurs branches non intégrées. PR #16 encore ouverte : PR d’étape empilée sur sa branche, à réaligner sur main après intégration de la conception, en conservant toutes les entrées du journal.
+- Prochaine action : publier et relire cette étape. Ensuite attendre Rayan ; sur demande seulement, lire `etapes/02.md` et réexaminer Git/PR avant de toucher les contrats.

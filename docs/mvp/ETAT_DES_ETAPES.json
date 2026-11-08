@@ -1,20 +1,20 @@
 {
   "schema_version": "1",
-  "next_step": 1,
+  "next_step": 2,
   "mode": "une étape par demande explicite de Rayan",
   "steps": [
     {
       "number": 1,
       "title": "Établir la base technique reproductible",
-      "status": "en_cours",
+      "status": "controle_a_relire",
       "features": [],
       "lot": "C0",
       "owner": "Codex",
       "branch": "codex/etape-01-base-technique",
-      "commit": "5d8f1db",
-      "proof": "Revue des branches et contrôle des trois skills conformes au manifeste.",
+      "commit": "dfbcc65",
+      "proof": "npm ci, typecheck, build ; 2 tests Vitest et 2 tests Chromium production réussis ; développement ouvert dans Chromium ; captures inspectées. Voir 05_application/README.md.",
       "blocker": null,
-      "next_action": "Initialiser et vérifier le socle technique uniquement.",
+      "next_action": "Publier la PR de l’étape 1 puis attendre la revue et la demande explicite de Rayan avant l’étape 2.",
       "spec": "etapes/01.md"
     },
     {
