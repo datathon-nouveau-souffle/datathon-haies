@@ -43,12 +43,12 @@
       "lot": "C0/C2",
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-03-design",
-      "commit": null,
+      "commit": "3e8f28d",
       "proof": "86 tests Vitest dont 22 contrastes WCAG mesurés ; 16 tests Playwright bureau/mobile (clavier, impression, erreurs, galerie) ; captures inspectées ; paquet réel affiché en 591 ms. Voir 05_application/README.md.",
       "blocker": null,
       "next_action": "Fusionner la PR de l’étape 3 après #16, #17 et #18 ; étape 4 ensuite.",
       "spec": "etapes/03.md",
-      "pr": null
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19"
     },
     {
       "number": 4,

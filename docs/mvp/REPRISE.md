@@ -45,7 +45,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0, étape 3, statut `termine`. Branche `claude/etape-03-design`, empilée sur `claude/etape-02-contrats` (PR #18). PR d’étape 3 indiquée dans le journal. Les PR sont à fusionner dans l’ordre #16 → #17 → #18 → étape 3, par un humain, car l’outil de l’IA refuse de fusionner sans relecture.
+- Lot C0, étape 3, statut `termine`. Branche `claude/etape-03-design`, empilée sur `claude/etape-02-contrats` (PR #18). [PR #19](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19), commit de réalisation `3e8f28d`. Les PR sont à fusionner dans l’ordre #16 → #17 → #18 → #19, par un humain, car l’outil de l’IA refuse de fusionner sans relecture.
 - Fichiers : `src/styles/{tokens,base,layout,print}.css`, `src/shared/ui/` (dom, controles, onglets, affichage), `src/shared/format/nombres.ts`, `src/app/{coquille,galerie}.ts` (le panneau provisoire `controle-paquet.ts` de l’étape 2 est supprimé, son contenu va dans l’onglet Données), `src/main.ts`, `welcome.ts` (classe `page`), `tests/smoke/paquet.spec.ts`, `tests/unit/design/contrastes.test.ts`, README.
 - Vérifications : typecheck, build, 86 tests Vitest (22 contrastes), 22 tests d’intégration avec le paquet réel, 16 tests Playwright (Chromium headless 1243), captures inspectées, `verifier_preparation.py`, `git diff --check`.
 - Résultat : `?paquet=<dossier>` affiche la disposition finale (bannière fictive, en-tête, onglets Haies/Données, recherche et filtres branchés sur l’état, liste ≤ 200 lignes, légende, état « Carte en préparation ») ; `?composants` affiche la galerie.
