@@ -412,6 +412,8 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         ctx.type(`${ch}.empreinte_sha256`, 'SHA-256 hexadécimal ou null');
       if ('transformations' in s && !(Array.isArray(s['transformations']) && s['transformations'].every(x => typeof x === 'string')))
         ctx.type(`${ch}.transformations`, 'liste de textes');
+      if ('couches' in s && !(Array.isArray(s['couches']) && s['couches'].every(estChaineNonVide)))
+        ctx.type(`${ch}.couches`, 'liste de noms de couches');
     });
   },
   communes(c, fichier, brut) {

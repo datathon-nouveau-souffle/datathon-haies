@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 8 novembre 2026, Claude (pour Marius). **Étapes 1 et 2 terminées et vérifiées, à fusionner dans `main` dans l’ordre PR #16 → #17 → #18 (fusion par un humain : l’outil de l’IA refuse de fusionner sans relecture). Étapes 3–18 : voir ETAT_DES_ETAPES.json.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
+Dernière mise à jour : 8 novembre 2026, Claude (pour Marius). **Étapes 1 à 4 dans `main` (PR #21), PR #14 et #15 de Rayan fusionnées, étape 5 terminée (pilote réel par défaut, sources). Étapes 6–18 : voir ETAT_DES_ETAPES.json.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
 ## Publication de la conception
 
@@ -28,9 +28,9 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes 1–4 terminées (fusion #16→#17→#18→#19→étape 4 à faire) | Claude (pour Marius) | `claude/etape-04-carte-fiche` empilée sur #19 | étape 5 |
-| C1 | contrat v0.2 + extensions v0.3 prêts (PR #18) | coordonner avec responsables existants | export L2 accepté par le validateur ; `composante_id` réel au format `c('h', 10)` (tuple Python affiché brut) | normaliser `composante_id` ; produire les extensions v0.3 réelles ; décisions D01–D03 |
-| C2 | contrat C0 prêt (PR #18) | non réservé | F01–F08 spécifiées ; fixtures `valid/complet` | lecture fixture, carte/liste via magasin et MapPort |
+| C0 | étapes 1–5 terminées | Claude (pour Marius) | `main` ; branche `claude/etape-05-socle-sources` | étape 6 sur demande |
+| C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
+| C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
 | C4 | attend contrat C0 | non réservé | F13 spécifiée | scénario fictif complet |
 | C5 | attend contrat C0 | non réservé | F18/F19/F21 spécifiées | sélection versionnée et restitution |
@@ -45,8 +45,8 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0, étape 4, statut `termine`. Branche `claude/etape-04-carte-fiche` (empilée sur #19). [PR #20](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20), commit `50fc045`. Fusion par un humain, dans l’ordre #16 → #17 → #18 → #19 → #20.
-- Fichiers : `src/map/adaptateur-leaflet.ts` (seul import de Leaflet), `src/core/contracts/ports.ts` (`CarteInteractive`, extension additive), `src/features/f01/`, `src/features/f04/`, `src/app/coquille.ts`, `src/shared/ui/affichage.ts` (cellule interactive), styles, `playwright.config.ts` (smoke + e2e), `tests/aide-navigateur.ts`, `tests/e2e/exploration/`, `tests/unit/f01/`, `tests/unit/f04/`.
-- Vérifications : typecheck, build, 98 tests Vitest, 22 tests d’intégration avec le paquet réel, 31 tests Playwright, paquet réel au navigateur (carte 882 ms, fiche 59 ms), captures bureau et mobile, `verifier_preparation.py`, `git diff --check`.
-- Limites : sélection au clavier par la liste (pas directement sur la carte) ; cadrage sur l’emprise des données (contour officiel absent du contrat) ; `composante_id` réel non normalisé (C1) ; Firefox/WebKit non vérifiés.
-- Prochaine action : étape 5 (`etapes/05.md`).
+- Lot C0 (pour C1/C5), étape 5, statut `termine`. Branche `claude/etape-05-socle-sources` créée depuis `main` (`af8b05b`, après fusion de #14 et #15), [PR #22](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/22) vers `main`, commit `a336739`.
+- Fichiers : `05_application/data/{sources,paquet}.json`, `data/README.md`, `scripts/preparer-donnees.mjs`, `package.json` (scripts `donnees` et `build`), `.gitignore` (`public/data/*`), `public/data/README.md`, `src/features/f21/`, `src/features/f04/`, `src/app/coquille.ts`, `src/main.ts` (pilote réel par défaut), extension `couches` des sources (`v0_3.ts`, `valider.ts`), fixtures régénérées, tests (`unit/f21`, `integration/donnees-reelles`, `e2e/exploration/pilote-reel`, `smoke/startup` → `?accueil`).
+- Vérifications : build avec copie générée, 104 tests Vitest, 24 tests d’intégration avec données réelles, 37 tests Playwright, captures inspectées, `verifier_preparation.py`, `git diff --check`.
+- Limites : tests Python L2 non rejoués ici (geopandas absent) ; `composante_id` non normalisé (C1) ; aucune priorité (D01).
+- Prochaine action : étape 6 (`etapes/06.md`), sur demande.

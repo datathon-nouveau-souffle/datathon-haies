@@ -83,7 +83,7 @@ describe.skipIf(!REEL)('paquet réel L2 (lecture seule, HAIES_PAQUET_REEL)', () 
     if (r.etat !== 'pret') throw new Error(JSON.stringify(r).slice(0, 2000));
     const p = r.paquet;
     expect(p.fictif).toBe(false);
-    expect(p.version).toMatchObject({ coeur: '0.2', manifeste: null });
+    expect(p.version.coeur).toBe('0.2'); // manifeste : null (export L2 seul) ou '0.3' (avec paquet.json, étape 5)
     expect(p.troncons.every(t => t.properties.dpc === null)).toBe(true);
     expect(p.scenarios).toEqual([]);
     expect(entreesFonction(p, 'F09').etat).toBe('indisponibles');

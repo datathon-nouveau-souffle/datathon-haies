@@ -1,6 +1,6 @@
 # Application Haies — base technique
 
-Étapes 1 (PR #17), 2 (PR #18), 3 (PR #19) et 4 (carte, liste, fiche) réalisées le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). Étape 4 : carte Leaflet, liste cliquable et fiche, même identifiant partout. Aucun calcul scientifique.
+Étapes 1 à 4 intégrées dans `main` (PR #21) ; étape 5 (pilote réel et sources) réalisée le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). Étape 4 : carte Leaflet, liste cliquable et fiche, même identifiant partout. Aucun calcul scientifique.
 
 ## Environnement reproductible
 
@@ -103,6 +103,26 @@ Contrôles réellement exécutés (Linux x64, Node 24.22.1, `npm ci` strict) :
 Constat sur les données réelles, signalé à C1 et non modifié ici : `composante_id` vaut par exemple `c('h', 10)`, c’est-à-dire l’affichage brut d’un tuple Python. Il s’affiche tel quel dans la fiche.
 
 Poids : Leaflet et sa feuille de style ≈ 45 Ko + 6 Ko gzip, chargés seulement avec `?paquet=` ; l’accueil n’en charge rien. Limites : objets non sélectionnables au clavier directement sur la carte (la liste couvre ce parcours) ; contour officiel du pilote absent du contrat (cadrage sur l’emprise des données) ; Firefox et WebKit non vérifiés.
+
+## Étape 5 — pilote réel et sources
+
+**L’application ouvre désormais le pilote réel par défaut** : cliché H11 DREAL 2016, soit 15 520 haies et 610 bois, sans indicateur ni scénario. Les fixtures restent accessibles avec `?paquet=…`, l’écran sans données avec `?accueil`.
+
+| Élément | Rôle |
+|---|---|
+| `data/sources.json`, `data/paquet.json` | Catalogue de provenance (extension v0.3) et manifeste du paquet réel, construits depuis `02_donnees/registre_telechargements.json` (empreinte, date) et `06_registre_socle_recu.md` (licence lue) |
+| `scripts/preparer-donnees.mjs` (`npm run donnees`, lancé par `npm run build`) | Copie d’affichage `data/` → `public/data/` (ignorée par Git) : coordonnées arrondies à 6 décimales, JSON compact, transformation ajoutée à la provenance ; identifiants et mesures inchangés |
+| `src/features/f21/` | Définitions uniques (terme, définition, interprétation), catalogue des sources, couches sans source signalées, source du fond IGN embarquée |
+| Fiche, légende, onglet Données | Fiche : licence, bouton « Voir la source et la licence », définitions dépliables. Légende : bouton « Sources des couches ». Onglet Données : sources et définitions |
+
+Contrôles réellement exécutés (Linux x64, Node 24.22.1) :
+- `npm run build` : copie générée, 7 228 Ko → 6 085 Ko bruts, soit 659 Ko en gzip pour tout le paquet.
+- `npm test` : 104 tests réussis, dont la copie réelle passée au contrat complet. Effectifs 15 520 / 610 / 0, empreinte `cb423ff2…`, 0 avertissement, propriétés identiques à `data/`, aucune couche sans source.
+- `HAIES_PAQUET_REEL=data npm test` : 24 tests d’intégration réussis.
+- Playwright : 37 tests réussis et 3 ignorés volontairement. Le pilote réel s’ouvre sans erreur ni requête externe ; la fiche réelle mène à la source H11 (« Licence Ouverte 2.0 (lecture documentée) », millésime 2016 ≠ récupération 2026-11-07) ; la définition est identique dans la fiche et dans l’onglet Données ; la légende mène aux sources.
+- Captures inspectées. Deux défauts corrigés : `id` de définitions dupliqués, taille de texte des transformations.
+
+Limites : géométries métriques (EPSG:2154) conservées par le producteur dans `04_pipeline/l2`, l’application ne lit que la copie d’affichage. Tests Python de L2 non rejoués ici (`geopandas` et données brutes absents de cet environnement). `composante_id` réel au format `c('h', 10)`, à normaliser par C1. Aucune priorité affichée, D01 étant ouverte.
 
 ## Reprise
 

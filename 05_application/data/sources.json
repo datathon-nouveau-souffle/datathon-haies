@@ -1,0 +1,23 @@
+{
+ "schema_version": "0.3",
+ "sources": [
+  {
+   "source_id": "H11",
+   "titre": "Haies et zones boisées du site Natura 2000 FR2502014 « Bocages et vergers du sud Pays d’Auge » (état 2016)",
+   "producteur": "DREAL Normandie",
+   "licence": "Licence Ouverte 2.0",
+   "statut": "controlee",
+   "url": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+   "millesime": 2016,
+   "date_recuperation": "2026-11-07",
+   "empreinte_sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
+   "transformations": [
+    "Couches « haies 2016 » et « bois 2016 » extraites de l’archive ATOM (6 SHP) ; les états 1947 et 2010 ne sont pas dans ce paquet",
+    "Objets entiers, sans découpe aux jonctions ; id = source_uid (nom du SHP et numéro de ligne)",
+    "Longueurs et surfaces calculées en EPSG:2154, géométries publiées en EPSG:4326",
+    "Composantes : contacts exacts entre objets entiers (tolérance 0 m), sans validation écologique"
+   ],
+   "couches": ["troncons", "boisements"]
+  }
+ ]
+}

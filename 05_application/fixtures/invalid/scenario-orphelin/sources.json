@@ -13,6 +13,10 @@
    "empreinte_sha256": null,
    "transformations": [
     "génération synthétique"
+   ],
+   "couches": [
+    "troncons",
+    "boisements"
    ]
   },
   {

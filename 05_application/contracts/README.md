@@ -7,7 +7,7 @@
 | Version | Fichiers | Statut |
 |---|---|---|
 | **0.2 (cœur)** | `troncons.geojson`, `boisements.geojson`, `scenarios.json`, `metadata.json` | Contrat existant (PLAN_MVP, PR #14 ; exports L2, PR #15). **Inchangé.** |
-| **0.3 (extensions)** | `paquet.json` + `sources.json`, `communes.geojson`, `historique.json`, `variantes.json` | **Proposition C0, à valider par C1/Rayan** avant toute production réelle. |
+| **0.3 (extensions)** | `paquet.json` + `sources.json`, `communes.geojson`, `historique.json`, `variantes.json` | Adoptées par C0. Le paquet réel fournit `paquet.json` et `sources.json` depuis l’étape 5 ; les autres extensions attendent leurs étapes. |
 
 Compatibilité : la v0.3 est **purement additive**. Un dossier sans `paquet.json` (cas des exports L2 actuels) est lu comme un paquet v0.2 « hérité ». Les quatre extensions y sont `absente` : les fonctions concernées s’affichent « indisponibles », sans erreur. Aucune migration des fichiers v0.2 n’est nécessaire.
 
@@ -48,7 +48,7 @@ Compatibilité : la v0.3 est **purement additive**. Un dossier sans `paquet.json
 
 | Fichier | Champs | Règles | Consommateurs |
 |---|---|---|---|
-| `sources.json` | `sources[]` : source_id, titre, producteur, licence, statut (`controlee`/`candidate`), url, millesime, date_recuperation (≠ millésime), empreinte_sha256, transformations[] | source_id unique | F21, F19 |
+| `sources.json` | `sources[]` : source_id, titre, producteur, licence, statut (`controlee`/`candidate`), url, millesime, date_recuperation (≠ millésime), empreinte_sha256, transformations[], couches[] (facultatif, ajouté à l’étape 5) | source_id unique ; une couche présente sans source est signalée par F21 | F21, F19 |
 | `communes.geojson` | FeatureCollection + `schema_version` ; code INSEE (texte, 5 car.), nom, couverture (`complete`/`partielle`) | code unique, lon/lat | F02, F06 |
 | `historique.json` | annees[], methode {id, description, tolerance_m}, appariements[] {groupe_id, membres[{annee, source_uid}], statut `apparie`/`ambigu`/`apparu`/`disparu`} | année déclarée ; membre du millésime présent au catalogue ; **pas d’ID persistant entre années supposé** | F07, F12 (D02) |
 | `variantes.json` | metric_id, unite, reference_id, variantes[] {variante_id, libelle, parametres, parametres_hash, valeurs[{source_uid, valeur, rang}]} | mêmes identifiants dans toutes les variantes ; référence présente ; rang ⇒ valeur ; empreinte vérifiée | F17 (D03) |

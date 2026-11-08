@@ -2,14 +2,13 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/print.css';
-import { mountWelcome } from './app/welcome';
 
 const root = document.querySelector<HTMLElement>('#app');
 if (!root) throw new Error('Point de montage #app introuvable.');
-// Sans paramètre : écran de démarrage, aucune requête de données.
-// `?paquet=<dossier>` : application ; `?composants` : galerie. Chargés à la demande pour garder l’accueil léger.
+// Par défaut : le pilote réel (copie d’affichage `data/`, générée par `npm run donnees`).
+// `?paquet=<dossier>` : un autre paquet (fixtures) ; `?composants` : galerie ; `?accueil` : écran sans données.
+// Chaque vue est chargée à la demande.
 const params = new URLSearchParams(location.search);
-const paquet = params.get('paquet');
-if (paquet) void import('./app/coquille').then(m => m.mountCoquille(root, paquet));
+if (params.has('accueil')) void import('./app/welcome').then(m => m.mountWelcome(root));
 else if (params.has('composants')) void import('./app/galerie').then(m => m.mountGalerie(root));
-else mountWelcome(root);
+else void import('./app/coquille').then(m => m.mountCoquille(root, params.get('paquet') ?? 'data/'));

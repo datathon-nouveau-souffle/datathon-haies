@@ -108,7 +108,7 @@ function scenarios(avecScenarios) {
 const sources = {
   schema_version: '0.3',
   sources: [
-    { source_id: 'fixture_haies', titre: 'Jeu fictif de haies (fixture)', producteur: 'Équipe Datathon — fixture', licence: 'Licence Ouverte 2.0', statut: 'controlee', url: 'https://example.org/fixture-haies', millesime: 2016, date_recuperation: '2026-11-08', empreinte_sha256: null, transformations: ['génération synthétique'] },
+    { source_id: 'fixture_haies', titre: 'Jeu fictif de haies (fixture)', producteur: 'Équipe Datathon — fixture', licence: 'Licence Ouverte 2.0', statut: 'controlee', url: 'https://example.org/fixture-haies', millesime: 2016, date_recuperation: '2026-11-08', empreinte_sha256: null, transformations: ['génération synthétique'], couches: ['troncons', 'boisements'] },
     { source_id: 'fixture_candidate', titre: 'Ressource seulement repérée (fixture)', producteur: 'Exemple', licence: 'à vérifier', statut: 'candidate', url: 'https://example.org/candidate', millesime: null, date_recuperation: null, empreinte_sha256: null, transformations: [] },
   ],
 };
