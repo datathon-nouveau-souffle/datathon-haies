@@ -6,15 +6,15 @@
     {
       "number": 1,
       "title": "Établir la base technique reproductible",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [],
       "lot": "C0",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex",
+      "branch": "codex/etape-01-base-technique",
+      "commit": "5d8f1db",
+      "proof": "Revue des branches et contrôle des trois skills conformes au manifeste.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Initialiser et vérifier le socle technique uniquement.",
       "spec": "etapes/01.md"
     },
     {

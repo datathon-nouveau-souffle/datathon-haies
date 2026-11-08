@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Dernière préparation : 8 novembre 2026, Codex. **Documentation et arborescence du code préparées ; aucune étape de développement 1–18 exécutée. Les points d’entrée sont des modules réservés.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
+Dernière préparation : 8 novembre 2026, Codex. **Étape 1 en cours par Codex sur `codex/etape-01-base-technique`, base `5d8f1db` de la PR #16 encore ouverte. Étapes 2–18 non lancées.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
 ## Publication de la conception
 
@@ -8,7 +8,7 @@ Dernière préparation : 8 novembre 2026, Codex. **Documentation et arborescence
 
 ## Prochaine action
 
-Attendre la demande de Rayan « lance l’étape 1 », puis suivre [Étape 1](etapes/01.md). [Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md) ; état courant dans [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Les étapes se terminent par compte rendu et arrêt, jamais par lancement automatique de la suivante.
+Exécuter uniquement [Étape 1](etapes/01.md), demandée par Rayan ; initialiser puis vérifier la base technique. [Ordre des 18 étapes](ORDRE_DEVELOPPEMENT.md) ; état courant dans [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Les étapes se terminent par compte rendu et arrêt, jamais par lancement automatique de la suivante.
 
 Architecture décidée : TypeScript strict + Vite + Leaflet stable 1.9.4 + CSS natif ; Vitest et Playwright pour les contrôles. Pipeline Python existant préservé. Design sobre et peu saturé dans DESIGN.md. 70 répertoires de développement déjà préparés, 19 modules de fonction réservés ; outillage/configurations à initialiser à l’étape 1.
 
@@ -28,7 +28,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | prêt à prendre | non réservé | plan et arborescence préparés | attendre le lancement de l’étape 1 |
+| C0 | étape 1 en cours | Codex | `codex/etape-01-base-technique`, base `5d8f1db` | outillage, écran minimal, contrôles ; étape 2 non autorisée |
 | C1 | attend C0 ; travail L2–L4 existant | coordonner avec responsables existants | voir révisions ci-dessus | adaptateur et décisions D01–D03 |
 | C2 | attend contrat C0 | non réservé | F01–F08 spécifiées | lecture fixture, carte/liste |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
