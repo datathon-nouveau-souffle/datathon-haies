@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haies : préserver et restaurer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --fond:#fbfaf7; --texte:#1f2a1f; --doux:#5c665c; --bord:#d9ddd5; --carte:#ffffff;
+          --haie:#2f7d32; --perdue:#d9822b; --alerte:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+          --fond:#161a16; --texte:#e8ece6; --doux:#a3ada0; --bord:#333a33; --carte:#1f241f;
+          --haie:#6cc070; --perdue:#f0a050; --alerte:#ff6b5e; } }
+  :root[data-theme="dark"] { --fond:#161a16; --texte:#e8ece6; --doux:#a3ada0; --bord:#333a33; --carte:#1f241f;
+          --haie:#6cc070; --perdue:#f0a050; --alerte:#ff6b5e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--fond); color:var(--texte);
+               font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display:flex; height:100%; }
+  #panneau { width:340px; flex:none; overflow:auto; padding:16px; border-right:1px solid var(--bord); background:var(--carte); }
+  #carte { flex:1; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--doux); margin:18px 0 6px; }
+  .fictif { background:var(--alerte); color:#fff; font-weight:700; padding:8px 10px; border-radius:6px; margin:8px 0; }
+  .modes { display:flex; gap:6px; }
+  .modes button { flex:1; padding:8px 4px; border:1px solid var(--bord); background:var(--fond); color:var(--texte);
+                  border-radius:6px; cursor:pointer; font:inherit; }
+  .modes button[aria-pressed="true"] { background:var(--haie); color:#fff; border-color:var(--haie); }
+  input[type=range] { width:100%; }
+  .graduations { display:flex; justify-content:space-between; font-size:12px; color:var(--doux); }
+  .annee { font-size:28px; font-weight:700; }
+  .legende span { display:inline-block; width:22px; height:6px; margin-right:2px; vertical-align:middle; border-radius:2px; }
+  .chiffres div { display:flex; justify-content:space-between; border-bottom:1px dotted var(--bord); padding:2px 0; }
+  .petit { font-size:12px; color:var(--doux); }
+  ul.petit { padding-left:18px; margin:4px 0; }
+  .leaflet-popup-content table { border-collapse:collapse; font-size:12px; }
+  .leaflet-popup-content td { padding:2px 4px; border-bottom:1px solid #eee; vertical-align:top; }
+  .leaflet-popup-content td:last-child { text-align:right; font-weight:600; white-space:nowrap; }
+  @media (max-width: 720px) {
+    #app { flex-direction:column-reverse; }
+    #panneau { width:100%; height:45%; border-right:none; border-top:1px solid var(--bord); padding:12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panneau">
+    <h1>Haies : préserver et restaurer</h1>
+    <div class="petit" id="sousTitre"></div>
+    <div id="bandeauFictif" class="fictif" hidden>DONNÉES FICTIVES : démonstration de la méthode, aucun résultat réel.</div>
+
+    <h2>Année du réseau</h2>
+    <div class="annee" id="anneeTexte"></div>
+    <input type="range" id="curseur" min="0" max="2" step="1" value="2" aria-label="Année">
+    <div class="graduations" id="graduations"></div>
+
+    <h2>Que montrer ?</h2>
+    <div class="modes" role="group" aria-label="Mode">
+      <button data-mode="historique">Historique</button>
+      <button data-mode="preserver" aria-pressed="true">Préserver</button>
+      <button data-mode="restaurer">Restaurer</button>
+    </div>
+    <p class="petit" id="explication"></p>
+    <label class="petit"><input type="checkbox" id="robustes"> Seulement les résultats robustes (top sous toutes les pondérations testées)</label>
+
+    <h2>Légende</h2>
+    <div class="legende" id="legende"></div>
+
+    <h2>Chiffres</h2>
+    <div class="chiffres petit" id="chiffres"></div>
+
+    <h2>Réserves</h2>
+    <ul class="petit" id="reserves"></ul>
+    <p class="petit" id="pied"></p>
+  </aside>
+  <div id="carte"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="donnees.js"></script>
+<script>
+(function () {
+  const D = window.DONNEES_HAIES;
+  const M = D.meta;
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const annees = M.annees.map(String);
+  const aAct = String(M.annee_actuelle), aAnc = String(M.annee_ancienne);
+  // palettes séquentielles (faible → fort)
+  const PAL_P = ["#fde6b0", "#f9b45c", "#ec7a2c", "#c94a1c", "#8c2a0e"];
+  const PAL_R = ["#cfe3f5", "#93c2e8", "#4f94cf", "#2161a8", "#0b3a73"];
+  const couleur = (pal, s) => pal[Math.min(pal.length - 1, Math.floor((s || 0) * pal.length))];
+
+  document.getElementById("sousTitre").textContent =
+    "Calcul du " + M.date_calcul + " · tolérance " + M.parametres.tolerance_m + " m · dispersion " + M.parametres.dmax_m + " m";
+  if (M.donnees_fictives) document.getElementById("bandeauFictif").hidden = false;
+
+  const carte = L.map("carte", { preferCanvas: true });
+  const geopf = (couche, fmt) => "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=" + couche +
+    "&STYLE=normal&TILEMATRIXSET=PM&FORMAT=" + fmt + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
+  const attr = "© IGN Géoplateforme";
+  const fonds = {
+    "Plan IGN": L.tileLayer(geopf("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2", "image/png"), { maxZoom: 18, attribution: attr }),
+    "Photo aérienne actuelle": L.tileLayer(geopf("ORTHOIMAGERY.ORTHOPHOTOS", "image/jpeg"), { maxZoom: 19, attribution: attr }),
+    "Photo aérienne 1950-1965": L.tileLayer(geopf("ORTHOIMAGERY.ORTHOPHOTOS.1950-1965", "image/png"), { maxZoom: 18, attribution: attr }),
+  };
+  fonds["Plan IGN"].addTo(carte);
+  L.control.layers(fonds, null, { position: "topright" }).addTo(carte);
+  L.control.scale({ imperial: false }).addTo(carte);
+
+  let mode = "preserver", idx = annees.indexOf(aAct), couches = [];
+  const curseur = document.getElementById("curseur");
+  curseur.max = annees.length - 1; curseur.value = idx;
+  document.getElementById("graduations").innerHTML = annees.map(a => "<span>" + a + "</span>").join("");
+
+  const fmt = v => typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("fr-FR") : v.toLocaleString("fr-FR", { maximumFractionDigits: 3 })) : v;
+  function popup(p, libelles) {
+    let h = "<table>";
+    h += "<tr><td>Rang</td><td>" + fmt(p.rang) + (p.robuste ? " (robuste)" : "") + "</td></tr>";
+    h += "<tr><td>Score (0 à 1)</td><td>" + fmt(p.score) + "</td></tr>";
+    h += "<tr><td>Longueur (m)</td><td>" + fmt(p.longueur_m) + "</td></tr>";
+    for (const k in libelles) if (k in p) h += "<tr><td>" + libelles[k] + "</td><td>" + fmt(p[k]) + "</td></tr>";
+    return h + "</table><div style='font-size:11px;margin-top:4px'>Connectivité potentielle, pas un déplacement observé.</div>";
+  }
+
+  function dessiner() {
+    couches.forEach(c => carte.removeLayer(c)); couches = [];
+    const annee = annees[idx];
+    document.getElementById("anneeTexte").textContent = annee;
+    const robustes = document.getElementById("robustes").checked;
+    if (D.bois[annee]) couches.push(L.geoJSON(D.bois[annee], { style: { color: "#3f6b3f", weight: 0.5, fillColor: "#7fae7f", fillOpacity: 0.45 } }));
+    const fondHaies = annee === aAct ? D.preserver : D.annees[annee];
+    const pale = mode !== "historique";
+    couches.push(L.geoJSON(fondHaies, { style: f => ({
+      color: (annee === aAnc && f.properties.disparue && mode === "historique") ? css("--perdue") : css("--haie"),
+      weight: pale ? 1 : 1.6, opacity: pale ? 0.45 : 0.9 }) }));
+    if (mode === "preserver") {
+      const feats = D.preserver.features.filter(f => f.properties.c1_dpc > 0 && (!robustes || f.properties.robuste));
+      couches.push(L.geoJSON({ type: "FeatureCollection", features: feats }, {
+        style: f => ({ color: couleur(PAL_P, f.properties.score), weight: f.properties.robuste ? 4 : 2.5 }),
+        onEachFeature: (f, l) => l.bindPopup(popup(f.properties, M.preserver.libelles)) }));
+    } else if (mode === "restaurer") {
+      const feats = D.restaurer.features.filter(f => f.properties.c1_gain > 0 && (!robustes || f.properties.robuste));
+      couches.push(L.geoJSON({ type: "FeatureCollection", features: feats }, {
+        style: f => ({ color: couleur(PAL_R, f.properties.score), weight: f.properties.robuste ? 4.5 : 3, dashArray: "6 4" }),
+        onEachFeature: (f, l) => l.bindPopup(popup(f.properties, M.restaurer.libelles)) }));
+    }
+    couches.forEach(c => c.addTo(carte));
+    legende();
+  }
+
+  function legende() {
+    const L_ = document.getElementById("legende"), E = document.getElementById("explication");
+    const barre = pal => pal.map(c => "<span style='background:" + c + "'></span>").join("");
+    if (mode === "historique") {
+      E.textContent = "Le réseau de haies à chaque date. En " + aAnc + ", les haies disparues depuis sont en orange.";
+      L_.innerHTML = "<div><span style='background:" + css("--haie") + "'></span> haie présente</div>" +
+        "<div><span style='background:" + css("--perdue") + "'></span> haie de " + aAnc + " disparue en " + aAct + "</div>" +
+        "<div><span style='background:#7fae7f'></span> zone boisée</div>";
+    } else if (mode === "preserver") {
+      E.textContent = "Haies de " + aAct + " dont la disparition ferait perdre le plus de connexions entre zones boisées. Cliquer sur une haie pour le détail.";
+      L_.innerHTML = "<div>" + barre(PAL_P) + " score faible → fort</div><div class='petit'>Trait épais = robuste. Seules les haies qui portent au moins une connexion sont colorées.</div>";
+    } else {
+      E.textContent = "Liaisons de " + aAnc + " disparues qui reconnecteraient le plus le réseau de " + aAct + " si on les replantait.";
+      L_.innerHTML = "<div>" + barre(PAL_R) + " score faible → fort</div><div class='petit'>Tirets = liaison disparue. Trait épais = robuste.</div>";
+    }
+  }
+
+  function chiffres() {
+    const ko = Object.values(M.poids_octets || {}).reduce((a, b) => a + b, 0) / 1024;
+    const lignes = [
+      ["Haies " + aAct, M.preserver.haies], ["… portant au moins une connexion", M.preserver.haies_dpc_positif],
+      ["… robustes (préserver)", M.preserver.robustes], ["Haies de " + aAnc + " disparues", M.restaurer.haies_disparues],
+      ["Liaisons évaluées", M.restaurer.liaisons], ["… robustes (restaurer)", M.restaurer.robustes],
+      ["Zones boisées (habitats)", M.graphe.habitats],
+    ];
+    document.getElementById("chiffres").innerHTML = lignes.map(l => "<div><span>" + l[0] + "</span><b>" + fmt(l[1]) + "</b></div>").join("");
+    document.getElementById("reserves").innerHTML = M.reserves.map(r => "<li>" + r + "</li>").join("") +
+      Object.entries(M.criteres_non_calcules).map(([k, v]) => "<li>" + k + " : non calculé (" + v + ").</li>").join("");
+    document.getElementById("pied").textContent = "Poids des fichiers produits : " + Math.round(ko) + " Ko. Données : " +
+      (M.donnees_fictives ? "FICTIVES." : "H11 DREAL Normandie, Licence Ouverte 2.0.");
+  }
+
+  curseur.addEventListener("input", () => { idx = +curseur.value; dessiner(); });
+  document.getElementById("robustes").addEventListener("change", dessiner);
+  document.querySelectorAll(".modes button").forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".modes button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (mode !== "historique") { idx = annees.indexOf(aAct); curseur.value = idx; }
+    dessiner();
+  }));
+
+  chiffres(); dessiner();
+  const tout = L.geoJSON(D.annees[aAnc] || D.preserver);
+  carte.fitBounds(tout.getBounds(), { padding: [10, 10] });
+})();
+</script>
+</body>
+</html>
