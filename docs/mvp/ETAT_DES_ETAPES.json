@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 18,
-  "mode": "Étapes 1–17 fusionnées ; C1 réel intégré (#38). Étape 18 (recette finale et livraison) réalisée sur etape-18-recette-livraison, en PR vers main ; fusion finale et éventuel déploiement : décision humaine distincte.",
+  "next_step": null,
+  "mode": "Étapes1–18 fusionnées (PR39,9b696db). Corrections de l’audit final sur branche dédiée, revue/fusion distincte ; MIT validée par équipe, aucun déploiement.",
   "steps": [
     {
       "number": 1,
@@ -302,7 +302,7 @@
       "commit": "aba7386493a8be9b5504399c43263f1f9368d43b",
       "proof": "Recette des 19 fonctions sur paquet réel bureau/mobile/clavier : npm ci/build ; 200+1 ignoré puis 201 réels ; Chromium 105+5 ignorés (3 existants, 2 sans objet mobile) ; recette réelle 10/10 et hors ligne 14/14 ; Python C1 6, priorité 5, L2 22, sensibilité 6, secteurs 3, mailles 2, téléchargement 1 ; préparation et diff OK. Reconstruction depuis l’archive H11 publique : 42/43 fichiers identiques, deux productions C1 identiques à l’octet, valeurs égales aux produits livrés, application reconstruite 201 tests. ZIP local extrait lancé par python3 sans npm, coupure réseau, 0 requête externe. Cinq défauts corrigés. Voir RECETTE_ETAPE18.md et COUVERTURE_ETAPE18.md. macOS arm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "PR #39 ouverte vers main : revue et fusion par décision humaine ; licence du code à choisir par l’équipe ; aucun déploiement automatique. Paquet de livraison hors Git (06_livrables/preparer_livraison.py).",
+      "next_action": "Fusionnée via PR39 (9b696db). Lire la clôture des corrections après audit ; licence MIT confirmée, paquet corrigé à relire.",
       "spec": "etapes/18.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39"
     }
@@ -316,5 +316,15 @@
     "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38",
     "proof": "Deux productions identiques à l’octet ; 6 tests C1,5 priorité,22 L2 ;85 retraits et51 restaurations vérifiés par graphe complet ; npm ci/build,199+1 ignoré puis200 réels,Chromium89+3 ignorés existants ; contrôle des contrats, exports, scénario réel hors ligne et captures bureau/mobile. Archives517942 octets.",
     "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
+  },
+  "corrections_audit": {
+    "status": "en_verification",
+    "branch": "codex/corrections-audit-final",
+    "base": "9b696db",
+    "commit": null,
+    "pr": null,
+    "scope": "A1 MIT ; A2 structure GeoJSON ; A3 provenance historique ; A4 empreintes sources/servis et build identifié ; A5 périmètres expliqués ; A6 relais. Repères F03 routes/hydro, sans modifier D01/D03.",
+    "proof": "audit/CORRECTIONS_2026-11-09.md",
+    "limits": "Pas de terrain/faisabilité/effet biologique ; autres bases justifiées dans traçabilité ; autres navigateurs non testés."
   }
 }

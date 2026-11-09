@@ -154,6 +154,14 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     if (!refsOk || !codesOk) extensions.secteurs = { etat: 'invalide', problemes: [{ code: 'reference_orpheline', gravite: 'erreur', fichier: 'secteurs.json', chemin: '', message: 'Sources ou communes des statistiques absentes ou invalides.' }] };
   }
 
+  const contexte=extensions.contexte;
+  if(contexte.etat==='disponible') {
+    const sources=extensions.sources;
+    if(contexte.donnees.fictif!==coeur.metadata.fictif || sources.etat!=='disponible' ||
+       contexte.donnees.couches.some(c=>!sources.donnees.sources.some(s=>s.source_id===c.source_id && s.statut==='controlee' && s.millesime===c.millesime && s.date_recuperation===c.date_recuperation && s.empreinte_sha256===c.entree_sha256)))
+      extensions.contexte={etat:'invalide',problemes:[{code:'reference_orpheline',gravite:'erreur',fichier:'contexte.json',chemin:'couches',message:'Contexte incompatible avec le signalement réel/fictif ou sa provenance contrôlée.'}]};
+  }
+
   // Sensibilité D03 : même paquet et, en réel, même référence D01 contrôlée.
   const sensibilite = extensions.sensibilite;
   if (sensibilite.etat === 'disponible') {

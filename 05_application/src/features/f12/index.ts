@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 // F12 — Liaisons candidates à restaurer (docs/mvp/features/F12.md, DECISION_D02 complément).
 // Affiche le produit descriptif `candidats` 1.0 : aucune disparition prouvée, aucun calcul dans le
 // navigateur, aucun regroupement inventé. Un tracé ancien n'est pas une parcelle disponible.
@@ -106,6 +107,7 @@ export function panneauCandidats(p: PaquetDonnees, etat: { readonly ouvert: bool
     el('p', { class: 'aide' }, 'Chaque objet historique est examiné séparément. Un même lieu peut apparaître dans plusieurs années : les effectifs ne comptent pas des projets de travaux distincts.'),
     el('p', { class: 'aide' }, RESERVE_PARCELLE),
     el('p', { class: 'aide' }, RESERVE_ACTUEL),
+    el('p', { class: 'aide perimetre-calcul' }, perimetres(p).reseau),
     ecartes.length ? el('details', { class: 'candidats-ecartes' }, el('summary', {}, `Cas indéterminés et tracés maintenus (${ecartes.length})`), listeProgressive(ecartes, actions, 'liste-ecartes')) : null,
     blocMethodeCandidats(f),
   ];

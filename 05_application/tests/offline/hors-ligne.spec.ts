@@ -101,6 +101,9 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await page.reload();
   await expect(page.locator('.etat-offline')).toContainText('coupé');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
+  await page.getByText('Couches de contexte',{exact:true}).click();
+  await page.getByRole('checkbox',{name:'Routes — contexte IGN'}).check();
+  await page.getByRole('checkbox',{name:'Hydrographie — contexte IGN'}).check();
   const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
   await q.fill(TETE); await q.press('Enter');
   await expect(page.locator('.fiche-titre')).toContainText(TETE);

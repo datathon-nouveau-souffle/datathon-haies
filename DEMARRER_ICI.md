@@ -10,6 +10,6 @@ Une nouvelle IA peut reprendre le travail depuis cette page, sans historique de 
 
 **Périmètre retenu : 19 fonctionnalités.** [Index des spécifications](docs/mvp/README.md). F11/F14/F16/F20 et F25–F32 exclues ; F23 reportée.
 
-**Prochaine action : attendre « lance l’étape 1 » de Rayan, puis exécuter [sa fiche](docs/mvp/etapes/01.md) uniquement.** Les documents et l’arborescence sont préparés ; aucune étape de développement n’est encore exécutée. Le choix d’un indicateur écologique n’est pas acquis. L’interface peut avancer avec fixtures explicites pendant cette décision.
+**État courant : étapes1–18 fusionnées dans main (PR39,9b696db). Corrections de l’audit final en cours sur une branche dédiée ; lire REPRISE avant toute action.** Le diagnostic est structurel ; décisions D01–D03 et limites dans docs/mvp/. Les données fictives restent isolées des produits réels.
 
 Le tableau de reprise et la réalité Git priment sur cette indication initiale lorsqu’un lot ultérieur est livré. Aucun jeton, fichier local personnel ou chat précédent n’est nécessaire pour comprendre les documents. L’accès GitHub et aux données doit naturellement exister dans l’environnement de l’IA.

@@ -65,3 +65,9 @@ Six clichés H11 du socle existant traités sur le même périmètre officiel ; 
 Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
 
 34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.
+
+## Corrections de l’audit final (9 novembre 2026)
+
+Routes IGN (20 617) et hydrographie IGN (3 160) du socle reçu le7/11 utilisées désormais comme repères cartographiques facultatifs F03. Geometry/source_uid seulement ; simplification5m/2D pour dessin, aucune jointure de faisabilité ou influence sur D01/D03. Licence BD TOPO et texte LO2 relus sur les pages officielles IGN/data.gouv (fiche bd-topo-r, licence etalab-2-0). Millésime d’observation non connu : null ; acquisition7/11 conservée. Produit, empreintes et reproduction dans 04_pipeline/contexte/.
+
+Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.

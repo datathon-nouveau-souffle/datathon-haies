@@ -15,6 +15,7 @@
     "priorites": "priorites.json",
     "sensibilite": "sensibilite.json",
     "candidats": "candidats.json",
-    "restaurations": "restaurations.json"
+    "restaurations": "restaurations.json",
+    "contexte": "contexte.json"
   }
 }

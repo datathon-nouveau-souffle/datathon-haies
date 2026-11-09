@@ -1,3 +1,4 @@
+import { structureGeometrique } from './structure-geojson';
 import { verifierRestaurations } from './valider-restaurations';
 import { verifierSensibilite } from './valider-sensibilite';
 /**
@@ -97,6 +98,14 @@ function controlerPositions(ctx: Contexte, coords: unknown, chemin: string): boo
   return n > 0;
 }
 
+function controlerGeometrie(ctx: Contexte, geometrie: Obj, chemin: string): boolean {
+  if (!structureGeometrique(geometrie['type'], geometrie['coordinates'])) {
+    ctx.c.erreur('geometrie_invalide', ctx.fichier, chemin, 'Structure GeoJSON invalide : lignes d’au moins deux positions, anneaux fermés d’au moins quatre positions, profondeur et coordonnées numériques exigées.');
+    return false;
+  }
+  return controlerPositions(ctx, geometrie['coordinates'], chemin);
+}
+
 function collection(ctx: Contexte, brut: unknown): readonly unknown[] | null {
   if (!estObjet(brut) || brut['type'] !== 'FeatureCollection' || !Array.isArray(brut['features'])) {
     ctx.c.erreur('type_invalide', ctx.fichier, '', 'Une FeatureCollection GeoJSON est attendue.');
@@ -183,7 +192,7 @@ function validerTroncons(c: CollecteurProblemes, brut: unknown, indicateurDefini
       ctx.type(`${ch}.geometry.type`, 'LineString ou MultiLineString');
       return;
     }
-    if (!controlerPositions(ctx, g['coordinates'], `${ch}.geometry`)) return;
+    if (!controlerGeometrie(ctx, g, `${ch}.geometry`)) return;
     const lignes = (g['type'] === 'LineString' ? [g['coordinates']] : g['coordinates']) as number[][][];
     if (lignes.some(l => !Array.isArray(l) || l.length < 2)) {
       c.erreur('geometrie_invalide', ctx.fichier, `${ch}.geometry`, 'Une ligne doit avoir au moins deux positions.');
@@ -231,7 +240,7 @@ function validerBoisements(c: CollecteurProblemes, brut: unknown, index: IndexCo
       ctx.type(`${ch}.geometry.type`, 'Polygon ou MultiPolygon');
       return;
     }
-    if (!controlerPositions(ctx, g['coordinates'], `${ch}.geometry`)) return;
+    if (!controlerGeometrie(ctx, g, `${ch}.geometry`)) return;
     const S = p['surface_m2'];
     if ('surface_m2' in p && !(estFini(S) && S > 0)) {
       ctx.type(`${pc}.surface_m2`, 'nombre strictement positif (m²)');
@@ -434,7 +443,7 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
       if(!estFini(p['surface_couverte_m2'])||p['surface_couverte_m2']<=0||p['surface_couverte_m2']>1000001)ctx.type(ch,'surface positive limitée à la maille');
       const ls=p['longueurs_m'];if(!estObjet(ls)||!['1947','2010','2016'].every(a=>estFini(ls[a])&&ls[a]>=0))ctx.type(ch,'longueurs métriques des trois états');
       if(!['Polygon','MultiPolygon'].includes(g['type'] as string))ctx.type(ch,'polygone');
-      controlerPositions(ctx,g['coordinates'],ch);
+      controlerGeometrie(ctx,g,ch);
     });
   },
   priorites(c, fichier, brut, troncons, millesime) {
@@ -550,7 +559,7 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
       if (x['gain_paires'] !== null && !(Number.isSafeInteger(x['gain_paires']) && estFini(x['gain_paires']) && x['gain_paires'] >= 0)) ctx.type(`${ch}.gain_paires`, 'entier ≥ 0 ou null (non calculé)');
       const g = x['geometry'];
       if (g['type'] !== 'LineString' && g['type'] !== 'MultiLineString') ctx.type(`${ch}.geometry.type`, 'LineString ou MultiLineString');
-      else controlerPositions(ctx, g['coordinates'], `${ch}.geometry`);
+      else controlerGeometrie(ctx, g, `${ch}.geometry`);
     });
     if ('bilan' in brut) {
       const bilan = brut['bilan'];
@@ -641,7 +650,7 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
       if ('nom' in p && !estChaineNonVide(p['nom'])) ctx.type(`${ch}.properties.nom`, 'texte non vide');
       if ('couverture' in p) ctx.enumeration(p['couverture'], COUVERTURES, `${ch}.properties.couverture`);
       if (f['geometry']['type'] !== 'Polygon' && f['geometry']['type'] !== 'MultiPolygon') ctx.type(`${ch}.geometry.type`, 'Polygon ou MultiPolygon');
-      else controlerPositions(ctx, f['geometry']['coordinates'], `${ch}.geometry`);
+      else controlerGeometrie(ctx, f['geometry'], `${ch}.geometry`);
     });
   },
   historique(c, fichier, brut, troncons, millesime) {
@@ -676,6 +685,30 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         if (!annees.includes(mb['annee'])) c.erreur('reference_orpheline', fichier, `${mc}.annee`, `Année ${mb['annee']} absente de la liste « annees ».`);
         if (mb['annee'] === millesime && !troncons.has(mb['source_uid']))
           c.erreur('reference_orpheline', fichier, `${mc}.source_uid`, `« ${mb['source_uid']} » (${millesime}) absent de troncons.geojson.`);
+      });
+    });
+  },
+  contexte(c, fichier, brut) {
+    const ctx=new Contexte(c,fichier);
+    if(!estObjet(brut))return ctx.type('', 'objet');
+    ctx.version(brut,'1.0');
+    if(typeof brut['fictif']!=='boolean' || brut['usage']!=='contexte_visuel')ctx.type('', 'contexte visuel signalé réel/fictif');
+    if(!Array.isArray(brut['couches']))return ctx.type('couches','liste');
+    const ids=new Set<string>();
+    brut['couches'].forEach((x,i)=>{
+      const ch=`couches[${i}]`;if(!estObjet(x))return ctx.type(ch,'couche');
+      if(!['routes','hydrographie'].includes(String(x['id'])) || ids.has(String(x['id'])))ctx.type(ch,'identifiant de couche reconnu et unique');
+      ids.add(String(x['id']));
+      if(!estChaineNonVide(x['source_id'])||!estChaineNonVide(x['libelle'])||!(x['millesime']===null||estEntier(x['millesime']))||
+         typeof x['date_recuperation']!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x['date_recuperation'])||typeof x['entree_sha256']!=='string'||!HEX64.test(x['entree_sha256']))ctx.type(ch,'provenance, date et empreinte complètes');
+      if(!Array.isArray(x['features']))return ctx.type(ch,'features');
+      const objets=new Set<string>();
+      x['features'].forEach((f,j)=>{
+        const fc=`${ch}.features[${j}]`;
+        if(!estObjet(f)||f['type']!=='Feature'||!estObjet(f['properties'])||!estObjet(f['geometry']))return ctx.type(fc,'Feature');
+        const id=f['properties']['id'];if(!estChaineNonVide(id)||objets.has(id))ctx.type(fc,'id unique');else objets.add(id);
+        if(!['LineString','MultiLineString'].includes(String(f['geometry']['type'])))ctx.type(fc,'ligne');
+        else controlerGeometrie(ctx,f['geometry'],fc);
       });
     });
   },

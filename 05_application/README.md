@@ -345,3 +345,18 @@ Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check
 Le paquet de livraison s’assemble avec `python3 06_livrables/preparer_livraison.py --sortie <dossier neuf>` après `npm run paquet:local`, sur un arbre Git propre. Il réunit le ZIP local, le code source, les données utilisées, les licences, les instructions et la recette ; il reste hors Git.
 
 Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Branche `etape-18-recette-livraison` depuis `cbc0b0f` ; [PR #39](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39) vers main. Aucun déploiement ; la fusion finale est une action distincte.
+
+## Corrections de l’audit final — 9 novembre 2026
+
+Base main9b696db (PR39 fusionnée). Les corrections sont détaillées dans [le tableau de clôture](../docs/mvp/audit/CORRECTIONS_2026-11-09.md) et [la traçabilité des sources](../docs/mvp/audit/UTILISATION_DONNEES.md).
+
+- Licence MIT validée par l’équipe et confirmée par Rayan ; LICENSE à la racine et dans les paquets, données LO2 et Leaflet BSD inchangés.
+- Géométries du cœur et des extensions contrôlées structurellement avant rendu ; ligne plate, point unique, mauvaise profondeur et anneaux non fermés refusés.
+- Archives historiques régénérées : provenance propre à1947/2010/2016 et source de découpe, géométries/valeurs inchangées.
+- Périmètres expliqués dans les panneaux et exports : réseau d’étude H11 entier ; statistiques/historique découpés au site officiel. Aucun paramètre D01–D03 changé.
+- Routes et hydrographie ajoutées comme repères facultatifs F03 (contexte1.0), désactivés par défaut, sans inférence de faisabilité. Sources/LO2/date d’extraction contrôlées ; millésime d’observation null. Les autres bases ne sont pas intégrées artificiellement : motifs dans la traçabilité.
+- Deux manifestes d’empreintes (sources/servis), contrôle du ZIP et du commit propre du build, MIT embarquée. Les fichiers servis ne sont plus annoncés identiques à l’octet aux archives versionnées.
+
+Poids mesurés : données1936Ko gzip, corpus44fichiers/≈50,5Mo décompressés ; contexte595747octets en archive (deux productions identiques). Aucun téléchargement nouveau, sources originales préservées. La consultation locale se lance par Python standard sans npm, selon 06_livrables/LIRE_MOI.md.
+
+Les résultats de vérification, révision et PR de cette correction sont consignés dans le tableau de clôture et le relais. Les limites de la recette18 restent valables : pas de nouvelle preuve Firefox/WebKit/lecteur d’écran/Linux/Windows ni de validation terrain, foncière, biologique ou de coût. Aucun déploiement. Fusion de la correction après revue distincte.
