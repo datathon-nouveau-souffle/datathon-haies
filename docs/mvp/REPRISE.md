@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-Étapes 6 (#24, b80ed5c) et 7 vérifiées. Étape 7 sur `codex/etape-07-contexte-reseau` depuis main : publier/fusionner puis étape 8. Rayan indique D02 validée le 9/11 ; retrouver le texte précis (appariement, tolérances, CR/ZB, cas 2000) avant toute application. Les documents précédents l'indiquent encore ouverte.
+Étapes 6 (#24, b80ed5c) et 7 (#25, d34ee0b) fusionnées dans main. Étape 8 réservée sur `codex/etape-08-historique` depuis d34ee0b, en attente du texte D02. Rayan indique D02 validée le 9/11 ; retrouver le texte précis (appariement, tolérances, CR/ZB, cas 2000) avant toute application. Les documents précédents l'indiquent encore ouverte.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -49,7 +49,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 ## Décisions ouvertes et chemins de continuation
 
 - D01 : métrique principale, dénominateur, distances et représentation des bois. Rayan/équipe valident ; C1 prépare comparaison des options. Bloque classement réel F09 et résultats dépendants, pas carte/fiche.
-- D02 : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. C1 documente ; bloque qualification des candidats et certaines variations historiques.
+- D02 : Rayan indique la validation par l’équipe le 9/11. Texte précis demandé, non retrouvé dans main : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. Ne pas substituer un choix C0.
 - D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
 - T01 : pile et versions vérifiées à l’étape 1 ; API, état partagé et validation du contrat livrés à l’étape 2. Extensions v0.3 adoptées par C0 (C1 peut demander une évolution versionnée). Plage Node `>=24.16.0 <25`. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
@@ -61,3 +61,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 - Contrôles macOS arm64/Node24.16.0/npm11.13.0 : npm ci/build, 117 tests + 1 ignoré, 118 avec HAIES_PAQUET_REEL ; browsers:install et test:smoke 45 réussis + 3 ignorés existants. Captures réelles bureau/mobile relues. Python L2 22 réussites, préparation/diff OK. Débordement du hash corrigé après relecture des captures ; ordre clavier actualisé pour le contrôle de contexte. Commandes détaillées dans README.
 - Limites : Firefox/WebKit non vérifiés ; pas de nouveau calcul de graphe, ni de surface d’union réseau ; aucun seuil écologique adopté. Données générées toujours 795 Ko gzip. D01/D03 ouvertes. D02 annoncée validée par Rayan : référence exacte demandée, pas encore retrouvée dans main.
 - Prochaine action : fusionner étape 7, puis étape 8 en appliquant exclusivement les règles D02 consignées. Les six couches historiques sont présentes dans le socle local ; ne pas faire d’appariement par seul ID.
+
+### Relais étape 8 — attente de référence D02
+
+Branche `codex/etape-08-historique` depuis main `d34ee0b` (fusion #25). Aucun code historique développé. Fiche 08/F07 relues, six couches historiques présentes dans le socle local ; CHAMPS_UTILISATION confirme que le cas 2000 requiert la règle de l’équipe. Prochaine action : lire le lien/fichier/message D02 demandé à Rayan, puis exécuter l’étape 8. Aperçu local de l’étape 7 disponible sur http://127.0.0.1:4174/ pendant la session.

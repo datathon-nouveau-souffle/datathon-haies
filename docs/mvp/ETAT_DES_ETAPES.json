@@ -117,24 +117,24 @@
       "commit": "36e064a0e1ded5ad32a7e043ac7259490c6a374c",
       "proof": "npm ci/build ; 117 tests + 1 ignoré, 118 avec paquet réel ; Chromium 45 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 réussis (isolé/chaîne/boucle/haie-bois), préparation et diff --check OK.",
       "blocker": null,
-      "next_action": "Publier/fusionner la PR vers main puis reprendre étape 8 avec la décision D02 signalée validée par Rayan.",
+      "next_action": "Fusionnée via #25 (d34ee0b).",
       "spec": "etapes/07.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25"
     },
     {
       "number": 8,
       "title": "Construire l’exploration historique contrôlée",
-      "status": "a_faire",
+      "status": "en_attente",
       "features": [
         "F07"
       ],
       "lot": "C1/C2",
-      "owner": null,
-      "branch": null,
-      "commit": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-08-historique",
+      "commit": "d34ee0b",
       "proof": null,
-      "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "blocker": "D02 annoncée validée par Rayan ; texte précis ou référence attendu (appariement, tolérances, CR/ZB, cas 2000).",
+      "next_action": "Lire la décision validée puis préparer les états historiques sans supposer ses règles.",
       "spec": "etapes/08.md"
     },
     {
