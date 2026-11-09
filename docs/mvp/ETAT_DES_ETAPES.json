@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "next_step": 15,
-  "mode": "Étape 14 (F13 sur fixtures) livrée par Claude pour Marius ; étape 15 (F17) bloquée par D03. Une branche depuis main et une PR par étape.",
+  "mode": "D03 consignée (Rayan, acceptée par Marius). Étape 15 lançable : contrat/interface ; calcul réel des variantes après la règle de raccord de C1. Une branche depuis main et une PR par étape.",
   "steps": [
     {
       "number": 1,
@@ -252,8 +252,8 @@
       "branch": null,
       "commit": null,
       "proof": null,
-      "blocker": "D03 : paramètres et variantes de sensibilité non validés (bloque toute qualification de robustesse F17).",
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "blocker": null,
+      "next_action": "Lire DECISION_D03 ; obtenir de C1 la règle de raccord exacte avant le calcul réel ; contrat et interface possibles sur fixtures.",
       "spec": "etapes/15.md"
     },
     {

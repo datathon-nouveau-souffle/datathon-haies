@@ -6,9 +6,9 @@ Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–13 fu
 
 Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — arrêt sur décision D03
+## Prochaine action — étape 15 (D03 consignée)
 
-**Étapes 13 et 14 livrées sur fixtures (F12 candidats, F13 scénarios).** L'étape 15 (F17, sensibilité) exige D03 : paramètres et variantes de sensibilité justifiés, non validés à ce jour. C0 ne les choisit pas. Données réelles encore absentes : candidats et scénarios à produire par C1 sur le socle EPSG:2154 ; question de contrat ouverte (valeurs de scénario v0.2 liées à `metadata.indicateur`, que D01 garde à null). Les étapes 16 (exports) et 17 (hors ligne) ne dépendent pas de D03 mais suivent l'ordre fixé.
+**Étapes 13 et 14 livrées sur fixtures (F12 candidats, F13 scénarios).** D03 est consignée ([DECISION_D03](DECISION_D03.md)) : l'étape 15 (F17) peut être lancée pour le contrat et l'interface ; le calcul réel des variantes attend la règle de raccord exacte de C1. Données réelles encore absentes : candidats et scénarios à produire par C1 sur le socle EPSG:2154 ; question de contrat ouverte (valeurs de scénario v0.2 liées à `metadata.indicateur`, que D01 garde à null). Les étapes 16 (exports) et 17 (hors ligne) ne dépendent pas de D03 mais suivent l'ordre fixé.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -50,7 +50,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 - D01 : [méthode structurelle influence_paires_bois_v1](DECISION_D01.md) choisie par C0 après délégation explicite de Rayan ; comparaison exécutée, aucune distance/probabilité d’espèce adoptée. Distincte de dPC. Intégrée à l’étape12 (extension `priorites` 1.0) ; D03 nécessaire avant toute qualification de robustesse.
 - D02 : Rayan indique la validation par l’équipe le 9/11. Texte reçu et consigné dans DECISION_D02.md : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. Ne pas substituer un choix C0.
-- D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
+- D03 : [proposée par Rayan, acceptée par Marius le 9 novembre](DECISION_D03.md) : tolérances de raccord 0/1/2/5 m (+10 m à part), top 50 avec égalités, Jaccard ≥ 0,80 et Spearman ≥ 0,90. Règle de raccord exacte à préciser par C1 avant calcul ; dispersion et poids des bois hors décision.
 - T01 : pile et versions vérifiées à l’étape 1 ; API, état partagé et validation du contrat livrés à l’étape 2. Extensions v0.3 adoptées par C0 (C1 peut demander une évolution versionnée). Plage Node `>=24.16.0 <25`. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
 ## Passage de relais courant
@@ -59,6 +59,6 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 - Fichiers à relire : `05_application/src/features/f13/index.ts`, `src/app/coquille.ts` (zone scénarios), `src/map/adaptateur-leaflet.ts` (`afficherScenario`), `contracts/README.md` (section étape 14), tests `tests/unit/f13/`, `tests/e2e/restauration/scenarios.spec.ts`.
 - Preuves : npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé ; préparation/diff OK. Linux x64, Node 24.22.1.
 - Limites : aucun scénario réel ; contrat indicateur v0.2 / métrique D01 à trancher avec C1 ; macOS/Firefox/WebKit non testés.
-- Première action suivante : obtenir D03 (paramètres et variantes de sensibilité) avant l'étape 15, ou autoriser explicitement un autre ordre.
+- Première action suivante : lancer l'étape 15 selon DECISION_D03 ; demander à C1 la règle de raccord exacte avant le calcul réel des variantes.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.
