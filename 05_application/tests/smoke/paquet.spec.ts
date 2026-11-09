@@ -90,6 +90,8 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await page.keyboard.press('Tab');
   await expect(page.getByText('Exporter / imprimer', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByText('Consulter hors connexion', {exact:true})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' })).toBeFocused();

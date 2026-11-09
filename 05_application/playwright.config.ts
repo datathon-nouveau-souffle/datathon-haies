@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['smoke/**/*.spec.ts', 'e2e/**/*.spec.ts'],
+  testMatch: ['smoke/**/*.spec.ts', 'e2e/**/*.spec.ts', 'offline/**/*.spec.ts'],
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,

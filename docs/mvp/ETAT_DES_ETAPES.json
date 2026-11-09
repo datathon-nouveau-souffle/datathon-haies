@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 17,
-  "mode": "Rayan autorise les étapes16 et17 sans nouvelle intervention ; arrêt avant18. Calculs réels C1 toujours attendus.",
+  "next_step": 18,
+  "mode": "Étapes16 et17 livrées selon mandat de Rayan. Arrêt avant18 (recette finale non lancée). Règle de raccord et résultats réels C1 toujours attendus.",
   "steps": [
     {
       "number": 1,
@@ -253,7 +253,7 @@
       "commit": "9bd13e06bcab5a7d4b0275e55a44e906f28ae8ed",
       "proof": "Contrat sensibilite 1.0 et F17 sur fixtures ; 6 tests Python rapport ; npm ci/build,181+1 ignoré puis182 réels ; Chromium75+3 ignorés existants, captures relues ; préparation108 documents et diff OK. macOS arm64, Node24.16.0.",
       "blocker": null,
-      "next_action": "Livrée via #35 ; fusion après contrôles. C1 : règle de raccord puis variantes réelles. Arrêt avant étape16.",
+      "next_action": "Fusionnée via #35 ; C1 : règle de raccord puis variantes réelles.",
       "spec": "etapes/15.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35"
     },
@@ -270,14 +270,14 @@
       "commit": "fcb8e06d2fc0e9ddfc9d9e0c49851612de23ff06",
       "proof": "npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Publier/fusionner puis lancer étape17 autorisée ; arrêt avant18.",
+      "next_action": "Fusionnée dans main via #36 (766445b).",
       "spec": "etapes/16.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36"
     },
     {
       "number": 17,
       "title": "Finaliser consultation hors connexion et performances",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F24"
       ],
@@ -285,9 +285,9 @@
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-17-hors-ligne",
       "commit": null,
-      "proof": null,
+      "proof": "npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Publier/fusionner puis arrêt avant18 ; attendre C1 et la demande de recette finale.",
       "spec": "etapes/17.md"
     },
     {
