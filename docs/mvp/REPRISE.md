@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape10 terminée, branche codex/etape-10-filtres-selection depuis main f0e3186. Réalisation/PR ajoutées après publication.
+- Étape10 terminée, branche codex/etape-10-filtres-selection depuis main f0e3186. Réalisation abcf7a2, [PR #28](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/28).
 - Fichiers : F15/F18, état/sélecteurs/réducteur, core/storage/selection.ts et README, coquille liste/fiche, tests de persistance/filtres et parcours.
 - Bornes de longueur inclusives, tri stable et mêmes IDs carte/liste/export. Sélection locale v1 par jeu/source/millésime/fictif et empreinte de paramètres ; objets/scénarios séparés. Anciennes versions non réattribuées, références absentes signalées, sauvegarde refusée expliquée. Confirmation de vidage, favoris conservés après filtre.
 - Contrôles npm ci/build,126 unités+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures bureau/mobile relues ; refus stockage/restauration/suppression/versions/types/bornes/ex æquo vérifiés. Préparation/diff OK. macOS/Node24.16/npm11.13 ; autres moteurs non testés. Données initiales826Ko gzip.

@@ -166,11 +166,12 @@
       "lot": "C3/C5",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-10-filtres-selection",
-      "commit": "f0e3186",
+      "commit": "abcf7a21ee986940735a1991af578eccd6d042a0",
       "proof": "npm ci/build ;126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; stockage bloqué/restauration/version/types/tri/bornes vérifiés ; préparation/diff OK.",
       "blocker": null,
       "next_action": "Publier/fusionner puis comparer les méthodes D01 à l’étape11, choix délégué par Rayan.",
-      "spec": "etapes/10.md"
+      "spec": "etapes/10.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/28"
     },
     {
       "number": 11,
