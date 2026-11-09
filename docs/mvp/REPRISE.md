@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes 1–17 fusionnées ; **étape 18 réalisée** sur `etape-18-recette-livraison` depuis main `cbc0b0f`, recette au commit `aba7386`, PR vers main en attente de fusion humaine ([rapport](RECETTE_ETAPE18.md), [couverture](COUVERTURE_ETAPE18.md)). Avant elle : Production réelle C1 réalisée sur `codex/c1-resultats-reels` depuis main `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Aucun déploiement.
+Mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes 1–17 fusionnées ; **étape 18 réalisée** sur `etape-18-recette-livraison` depuis main `cbc0b0f`, recette au commit `aba7386`, [PR #39](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39) vers main en attente de fusion humaine ([rapport](RECETTE_ETAPE18.md), [couverture](COUVERTURE_ETAPE18.md)). Avant elle : Production réelle C1 réalisée sur `codex/c1-resultats-reels` depuis main `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Aucun déploiement.
 
 ## Première action de reprise
 

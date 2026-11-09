@@ -344,4 +344,4 @@ Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check
 
 Le paquet de livraison s’assemble avec `python3 06_livrables/preparer_livraison.py --sortie <dossier neuf>` après `npm run paquet:local`, sur un arbre Git propre. Il réunit le ZIP local, le code source, les données utilisées, les licences, les instructions et la recette ; il reste hors Git.
 
-Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Aucun déploiement ; la fusion finale est une action distincte.
+Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Branche `etape-18-recette-livraison` depuis `cbc0b0f` ; [PR #39](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39) vers main. Aucun déploiement ; la fusion finale est une action distincte.
