@@ -231,3 +231,19 @@ Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / 
 - Captures bureau/mobile relues (panneau, carte tirets, détail liaison).
 
 Limites : macOS, Firefox/WebKit, lecteurs d'écran non testés ; **candidats réels absents** (socle historique indisponible ici) ; gains non calculés ; scénarios de restauration (F13) et sensibilité (F17) hors périmètre (étapes 14/15). Les valeurs du complément D02 restent à reconfirmer sur le socle avant toute production réelle.
+
+## Étape 14 — scénarios de restauration précalculés (F13)
+
+Parcours : déplier « Scénarios de restauration » → choisir un scénario → basculer « Référence » / « Avec la liaison » → ouvrir un tronçon ajouté → « Remettre à zéro ». Indicateur avant/après avec unité, variation (absente si une valeur manque, sans pourcentage sur une référence nulle), longueur, statut (« fictif » / « calculé — effet biologique non validé » / « non validé »). Ajout du scénario à « Ma sélection ».
+
+| Élément | Rôle |
+|---|---|
+| `src/features/f13/` | Panneau, bascule, valeurs « non calculé » ≠ « 0 (calculé) », liste des tronçons ajoutés, remise à zéro |
+| Carte | `afficherScenario` via le port : référence = liaison masquée, résultat = trait plein ; style seulement |
+| Coquille | Re-rendu sur changement de scénario, cadrage sur les tronçons ajoutés, focus conservé sur la bascule et le sélecteur |
+
+Sans nouveau contrat (lecture de `scenarios.json` v0.2). Retrait (F11) non proposé. Pilote réel : `scenarios = []`, état expliqué (scénarios en attente des liaisons candidates réelles), carte conservée.
+
+Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / npm 11.13.0 ; Chromium 1243 aliasé, `browsers:install` bloqué par le proxy) : `npm ci` (0 vulnérabilité), `npm run build` (869 Ko gzip, inchangé), `npm test` 155 + 1 ignoré, `HAIES_PAQUET_REEL=$PWD/data npm test` 156, `npm run test:smoke` **69 + 3 ignorés existants** (4 nouveaux, `tests/e2e/restauration/scenarios.spec.ts` ; 1 arrêt clavier ajouté). Python inchangé : priorité 5, L2 22. `verifier_preparation.py` et `git diff --check` OK. Captures bureau/mobile relues (référence, résultat, panneau).
+
+Limites : démonstration sur fixture uniquement (aucun scénario réel tant que les candidats réels et leur recalcul D01 ne sont pas produits sur le socle) ; question de contrat indicateur v0.2 / métrique D01 à trancher avec C1 (voir `contracts/README.md`) ; macOS/Firefox/WebKit non testés.

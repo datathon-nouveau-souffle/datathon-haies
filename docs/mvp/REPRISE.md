@@ -1,14 +1,14 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–12 fusionnées dans main, complément D02 fusionné (#31), étape13 réalisée (interface F12 sur fixtures). Vérifier Git et l’état des PR à la reprise.
+Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–13 fusionnées dans main (complément D02 #31), étape14 réalisée (F13 sur fixtures). Vérifier Git et l’état des PR à la reprise.
 
 ## Publication
 
-Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30 et complément D02 #31 fusionnés. Étape13 : référence et PR dans le relais ci-dessous.
+Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — étape 14 ou reconfirmation sur le socle
+## Prochaine action — arrêt sur décision D03
 
-**Étape 13 livrée : interface F12 (liaisons candidates) + contrat `candidats` 1.0, sur fixtures conformes.** Le complément D02 est validé et fusionné (#31 : couverture par objet, T=10 m, <50 %). **Aucun candidat réel sur le pilote** : les tracés métriques historiques 1947/2010 (EPSG:2154) et le recalcul des gains ne sont pas disponibles dans l'environnement de développement — production en attente du producteur C1 sur le socle, puis reconfirmation des valeurs D02. L'étape 14 (F13, scénarios de restauration précalculés) peut avancer sur fixtures de la même façon ; D03 reste ouverte et bloque F17 (étape 15).
+**Étapes 13 et 14 livrées sur fixtures (F12 candidats, F13 scénarios).** L'étape 15 (F17, sensibilité) exige D03 : paramètres et variantes de sensibilité justifiés, non validés à ce jour. C0 ne les choisit pas. Données réelles encore absentes : candidats et scénarios à produire par C1 sur le socle EPSG:2154 ; question de contrat ouverte (valeurs de scénario v0.2 liées à `metadata.indicateur`, que D01 garde à null). Les étapes 16 (exports) et 17 (hors ligne) ne dépendent pas de D03 mais suivent l'ordre fixé.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -42,7 +42,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 | C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
 | C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
 | C3 | F12 (candidats) livrée sur fixtures à l'étape 13 | Claude (pour Marius) | PR étape13 | candidats réels en attente du socle (C1) ; F13/étape 14 |
-| C4 | attend contrat C0 | non réservé | F13 spécifiée | scénario fictif complet |
+| C4 | F13 livrée sur fixtures à l'étape 14 | Claude (pour Marius) | PR étape14 | scénarios réels (C1) ; contrat indicateur à trancher |
 | C5 | attend contrat C0 | non réservé | F18/F19/F21 spécifiées | sélection versionnée et restitution |
 | C6 | attend premier chemin C0 | non réservé | F22/F24 spécifiées | protocole intégration et offline |
 
@@ -55,11 +55,10 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 13 terminée, branche `claude/etape-13-candidats` depuis main `af6368b` (inclut #31). Reprise d'un commit WIP antérieur `03e8799` (contrat `candidats` 1.0, préservé), complété par l'UI, les fixtures et les tests. Réalisation `8a183df`, [PR #32](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/32) vers main. Vérifier l'état fusionné à la reprise.
-- Fichiers à relire : `05_application/src/core/contracts/v0_3.ts` (contrat candidats), `src/core/data/valider.ts` + `charger.ts` (validation + empreinte), `src/features/f12/index.ts`, `src/app/coquille.ts`, `src/map/adaptateur-leaflet.ts` (afficherCandidats/montrerCandidat), `contracts/README.md` (section étape 13), fixtures `valid/candidats` + 4 cas refusés, tests `tests/unit/f12/`, `tests/e2e/exploration/candidats.spec.ts`.
-- Produit : contrat additif `candidats` 1.0 validé au chargement (couverture < seuil pour un candidat, raison obligatoire indéterminé/exclu, traçabilité source, gain nullable) ; panneau F12 par statut/année, détail par liaison, surlignage carte (tirets), réserves D02. Aucun calcul navigateur.
-- Preuves : npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1. 869 Ko gzip.
-- Limites : **candidats réels absents** (socle 1947/2010 EPSG:2154 indisponible ici) ; gains non calculés ; valeurs D02 à reconfirmer sur le socle ; macOS/Firefox/WebKit non testés ; F13 (étape 14) et F17 (étape 15, D03) hors périmètre.
-- Première action suivante : soit lancer l'étape 14 (F13, scénarios de restauration sur fixtures), soit, dès le socle disponible chez C1, produire `candidats.json` réel et reconfirmer T/seuil.
+- C0, étape 14 terminée, branche `claude/etape-14-scenarios` depuis main `b1b5b25` (#32). Réalisation et PR : voir ETAT_DES_ETAPES (ligne 14).
+- Fichiers à relire : `05_application/src/features/f13/index.ts`, `src/app/coquille.ts` (zone scénarios), `src/map/adaptateur-leaflet.ts` (`afficherScenario`), `contracts/README.md` (section étape 14), tests `tests/unit/f13/`, `tests/e2e/restauration/scenarios.spec.ts`.
+- Preuves : npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé ; préparation/diff OK. Linux x64, Node 24.22.1.
+- Limites : aucun scénario réel ; contrat indicateur v0.2 / métrique D01 à trancher avec C1 ; macOS/Firefox/WebKit non testés.
+- Première action suivante : obtenir D03 (paramètres et variantes de sensibilité) avant l'étape 15, ou autoriser explicitement un autre ordre.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.

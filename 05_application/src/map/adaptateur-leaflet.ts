@@ -85,6 +85,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let visibles: ReadonlySet<string> | null = null;
   let surlignes = new Set<string>();
   let evidence: ReadonlySet<string> | null = null;
+  let scenarioIds: ReadonlySet<string> | null = null;
+  let scenarioVue: 'avant' | 'apres' = 'avant';
   let legendeEvidence: L.Control | null = null;
   let cadrage: L.LatLngBounds | null = null;
   let paquet: PaquetDonnees | null = null;
@@ -96,6 +98,11 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const styleDe = (id: string): L.PathOptions => {
     const o = index.get(id);
     if (!o) return {};
+    if (scenarioIds?.has(id) && id !== selectionId) {
+      // Référence : la liaison ajoutée n'existe pas, elle n'est pas dessinée. Résultat : trait plein.
+      if (scenarioVue === 'avant') return { ...o.style, opacity: 0, fillOpacity: 0 };
+      return { ...o.style, color: couleur('--map-candidat'), weight: 5, dashArray: '', opacity: 1 };
+    }
     if (surlignes.has(id) && id !== selectionId) return { ...o.style, color: couleur('--color-text'), weight: 4, opacity: 1, fillOpacity: 0.55 };
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
@@ -113,6 +120,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
+      scenarioIds = null;scenarioVue = 'avant';
       paquet = p;
       couches.troncons.clearLayers();
       couches.boisements.clearLayers();
@@ -166,6 +174,15 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         legendeCandidats=new L.Control({position:'topleft'});
         legendeCandidats.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-candidats');d.textContent=texte;return d;};
         legendeCandidats.addTo(carte);
+      }
+    },
+    afficherScenario(ids, vue) {
+      const avant = scenarioIds;
+      scenarioIds = ids ? new Set(ids) : null;
+      scenarioVue = vue;
+      for (const id of new Set([...(avant ?? []), ...(scenarioIds ?? [])])) {
+        restyler(id);
+        if (vue === 'apres' && scenarioIds?.has(id)) index.get(id)?.couche.bringToFront();
       }
     },
     montrerCandidat(id) {

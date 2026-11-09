@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 14,
-  "mode": "Étape 13 (interface F12 + contrat candidats, sur fixtures) livrée par Claude pour Marius ; candidats réels en attente du socle EPSG:2154 (C1). Étape 14 (F13) non lancée. Une branche depuis main et une PR par étape.",
+  "next_step": 15,
+  "mode": "Étape 14 (F13 sur fixtures) livrée par Claude pour Marius ; étape 15 (F17) bloquée par D03. Une branche depuis main et une PR par étape.",
   "steps": [
     {
       "number": 1,
@@ -226,17 +226,17 @@
     {
       "number": 14,
       "title": "Afficher les scénarios de restauration précalculés",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F13"
       ],
       "lot": "C1/C4",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-14-scenarios",
       "commit": null,
-      "proof": null,
+      "proof": "F13 sur scenarios.json v0.2 (restauration seule, bascule réversible par style, valeurs nulle/zéro distinctes, remise à zéro) ; npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "PR vers main puis fusion. Limite : aucun scénario réel (producteur) ; contrat indicateur v0.2 / métrique D01 à trancher avec C1.",
       "spec": "etapes/14.md"
     },
     {
@@ -251,7 +251,7 @@
       "branch": null,
       "commit": null,
       "proof": null,
-      "blocker": null,
+      "blocker": "D03 : paramètres et variantes de sensibilité non validés (bloque toute qualification de robustesse F17).",
       "next_action": "Lire la fiche et vérifier ses prérequis.",
       "spec": "etapes/15.md"
     },
