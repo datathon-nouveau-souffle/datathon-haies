@@ -131,11 +131,12 @@
       "lot": "C1/C2",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-08-historique",
-      "commit": "d34ee0b",
+      "commit": "06b418b33e55782596c17a917eb232746230ca36",
       "proof": "npm ci/build ; 121 + 1 ignoré puis 122 avec réel ; Chromium 49 réussis + 3 ignorés existants, captures relues ; 3 états historiques au contrat ; Python L2 22 ; préparation/diff OK.",
       "blocker": null,
       "next_action": "Publier/fusionner, puis étape 9 descriptive selon D02.",
-      "spec": "etapes/08.md"
+      "spec": "etapes/08.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26"
     },
     {
       "number": 9,

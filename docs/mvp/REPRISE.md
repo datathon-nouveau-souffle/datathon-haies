@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape 8 terminée, branche `codex/etape-08-historique` depuis main `d34ee0b`. Réalisation/PR référencées après publication.
+- Étape 8 terminée, branche `codex/etape-08-historique` depuis main `d34ee0b`. Réalisation `06b418b`, [PR #26](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26) vers main.
 - D02 reçue et consignée dans DECISION_D02.md : descriptif uniquement, aucun seuil géométrique adopté, dates brutes/cas 2000 conservés, CR croissillon et ZB haie devenue friche. D01/D03 restent ouvertes.
 - Fichiers : `04_pipeline/historique/` (script, rapport, README), `data/chronologie.json` et trois archives gzip, manifeste, extraction build, contrat/validation de chronologie, F07 et intégration coquille, cadrage carte, dates dans F04, libellés corrigés et tests.
 - Contrôles : npm ci/build, 121 unités + 1 ignoré, 122 avec réel ; Chromium 49 + 3 ignorés existants, captures bureau/mobile relues ; trois états au contrat, panne conserve ancien paquet, cadrage conservé et focus rendu au sélecteur ; Python L2 22 tests, préparation et diff OK. Node24.16/npm11.13/macOS arm64 ; autres moteurs non vérifiés.
