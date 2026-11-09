@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 16,
+  "next_step": 17,
   "mode": "Rayan autorise les étapes16 et17 sans nouvelle intervention ; arrêt avant18. Calculs réels C1 toujours attendus.",
   "steps": [
     {
@@ -260,7 +260,7 @@
     {
       "number": 16,
       "title": "Livrer exports et impression fiables",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F19"
       ],
@@ -268,9 +268,9 @@
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-16-exports",
       "commit": null,
-      "proof": null,
+      "proof": "npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Publier/fusionner puis lancer étape17 autorisée ; arrêt avant18.",
       "spec": "etapes/16.md"
     },
     {
