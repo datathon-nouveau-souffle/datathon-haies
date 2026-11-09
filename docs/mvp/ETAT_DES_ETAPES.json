@@ -243,17 +243,17 @@
     {
       "number": 15,
       "title": "Rendre la sensibilité aux hypothèses consultable",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F17"
       ],
       "lot": "C1/C3",
-      "owner": null,
-      "branch": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-15-sensibilite",
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire DECISION_D03 ; obtenir de C1 la règle de raccord exacte avant le calcul réel ; contrat et interface possibles sur fixtures.",
+      "next_action": "Contrat D03 et interface sur fixtures ; aucune règle de raccord réelle inventée.",
       "spec": "etapes/15.md"
     },
     {
