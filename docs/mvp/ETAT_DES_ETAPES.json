@@ -181,11 +181,12 @@
       "lot": "C1",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-11-methode-priorite",
-      "commit": "e85f375",
+      "commit": "6707afad641c69f9eafc61add9a9a6c4b7090573",
       "proof": "D01 déléguée puis choisie,5 tests Python méthode/PC,32 recalculs structurels réels identiques,24 PC, reproduction à l’octet ; L2 22 ; npm ci/build,126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Publier/fusionner puis arrêter. Marius reprendra étape12 sur demande de Rayan.",
-      "spec": "etapes/11.md"
+      "next_action": "Livrée via #29 ; arrêter C0 après fusion. Marius reprendra étape12 sur demande de Rayan.",
+      "spec": "etapes/11.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/29"
     },
     {
       "number": 12,
