@@ -9,6 +9,8 @@ import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } f
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { controlesContexte } from '../features/f03';
+import { panneauReseau, reseauAssocie } from '../features/f05';
 import { rechercheSecteur } from '../features/f02';
 import { tableauSecteur, secteurDe } from '../features/f06';
 import { brancherCarte } from '../features/f01';
@@ -197,8 +199,9 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       zoneHaies.replaceChildren(fiche);
     } else {
       filtresListe.hidden = false;
-      zoneHaies.replaceChildren(listeHaies(e, p));
+      zoneHaies.replaceChildren(...(e.filtres.composanteId ? [panneauReseau(p, e.filtres.composanteId, () => m.envoyer({ type:'filtres/modifies', filtres:{composanteId:null} }))] : []), listeHaies(e, p));
     }
+    carte?.surligner(e.filtres.composanteId ? reseauAssocie(p,e.filtres.composanteId).ids : []);
     const n = selectTronconsFiltres(e).length;
     pied.replaceChildren(
       el('span', { class: 'compte', role: 'status' }, `${compte(n, 'tronçon')} sur ${nombre(p.troncons.length, 0) ?? ''}`),
@@ -274,7 +277,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

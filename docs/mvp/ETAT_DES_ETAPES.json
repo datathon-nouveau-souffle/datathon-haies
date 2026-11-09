@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 7,
+  "next_step": 8,
   "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
   "steps": [
     {
@@ -99,26 +99,27 @@
       "commit": "0856b62143b5e4aea2841be3d8012b00fff9c01f",
       "proof": "Node 24.16.0 : npm ci/build ; 116 tests + 1 ignoré, 117 avec paquet réel ; Chromium 41 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 et secteurs 3 réussis ; préparation et diff --check OK.",
       "blocker": null,
-      "next_action": "Publier et fusionner vers main après contrôles ; enchaîner étape 7.",
+      "next_action": "Fusionnée via #24 (b80ed5c).",
       "spec": "etapes/06.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24"
     },
     {
       "number": 7,
       "title": "Relier les couches de contexte et le réseau associé",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F03",
         "F05"
       ],
       "lot": "C1/C2",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-07-contexte-reseau",
+      "commit": "36e064a0e1ded5ad32a7e043ac7259490c6a374c",
+      "proof": "npm ci/build ; 117 tests + 1 ignoré, 118 avec paquet réel ; Chromium 45 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 réussis (isolé/chaîne/boucle/haie-bois), préparation et diff --check OK.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
-      "spec": "etapes/07.md"
+      "next_action": "Publier/fusionner la PR vers main puis reprendre étape 8 avec la décision D02 signalée validée par Rayan.",
+      "spec": "etapes/07.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25"
     },
     {
       "number": 8,

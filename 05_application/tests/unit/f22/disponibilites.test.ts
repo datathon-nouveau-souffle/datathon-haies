@@ -32,8 +32,8 @@ describe('F22', () => {
   it('paquet complet : extensions et scénarios disponibles ; contrats futurs annoncés comme tels', async () => {
     const r = await charger('valid/complet');
     if (r.etat !== 'pret') throw new Error(r.etat);
-    for (const f of ['F02', 'F05', 'F07', 'F09', 'F12', 'F13', 'F17', 'F21'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('disponibles');
-    for (const f of ['F03', 'F06', 'F08'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('indisponibles');
+    for (const f of ['F02', 'F03', 'F05', 'F07', 'F09', 'F12', 'F13', 'F17', 'F21'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('disponibles');
+    for (const f of ['F06', 'F08'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('indisponibles');
   });
 
   it('extension invalide → « en erreur » pour sa seule fonction', async () => {

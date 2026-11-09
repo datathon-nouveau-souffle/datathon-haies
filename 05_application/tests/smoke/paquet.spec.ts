@@ -75,6 +75,8 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' })).toBeFocused();
 });
 

@@ -71,7 +71,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   carte.setView([48.67, 0.46], 12);
 
   const styles = lireStyles();
-  const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte) };
+  const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
   const index = new Map<string, { couche: L.Path; style: L.PathOptions }>();
   let selectionId: string | null = null;
   let visibles: ReadonlySet<string> | null = null;
@@ -86,6 +86,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const styleDe = (id: string): L.PathOptions => {
     const o = index.get(id);
     if (!o) return {};
+    if (surlignes.has(id) && id !== selectionId) return { ...o.style, color: couleur('--color-text'), weight: 4, opacity: 1, fillOpacity: 0.55 };
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
     const base = { ...o.style, opacity: visible ? 1 : styles.attenue };
@@ -102,6 +103,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       couches.troncons.clearLayers();
       couches.boisements.clearLayers();
       index.clear();
+      couches.communes.clearLayers();
+      if (p.extensions.communes.etat === 'disponible') couches.communes.addLayer(L.geoJSON(p.extensions.communes.donnees as unknown as GeoJSON.FeatureCollection, { interactive:false, style:{color:couleur('--map-chemin'), weight:2, dashArray:'8 5', fill:false} }));
       selectionId = null;
       visibles = null;
       // Une couche GeoJSON par type (et non par objet) : 15 520 tronçons restent légers à créer.
@@ -175,7 +178,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         }
         return;
       }
-      const groupe = couche === 'troncons' ? couches.troncons : couche === 'boisements' ? couches.boisements : null;
+      const groupe = couche === 'troncons' ? couches.troncons : couche === 'boisements' ? couches.boisements : couche === 'communes' ? couches.communes : null;
       if (!groupe) return;
       if (active) groupe.addTo(carte);
       else groupe.remove();
