@@ -277,13 +277,13 @@
     {
       "number": 17,
       "title": "Finaliser consultation hors connexion et performances",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F24"
       ],
       "lot": "C6",
-      "owner": null,
-      "branch": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-17-hors-ligne",
       "commit": null,
       "proof": null,
       "blocker": null,
