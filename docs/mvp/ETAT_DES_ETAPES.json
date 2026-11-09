@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 16,
-  "mode": "Étape15 livrée sur fixtures (contrat/interface F17). Calcul réel en attente de la règle de raccord C1. Arrêt avant étape16 ; une branche depuis main et une PR par étape.",
+  "next_step": 17,
+  "mode": "Rayan autorise les étapes16 et17 sans nouvelle intervention ; arrêt avant18. Calculs réels C1 toujours attendus.",
   "steps": [
     {
       "number": 1,
@@ -260,18 +260,19 @@
     {
       "number": 16,
       "title": "Livrer exports et impression fiables",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F19"
       ],
       "lot": "C5",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-16-exports",
+      "commit": "fcb8e06d2fc0e9ddfc9d9e0c49851612de23ff06",
+      "proof": "npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
-      "spec": "etapes/16.md"
+      "next_action": "Publier/fusionner puis lancer étape17 autorisée ; arrêt avant18.",
+      "spec": "etapes/16.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36"
     },
     {
       "number": 17,

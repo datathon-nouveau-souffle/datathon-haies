@@ -124,3 +124,11 @@ ul.liste-problemes { padding-left: var(--space-6); overflow-wrap: anywhere; }
 .sensibilite .detail-sensibilite .tableau button { overflow-wrap: anywhere; max-width: 22ch; text-align: left; }
 
 .sensibilite .mesures-variante span { display: block; }
+
+.exports { padding-block:12px; border-top:1px solid var(--color-border); }
+.exports summary { font-weight:600; cursor:pointer; }
+.exports label { display:grid; gap:8px; margin-block:12px; }
+.actions-export { display:flex; flex-wrap:wrap; gap:8px; }
+.fiche-export-dialog { width:min(1100px,94vw); height:90dvh; padding:16px; border:1px solid var(--color-control-border); background:var(--color-surface); color:var(--color-text); }
+.fiche-export-dialog::backdrop { background:rgb(36 49 46 / 45%); }
+.fiche-export-dialog iframe { width:100%; height:calc(100% - 70px); border:0; margin-top:12px; }

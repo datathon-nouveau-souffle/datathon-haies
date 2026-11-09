@@ -1,16 +1,14 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre 2026, Codex (Rayan). Étapes1–14 et D03 (#34) fusionnées ; étape15 réalisée sur fixtures, publication en cours. Vérifier Git et l’état des PR à la reprise.
+Dernière mise à jour : 9 novembre 2026, Codex (Rayan). Étapes1–14 et D03 (#34) fusionnées ; étape15 fusionnée (#35), étape16 réalisée, publication en cours. Vérifier Git et l’état des PR à la reprise.
 
 ## Publication
 
 Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — relais de l’étape 15
+## Prochaine action — étape 17 autorisée
 
-**F17 livré sur fixtures : contrat `sensibilite` 1.0, rapports statistiques hors navigateur et panneau de lecture.** D03 est appliquée sans changement de seuil : top 50 avec égalités, Jaccard ≥0,80 et Spearman ≥0,90 à 1/2/5 m, 10 m séparé. Le pilote affiche « Stabilité non évaluée ». C1 doit préciser la règle de raccord exacte (contacts, méthode, attribution aux parents) et produire les vraies variantes avant toute qualification réelle. Les fixtures ne valident ni raccord ni terrain.
-
-À la reprise : vérifier la PR de l’étape15 et sa fusion, puis attendre la demande de Rayan pour l’étape16 (exports). Candidats/scénarios réels toujours attendus de C1 sur le socle EPSG:2154 ; contrat des valeurs de scénarios v0.2 / `metadata.indicateur=null` toujours à régler avec C1. Aucun changement d’ordre ni déploiement.
+Étape16 réalisée : exports CSV/JSON et fiche HTML imprimable locale, sélection ou résultats filtrés complets. Après vérification de sa publication/fusion, lancer l’étape17 autorisée par Rayan ; arrêt avant18. C1 reste attendu pour la règle de raccord et les résultats réels ; candidats/scénarios réels et contrat indicateur v0.2 toujours en attente. Les fonctions sans résultats réels le signalent.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -57,11 +55,10 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape15 sur `codex/etape-15-sensibilite`, depuis main `442854a` (#34). Contrat et écran F17 sur fixtures, aucun raccord réel décidé. Réalisation `9bd13e0`, [PR #35](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35) vers main.
-- Fichiers : `05_application/src/features/f17/index.ts`, `src/core/contracts/sensibilite.ts`, `src/core/data/valider-sensibilite.ts`, `04_pipeline/sensibilite/rapporter.py` et son README ; contrat étape15 dans `05_application/contracts/README.md`.
-- Preuves : npm ci/build ; 181+1 ignoré, puis182 avec paquet réel ; Chromium75+3 ignorés existants, captures bureau/mobile relues ; 6 tests Python du rapport ; préparation/diff OK. macOS arm64, Node24.16.0/npm11.13.0/Python3.9.6, Chromium1254.
-- Compatibilité : cœur v0.2 et anciennes variantes v0.3 lisibles ; seule la nouvelle extension contrôlée permet F17. Null et série constante restent non évalués. Fixtures générées avant les tests, aucun paquet répétitif ajouté à Git ; données réelles inchangées.
-- Limites : règle de raccord et variantes réelles attendues de C1 ; aucun candidat/scénario réel ; contrat indicateur v0.2 à trancher ; Firefox/WebKit/lecteurs d’écran non testés. Copies locales non suivies apparues dans les fixtures conservées hors de la livraison.
-- Première action suivante : terminer publication/fusion de l’étape15 après recette, puis arrêt avant étape16 ; C1 peut préparer la règle de raccord et ses résultats.
+- Étape16 sur `codex/etape-16-exports`, depuis main `38bf7eb` (#35). Réalisation `fcb8e06`, [PR #36](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36) vers main.
+- Fichiers : `05_application/src/features/f19/` (instantané, CSV/JSON, HTML/SVG, aperçu isolé), `src/styles/print.css`, tests `unit/f19/` et `e2e/export/`. Contrat de sortie étape16 documenté ; cœur et données réelles inchangés.
+- Preuves : npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.
+- PDF : carte de portée sans tuile distante, en-têtes répétés, aucun gain additionné. Fiche unique = explications F10 ; listes complètes = valeurs et définitions. Null reste non calculé.
+- Limites : Chromium seulement ; C1 réel toujours attendu. Première action : fusion16 après contrôles, puis17 ; arrêt avant18 demandé par Rayan.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.

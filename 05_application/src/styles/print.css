@@ -15,3 +15,6 @@
   .onglets [role="tabpanel"][hidden] { display: block !important; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
 }
+
+/* La fiche F19 est un document autonome ; l’aperçu conserve ses propres règles A4. */
+@media print { .exports, .fiche-export-dialog > .actions { display:none !important; } }

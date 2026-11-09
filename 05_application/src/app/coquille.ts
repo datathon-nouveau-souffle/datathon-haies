@@ -1,3 +1,4 @@
+import { panneauExport } from '../features/f19';
 import { panneauSensibilite } from '../features/f17';
 /**
  * Coquille de l’application : disposition DESIGN.md branchée sur l’état partagé.
@@ -162,6 +163,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let zoneCandidats: HTMLElement | null = null;
   let evidenceCandidats = false;
   let zoneScenarios: HTMLElement | null = null;
+  let actualiserExport: (() => void) | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -211,6 +213,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   };
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
+    actualiserExport?.();
     if(zoneSelection){const ouvert=zoneSelection.querySelector('details')?.open;zoneSelection.replaceChildren(selectionLocale(p,e,a=>m.envoyer(a),messageStockage));if(ouvert)zoneSelection.querySelector('details')!.open=true;}
     if(zoneFiltresAvances){const ouvert=zoneFiltresAvances.querySelector('details')?.open;zoneFiltresAvances.replaceChildren(controlesFiltres(e.filtres,f=>m.envoyer({type:'filtres/modifies',filtres:f}),()=>{m.envoyer({type:'secteur/choisi',code:null});m.envoyer({type:'filtres/reinitialises'});},indexPriorites(p)!==null));if(ouvert)zoneFiltresAvances.querySelector('details')!.open=true;}
     if (zonePriorites) {
@@ -378,6 +381,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       m.envoyer({ type: 'objet/selectionne', id });
       zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
     });
+    const exports = panneauExport(p, () => m.lire());
+    actualiserExport = exports.actualiser;
     zoneSelection=el('div');
     zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
@@ -399,7 +404,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, sensibilite, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, sensibilite, zoneSelection, exports.element, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
