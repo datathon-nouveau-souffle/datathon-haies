@@ -114,11 +114,12 @@
       "lot": "C1/C2",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-07-contexte-reseau",
-      "commit": "b80ed5c",
+      "commit": "36e064a0e1ded5ad32a7e043ac7259490c6a374c",
       "proof": "npm ci/build ; 117 tests + 1 ignoré, 118 avec paquet réel ; Chromium 45 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 réussis (isolé/chaîne/boucle/haie-bois), préparation et diff --check OK.",
       "blocker": null,
       "next_action": "Publier/fusionner la PR vers main puis reprendre étape 8 avec la décision D02 signalée validée par Rayan.",
-      "spec": "etapes/07.md"
+      "spec": "etapes/07.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25"
     },
     {
       "number": 8,

@@ -6,11 +6,8 @@ import {baseFixture,lecteurFichiers} from '../../integration/lecteur-fichiers';
 it('réutilise les composantes livrées avec bois dédoublonnés et composante absente',async()=>{
  const c=await chargerPaquet(baseFixture('valid/complet'),{lecteur:lecteurFichiers});
  if(c.etat!=='pret')throw Error('fixture');const p=c.paquet;
- const id=p.troncons[0]!.properties.composante_id!;
- const r=reseauAssocie(p,id);
- expect(new Set(r.ids).size).toBe(r.ids.length);
- expect(r.haies).toBe(p.troncons.filter(t=>t.properties.composante_id===id).length);
- const bois=p.boisements.filter(b=>b.properties.composante_id===id);
- expect(r.bois).toBe(bois.length);expect(r.surface).toBe(bois.reduce((n,b)=>n+b.properties.surface_m2,0));
+ const r=reseauAssocie(p,'c1');
+ expect(r.ids).toEqual(['fixture_haies:0','fixture_haies:1','fixture_haies:2','fixture_haies:3','fixture_bois:0','fixture_bois:1']);
+ expect(r.haies).toBe(4);expect(r.bois).toBe(2);expect(r.surface).toBeCloseTo(32008.26,2);
  expect(reseauAssocie(p,'absent')).toEqual({ids:[],haies:0,bois:0,surface:0});
 });

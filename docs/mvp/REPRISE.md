@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 7 terminée sur `codex/etape-07-contexte-reseau`, base `b80ed5c` (main après #24). Réalisation dans la PR de cette branche, référence ajoutée après publication.
+- C0, étape 7 terminée sur `codex/etape-07-contexte-reseau`, base `b80ed5c` (main après #24). Réalisation `36e064a`, [PR #25](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25) vers main.
 - Fichiers : `src/features/f03/`, `f05/`, coquille, adaptateur Leaflet et port (communes), styles ; tests unitaires F05/F22 et parcours contexte/réseau.
 - Contexte initial : boisements 2016, limites communales 2026, sources/licences existantes. Aucune donnée ajoutée ; autres couches non embarquées (choix de sobriété), aucun enrichissement/jointure nouveau. L’interface réutilise les composantes L2 opaques et leurs paramètres sans recalcul ni normalisation. Surface cumulée des bois distincts, chevauchements éventuels inclus et expliqués.
 - Contrôles macOS arm64/Node24.16.0/npm11.13.0 : npm ci/build, 117 tests + 1 ignoré, 118 avec HAIES_PAQUET_REEL ; browsers:install et test:smoke 45 réussis + 3 ignorés existants. Captures réelles bureau/mobile relues. Python L2 22 réussites, préparation/diff OK. Débordement du hash corrigé après relecture des captures ; ordre clavier actualisé pour le contrôle de contexte. Commandes détaillées dans README.
