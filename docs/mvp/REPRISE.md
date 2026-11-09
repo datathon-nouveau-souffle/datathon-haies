@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape12 terminée, branche `claude/etape-12-priorites` depuis main `20d3deb` (fusion #29). Réalisation et PR : voir ETAT_DES_ETAPES (ligne 12). Vérifier son état fusionné à la reprise.
+- C0, étape12 terminée, branche `claude/etape-12-priorites` depuis main `20d3deb` (fusion #29). Réalisation `4a67a2c`, [PR #30](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/30) vers main. Vérifier son état fusionné à la reprise.
 - Fichiers à relire : `05_application/src/core/data/{valider.ts,charger.ts,priorites.ts}`, `src/features/{f09,f10}/index.ts`, `src/app/coquille.ts`, `contracts/README.md` (section étape12), `data/priorites.json` (copie octet du produit D01), tests `tests/unit/{f09,f10}/`, `tests/e2e/exploration/priorites.spec.ts`.
 - Produit : contrat additif `priorites` 1.0 validé au chargement ; panneau « Haies qui relient des bois » (par secteur), colonne « Paires de bois séparées », tri d’influence et filtre d’effet, mise en évidence carte, explication de fiche avec champs sources. `dpc`/`metadata.indicateur` toujours null. Un `dpc` fictif ne rend plus F09/F10 disponibles.
 - Preuves : npm ci/build ; 144+1 ignoré puis 145 réels ; Chromium 61+3 ignorés existants ; captures bureau/mobile relues ; Python priorité 5 et L2 22, produit reproduit à l’octet ; préparation/diff OK. Linux x64, Node 24.22.1/npm 11.13.0, Chromium 1243 aliasé (browsers:install bloqué par le proxy). Données initiales 869 Ko gzip.

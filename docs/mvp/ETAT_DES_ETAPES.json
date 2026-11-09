@@ -199,11 +199,12 @@
       "lot": "C1/C3",
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-12-priorites",
-      "commit": null,
+      "commit": "4a67a2c",
       "proof": "Contrat priorites 1.0 validé (copie octet du produit D01, 15 520/2 719/397) ; npm ci/build ; 144+1 ignoré puis 145 réels ; Chromium 61+3 ignorés existants, captures bureau/mobile relues ; Python priorité 5, L2 22, produit reproduit à l’octet ; préparation/diff OK. Linux x64, Node 24.22.1.",
       "blocker": null,
-      "next_action": "PR vers main puis fusion après contrôles.",
-      "spec": "etapes/12.md"
+      "next_action": "Livrée via #30 ; fusion après contrôles.",
+      "spec": "etapes/12.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/30"
     },
     {
       "number": 13,
