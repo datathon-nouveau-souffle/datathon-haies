@@ -102,16 +102,18 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
 
   // 4. Extensions, indépendamment
   const extensions = {} as { [E in NomExtension]: Disponibilite<FichiersExtensions[E]> };
+  // Écriture générique sans intersection exponentielle des dix unions de disponibilité (TS2590).
+  const definir = <E extends NomExtension>(nom: E, valeur: Disponibilite<FichiersExtensions[E]>): void => { Object.defineProperty(extensions, nom, { value: valeur, writable: true, enumerable: true, configurable: true }); };
   await Promise.all(
     EXTENSIONS.map(async nom => {
       const fichier = manifeste?.fichiers[nom];
       if (!fichier) {
-        extensions[nom] = { etat: 'absente', raison: manifeste ? `Extension « ${nom} » non fournie par ce paquet.` : 'Paquet v0.2 sans paquet.json : extension non disponible.' } as never;
+        definir(nom, { etat: 'absente', raison: manifeste ? `Extension « ${nom} » non fournie par ce paquet.` : 'Paquet v0.2 sans paquet.json : extension non disponible.' });
         return;
       }
       const l = await lireJson(lecteur, baseAbs, fichier);
       if (!l.ok) {
-        extensions[nom] = { etat: 'erreur', message: messageEchec(l.echec) } as never;
+        definir(nom, { etat: 'erreur', message: messageEchec(l.echec) });
         return;
       }
       const v = validerExtension(nom, fichier, l.json, index.troncons, coeur.metadata.millesime);
@@ -136,7 +138,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
           ps.push({ code: 'fictif_mal_signale', gravite: 'erreur', fichier, chemin: 'fictif', message: `Priorités fictif=${fp.fictif} dans un paquet fictif=${coeur.metadata.fictif} : mélange réel/fictif refusé.` });
       }
       const enErreur = ps.some(p => p.gravite === 'erreur');
-      extensions[nom] = (enErreur ? { etat: 'invalide', problemes: ps } : { etat: 'disponible', donnees: v.valeur }) as never;
+      definir(nom, (enErreur ? { etat: 'invalide', problemes: ps } : { etat: 'disponible', donnees: v.valeur }) as never);
       if (!enErreur) problemes.push(...ps);
     }),
   );
@@ -149,6 +151,27 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     const refsOk = sources.etat === 'disponible' && secteurs.donnees.sources_ids.every(id => sources.donnees.sources.some(s => s.source_id === id));
     const codesOk = communes.etat === 'disponible' && secteurs.donnees.secteurs.every(s => s.id === 'pilote' || communes.donnees.features.some(c => c.properties.code === s.id));
     if (!refsOk || !codesOk) extensions.secteurs = { etat: 'invalide', problemes: [{ code: 'reference_orpheline', gravite: 'erreur', fichier: 'secteurs.json', chemin: '', message: 'Sources ou communes des statistiques absentes ou invalides.' }] };
+  }
+
+  // Sensibilité D03 : même paquet et, en réel, même référence D01 contrôlée.
+  const sensibilite = extensions.sensibilite;
+  if (sensibilite.etat === 'disponible') {
+    const f = sensibilite.donnees;
+    const ps: Probleme[] = [];
+    if (f.fictif !== coeur.metadata.fictif)
+      ps.push({ code: 'fictif_mal_signale', gravite: 'erreur', fichier: 'sensibilite.json', chemin: 'fictif', message: 'Mélange réel/fictif refusé pour la sensibilité.' });
+    if (f.paquet_parametres_hash !== coeur.metadata.parametres.parametres_hash)
+      ps.push({ code: 'empreinte_incoherente', gravite: 'erreur', fichier: 'sensibilite.json', chemin: 'paquet_parametres_hash', message: 'La sensibilité se rapporte à un autre jeu de paramètres de référence.' });
+    if (!f.fictif) {
+      const pr = extensions.priorites;
+      const ref = f.variantes.find(v => v.variante_id === f.reference_id)!;
+      const valeurs = new Map(ref.valeurs.map(x => [x.source_uid, x]));
+      if (pr.etat !== 'disponible' || ref.reference_paires !== pr.donnees.reference_paires ||
+          pr.donnees.valeurs.some(x => valeurs.get(x.source_uid)?.paires_perdues !== x.paires_perdues || valeurs.get(x.source_uid)?.rang !== x.rang) ||
+          pr.donnees.valeurs.length !== ref.valeurs.length)
+        ps.push({ code: 'reference_orpheline', gravite: 'erreur', fichier: 'sensibilite.json', chemin: 'reference_id', message: 'La référence 0 m ne correspond pas au produit D01 de ce paquet.' });
+    }
+    if (ps.length) extensions.sensibilite = { etat: 'invalide', problemes: ps };
   }
 
   // 5. Gel et index

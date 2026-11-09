@@ -1,14 +1,16 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–13 fusionnées dans main (complément D02 #31), étape14 réalisée (F13 sur fixtures). Vérifier Git et l’état des PR à la reprise.
+Dernière mise à jour : 9 novembre 2026, Codex (Rayan). Étapes1–14 et D03 (#34) fusionnées ; étape15 réalisée sur fixtures, publication en cours. Vérifier Git et l’état des PR à la reprise.
 
 ## Publication
 
 Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — étape 15 (D03 consignée)
+## Prochaine action — relais de l’étape 15
 
-**Étapes 13 et 14 livrées sur fixtures (F12 candidats, F13 scénarios).** D03 est consignée ([DECISION_D03](DECISION_D03.md)) : l'étape 15 (F17) peut être lancée pour le contrat et l'interface ; le calcul réel des variantes attend la règle de raccord exacte de C1. Données réelles encore absentes : candidats et scénarios à produire par C1 sur le socle EPSG:2154 ; question de contrat ouverte (valeurs de scénario v0.2 liées à `metadata.indicateur`, que D01 garde à null). Les étapes 16 (exports) et 17 (hors ligne) ne dépendent pas de D03 mais suivent l'ordre fixé.
+**F17 livré sur fixtures : contrat `sensibilite` 1.0, rapports statistiques hors navigateur et panneau de lecture.** D03 est appliquée sans changement de seuil : top 50 avec égalités, Jaccard ≥0,80 et Spearman ≥0,90 à 1/2/5 m, 10 m séparé. Le pilote affiche « Stabilité non évaluée ». C1 doit préciser la règle de raccord exacte (contacts, méthode, attribution aux parents) et produire les vraies variantes avant toute qualification réelle. Les fixtures ne valident ni raccord ni terrain.
+
+À la reprise : vérifier la PR de l’étape15 et sa fusion, puis attendre la demande de Rayan pour l’étape16 (exports). Candidats/scénarios réels toujours attendus de C1 sur le socle EPSG:2154 ; contrat des valeurs de scénarios v0.2 / `metadata.indicateur=null` toujours à régler avec C1. Aucun changement d’ordre ni déploiement.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -38,7 +40,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes1–11 intégrées, étape12 livrée | Claude (pour Marius) | PR étape12, voir ci-dessous | étape13 bloquée par D02 complémentaire |
+| C0 | étapes1–14 intégrées, étape15 réalisée sur fixtures | Codex (Rayan) | `codex/etape-15-sensibilite`, voir relais | publication/fusion puis arrêt avant étape16 |
 | C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
 | C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
 | C3 | F12 (candidats) livrée sur fixtures à l'étape 13 | Claude (pour Marius) | PR étape13 | candidats réels en attente du socle (C1) ; F13/étape 14 |
@@ -55,10 +57,11 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 14 terminée, branche `claude/etape-14-scenarios` depuis main `b1b5b25` (#32). Réalisation `97e83b4`, [PR #33](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/33) vers main.
-- Fichiers à relire : `05_application/src/features/f13/index.ts`, `src/app/coquille.ts` (zone scénarios), `src/map/adaptateur-leaflet.ts` (`afficherScenario`), `contracts/README.md` (section étape 14), tests `tests/unit/f13/`, `tests/e2e/restauration/scenarios.spec.ts`.
-- Preuves : npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé ; préparation/diff OK. Linux x64, Node 24.22.1.
-- Limites : aucun scénario réel ; contrat indicateur v0.2 / métrique D01 à trancher avec C1 ; macOS/Firefox/WebKit non testés.
-- Première action suivante : lancer l'étape 15 selon DECISION_D03 ; demander à C1 la règle de raccord exacte avant le calcul réel des variantes.
+- Étape15 sur `codex/etape-15-sensibilite`, depuis main `442854a` (#34). Contrat et écran F17 sur fixtures, aucun raccord réel décidé. Références de publication à compléter après commit/PR.
+- Fichiers : `05_application/src/features/f17/index.ts`, `src/core/contracts/sensibilite.ts`, `src/core/data/valider-sensibilite.ts`, `04_pipeline/sensibilite/rapporter.py` et son README ; contrat étape15 dans `05_application/contracts/README.md`.
+- Preuves : npm ci/build ; 181+1 ignoré, puis182 avec paquet réel ; Chromium75+3 ignorés existants, captures bureau/mobile relues ; 6 tests Python du rapport ; préparation/diff OK. macOS arm64, Node24.16.0/npm11.13.0/Python3.9.6, Chromium1254.
+- Compatibilité : cœur v0.2 et anciennes variantes v0.3 lisibles ; seule la nouvelle extension contrôlée permet F17. Null et série constante restent non évalués. Fixtures générées avant les tests, aucun paquet répétitif ajouté à Git ; données réelles inchangées.
+- Limites : règle de raccord et variantes réelles attendues de C1 ; aucun candidat/scénario réel ; contrat indicateur v0.2 à trancher ; Firefox/WebKit/lecteurs d’écran non testés. Copies locales non suivies apparues dans les fixtures conservées hors de la livraison.
+- Première action suivante : terminer publication/fusion de l’étape15 après recette, puis arrêt avant étape16 ; C1 peut préparer la règle de raccord et ses résultats.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.

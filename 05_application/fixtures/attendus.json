@@ -142,5 +142,59 @@
     "extensions": {
       "candidats": "invalide"
     }
+  },
+  "valid/sensibilite": {
+    "etat": "pret"
+  },
+  "valid/sensibilite-incomplete": {
+    "etat": "pret"
+  },
+  "invalid/sensibilite-univers": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-statistique": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-valeur": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-rang": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-fictif": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-regle": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-paquet": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-doublon": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
   }
 }

@@ -247,3 +247,21 @@ Sans nouveau contrat (lecture de `scenarios.json` v0.2). Retrait (F11) non propo
 Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / npm 11.13.0 ; Chromium 1243 aliasé, `browsers:install` bloqué par le proxy) : `npm ci` (0 vulnérabilité), `npm run build` (869 Ko gzip, inchangé), `npm test` 155 + 1 ignoré, `HAIES_PAQUET_REEL=$PWD/data npm test` 156, `npm run test:smoke` **69 + 3 ignorés existants** (4 nouveaux, `tests/e2e/restauration/scenarios.spec.ts` ; 1 arrêt clavier ajouté). Python inchangé : priorité 5, L2 22. `verifier_preparation.py` et `git diff --check` OK. Captures bureau/mobile relues (référence, résultat, panneau).
 
 Limites : démonstration sur fixture uniquement (aucun scénario réel tant que les candidats réels et leur recalcul D01 ne sont pas produits sur le socle) ; question de contrat indicateur v0.2 / métrique D01 à trancher avec C1 (voir `contracts/README.md`) ; macOS/Firefox/WebKit non testés.
+
+## Étape 15 — sensibilité aux raccords (F17, D03)
+
+Livraison du contrat `sensibilite` 1.0 et du panneau « Sensibilité aux raccords », sur fixtures : dénominateur, taille du groupe de tête (top 50 avec égalités), Jaccard/Spearman par tolérance, entrées/sorties, rangs denses, transitions nul ↔ positif, influence et plage de paires perdues. Retour à 0 m réversible ; accès aux fiches, filtres locaux de lecture, pagination avec focus conservé et tableaux défilables au clavier. Le test 10 m est distinct ; dispersion et poids des bois ne sont pas testés. Le panneau porte sur tout le pilote, indépendamment des filtres carte/liste ; il ne modifie aucune couche ou priorité F09.
+
+Le rapport est produit hors navigateur par `04_pipeline/sensibilite/rapporter.py`, à partir de résultats déjà calculés. Ce script ne définit aucun raccord et ne calcule aucun graphe. Contrôle indépendant des coefficients, IDs, valeurs et rangs à la lecture ; comparaison de la référence réelle avec le produit D01. Le contrat et le relais C1 sont dans `contracts/README.md` et `04_pipeline/sensibilite/README.md`.
+
+Démonstration locale : `npm run dev:fixtures` puis ouvrir `/?paquet=valid/sensibilite/` (cas incomplet : `/?paquet=valid/sensibilite-incomplete/`). Les nouveaux paquets répétitifs sont générés et ignorés par Git ; `npm run fixtures` les reproduit avec Python 3.9+ et sa bibliothèque standard. `npm test` et `npm run test:smoke` les préparent automatiquement. Pas de dépendance Python/JavaScript ajoutée ; les fichiers locaux supplémentaires des dossiers de fixtures sont préservés par le générateur.
+
+Recette du 9 novembre 2026 : macOS arm64, Node 24.16.0 / npm 11.13.0, Python 3.9.6, Playwright 1.65.0 / Chromium installé 1254 (Chrome for Testing 158.0.8127.18). Commandes depuis `05_application/` :
+
+- `npm ci` : 74 paquets, zéro vulnérabilité signalée.
+- `npm run build` : types et compilation réussis ; données du pilote 869 Ko gzip, inchangées ; module coquille 35,3 Ko gzip environ (mesure Vite, après ajout F17).
+- `npm test` : 181 réussis + 1 ignoré existant ; `HAIES_PAQUET_REEL=$PWD/data npm test` : 182 réussis.
+- `npm run test:smoke` : 75 réussis + 3 ignorés existants, dont 6 nouveaux parcours F17 bureau/mobile ; ordre clavier existant adapté au nouveau panneau, sans désactivation de contrôle. Captures bureau/mobile et détail relues.
+- Depuis la racine : `python3 -m unittest discover -s 04_pipeline/sensibilite -p 'test_*.py'` : 6 tests réussis ; `python3 docs/mvp/verifier_preparation.py` : 108 documents / 19 fonctions / 18 étapes ; `git diff --check` : OK. `python3 docs/mvp/preparer_skills.py --role interface --check` : trois guides conformes.
+
+Limites : **aucune variante réelle** ; règle de raccord exacte et production des résultats attendues de C1. « Stabilité non évaluée » sur le pilote ; les fixtures ne permettent aucune qualification réelle. Les anciennes `variantes` v0.3 restent lisibles, mais ne rendent plus F17 disponible sans le nouveau rapport D03. Firefox, WebKit et lecteurs d’écran non testés ; aucune nouvelle preuve sur Linux. Les données réelles, y compris le fichier de priorités existant, sont inchangées ; aucun déploiement. Branche `codex/etape-15-sensibilite` depuis `442854a` ; références de commit et PR ajoutées au relais de publication.

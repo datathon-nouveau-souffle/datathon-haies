@@ -19,7 +19,9 @@
     "fixtures": "node scripts/generer-fixtures.mjs",
     "test:smoke": "npm run build && playwright test",
     "browsers:install": "playwright install chromium",
-    "donnees": "node scripts/preparer-donnees.mjs"
+    "donnees": "node scripts/preparer-donnees.mjs",
+    "pretest": "npm run fixtures",
+    "pretest:smoke": "npm run fixtures"
   },
   "dependencies": {
     "leaflet": "1.9.4"

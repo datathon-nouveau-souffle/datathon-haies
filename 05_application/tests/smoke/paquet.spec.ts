@@ -84,6 +84,8 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   // Étape 14 : panneau F13 (scénarios de la fixture complète).
   await expect(page.getByText('Scénarios de restauration', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByText('Sensibilité aux raccords', {exact:true})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByText('Ma sélection (0)', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();

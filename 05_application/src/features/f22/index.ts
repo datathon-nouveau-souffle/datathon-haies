@@ -75,7 +75,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
     case 'F13':
       return p.scenarios.length > 0 ? ok : indispo('Aucun scénario précalculé dans ce paquet (liste vide, pas une erreur).');
     case 'F17':
-      return depuisExtension(p.extensions.variantes, 'Variantes de sensibilité');
+      return depuisExtension(p.extensions.sensibilite, 'Sensibilité D03 (règle de raccord et variantes attendues de C1)');
     case 'F21':
       return depuisExtension(p.extensions.sources, 'Sources et provenance');
   }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 15,
-  "mode": "D03 consignée (Rayan, acceptée par Marius). Étape 15 lançable : contrat/interface ; calcul réel des variantes après la règle de raccord de C1. Une branche depuis main et une PR par étape.",
+  "next_step": 16,
+  "mode": "Étape15 livrée sur fixtures (contrat/interface F17). Calcul réel en attente de la règle de raccord C1. Arrêt avant étape16 ; une branche depuis main et une PR par étape.",
   "steps": [
     {
       "number": 1,
@@ -243,7 +243,7 @@
     {
       "number": 15,
       "title": "Rendre la sensibilité aux hypothèses consultable",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F17"
       ],
@@ -251,9 +251,9 @@
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-15-sensibilite",
       "commit": null,
-      "proof": null,
+      "proof": "Contrat sensibilite 1.0 et F17 sur fixtures ; 6 tests Python rapport ; npm ci/build,181+1 ignoré puis182 réels ; Chromium75+3 ignorés existants, captures relues ; préparation108 documents et diff OK. macOS arm64, Node24.16.0.",
       "blocker": null,
-      "next_action": "Contrat D03 et interface sur fixtures ; aucune règle de raccord réelle inventée.",
+      "next_action": "Publication/fusion après recette. Calcul réel des variantes en attente de la règle de raccord C1 ; arrêt avant étape16.",
       "spec": "etapes/15.md"
     },
     {

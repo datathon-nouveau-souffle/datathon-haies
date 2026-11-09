@@ -1,10 +1,11 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 // Génère les fixtures FICTIVES du contrat v0.2/v0.3 dans fixtures/ (déterministe, sans réseau).
 // Usage : node scripts/generer-fixtures.mjs   (depuis 05_application/)
 // Les valeurs (dpc, indicateurs, variantes) sont inventées pour tester l’interface :
 // elles ne décrivent AUCUN territoire réel et portent fictif=true partout.
 import { createHash } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -273,9 +274,62 @@ CAS['invalid/candidats-indetermine-sans-raison'] = [muter(candidatsFixture(), f 
 CAS['invalid/candidats-millesime'] = [muter(candidatsFixture(), f => (f['candidats.json'].millesime_reference = 2010)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
 CAS['invalid/candidats-annee-hors-source'] = [muter(candidatsFixture(), f => (f['candidats.json'].candidats[0].source_annee = 1999)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
 
-for (const d of ['valid', 'empty', 'invalid']) {
-  for (const cas of Object.keys(CAS).filter(c => c.startsWith(`${d}/`))) rmSync(join(RACINE, cas), { recursive: true, force: true });
-}
+// Étape 15 : 60 haies fictives, dont huit à égalité au seuil de la 50e.
+// Les rapports statistiques sont produits par le même outil hors navigateur que pour C1.
+const sensibiliteFixture = () => {
+  const f = sansIndicateur();
+  const modele = f['troncons.geojson'].features[0];
+  f['troncons.geojson'].features = Array.from({ length: 60 }, (_, i) => {
+    const t = clone(modele);
+    t.properties.id = t.properties.source_uid = `fixture_sens:${String(i).padStart(2, '0')}`;
+    return t;
+  });
+  const b = f['boisements.geojson'].features[0];
+  f['boisements.geojson'].features = Array.from({ length: 50 }, (_, i) => { const x = clone(b); x.properties.id = x.properties.source_uid = `fixture_bois:${i}`; return x; });
+  f['paquet.json'] = manifeste({ sensibilite: 'sensibilite.json' });
+  // Pas d’anciennes extensions dans ce paquet de démonstration.
+  for (const cle of ['sources', 'communes', 'historique', 'variantes']) delete f['paquet.json'].fichiers[cle];
+  const variantes = [0, 1, 2, 5, 10].map(t => {
+    const r = t === 0 ? 1000 : 1100;
+    const valeurs = f['troncons.geojson'].features.map((x, i) => {
+      let pp = i < 48 ? 100 - i : i < 56 ? 33 : i < 59 ? 0 : 1;
+      if (t > 0 && i === 0) pp = 0;
+      if (t > 0 && i === 56) pp = 70;
+      if (t === 10 && i >= 48 && i < 56) pp = 1;
+      return { source_uid: x.properties.id, paires_perdues: pp, valeur: 100 * pp / r, rang: null };
+    });
+    const denses = [...new Set(valeurs.map(x => x.paires_perdues))].sort((a, b) => b - a);
+    for (const x of valeurs) x.rang = denses.indexOf(x.paires_perdues) + 1;
+    return { variante_id: `raccord_${t}`, tolerance_m: t, reference_paires: r, valeurs };
+  });
+  const entree = { schema_version: '1.0', fictif: true, millesime: 2016, metric_id: 'influence_paires_bois_v1', unite: 'pourcent_paires_reference', reference_id: 'raccord_0',
+    paquet_parametres_hash: f['metadata.json'].parametres.parametres_hash,
+    provenance: { producteur: 'Fixture de démonstration', regle_raccord: 'Règle fictive, sans calcul de raccord ; règle réelle attendue de C1.' }, variantes };
+  const outil = new URL('../../04_pipeline/sensibilite/rapporter.py', import.meta.url);
+  f['sensibilite.json'] = JSON.parse(execFileSync('python3', [fileURLToPath(outil), '--entree', '-', '--sortie', '-'], { input: JSON.stringify(entree), encoding: 'utf8' }));
+  return f;
+};
+const sensibilite = sensibiliteFixture();
+CAS['valid/sensibilite'] = [sensibilite, { etat: 'pret' }];
+// Les nulls sont des calculs manquants, et non des zéros.
+CAS['valid/sensibilite-incomplete'] = [muter(sensibilite, f => {
+  const v = f['sensibilite.json'].variantes.find(v => v.tolerance_m === 2);
+  v.valeurs = v.valeurs.map(x => ({ ...x, paires_perdues: null, valeur: null, rang: null }));
+  v.reference_paires = null;
+  v.comparaison = { jaccard: null, spearman: null };
+}), { etat: 'pret' }];
+for (const [nom, mutation] of Object.entries({
+  'univers': f => f.variantes[1].valeurs.pop(),
+  'statistique': f => f.variantes[1].comparaison.spearman = 1,
+  'valeur': f => f.variantes[1].valeurs[0].valeur = 999,
+  'rang': f => f.variantes[1].valeurs[0].rang = 1,
+  'fictif': f => f.fictif = false,
+  'regle': f => delete f.provenance.regle_raccord,
+  'paquet': f => f.paquet_parametres_hash = '0'.repeat(64),
+  'doublon': f => f.variantes[1].tolerance_m = 0,
+})) CAS[`invalid/sensibilite-${nom}`] = [muter(sensibilite, f => mutation(f['sensibilite.json'])), { etat: 'pret', extensions: { sensibilite: 'invalide' } }];
+
+// Réécrire uniquement les fichiers connus : préserver les ajouts locaux dans les dossiers de fixtures.
 const attendus = {};
 for (const [cas, [fichiers, attendu]] of Object.entries(CAS)) {
   const dossier = join(RACINE, cas);

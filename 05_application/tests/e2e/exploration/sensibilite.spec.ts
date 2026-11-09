@@ -1,0 +1,71 @@
+import { test, expect } from '@playwright/test';
+import { servirFixtures } from '../../aide-navigateur';
+
+test('sensibilité fictive : groupe avec égalités, changements, retour 0 m et fiche', async ({ page }, info) => {
+  const erreurs: string[] = [];
+  page.on('pageerror', e => erreurs.push(String(e)));
+  await servirFixtures(page);
+  await page.goto('/?paquet=essai/valid/sensibilite/');
+  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  const pan = page.locator('details.sensibilite');
+  await expect(pan.locator('.etat-sensibilite')).toHaveText('Stabilité non évaluée sur le pilote : démonstration fictive.');
+  const resume = pan.getByRole('table', { name: 'Résultats par tolérance de raccord' });
+  await expect(resume.getByRole('row').nth(1)).toContainText('56');
+  await expect(resume.getByRole('row').nth(1)).toContainText('1 000');
+  const choix = pan.getByRole('combobox', { name: 'Tolérance à examiner' });
+  await choix.focus();
+  await choix.selectOption('raccord_2');
+  await expect(choix).toBeFocused();
+  await pan.getByRole('combobox', { name: 'Haies à examiner' }).selectOption('changements');
+  await expect(pan).toContainText('nul → positif');
+  await expect(pan).toContainText('positif → nul');
+  await expect(pan).toContainText('Entrées dans le groupe : 1');
+  await expect(pan).toContainText('Sorties du groupe : 1');
+  await expect(pan).toContainText('sur cet exemple fictif');
+  await pan.locator('summary').first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('sensibilite.png'), fullPage: true });
+  await pan.locator('.detail-sensibilite tbody tr').first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('sensibilite-detail.png'), fullPage: true });
+  await choix.selectOption('raccord_10');
+  await expect(pan.locator('.evaluation-variante')).toContainText('test séparé');
+  await pan.getByRole('button', { name: 'Revenir à 0 m' }).click();
+  await expect(choix).toHaveValue('raccord_0');
+  await expect(choix).toBeFocused();
+  await choix.press('Tab');
+  await expect(pan.getByRole('button', { name: 'Revenir à 0 m' })).toBeFocused();
+  await pan.getByRole('combobox', { name: 'Haies à examiner' }).selectOption('tous');
+  await pan.getByRole('button', { name: 'Afficher 50 haies de plus' }).click();
+  await expect(pan.locator('.detail-sensibilite tbody tr')).toHaveCount(60);
+  await expect(pan.locator('.detail-sensibilite tbody tr').nth(50).getByRole('button')).toBeFocused();
+  await pan.getByRole('button', { name: 'fixture_sens:00', exact: true }).click();
+  await expect(page.locator('.fiche-titre')).toContainText('fixture_sens:00');
+  await expect(page.locator('.fiche-titre')).toBeFocused();
+  await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+  await expect(choix).toHaveValue('raccord_0');
+  expect(erreurs).toEqual([]);
+});
+
+test('sensibilité : calcul incomplet et fichier invalide restent distincts', async ({ page }) => {
+  await servirFixtures(page);
+  await page.goto('/?paquet=essai/valid/sensibilite-incomplete/');
+  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  const pan = page.locator('details.sensibilite');
+  await pan.getByRole('combobox', { name: 'Tolérance à examiner' }).selectOption('raccord_2');
+  await expect(pan.locator('.evaluation-variante')).toContainText('stabilité non évaluée');
+  await expect(pan).toContainText('non calculé');
+  await page.goto('/?paquet=essai/invalid/sensibilite-statistique/');
+  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await expect(page.locator('details.sensibilite')).toContainText('fichier refusé ou non chargé');
+  await expect(page.locator('.leaflet-container')).toHaveCount(1);
+});
+
+test('sensibilité réelle absente : aucune qualification de stabilité, carte conservée', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  const pan = page.locator('details.sensibilite');
+  await expect(pan).toContainText('Stabilité non évaluée');
+  await expect(pan).toContainText('règle de raccord exacte');
+  await expect(pan.getByRole('combobox')).toHaveCount(0);
+  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  await expect(page.locator('.leaflet-container')).toBeVisible();
+});
