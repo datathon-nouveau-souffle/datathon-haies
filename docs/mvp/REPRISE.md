@@ -6,11 +6,9 @@ Dernière mise à jour : 9 novembre2026, Codex (Rayan). Étapes1–16 fusionnée
 
 Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — arrêt avant la recette finale
+## Prochaine action — production réelle C1 en cours
 
-Étapes16 et17 réalisées selon le mandat de Rayan. Après vérification de la PR de l’étape17 et de sa fusion, **arrêter avant l’étape18**. Le prochain jalon est la recette finale, à lancer sur demande ; C1 reste attendu pour la règle de raccord, les variantes de sensibilité et les candidats/scénarios réels. Aucun résultat réel absent n’a été complété, aucun raccord scientifique décidé, aucun déploiement.
-
-F19 : exports CSV/JSON et fiche HTML/SVG locale, sélection ou résultats filtrés complets. F24 : copie web versionnée préparée explicitement, corpus vérifié avant activation, ancienne copie conservée si échec ; archive locale avec lanceur Python sans dépendance supplémentaire. Corps du pilote et historiques embarqués, fond IGN distant facultatif.
+Rayan autorise C1 en autonomie le 9 novembre. Branche `codex/c1-resultats-reels` depuis main `bd9baf8`. Les données historiques métriques sont présentes dans le socle local parent (chemin fourni à la commande), ouvertes et contrôlées ; ne plus les annoncer absentes. Règle de proximité proposée dans le chat acceptée pour ce diagnostic : formalisation dans D03, sans validation biologique. Production réelle, validation de contrats et intégration à effectuer avant la recette18, qui reste non lancée.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
