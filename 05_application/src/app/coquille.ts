@@ -9,6 +9,7 @@ import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } f
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { panneauMailles } from '../features/f08';
 import { explorationHistorique } from '../features/f07';
 import { chargerPaquet } from '../core/data/charger';
 import type { Chronologie } from '../core/contracts/v0_3';
@@ -141,6 +142,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let chronologie: Chronologie | null = null;
   let anneeHistorique = 0;
   let changement = 0;
+  let choisirMaille: ((id:string)=>void)|null=null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -221,6 +223,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         let branchement: ReturnType<typeof brancherCarte> | null = null;
         carte = creerCarte(conteneurCarte, {
           surClicObjet: id => branchement?.clic(id),
+          surClicMaille: id=>{choisirMaille?.(id); if(petitEcran())vue('liste');},
           surEtatFond: etat => {
             etatFond.textContent = MESSAGES_FOND[etat];
             boutonFond.setAttribute('aria-pressed', String(etat !== 'inactif'));
@@ -264,6 +267,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     }) : null;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
+    const mailles = p.extensions.mailles.etat === 'disponible' ? panneauMailles(p.extensions.mailles.donnees,()=>carte) : null;
+    choisirMaille=mailles?.afficher??null;
     const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
     recherche = r.input;
     const lieu = rechercheSecteur(p, resultat => {
@@ -296,7 +301,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, historique, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, historique, mailles?.element, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

@@ -10,6 +10,7 @@
     "sources": "sources.json",
     "communes": "communes.geojson",
     "secteurs": "secteurs.json",
-    "chronologie": "chronologie.json"
+    "chronologie": "chronologie.json",
+    "mailles": "mailles.geojson"
   }
 }

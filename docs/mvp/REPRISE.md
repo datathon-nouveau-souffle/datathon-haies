@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-Étape 8 terminée sur `codex/etape-08-historique`, depuis main `d34ee0b`, selon [D02 validée](DECISION_D02.md). Publier/fusionner sa PR puis lire l’étape 9 ; aucune qualification automatique de disparition ni de candidat autorisée. Étapes 6/7 fusionnées (#24/#25).
+Étape9 terminée sur `codex/etape-09-mailles` depuis main123a3fe (étape8 fusionnée #26). Publier/fusionner puis étape10. Différences cartographiques uniquement, selon [D02](DECISION_D02.md). D01/D03 ouvertes.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -55,9 +55,9 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape 8 terminée, branche `codex/etape-08-historique` depuis main `d34ee0b`. Réalisation `06b418b`, [PR #26](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26) vers main.
-- D02 reçue et consignée dans DECISION_D02.md : descriptif uniquement, aucun seuil géométrique adopté, dates brutes/cas 2000 conservés, CR croissillon et ZB haie devenue friche. D01/D03 restent ouvertes.
-- Fichiers : `04_pipeline/historique/` (script, rapport, README), `data/chronologie.json` et trois archives gzip, manifeste, extraction build, contrat/validation de chronologie, F07 et intégration coquille, cadrage carte, dates dans F04, libellés corrigés et tests.
-- Contrôles : npm ci/build, 121 unités + 1 ignoré, 122 avec réel ; Chromium 49 + 3 ignorés existants, captures bureau/mobile relues ; trois états au contrat, panne conserve ancien paquet, cadrage conservé et focus rendu au sélecteur ; Python L2 22 tests, préparation et diff OK. Node24.16/npm11.13/macOS arm64 ; autres moteurs non vérifiés.
-- Limites : aucune correspondance temporelle calculée (seuils non validés), tous rapprochements non résolus ; statistiques communales et composantes historiques non calculées. Référence L2 entière distincte des trois clichés découpés au périmètre commun. Archives optionnelles 3 654 844 octets gzip ; initial 795 Ko gzip. Données originales et dépendances Python préservées.
-- Prochaine action : fusionner puis étape 9, en conservant une restitution strictement descriptive. Aucun score/priorité/scénario réel avant D01/D03.
+- Étape9 terminée sur `codex/etape-09-mailles`, base main123a3fe. Réalisation ab4c3a3, [PR #27](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27).
+- Fichiers : pipeline `04_pipeline/mailles/`, complément mailles.geojson et contrat/validation, F08, carte/port, intégration coquille, styles/légende, tests et README.
+- 293 mailles1km, origine Lambert93(0,0), partition x/y croissants, unions Nature=haie sur périmètre commun. Revue Axel documentée ; couverture géométrique réelle au lieu d’un seuil de longueur. Écarts de conservation des trois états <0,000001m ; zéro de référence donne relative null. Aucune disparition déduite ni seuil d’appariement adopté.
+- Contrôles npm ci/build, 123 tests+1 ignoré puis124 réels, Chromium51+3 ignorés existants ; captures bureau/mobile relues, légende explicative ajoutée sur carte pour mobile. Deux tests Python frontière/traversée/superposition/zéro/signe ; préparation/diff OK. Node24.16/npm11.13/macOS arm64. Firefox/WebKit non contrôlés. Données initiales826Ko gzip, hors historiques optionnels.
+- Limites : grille descriptive uniquement, pas d’échelle écologique, couche disponible sur référence L2 puis retirée sur changement de paquet. Les trois longueurs par maille viennent des clichés découpés, pas du catalogue L2 entier. Pas de score/priorité réelle avant D01/D03.
+- Prochaine action : fusion puis étape10 (filtres et sélection personnelle versionnée).

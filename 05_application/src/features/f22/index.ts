@@ -40,7 +40,6 @@ function depuisExtension(d: Disponibilite<unknown>, libelle: string): EtatEntree
   }
 }
 
-const CONTRAT_A_VENIR = (etape: string): EtatEntrees => indispo(`Contrat de données prévu à l’étape ${etape} ; pas encore défini.`);
 
 /** Disponibilité des entrées d’une fonction pour un paquet chargé. */
 export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
@@ -64,7 +63,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
     case 'F07':
       return p.extensions.chronologie.etat === 'disponible' ? ok : depuisExtension(p.extensions.historique, 'Historique et appariements');
     case 'F08':
-      return CONTRAT_A_VENIR('9 (mailles)');
+      return depuisExtension(p.extensions.mailles,'Mailles descriptives');
     case 'F09':
     case 'F10':
       if (p.metadata.indicateur === null) return indispo('Indicateur principal non défini (décision D01 ouverte) : aucune priorité affichable.');

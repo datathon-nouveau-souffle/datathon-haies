@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -137,7 +137,14 @@ export interface EtatHistorique {
  readonly surface_boisee_m2: number; readonly anomalies_2000: readonly string[];
 }
 export interface Chronologie { readonly schema_version: '1.0'; readonly mode:'descriptif'; readonly etats:readonly EtatHistorique[] }
+export interface Maille {
+ readonly type:'Feature'; readonly properties:{readonly id:string; readonly couverture:Couverture; readonly surface_couverte_m2:number; readonly longueurs_m:Readonly<Record<'1947'|'2010'|'2016',number>>}; readonly geometry:PolygoneGeo;
+}
+export interface Mailles extends CollectionGeo<Maille> {
+ readonly schema_version:'1.0'; readonly mode:'descriptif'; readonly taille_m:1000; readonly origine:readonly [0,0]; readonly projection_calcul:'EPSG:2154'; readonly regle_frontiere:'x-puis-y-croissants';
+}
 export interface FichiersExtensions {
+ readonly mailles:Mailles;
  readonly chronologie: Chronologie;
   readonly secteurs: FichierSecteurs;
   readonly sources: FichierSources;

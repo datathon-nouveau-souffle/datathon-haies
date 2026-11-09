@@ -103,3 +103,7 @@ API : `creerIndex(paquet)(texte)` (F02) retourne les communes exactes avant les 
 ## Chronologie descriptive — étape 8
 
 Extension facultative `chronologie` (schema_version 1.0, mode descriptif) : trois états distincts 1947/2010/2016, dossier local fermé `etats/<année>/`, archive `h11-<année>.json.gz`, effectifs haies/bois, longueur de l’union des haies en m, surface boisée d’union en m², IDs des anomalies 2000. Le build extrait les six fichiers du contrat par archive ; le chargeur valide chaque paquet avant remplacement atomique. Aucun seuil, appariement ou scénario réel ajouté. Propriétés additionnelles des objets : nature_source, annee_appa_brute, annee_disp_brute (string|null), conservées et consultables. Champs source non interprétés ; null/vide/0 ne sont pas des années. Les paquets précédents restent acceptés sans chronologie.
+
+## Mailles descriptives — étape 9
+
+Extension facultative `mailles` : GeoJSON schema_version1.0, mode descriptif, taille_m1000, origine[0,0], projection_calcul EPSG:2154, règle `x-puis-y-croissants`. Chaque polygone (4326) porte un ID unique stable, couverture complete/partielle, surface_couverte_m2 positive ≤1km² et longueurs_m {1947,2010,2016} finies positives ou nulles au sens numérique (zéro calculé ; valeur manquante refusée). Les comparaisons sont dérivées sans arrondi : delta2016−avant, pourcentage null si référence0. Couche indépendante du réseau et absente des paquets historiques ; changer de paquet la retire. Les anciens paquets restent compatibles.
