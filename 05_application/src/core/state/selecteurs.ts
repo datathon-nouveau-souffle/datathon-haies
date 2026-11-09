@@ -1,10 +1,11 @@
+import type { ScenarioAffichable } from '../contracts/restaurations';
 /**
  * Sélecteurs purs. Ils construisent des vues dérivées (nouvelles listes) sans jamais
  * modifier le paquet source, qui est gelé au chargement.
  */
 import type { PaquetDonnees } from '../contracts/modele';
 import type { Emprise } from '../contracts/ports';
-import type { Boisement, Scenario, Troncon } from '../contracts/v0_2';
+import type { Boisement, Troncon } from '../contracts/v0_2';
 import { empriseDe } from '../data/geometrie';
 import { comparerInfluence, effetDe, indexPriorites } from '../data/priorites';
 import type { EtatApplication, Filtres, VueScenario } from './etat';
@@ -77,7 +78,7 @@ export function selectObjetSelectionne(etat: EtatApplication): ObjetSelectionne 
 }
 
 export interface ScenarioActif {
-  readonly scenario: Scenario;
+  readonly scenario: ScenarioAffichable;
   readonly vue: VueScenario;
   readonly troncons: readonly Troncon[];
   /** Valeur affichable pour la vue courante ; `null` = non calculée (jamais remplacée par 0). */

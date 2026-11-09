@@ -35,6 +35,7 @@ export function resumerCandidats(f: FichierCandidats): ResumeCandidats {
     } else if (c.statut === 'indetermine') indetermines++;
     else exclus++;
   }
+  if (f.bilan) exclus = f.bilan.reduce((n, b) => n + b.statuts.exclu, 0);
   return { candidats, indetermines, exclus, parAnnee, gainsCalcules };
 }
 
@@ -88,7 +89,7 @@ export function panneauCandidats(p: PaquetDonnees, etat: { readonly ouvert: bool
   }
   const f = ext.donnees;
   const r = resumerCandidats(f);
-  const retenus = f.candidats.filter(c => c.statut === 'candidat');
+  const retenus = f.candidats.filter(c => c.statut === 'candidat').sort((a,b) => (b.gain_paires ?? -1) - (a.gain_paires ?? -1) || a.id.localeCompare(b.id));
   const ecartes = f.candidats.filter(c => c.statut !== 'candidat');
   const evidence = el('input', { type: 'checkbox', 'aria-label': 'Mettre en évidence les liaisons candidates sur la carte' });
   evidence.checked = etat.evidence;
@@ -99,16 +100,34 @@ export function panneauCandidats(p: PaquetDonnees, etat: { readonly ouvert: bool
     el('p', { class: 'chiffres-candidats', role: 'status' },
       `${compte(r.candidats, 'liaison')} à examiner${parAnnee ? ` (${parAnnee})` : ''} ; ${compte(r.indetermines, 'cas')} indéterminé${r.indetermines > 1 ? 's' : ''}, ${compte(r.exclus, 'tracé')} maintenu${r.exclus > 1 ? 's' : ''} écarté${r.exclus > 1 ? 's' : ''}.`,
       r.candidats > 0 && r.gainsCalcules === 0 ? ' Gains structurels non calculés dans ce paquet.' : ''),
-    retenus.length ? el('div', { class: 'liste-candidats' }, ...retenus.map(c => ligneCandidat(c, actions)))
+    retenus.length ? listeProgressive(retenus, actions, 'liste-candidats')
       : el('p', { class: 'aide' }, 'Aucune liaison candidate retenue dans ce produit.'),
     el('label', {}, evidence, 'Mettre en évidence sur la carte'),
+    el('p', { class: 'aide' }, 'Chaque objet historique est examiné séparément. Un même lieu peut apparaître dans plusieurs années : les effectifs ne comptent pas des projets de travaux distincts.'),
     el('p', { class: 'aide' }, RESERVE_PARCELLE),
     el('p', { class: 'aide' }, RESERVE_ACTUEL),
-    ecartes.length ? el('details', { class: 'candidats-ecartes' }, el('summary', {}, `Cas indéterminés et tracés maintenus (${ecartes.length})`), ...ecartes.map(c => ligneCandidat(c, actions))) : null,
+    ecartes.length ? el('details', { class: 'candidats-ecartes' }, el('summary', {}, `Cas indéterminés et tracés maintenus (${ecartes.length})`), listeProgressive(ecartes, actions, 'liste-ecartes')) : null,
     blocMethodeCandidats(f),
   ];
   details.append(...enfants.filter((n): n is Node => n !== null));
   return details;
+}
+
+/** Lecture progressive : évite plusieurs milliers de fiches dans le document. */
+function listeProgressive(liste: readonly Candidat[], actions: ActionsCandidats, classe: string): HTMLElement {
+  const zone = el('div', { class: classe });
+  const choix = el('select', { 'aria-label': `Année source — ${classe}` }, el('option', { value: '' }, 'Toutes les années'),
+    ...[...new Set(liste.map(c => c.source_annee))].sort().map(a => el('option', { value: String(a) }, String(a))));
+  let limite = 50;
+  const contenu = el('div');
+  const rendre = (): void => {
+    const filtres = liste.filter(c => !choix.value || String(c.source_annee) === choix.value);
+    contenu.replaceChildren(el('p', { role: 'status' }, `${Math.min(limite, filtres.length)} / ${filtres.length} tracés affichés`),
+      ...filtres.slice(0, limite).map(c => ligneCandidat(c, actions)));
+    if (limite < filtres.length) contenu.append(bouton({ libelle: 'Afficher 50 tracés de plus', variante: 'discret', surClic: () => { limite += 50; rendre(); } }));
+  };
+  choix.addEventListener('change', () => { limite = 50; rendre(); });
+  zone.append(choix, contenu); rendre(); return zone;
 }
 
 export function blocMethodeCandidats(f: FichierCandidats): HTMLElement {
@@ -122,6 +141,6 @@ export function blocMethodeCandidats(f: FichierCandidats): HTMLElement {
   ];
   for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
   return el('details', { class: 'methode-candidats' }, el('summary', {}, 'Méthode et paramètres'), dl,
-    el('p', { class: 'aide' }, 'Paramètres descriptifs à reconfirmer sur le socle EPSG:2154 avant toute production de candidats réels. Aucune liaison n’est fusionnée automatiquement.'),
+    el('p', { class: 'aide' }, 'Couverture calculée sur le socle EPSG:2154. Paramètres D02 exploratoires, sans précision de source démontrée. Les tracés maintenus peuvent être omis de la liste mais sont comptés au bilan. Aucune liaison n’est fusionnée automatiquement.'),
     el('p', { class: 'parametres-reseau' }, JSON.stringify(f.parametres)));
 }

@@ -12,6 +12,9 @@
     "secteurs": "secteurs.json",
     "chronologie": "chronologie.json",
     "mailles": "mailles.geojson",
-    "priorites": "priorites.json"
+    "priorites": "priorites.json",
+    "sensibilite": "sensibilite.json",
+    "candidats": "candidats.json",
+    "restaurations": "restaurations.json"
   }
 }

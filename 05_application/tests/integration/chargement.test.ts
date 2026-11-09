@@ -78,18 +78,18 @@ describe('fixtures du contrat', () => {
 
 const REEL = process.env['HAIES_PAQUET_REEL'];
 describe.skipIf(!REEL)('paquet réel L2 (lecture seule, HAIES_PAQUET_REEL)', () => {
-  it('est accepté sans indicateur : dpc null, aucun scénario, F13 indisponible, priorités D01 séparées', async () => {
+  it('est accepté sans indicateur : dpc null, priorités D01 et restaurations C1 séparées', async () => {
     const r = await chargerPaquet(baseDe(REEL!), { lecteur: lecteurFichiers });
     if (r.etat !== 'pret') throw new Error(JSON.stringify(r).slice(0, 2000));
     const p = r.paquet;
     expect(p.fictif).toBe(false);
     expect(p.version.coeur).toBe('0.2'); // manifeste : null (export L2 seul) ou '0.3' (avec paquet.json, étape 5)
     expect(p.troncons.every(t => t.properties.dpc === null)).toBe(true);
-    expect(p.scenarios).toEqual([]);
+    expect(p.scenarios.length).toBe(p.extensions.restaurations.etat === 'disponible' ? p.extensions.restaurations.donnees.scenarios.length : 0);
     expect(p.metadata.indicateur).toBeNull();
     // Avec paquet.json (étape 12), les priorités D01 arrivent par l’extension, jamais par dpc.
     expect(entreesFonction(p, 'F09').etat).toBe(p.extensions.priorites.etat === 'disponible' ? 'disponibles' : 'indisponibles');
-    expect(entreesFonction(p, 'F13').etat).toBe('indisponibles');
+    expect(entreesFonction(p, 'F13').etat).toBe(p.scenarios.length ? 'disponibles' : 'indisponibles');
     expect(entreesFonction(p, 'F05').etat).toBe('disponibles');
     console.info(`paquet réel : ${p.troncons.length} tronçons, ${p.boisements.length} boisements, ${p.avertissements.length} avertissement(s)`);
   }, 60_000);

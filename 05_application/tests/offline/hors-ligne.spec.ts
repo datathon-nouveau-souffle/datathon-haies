@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { construireManifeste, fichiersDistribution, workerPour } from '../../scripts/preparer-offline.mjs';
 
 // Site isolé en mémoire : même moteur et mêmes données de production ; fixtures ajoutées
-// uniquement à ce manifeste de test pour vérifier des scénarios qui n’existent pas encore sur le pilote.
+// uniquement à ce manifeste de test pour garder la vérification des anciens scénarios fictifs.
 let serveur:Server, origine:string, fichiers:Map<string,Buffer>, mauvais=false;
 let manifeste:ReturnType<typeof construireManifeste>;
 const changer=(version:string):void=>{
@@ -64,6 +64,15 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   await pan.getByRole('combobox',{name:'Portée de l’export'}).selectOption('filtered');
   const [d]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger le CSV'}).click()]);
   expect((await d.path())).toBeTruthy();
+  // Les résultats réels C1 font aussi partie de la copie intégrale vérifiée.
+  await page.getByText('Sensibilité aux raccords',{exact:true}).click();
+  await expect(page.locator('.etat-sensibilite')).toContainText('Classement sensible');
+  await page.getByText('Scénarios de restauration',{exact:true}).click();
+  const choix = page.getByRole('combobox',{name:'Choisir un scénario de restauration'});
+  await expect(choix.locator('option')).toHaveCount(14);
+  await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
+  await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
+  await expect(page.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
   await page.getByText('Consulter hors connexion',{exact:true}).click();
   await page.screenshot({path:info.outputPath('copie-hors-ligne.png')});
   await info.attach('mesures.json',{body:JSON.stringify({octets:manifeste.octets,fichiers:manifeste.fichiers.length,preparation_ms:preparation,recharge_et_parcours_ms:Date.now()-recharge}),contentType:'application/json'});

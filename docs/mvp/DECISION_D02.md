@@ -21,3 +21,9 @@ Décision de l'équipe (Marius), prise après une calibration indicative réalis
 5. **Pas de regroupement automatique** de tracés contigus en une liaison : chaque objet source garde son identifiant ; aucune fusion inventée.
 
 Portée et réserves : paramètres **descriptifs**, pour repérer des candidats *à examiner*, jamais une disparition prouvée ni une parcelle disponible (un tracé ancien n'est pas une parcelle). 2016 n'est pas le terrain actuel. La calibration est indicative (copie de rendu, échantillon) : **les valeurs doivent être reconfirmées sur le socle EPSG:2154** avant toute production de candidats réels ; l'interface peut avancer sur fixtures conformes d'ici là. CR/ZB traités à part (non comptés comme haies). Ne résout ni D01 ni D03.
+
+## Mise en œuvre C1 sur le socle local — 9 novembre 2026
+
+Les couches métriques 1947/2010 sont présentes sur l’environnement de Rayan. Le calcul applique T = 10 m et le seuil strict 50 % sans regroupement, sur objets Nature=haie, en comparant au réseau haie 2016. Les paramètres restent exploratoires : la comparaison des effectifs sous 40/50/70 % est documentée dans le [contrôle C1](../../04_pipeline/c1/reference/controle.json), sans réglage a posteriori ni précision de numérisation démontrée.
+
+Précaution d’ambiguïté : dates brutes 2000, tracés non simples, classification numériquement instable au seuil, et couvertures majoritaires seulement après ajout des CR/ZB/boisements vont en « indéterminé » avec leur raison. Un changement possible de catégorie ne produit pas automatiquement une candidate. Résultat : 6 224 candidats (5 610 de 1947, 614 de 2010), 165 indéterminés, 28 525 maintenus. Objets sources conservés distincts entre années : ce ne sont pas 6 224 sites distincts. Longueurs/couvertures sur géométries originales EPSG:2154 ; affichage simplifié séparément. Aucun tracé ancien ne vaut preuve de disparition ou disponibilité foncière. Détails et reproduction : [C1](../../04_pipeline/c1/README.md).

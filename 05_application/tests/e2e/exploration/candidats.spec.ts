@@ -38,8 +38,16 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
   expect(erreurs).toEqual([]);
 });
 
-test('candidats : pilote réel indisponible (producteur D02 en attente du socle)', async ({ page }) => {
+test('candidats réels C1 : bilan complet et lecture progressive par année', async ({ page }) => {
   await page.goto('/');
   await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
-  await expect(page.locator('details.candidats')).toContainText('socle EPSG:2154');
+  const pan = page.locator('details.candidats');
+  expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('6 224 liaisons');
+  expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('28 525 tracés maintenus');
+  await expect(pan.locator('.liste-candidats details.candidat')).toHaveCount(50);
+  await pan.locator('.liste-candidats').getByRole('button', {name:'Afficher 50 tracés de plus'}).click();
+  await expect(pan.locator('.liste-candidats details.candidat')).toHaveCount(100);
+  await pan.getByRole('combobox', {name:'Année source — liste-candidats'}).selectOption('2010');
+  await expect(pan.locator('.liste-candidats details.candidat')).toHaveCount(50);
+  await expect(pan.locator('.liste-candidats')).toContainText('50 / 614');
 });

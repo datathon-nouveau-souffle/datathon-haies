@@ -57,3 +57,7 @@ Interfaces à formaliser à l’étape 2 (C0) : charger un DatasetVersion ; sél
 ## Décisions scientifiques encore ouvertes
 
 D01 : [influence structurelle des paires de bois, choisie par C0 après délégation de Rayan](DECISION_D01.md) ; formule et dénominateur distincts de dPC, aucune validation biologique implicite. D02 : [validation descriptive du 9 novembre](DECISION_D02.md), catégories et anomalies fixées ; seuils d’appariement automatique non validés. D03 : variantes et paramètres justifiés, distinction précision géométrique/dispersion. Les IA peuvent préparer les expériences et proposer des solutions ; elles n’attribuent pas à l’équipe un choix non confirmé. Une fonction dépendante reste indisponible sur données réelles pendant la décision, mais les autres lots continuent.
+
+## Complément C1 réel — 9 novembre 2026
+
+La règle d’entrée des candidats au catalogue avant scénario ci-dessus s’applique aux scénarios du **cœur v0.2**. L’extension additive `restaurations` 1.0 référence des objets du produit `candidats` 1.0 : identités, gain, longueur et paramètres contrôlés, sans les insérer dans le catalogue 2016. `metadata.indicateur`/`dpc` restent null. Métrique propre : paires de bois reliées, référence D01 exacte ; anciens consommateurs préservés. Contrat et validations : [README applicatif des contrats](../../05_application/contracts/README.md), production : [C1](../../04_pipeline/c1/README.md). D03 fixe maintenant la règle de raccord et ses résultats réels ; aucun poids de bois ni dispersion biologique ajouté.

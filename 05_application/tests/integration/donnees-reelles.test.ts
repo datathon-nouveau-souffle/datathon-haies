@@ -23,7 +23,7 @@ describe.skipIf(!existsSync(`${COPIE}troncons.geojson`))('pilote réel — copie
     const p = r.paquet;
     expect(p.fictif).toBe(false);
     expect(p.version).toMatchObject({ coeur: '0.2', manifeste: '0.3', millesime: 2016, parametres_hash: 'cb423ff20342903dd054d319df0e35b7c721ec89d2322e389ef9d4f62d0a9827' });
-    expect([p.troncons.length, p.boisements.length, p.scenarios.length]).toEqual([15_520, 610, 0]);
+    expect([p.troncons.length, p.boisements.length, p.scenarios.length]).toEqual([15_520, 610, 13]);
     expect(p.avertissements).toEqual([]);
     expect(p.troncons.every(t => t.properties.dpc === null)).toBe(true);
     const c = catalogue(p);
@@ -33,6 +33,8 @@ describe.skipIf(!existsSync(`${COPIE}troncons.geojson`))('pilote réel — copie
     expect(p.metadata.indicateur).toBeNull();
     expect(entreesFonction(p, 'F09').etat).toBe('disponibles');
     expect(p.extensions.priorites.etat).toBe('disponible');
+    for (const n of ['candidats', 'sensibilite', 'restaurations'] as const) expect(p.extensions[n].etat).toBe('disponible');
+    expect(p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length).toBe(6389);
   }, 60_000);
 
   it('identifiants et mesures identiques aux exports du producteur (seules les coordonnées sont arrondies)', () => {

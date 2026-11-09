@@ -12,7 +12,7 @@
       "date_recuperation": "2026-11-07",
       "empreinte_sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
       "transformations": [
-        "Couches « haies 2016 » et « bois 2016 » extraites de l’archive ATOM (6 SHP) ; les états 1947 et 2010 ne sont pas dans ce paquet",
+        "Couches haies et bois 2016 extraites de l’archive ATOM ; les états 1947/2010 sont distribués séparément et alimentent le produit C1.",
         "Objets entiers, sans découpe aux jonctions ; id = source_uid (nom du SHP et numéro de ligne)",
         "Longueurs et surfaces calculées en EPSG:2154, géométries publiées en EPSG:4326",
         "Composantes : contacts exacts entre objets entiers (tolérance 0 m), sans validation écologique"
@@ -57,6 +57,29 @@
       ],
       "couches": [
         "secteurs"
+      ]
+    },
+    {
+      "source_id": "H11_C1",
+      "titre": "H11 : candidats D02, restaurations et sensibilité D03",
+      "producteur": "DREAL Normandie ; transformations C1 du projet Haies du bocage",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+      "millesime": 2016,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
+      "couches": [
+        "candidats",
+        "restaurations",
+        "sensibilite"
+      ],
+      "transformations": [
+        "Calcul du 9 novembre 2026 sur les GeoPackages locaux EPSG:2154 ; empreintes dans 04_pipeline/c1/reference/controle.json. Licence relue dans les XML H11, aucune acquisition nouvelle.",
+        "D02 : couverture de chaque objet haie historique par les tampons 10 m des haies 2016, seuil strict de 50 %. 6 224 candidats, 165 indéterminés et 28 525 maintenus comptés hors liste. Aucun regroupement entre années : ce ne sont pas 6 224 projets distincts.",
+        "D03 : référence L2 exacte conservée à 0 m ; liens virtuels de proximité haie-haie et haie-bois, supprimés avec leurs parents, à 1/2/5 m et 10 m séparé. Classement sensible selon les critères fixés avant résultats.",
+        "13 restaurations isolées à gain positif, référence 2 719 paires ; 6 211 candidats à gain nul restent consultables. Ni dPC, ni coût, disponibilité foncière ou effet biologique déduits.",
+        "Tracé affiché simplifié à 1 m, EPSG:4326, 6 décimales ; mesures sur sources EPSG:2154 ; dates brutes conservées."
       ]
     }
   ]

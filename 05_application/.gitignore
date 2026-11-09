@@ -12,3 +12,8 @@ fixtures/valid/sensibilite*/
 fixtures/invalid/sensibilite-*/
 
 livraison/
+
+# Produits C1 extraits des archives déterministes versionnées.
+data/sensibilite.json
+data/candidats.json
+data/restaurations.json

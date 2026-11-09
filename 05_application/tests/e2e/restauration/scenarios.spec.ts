@@ -40,10 +40,32 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
   expect(erreurs).toEqual([]);
 });
 
-test('scénarios : pilote réel sans scénario, état expliqué et carte conservée', async ({ page, isMobile }) => {
+test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le cliché', async ({ page, isMobile }, info) => {
   await page.goto('/');
   await page.getByText('Scénarios de restauration', { exact: true }).click();
-  await expect(page.locator('details.scenarios')).toContainText('Aucun scénario précalculé');
+  const pan=page.locator('details.scenarios');
+  const choix=pan.getByRole('combobox', {name:'Choisir un scénario de restauration'});
+  await expect(choix.locator('option')).toHaveCount(14);
+  const id=await choix.locator('option').nth(1).getAttribute('value');
+  await choix.selectOption(id!);
+  await expect(pan).toContainText('Paires de bois reliées');
+  await expect(pan).toContainText('H11_haies_');
+  await expect(pan).toContainText('ne pas additionner les gains');
+  await pan.getByRole('button', {name:'Avec la liaison',exact:true}).click();
+  await expect(pan.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
+  await pan.getByRole('button', {name:'Ajouter le scénario à ma sélection',exact:true}).click();
+  await expect(pan.getByRole('button', {name:'Scénario dans ma sélection'})).toBeVisible();
+  await page.screenshot({path:info.outputPath('c1-scenario-reel.png')});
+  if(isMobile)await page.getByRole('button',{name:'Carte',exact:true}).click();
+  await expect(page.locator('.legende-restauration')).toBeVisible();
+  await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
+  await page.screenshot({path:info.outputPath('c1-scenario-carte.png')});
+  if(isMobile)await page.getByRole('button',{name:'Liste',exact:true}).click();
+  await pan.getByRole('button', {name:'Référence',exact:true}).click();
+  await expect(pan.locator('.etat-scenario')).toContainText('la liaison n’est pas dessinée');
+  await expect(page.locator('.legende-restauration')).toHaveCount(0);
+  await pan.getByRole('button', {name:'Remettre à zéro'}).click();
+  await expect(choix).toHaveValue('');
   if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
   await expect(page.locator('.leaflet-container')).toBeVisible();
 });
