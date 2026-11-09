@@ -250,11 +250,12 @@
       "lot": "C1/C3",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-15-sensibilite",
-      "commit": null,
+      "commit": "9bd13e06bcab5a7d4b0275e55a44e906f28ae8ed",
       "proof": "Contrat sensibilite 1.0 et F17 sur fixtures ; 6 tests Python rapport ; npm ci/build,181+1 ignoré puis182 réels ; Chromium75+3 ignorés existants, captures relues ; préparation108 documents et diff OK. macOS arm64, Node24.16.0.",
       "blocker": null,
-      "next_action": "Publication/fusion après recette. Calcul réel des variantes en attente de la règle de raccord C1 ; arrêt avant étape16.",
-      "spec": "etapes/15.md"
+      "next_action": "Livrée via #35 ; fusion après contrôles. C1 : règle de raccord puis variantes réelles. Arrêt avant étape16.",
+      "spec": "etapes/15.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35"
     },
     {
       "number": 16,

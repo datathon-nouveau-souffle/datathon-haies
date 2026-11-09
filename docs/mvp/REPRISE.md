@@ -57,7 +57,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape15 sur `codex/etape-15-sensibilite`, depuis main `442854a` (#34). Contrat et écran F17 sur fixtures, aucun raccord réel décidé. Références de publication à compléter après commit/PR.
+- Étape15 sur `codex/etape-15-sensibilite`, depuis main `442854a` (#34). Contrat et écran F17 sur fixtures, aucun raccord réel décidé. Réalisation `9bd13e0`, [PR #35](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35) vers main.
 - Fichiers : `05_application/src/features/f17/index.ts`, `src/core/contracts/sensibilite.ts`, `src/core/data/valider-sensibilite.ts`, `04_pipeline/sensibilite/rapporter.py` et son README ; contrat étape15 dans `05_application/contracts/README.md`.
 - Preuves : npm ci/build ; 181+1 ignoré, puis182 avec paquet réel ; Chromium75+3 ignorés existants, captures bureau/mobile relues ; 6 tests Python du rapport ; préparation/diff OK. macOS arm64, Node24.16.0/npm11.13.0/Python3.9.6, Chromium1254.
 - Compatibilité : cœur v0.2 et anciennes variantes v0.3 lisibles ; seule la nouvelle extension contrôlée permet F17. Null et série constante restent non évalués. Fixtures générées avant les tests, aucun paquet répétitif ajouté à Git ; données réelles inchangées.
