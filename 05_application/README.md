@@ -315,3 +315,33 @@ npm run test:smoke                     # 89 réussis + 3 ignorés existants
 Depuis la racine : `python3 docs/mvp/verifier_preparation.py` et `git diff --check` ; Python du socle : six tests C1, cinq priorité, 22 L2 ; 85 retraits réels et 51 restaurations vérifiés par copies complètes, deux productions identiques à l’octet. Captures bureau/mobile relues ; correction du cadrage à la première ouverture mobile d’un scénario, légende de la liaison et reset vérifiés. Le parcours réel hors ligne inclut maintenant sensibilité et restauration.
 
 Limites : référence 2016, pas de terrain actuel, faisabilité, foncier, coût, effet biologique ou risque de franchissement évalué ; pas de somme des gains. Firefox/WebKit/lecteurs d’écran non testés ; pas de nouvelle preuve Linux. Sources et autres lots préservés. Branche `codex/c1-resultats-reels` depuis `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Étape 18 (recette finale) non effectuée ici. Aucun déploiement.
+
+## Étape 18 — recette finale et livraison (9 novembre 2026)
+
+Recette des 19 fonctionnalités sur le paquet réel, sur bureau, mobile et clavier, avec coupure réseau réelle, reconstruction indépendante et paquet final. Rapport : [RECETTE_ETAPE18](../docs/mvp/RECETTE_ETAPE18.md) ; couverture critère par critère : [COUVERTURE_ETAPE18](../docs/mvp/COUVERTURE_ETAPE18.md).
+
+Cinq défauts constatés puis corrigés :
+- `telecharger.py --source` cassé ;
+- cadrage d’un scénario perdu pendant une animation de zoom ou avant le chargement de la carte ;
+- réserve D03 « pas encore évaluée » alors que le classement est sensible ;
+- coquille « cass » ;
+- panneau hors ligne refermé et focus perdu après préparation.
+
+Nouveaux parcours : `tests/e2e/recette/recette-18.spec.ts` (exports réels confrontés aux sources, millésime, clavier seul, bilans C1, fichiers refusés), deux parcours de cadrage dans `tests/e2e/restauration/scenarios.spec.ts`, deux parcours hors ligne réels.
+
+Commandes réellement exécutées dans `05_application/`, macOS arm64/Node24.16.0/npm11.13.0, commit `aba7386` :
+
+```sh
+npm ci
+npm run build                          # données 1 365 Ko gzip ; copie hors ligne 41 fichiers, 45,6 Mo
+npm test                               # 200 réussis + 1 ignoré
+HAIES_PAQUET_REEL=$PWD/data npm test   # 201 réussis
+npm run test:smoke                     # 105 réussis + 5 ignorés (3 existants, 2 sans objet sur mobile)
+npm run paquet:local                   # haies-local-*.zip, lancé extrait par python3 demarrer.py
+```
+
+Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check`, tests Python (C1 6, priorité 5, L2 22, sensibilité 6, secteurs 3, mailles 2, téléchargement 1).
+
+Le paquet de livraison s’assemble avec `python3 06_livrables/preparer_livraison.py --sortie <dossier neuf>` après `npm run paquet:local`, sur un arbre Git propre. Il réunit le ZIP local, le code source, les données utilisées, les licences, les instructions et la recette ; il reste hors Git.
+
+Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Aucun déploiement ; la fusion finale est une action distincte.
