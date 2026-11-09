@@ -57,7 +57,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape17 sur `codex/etape-17-hors-ligne`, depuis main `766445b` (#36). Références de publication à compléter après commit/PR.
+- Étape17 sur `codex/etape-17-hors-ligne`, depuis main `766445b` (#36). Réalisation `83f4e15`, [PR #37](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37) vers main.
 - Fichiers : `05_application/src/offline/` (cache/versions/interface), `scripts/preparer-offline.mjs`, `scripts/paquet-local.py`, `tests/offline/hors-ligne.spec.ts` et unités F24. Détails de lancement et de garanties dans `05_application/README.md` et `src/offline/README.md`.
 - Preuves : npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.
 - Corpus de recette :38 fichiers /35120602 octets, version `a34a09760845`. ZIP généré non commité, lanceur `python3 demarrer.py`, serveur127.0.0.1 seulement. Mesures ponctuelles : liste236ms, préparation231ms, liste après recharge hors ligne224ms ; aucune requête distante. Pas de garantie de ces temps ailleurs.

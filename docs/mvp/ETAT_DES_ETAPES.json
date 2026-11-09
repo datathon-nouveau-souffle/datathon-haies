@@ -284,11 +284,12 @@
       "lot": "C6",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-17-hors-ligne",
-      "commit": null,
+      "commit": "83f4e15e68b79ab9e14f0981f5c1fc0e3cb0a5ee",
       "proof": "npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Publier/fusionner puis arrêt avant18 ; attendre C1 et la demande de recette finale.",
-      "spec": "etapes/17.md"
+      "next_action": "Livrée via #37 ; fusion après contrôles puis arrêt avant18. Attendre C1 et la demande de recette finale.",
+      "spec": "etapes/17.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37"
     },
     {
       "number": 18,
