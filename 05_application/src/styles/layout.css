@@ -106,3 +106,4 @@
 .parametres-reseau { overflow-wrap: anywhere; }
 
 .legende-mailles { max-width: 220px; padding: 8px; background: #fff; color: #26332e; border: 1px solid #7c8b84; font: 12px/1.4 system-ui; }
+@media (max-width: 760px) { .legende-mailles { margin-bottom: 210px !important; } }

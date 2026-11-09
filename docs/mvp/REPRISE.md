@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape9 terminée sur `codex/etape-09-mailles`, base main123a3fe. Réalisation/PR ajoutées après publication.
+- Étape9 terminée sur `codex/etape-09-mailles`, base main123a3fe. Réalisation ab4c3a3, [PR #27](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27).
 - Fichiers : pipeline `04_pipeline/mailles/`, complément mailles.geojson et contrat/validation, F08, carte/port, intégration coquille, styles/légende, tests et README.
 - 293 mailles1km, origine Lambert93(0,0), partition x/y croissants, unions Nature=haie sur périmètre commun. Revue Axel documentée ; couverture géométrique réelle au lieu d’un seuil de longueur. Écarts de conservation des trois états <0,000001m ; zéro de référence donne relative null. Aucune disparition déduite ni seuil d’appariement adopté.
 - Contrôles npm ci/build, 123 tests+1 ignoré puis124 réels, Chromium51+3 ignorés existants ; captures bureau/mobile relues, légende explicative ajoutée sur carte pour mobile. Deux tests Python frontière/traversée/superposition/zéro/signe ; préparation/diff OK. Node24.16/npm11.13/macOS arm64. Firefox/WebKit non contrôlés. Données initiales826Ko gzip, hors historiques optionnels.

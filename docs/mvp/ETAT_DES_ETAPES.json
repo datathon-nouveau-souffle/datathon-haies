@@ -148,11 +148,12 @@
       "lot": "C1/C2",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-09-mailles",
-      "commit": "123a3fe",
+      "commit": "ab4c3a37c2d156c4de345f834d22de596befa85a",
       "proof": "npm ci/build ; 123 +1 ignoré puis124 avec réel ; Chromium51 +3 ignorés existants, captures relues ; 2 tests Python grille et conservation réelle <0,000001m ; préparation/diff OK.",
       "blocker": null,
       "next_action": "Publier/fusionner puis étape10.",
-      "spec": "etapes/09.md"
+      "spec": "etapes/09.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27"
     },
     {
       "number": 10,
