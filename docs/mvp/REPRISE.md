@@ -1,14 +1,16 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre 2026, Codex (Rayan). Étapes1–14 et D03 (#34) fusionnées ; étape15 fusionnée (#35), étape16 réalisée, publication en cours. Vérifier Git et l’état des PR à la reprise.
+Dernière mise à jour : 9 novembre2026, Codex (Rayan). Étapes1–16 fusionnées dans main ; étape17 réalisée, PR de livraison à vérifier dans Git. Arrêt avant18 demandé par Rayan.
 
 ## Publication
 
 Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — étape 17 autorisée
+## Prochaine action — arrêt avant la recette finale
 
-Étape16 réalisée : exports CSV/JSON et fiche HTML imprimable locale, sélection ou résultats filtrés complets. Après vérification de sa publication/fusion, lancer l’étape17 autorisée par Rayan ; arrêt avant18. C1 reste attendu pour la règle de raccord et les résultats réels ; candidats/scénarios réels et contrat indicateur v0.2 toujours en attente. Les fonctions sans résultats réels le signalent.
+Étapes16 et17 réalisées selon le mandat de Rayan. Après vérification de la PR de l’étape17 et de sa fusion, **arrêter avant l’étape18**. Le prochain jalon est la recette finale, à lancer sur demande ; C1 reste attendu pour la règle de raccord, les variantes de sensibilité et les candidats/scénarios réels. Aucun résultat réel absent n’a été complété, aucun raccord scientifique décidé, aucun déploiement.
+
+F19 : exports CSV/JSON et fiche HTML/SVG locale, sélection ou résultats filtrés complets. F24 : copie web versionnée préparée explicitement, corpus vérifié avant activation, ancienne copie conservée si échec ; archive locale avec lanceur Python sans dépendance supplémentaire. Corps du pilote et historiques embarqués, fond IGN distant facultatif.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -38,13 +40,13 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes1–14 intégrées, étape15 réalisée sur fixtures | Codex (Rayan) | `codex/etape-15-sensibilite`, voir relais | publication/fusion puis arrêt avant étape16 |
+| C0 | étapes1–16 intégrées, étape17 réalisée | Codex (Rayan) | `codex/etape-17-hors-ligne`, voir relais | publication/fusion puis arrêt avant18 |
 | C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
 | C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
 | C3 | F12 (candidats) livrée sur fixtures à l'étape 13 | Claude (pour Marius) | PR étape13 | candidats réels en attente du socle (C1) ; F13/étape 14 |
 | C4 | F13 livrée sur fixtures à l'étape 14 | Claude (pour Marius) | PR étape14 | scénarios réels (C1) ; contrat indicateur à trancher |
-| C5 | attend contrat C0 | non réservé | F18/F19/F21 spécifiées | sélection versionnée et restitution |
-| C6 | attend premier chemin C0 | non réservé | F22/F24 spécifiées | protocole intégration et offline |
+| C5 | F18/F21 intégrées, F19 livrée | Codex (Rayan) pour F19 | PR #36, fusion766445b | recette finale sur demande |
+| C6 | F22 intégrée, F24 réalisée | Codex (Rayan) pour F24 | étape17, voir relais | arrêt avant18 |
 
 ## Décisions ouvertes et chemins de continuation
 
@@ -55,10 +57,12 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape16 sur `codex/etape-16-exports`, depuis main `38bf7eb` (#35). Réalisation `fcb8e06`, [PR #36](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36) vers main.
-- Fichiers : `05_application/src/features/f19/` (instantané, CSV/JSON, HTML/SVG, aperçu isolé), `src/styles/print.css`, tests `unit/f19/` et `e2e/export/`. Contrat de sortie étape16 documenté ; cœur et données réelles inchangés.
-- Preuves : npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.
-- PDF : carte de portée sans tuile distante, en-têtes répétés, aucun gain additionné. Fiche unique = explications F10 ; listes complètes = valeurs et définitions. Null reste non calculé.
-- Limites : Chromium seulement ; C1 réel toujours attendu. Première action : fusion16 après contrôles, puis17 ; arrêt avant18 demandé par Rayan.
+- Étape17 sur `codex/etape-17-hors-ligne`, depuis main `766445b` (#36). Réalisation `83f4e15`, [PR #37](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37) vers main.
+- Fichiers : `05_application/src/offline/` (cache/versions/interface), `scripts/preparer-offline.mjs`, `scripts/paquet-local.py`, `tests/offline/hors-ligne.spec.ts` et unités F24. Détails de lancement et de garanties dans `05_application/README.md` et `src/offline/README.md`.
+- Preuves : npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.
+- Corpus de recette :38 fichiers /35120602 octets, version `a34a09760845`. ZIP généré non commité, lanceur `python3 demarrer.py`, serveur127.0.0.1 seulement. Mesures ponctuelles : liste236ms, préparation231ms, liste après recharge hors ligne224ms ; aucune requête distante. Pas de garantie de ces temps ailleurs.
+- Tests sous réseau réellement coupé : pilote réel fiche/source/export ; scénario fictif signalé dans un manifeste de test uniquement ; mises à jour v1→v2, refus v3 corrompue en conservant v2, stockage refusé et effacement confirmé préservant les sélections. Les fixtures n’entrent pas dans l’archive réelle.
+- Limites : première ouverture sans fichiers non promise ; garantie limitée au corpus préparé ; fond IGN distant ; C1 réel et question indicateur v0.2 toujours attendus ; Firefox/WebKit/lecteurs d’écran non testés. Données réelles inchangées.
+- Première action suivante : vérifier publication/fusion17 puis **arrêt avant18**. Sur demande ultérieure, recette finale avec état explicite des livraisons C1.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.

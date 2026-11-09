@@ -1,7 +1,10 @@
+import { installerRechargeCoherente } from './offline';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
 import './styles/print.css';
+
+installerRechargeCoherente();
 
 const root = document.querySelector<HTMLElement>('#app');
 if (!root) throw new Error('Point de montage #app introuvable.');

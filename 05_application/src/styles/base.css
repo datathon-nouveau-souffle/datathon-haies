@@ -132,3 +132,6 @@ ul.liste-problemes { padding-left: var(--space-6); overflow-wrap: anywhere; }
 .fiche-export-dialog { width:min(1100px,94vw); height:90dvh; padding:16px; border:1px solid var(--color-control-border); background:var(--color-surface); color:var(--color-text); }
 .fiche-export-dialog::backdrop { background:rgb(36 49 46 / 45%); }
 .fiche-export-dialog iframe { width:100%; height:calc(100% - 70px); border:0; margin-top:12px; }
+
+.hors-ligne { border-top:1px solid var(--color-border); padding-block:12px; }
+.hors-ligne summary { cursor:pointer; font-weight:600; }

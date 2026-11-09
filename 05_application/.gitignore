@@ -10,3 +10,5 @@ public/data/*
 # Fixtures D03 régénérées avant les tests (évite dix copies du même paquet).
 fixtures/valid/sensibilite*/
 fixtures/invalid/sensibilite-*/
+
+livraison/
