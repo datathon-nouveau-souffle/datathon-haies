@@ -1,3 +1,123 @@
-// F09 — Priorités de préservation. Emplacement réservé ; aucune implémentation.
-// Lire docs/mvp/features/F09.md et l’étape de développement associée.
-export {};
+// F09 — Priorités de préservation (docs/mvp/features/F09.md, DECISION_D01).
+// Affiche le produit `priorites` 1.0 validé : aucune valeur recalculée dans le navigateur, aucun
+// classement présenté comme robuste (D03 ouverte), aucun simulateur public de retrait (F11 exclue).
+import type { PaquetDonnees } from '../../core/contracts/modele';
+import type { ValeurPriorite } from '../../core/contracts/v0_3';
+import { effetDe, indexPriorites, type IndexPriorites } from '../../core/data/priorites';
+import { compte, nombre } from '../../shared/format/nombres';
+import { bouton, el } from '../../shared/ui';
+import { entreesFonction } from '../f22';
+
+export { effetDe, indexPriorites, type IndexPriorites };
+
+/** Cellule de liste : « 280 paires (10,3 %) », « 0 (calculé) » ou null (affiché « non calculé »). */
+export function celluleInfluence(index: IndexPriorites | null, id: string): string | null {
+  const v = index?.parId.get(id);
+  if (!v || v.valeur === null) return null;
+  if (v.paires_perdues === 0) return '0 (calculé)';
+  return `${compte(v.paires_perdues, 'paire')} (${nombre(v.valeur, 1)} %)`;
+}
+
+/** Libellé court lisible : numéro de ligne source après le dernier « : » ; l’ID complet reste en infobulle et dans la fiche. */
+export const libelleCourt = (id: string): string => {
+  const i = id.lastIndexOf(':');
+  return i >= 0 && i < id.length - 1 ? `Haie …:${id.slice(i + 1)}` : id;
+};
+
+export interface Resume {
+  readonly total: number;
+  readonly positifs: number;
+  readonly nuls: number;
+  readonly nonCalcules: number;
+  /** Les premiers résultats positifs, ordre producteur (paires décroissantes puis ID). */
+  readonly premiers: readonly ValeurPriorite[];
+}
+
+/** Résumé d’un ensemble d’identifiants (pilote ou commune) ; pur. */
+export function resumer(index: IndexPriorites, ids: readonly string[], n = 5): Resume {
+  let positifs = 0;
+  let nuls = 0;
+  let nonCalcules = 0;
+  const dedans = new Set(ids);
+  for (const id of dedans) {
+    const e = effetDe(index, id);
+    if (e === 'positif') positifs++;
+    else if (e === 'nul') nuls++;
+    else nonCalcules++;
+  }
+  // `valeurs` est déjà dans l’ordre du producteur ; on le conserve sans retrier.
+  const premiers = index.fichier.valeurs.filter(v => v.valeur !== null && v.paires_perdues > 0 && dedans.has(v.source_uid)).slice(0, n);
+  return { total: dedans.size, positifs, nuls, nonCalcules, premiers };
+}
+
+export const RESERVE_ZERO = 'Un résultat nul ne signifie pas qu’une haie est sans intérêt écologique : abri, alimentation ou chemin plus court ne sont pas mesurés ici.';
+export const RESERVE_ROBUSTESSE = 'Classement non qualifié de robuste : la sensibilité aux hypothèses (D03) n’est pas encore évaluée.';
+export const RESERVE_PORTEE = 'Mesure structurelle du réseau cartographié en 2016 (contacts exacts) : ni déplacement d’espèces, ni état actuel du terrain.';
+
+export interface ActionsPriorites {
+  /** Trie la liste par influence et ne garde que les effets positifs. */
+  readonly classer: () => void;
+  readonly ouvrir: (id: string) => void;
+  readonly mettreEnEvidence: (active: boolean) => void;
+}
+
+/** Méthode et paramètres, accessibles mais repliés (lisibilité en démonstration). */
+export function blocMethode(index: IndexPriorites): HTMLElement {
+  const f = index.fichier;
+  const lignes: [string, string][] = [
+    ['Métrique', `${f.metric_id} (influence structurelle, pas un dPC)`],
+    ['Unité', `% des ${nombre(f.reference_paires, 0)} paires de bois reliées dans la référence`],
+    ['Référence', `cliché ${f.millesime}, ${f.fictif ? 'données fictives' : 'données réelles'}`],
+    ['Calcul', 'retrait interne de tous les segments d’une haie, puis recompte des paires de bois reliées ; rang dense, ex æquo au même rang'],
+    ['Produit', 'priorites.json — 04_pipeline/priorite/reference/ (DECISION_D01)'],
+    ['Empreinte des paramètres', f.parametres.parametres_hash],
+  ];
+  const dl = el('dl', { class: 'fiche-attributs' });
+  for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
+  return el('details', { class: 'methode-priorites' }, el('summary', {}, 'Méthode et paramètres'), dl,
+    el('p', { class: 'parametres-reseau' }, JSON.stringify(f.parametres)));
+}
+
+/**
+ * Panneau « Haies qui relient des bois » : lecture simple d’abord, méthode repliée.
+ * `ids` : objets du secteur courant (pilote ou commune) ; `ouvert`/`evidence` restaurent l’état visuel.
+ */
+export function panneauPriorites(p: PaquetDonnees, ids: readonly string[], portee: string, etat: { readonly ouvert: boolean; readonly evidence: boolean; readonly classe: boolean }, actions: ActionsPriorites): HTMLElement {
+  const index = indexPriorites(p);
+  const details = el('details', { class: 'priorites' }, el('summary', {}, 'Haies qui relient des bois'));
+  details.open = etat.ouvert;
+  if (!index) {
+    const e = entreesFonction(p, 'F09');
+    details.append(el('p', { class: 'aide' }, e.etat === 'disponibles' ? 'Priorités indisponibles.' : e.raison));
+    return details;
+  }
+  const r = resumer(index, ids);
+  const f = index.fichier;
+  const evidence = el('input', { type: 'checkbox', 'aria-label': 'Mettre en évidence sur la carte les haies qui relient des bois' });
+  evidence.checked = etat.evidence;
+  evidence.addEventListener('change', () => actions.mettreEnEvidence(evidence.checked));
+  const premiers = r.premiers.length
+    ? el('ol', { class: 'liste-priorites' }, ...r.premiers.map(v =>
+        el('li', {}, el('button', { type: 'button', class: 'lien-objet', 'data-id': v.source_uid, title: v.source_uid }, libelleCourt(v.source_uid)),
+          el('span', { class: 'aide' }, ` — ${compte(v.paires_perdues, 'paire')} de bois (${nombre(v.valeur, 1)} %), rang ${v.rang}`))))
+    : el('p', { class: 'aide' }, `Aucune haie de ce secteur ne sépare de paire de bois dans le calcul.`);
+  premiers.addEventListener('click', ev => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
+    if (b?.dataset['id']) actions.ouvrir(b.dataset['id']);
+  });
+  details.append(
+    el('p', {}, `Pour chaque haie, le calcul la retire temporairement et compte les paires de bois qui ne sont plus reliées par le réseau cartographié en ${f.millesime}.`),
+    el('p', { class: 'chiffres-priorites', role: 'status' },
+      `${portee} : ${compte(r.positifs, 'haie')} en séparent au moins une, ${compte(r.nuls, 'haie')} aucune`,
+      r.nonCalcules ? `, ${compte(r.nonCalcules, 'objet')} non calculé${r.nonCalcules > 1 ? 's' : ''}` : '',
+      `. Référence : ${compte(f.reference_paires, 'paire')} de bois reliées.`),
+    el('h3', {}, 'Celles qui en séparent le plus'),
+    premiers,
+    el('div', { class: 'rangee' }, bouton({ libelle: etat.classe ? 'Liste classée par influence' : 'Classer la liste par influence', presse: etat.classe, surClic: actions.classer })),
+    el('label', {}, evidence, 'Mettre en évidence sur la carte'),
+    el('p', { class: 'aide' }, RESERVE_ZERO),
+    el('p', { class: 'aide' }, RESERVE_ROBUSTESSE),
+    blocMethode(index),
+  );
+  return details;
+}

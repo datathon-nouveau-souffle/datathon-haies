@@ -6,6 +6,7 @@ import type { PaquetDonnees } from '../contracts/modele';
 import type { Emprise } from '../contracts/ports';
 import type { Boisement, Scenario, Troncon } from '../contracts/v0_2';
 import { empriseDe } from '../data/geometrie';
+import { comparerInfluence, effetDe, indexPriorites } from '../data/priorites';
 import type { EtatApplication, Filtres, VueScenario } from './etat';
 import { paquetDe } from './reducteur';
 
@@ -26,6 +27,16 @@ export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[]
   const secteurs = p.extensions.secteurs;
   const secteur = etat.secteur && secteurs.etat === 'disponible' ? secteurs.donnees.secteurs.find(s => s.id === etat.secteur) : null;
   const idsSecteur = secteur ? new Set(secteur.troncons_ids) : null;
+  const prio = indexPriorites(p);
+  const ordre = (a: Troncon, b: Troncon): number => {
+    const x = a.properties, y = b.properties;
+    switch (f.tri) {
+      case 'catalogue': return 0;
+      case 'identifiant': return x.id.localeCompare(y.id, 'fr');
+      case 'influence-decroissante': return comparerInfluence(prio, x.id, y.id);
+      default: return (f.tri === 'longueur-croissante' ? 1 : -1) * (x.longueur_m - y.longueur_m) || x.id.localeCompare(y.id, 'fr');
+    }
+  };
   const resultat = Object.freeze(
     p.troncons.filter(
       t =>
@@ -35,8 +46,9 @@ export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[]
         (f.natures.length === 0 || f.natures.includes(t.properties.nature)) &&
         (f.etats.length === 0 || f.etats.includes(t.properties.etat)) &&
         (f.composanteId === null || t.properties.composante_id === f.composanteId) &&
+        (f.effet === 'tous' || effetDe(prio, t.properties.id) === f.effet) &&
         (texte === '' || t.properties.id.toLowerCase().includes(texte)),
-    ).sort((a,b)=>f.tri==='catalogue'?0:f.tri==='identifiant'?a.properties.id.localeCompare(b.properties.id,'fr'):(f.tri==='longueur-croissante'?1:-1)*(a.properties.longueur_m-b.properties.longueur_m)||a.properties.id.localeCompare(b.properties.id,'fr')),
+    ).sort(ordre),
   );
   let parSecteur = parFiltres.get(f);
   if (!parSecteur) parFiltres.set(f, (parSecteur = new Map()));
@@ -49,7 +61,7 @@ export function selectIdsFiltres(etat: EtatApplication): readonly string[] {
 }
 
 export const selectFiltresActifs = (etat: EtatApplication): boolean =>
-  etat.filtres.longueurMin!==null || etat.filtres.longueurMax!==null || etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
+  etat.filtres.longueurMin!==null || etat.filtres.longueurMax!==null || etat.filtres.effet!=='tous' || etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
 
 export type ObjetSelectionne =
   | { readonly genre: 'troncon'; readonly objet: Troncon }

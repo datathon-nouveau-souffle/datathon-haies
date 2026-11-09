@@ -107,3 +107,17 @@
 
 .legende-mailles { max-width: 220px; padding: 8px; background: #fff; color: #26332e; border: 1px solid #7c8b84; font: 12px/1.4 system-ui; }
 @media (max-width: 760px) { .legende-mailles { margin-bottom: 210px !important; } }
+
+/* F09/F10 — priorités structurelles et explications (étape 12) */
+.priorites summary, .methode-priorites summary, .explication summary { cursor: pointer; }
+.liste-priorites { margin: 4px 0 8px; padding-left: 1.5em; }
+.liste-priorites li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.chiffres-priorites { font-variant-numeric: tabular-nums; }
+.legende-priorites { border-left: 4px solid var(--map-priorite); }
+.explication { border-left: 3px solid var(--color-border); padding-left: 8px; }
+.explication-positif { border-left-color: var(--map-priorite); }
+.faits-explication { margin: 4px 0; padding-left: 1.2em; }
+.faits-explication li { margin-bottom: 4px; }
+.refs-explication { font-size: var(--text-xs); overflow-wrap: anywhere; padding-left: 1.4em; }
+.refs-explication ul { padding-left: 1em; color: var(--color-text-secondary); }
+.leaflet-top .legende-priorites { margin-top: 8px; max-width: 240px; }

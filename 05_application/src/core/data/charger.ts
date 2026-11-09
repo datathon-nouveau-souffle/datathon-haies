@@ -123,6 +123,13 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
           if (p) ps.push(p);
         }
       }
+      if (v.ok && nom === 'priorites') {
+        const fp = v.valeur as FichiersExtensions['priorites'];
+        const p = await controleEmpreinte(fichier, 'parametres.parametres_hash', fp.parametres, fp.parametres.parametres_hash);
+        if (p) ps.push(p);
+        if (fp.fictif !== coeur.metadata.fictif)
+          ps.push({ code: 'fictif_mal_signale', gravite: 'erreur', fichier, chemin: 'fictif', message: `Priorités fictif=${fp.fictif} dans un paquet fictif=${coeur.metadata.fictif} : mélange réel/fictif refusé.` });
+      }
       const enErreur = ps.some(p => p.gravite === 'erreur');
       extensions[nom] = (enErreur ? { etat: 'invalide', problemes: ps } : { etat: 'disponible', donnees: v.valeur }) as never;
       if (!enErreur) problemes.push(...ps);

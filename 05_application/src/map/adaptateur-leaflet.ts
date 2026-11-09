@@ -32,6 +32,7 @@ interface Styles {
   troncon(t: Troncon): L.PathOptions;
   boisement: L.PathOptions;
   selection: L.PathOptions;
+  evidence: L.PathOptions;
   attenue: number;
 }
 
@@ -48,6 +49,7 @@ function lireStyles(): Styles {
           : { color: haie, weight: t.properties.nature === 'ZB' ? 4 : 2.5, dashArray: '', lineCap: 'round' },
     boisement: { color: haie, weight: 1, fillColor: couleur('--map-bois'), fillOpacity: 0.55 },
     selection: { color: couleur('--color-text'), weight: 6, opacity: 1 },
+    evidence: { color: couleur('--map-priorite'), weight: 5, dashArray: '' },
     attenue: 0.18,
   };
 }
@@ -79,6 +81,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let selectionId: string | null = null;
   let visibles: ReadonlySet<string> | null = null;
   let surlignes = new Set<string>();
+  let evidence: ReadonlySet<string> | null = null;
+  let legendeEvidence: L.Control | null = null;
   let cadrage: L.LatLngBounds | null = null;
   let paquet: PaquetDonnees | null = null;
 
@@ -92,7 +96,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     if (surlignes.has(id) && id !== selectionId) return { ...o.style, color: couleur('--color-text'), weight: 4, opacity: 1, fillOpacity: 0.55 };
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
-    const base = { ...o.style, opacity: visible ? 1 : styles.attenue };
+    const enEvidence = evidence?.has(id) ?? false;
+    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), opacity: visible ? 1 : styles.attenue };
     return o.style.fillColor ? { ...base, fillOpacity: visible ? 0.55 : 0.12 } : base;
   };
   const restyler = (id: string): void => {
@@ -103,6 +108,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
+      evidence = null;legendeEvidence?.remove();legendeEvidence=null;
       paquet = p;
       couches.troncons.clearLayers();
       couches.boisements.clearLayers();
@@ -140,6 +146,21 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
       })).addTo(carte);
+    },
+    mettreEnEvidence(ids, texte) {
+      const avant = evidence;
+      evidence = ids;
+      legendeEvidence?.remove();legendeEvidence=null;
+      if (ids && texte) {
+        legendeEvidence = new L.Control({ position: 'topleft' });
+        legendeEvidence.onAdd = () => { const d = L.DomUtil.create('div', 'legende-mailles legende-priorites'); d.textContent = texte; return d; };
+        legendeEvidence.addTo(carte);
+      }
+      for (const id of new Set([...(avant ?? []), ...(ids ?? [])])) {
+        restyler(id);
+        if (ids?.has(id) && id !== selectionId) index.get(id)?.couche.bringToFront();
+      }
+      if (selectionId) index.get(selectionId)?.couche.bringToFront();
     },
     cadrer(emprise) {
       carte.fitBounds(versLeaflet(emprise), { padding: [24, 24] });

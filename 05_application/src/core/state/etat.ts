@@ -20,7 +20,9 @@ export interface Filtres {
   readonly texte: string;
   readonly longueurMin: number|null;
   readonly longueurMax: number|null;
-  readonly tri: 'catalogue'|'identifiant'|'longueur-croissante'|'longueur-decroissante';
+  readonly tri: 'catalogue'|'identifiant'|'longueur-croissante'|'longueur-decroissante'|'influence-decroissante';
+  /** Effet structurel D01 (F09) : `tous` sans filtre ; `non_calcule` = absent du produit ou valeur null. */
+  readonly effet: 'tous'|'positif'|'nul'|'non_calcule';
 }
 
 export type VueScenario = 'avant' | 'apres';
@@ -41,7 +43,7 @@ export interface EtatApplication {
   readonly selectionScenarios: readonly string[];
 }
 
-export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '', longueurMin:null, longueurMax:null, tri:'catalogue' });
+export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '', longueurMin:null, longueurMax:null, tri:'catalogue', effet:'tous' });
 
 const initial: EtatApplication = {
   chargement: { etat: 'inactif' },

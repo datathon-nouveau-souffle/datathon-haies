@@ -32,6 +32,8 @@ export interface CarteInteractive extends MapPort {
   /** Rend l’objet visible : aucun mouvement s’il est déjà dans la vue à un zoom lisible ; sinon cadrage sur lui. */
   montrer(id: string): void;
   afficherMailles?(mailles: import('./v0_3').Mailles | null, avant: '1947'|'2010'): void;
+  /** F09 : met en évidence les haies données (effet structurel positif) ; `null` retire la mise en évidence et sa légende. */
+  mettreEnEvidence?(ids: ReadonlySet<string> | null, legende?: string): void;
   cadrerInitial(): void;
   /** Recalcule la taille après un changement de disposition (bascule mobile). */
   redimensionner(): void;

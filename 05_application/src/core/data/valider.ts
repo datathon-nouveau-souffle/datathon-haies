@@ -18,7 +18,9 @@ import {
   EXTENSIONS,
   NOM_MANIFESTE,
   STATUTS_APPARIEMENT,
+  METRIQUE_PRIORITE,
   STATUTS_SOURCE,
+  UNITE_PRIORITE,
   VERSION_EXTENSIONS,
   type FichiersExtensions,
   type Manifeste,
@@ -431,6 +433,68 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
       if(!['Polygon','MultiPolygon'].includes(g['type'] as string))ctx.type(ch,'polygone');
       controlerPositions(ctx,g['coordinates'],ch);
     });
+  },
+  priorites(c, fichier, brut, troncons, millesime) {
+    // Contrat additif « priorites » 1.0 (étape 12, méthode D01). Rien n’est recalculé ni corrigé :
+    // on refuse un fichier dont la valeur, le rang ou l’univers ne correspondent pas à la définition.
+    const ctx = new Contexte(c, fichier);
+    if (!estObjet(brut)) return ctx.type('', 'objet JSON');
+    if (!ctx.version(brut, '1.0')) return;
+    for (const k of ['fictif', 'millesime', 'metric_id', 'unite', 'reference_paires', 'parametres', 'valeurs']) ctx.champ(brut, k, '');
+    if (typeof brut['fictif'] !== 'boolean') ctx.type('fictif', 'booléen');
+    if (brut['millesime'] !== millesime)
+      c.erreur('reference_orpheline', fichier, 'millesime', `Priorités calculées pour ${JSON.stringify(brut['millesime'])}, paquet ${millesime} : résultats non transposables d’un cliché à l’autre.`);
+    if (brut['metric_id'] !== METRIQUE_PRIORITE)
+      c.erreur('version_inattendue', fichier, 'metric_id', `Métrique ${JSON.stringify(brut['metric_id'])} non prise en charge (attendu « ${METRIQUE_PRIORITE} », DECISION_D01).`);
+    if (brut['unite'] !== UNITE_PRIORITE) ctx.enumeration(brut['unite'], [UNITE_PRIORITE], 'unite');
+    const R = brut['reference_paires'];
+    const refOk = estEntier(R) && R >= 0;
+    if (!refOk) ctx.type('reference_paires', 'entier ≥ 0');
+    const params = brut['parametres'];
+    if (!estObjet(params)) ctx.type('parametres', 'objet');
+    else if (!(typeof params['parametres_hash'] === 'string' && HEX64.test(params['parametres_hash'])))
+      ctx.type('parametres.parametres_hash', 'SHA-256 hexadécimal minuscule (64 caractères)');
+    const valeurs = brut['valeurs'];
+    if (!Array.isArray(valeurs)) return ctx.type('valeurs', 'liste');
+    const vus = new Set<string>();
+    const rangParPaires = new Map<number, number>();
+    valeurs.forEach((x, i) => {
+      const ch = `valeurs[${i}]`;
+      if (!estObjet(x)) return ctx.type(ch, 'objet { source_uid, paires_perdues, valeur, rang }');
+      for (const k of ['source_uid', 'paires_perdues', 'valeur', 'rang']) ctx.champ(x, k, ch);
+      const uid = x['source_uid'];
+      if (!estChaineNonVide(uid)) return ctx.type(`${ch}.source_uid`, 'texte non vide');
+      if (vus.has(uid)) c.erreur('id_duplique', fichier, `${ch}.source_uid`, `« ${uid} » présent plusieurs fois.`);
+      vus.add(uid);
+      if (!troncons.has(uid)) c.erreur('reference_orpheline', fichier, `${ch}.source_uid`, `« ${uid} » absent de troncons.geojson.`);
+      const pp = x['paires_perdues'];
+      if (!(estEntier(pp) && pp >= 0 && (!refOk || pp <= (R as number)))) return ctx.type(`${ch}.paires_perdues`, 'entier entre 0 et reference_paires');
+      const v = x['valeur'];
+      const r = x['rang'];
+      if (refOk && R === 0) {
+        if (v !== null) c.erreur('valeur_interdite', fichier, `${ch}.valeur`, 'Référence nulle : la valeur doit être null (jamais 0 par substitution).');
+      } else if (refOk) {
+        const attendu = (100 * pp) / (R as number);
+        if (!estFini(v) || Math.abs(v - attendu) > 1e-9 * Math.max(1, attendu))
+          c.erreur('valeur_interdite', fichier, `${ch}.valeur`, `valeur = ${String(v)} alors que 100 × ${pp} / ${String(R)} = ${attendu} : unité ou dénominateur incohérent.`);
+      }
+      if (r === null) {
+        if (v !== null) c.erreur('rang_incoherent', fichier, `${ch}.rang`, 'Rang absent alors que la valeur est calculée.');
+        return;
+      }
+      if (!(estEntier(r) && r >= 1)) return ctx.type(`${ch}.rang`, 'entier ≥ 1 ou null');
+      if (v === null) c.erreur('rang_incoherent', fichier, `${ch}.rang`, 'Rang sans valeur : un classement exige une valeur.');
+      const deja = rangParPaires.get(pp);
+      if (deja !== undefined && deja !== r) c.erreur('rang_incoherent', fichier, `${ch}.rang`, `Même nombre de paires (${pp}) avec deux rangs différents (${deja} et ${r}).`);
+      rangParPaires.set(pp, r);
+    });
+    // Rang dense décroissant : la n-ième valeur distincte de paires_perdues porte le rang n.
+    [...rangParPaires.keys()].sort((a, b) => b - a).forEach((pp, i) => {
+      if (rangParPaires.get(pp) !== i + 1) c.erreur('rang_incoherent', fichier, 'valeurs', `${pp} paire(s) au rang ${rangParPaires.get(pp)} ; rang dense attendu ${i + 1}.`);
+    });
+    const absents = [...troncons.keys()].filter(id => !vus.has(id));
+    if (absents.length)
+      c.avertissement('resultat_absent', fichier, 'valeurs', `${absents.length} objet(s) du catalogue sans résultat de priorité (par ex. « ${absents[0]} ») : affichés « non calculé ».`);
   },
   chronologie(c, fichier, brut) {
     const ctx = new Contexte(c,fichier);

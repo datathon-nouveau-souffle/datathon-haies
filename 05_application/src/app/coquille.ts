@@ -22,6 +22,8 @@ import { rechercheSecteur } from '../features/f02';
 import { tableauSecteur, secteurDe } from '../features/f06';
 import { brancherCarte } from '../features/f01';
 import { construireFiche } from '../features/f04';
+import { celluleInfluence, effetDe, indexPriorites, panneauPriorites } from '../features/f09';
+import { sectionExplication } from '../features/f10';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
 import { ancre, sourceDeCouche, vueSources } from '../features/f21';
 
@@ -152,10 +154,17 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let zoneSelection:HTMLElement|null=null;
   let zoneFiltresAvances:HTMLElement|null=null;
   let choisirMaille: ((id:string)=>void)|null=null;
+  let zonePriorites: HTMLElement | null = null;
+  let evidenceActive = false;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
-  const colonnes = (e: EtatApplication): readonly Colonne<Troncon>[] => [
+  const colonnes = (e: EtatApplication, p: PaquetDonnees): readonly Colonne<Troncon>[] => {
+   const prio = indexPriorites(p);
+   // D01 : l’influence structurelle a sa propre colonne ; dpc reste lisible s’il est livré, jamais réutilisé.
+   const influence: Colonne<Troncon>[] = prio ? [{ titre: 'Paires de bois séparées', valeur: t => celluleInfluence(prio, t.properties.id), numerique: true }] : [];
+   const dpc: Colonne<Troncon>[] = !prio || p.troncons.some(t => t.properties.dpc !== null) ? [{ titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true }] : [];
+   return [
     {
       titre: 'Identifiant',
       valeur: t => t.properties.id,
@@ -165,9 +174,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     },
     { titre: 'Nature', valeur: t => t.properties.nature },
     { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
-    { titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true },
+    ...influence,
+    ...dpc,
     {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>bouton({libelle:`${e.selectionPersonnelle.includes(t.properties.id)?'Retirer':'Ajouter'} ${t.properties.id}`,surClic:()=>m.envoyer({type:e.selectionPersonnelle.includes(t.properties.id)?'selection/retiree':'selection/ajoutee',id:t.properties.id})})},
   ];
+  };
 
   const listeHaies = (e: EtatApplication, p: PaquetDonnees): HTMLElement => {
     const filtres = selectTronconsFiltres(e);
@@ -176,7 +187,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       message: p.troncons.length === 0 ? 'Le paquet est valide mais ne contient aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
       action: p.troncons.length > 0 && selectFiltresActifs(e) ? bouton({ libelle: 'Retirer les filtres', surClic: () => m.envoyer({ type: 'filtres/reinitialises' }) }) : undefined,
     });
-    const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnes(e), filtres.slice(0, LIGNES_MAX), vide);
+    const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnes(e, p), filtres.slice(0, LIGNES_MAX), vide);
     if (filtres.length <= LIGNES_MAX) return t;
     return el('div', {}, t, el('p', { class: 'aide' }, `${compte(LIGNES_MAX, 'ligne')} affichées sur ${nombre(filtres.length, 0) ?? ""}. Affinez la recherche pour voir les autres.`));
   };
@@ -195,7 +206,27 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
     if(zoneSelection){const ouvert=zoneSelection.querySelector('details')?.open;zoneSelection.replaceChildren(selectionLocale(p,e,a=>m.envoyer(a),messageStockage));if(ouvert)zoneSelection.querySelector('details')!.open=true;}
-    if(zoneFiltresAvances){const ouvert=zoneFiltresAvances.querySelector('details')?.open;zoneFiltresAvances.replaceChildren(controlesFiltres(e.filtres,f=>m.envoyer({type:'filtres/modifies',filtres:f}),()=>{m.envoyer({type:'secteur/choisi',code:null});m.envoyer({type:'filtres/reinitialises'});}));if(ouvert)zoneFiltresAvances.querySelector('details')!.open=true;}
+    if(zoneFiltresAvances){const ouvert=zoneFiltresAvances.querySelector('details')?.open;zoneFiltresAvances.replaceChildren(controlesFiltres(e.filtres,f=>m.envoyer({type:'filtres/modifies',filtres:f}),()=>{m.envoyer({type:'secteur/choisi',code:null});m.envoyer({type:'filtres/reinitialises'});},indexPriorites(p)!==null));if(ouvert)zoneFiltresAvances.querySelector('details')!.open=true;}
+    if (zonePriorites) {
+      const ouvert = zonePriorites.querySelector('details')?.open ?? false;
+      const secteur = e.secteur ? secteurDe(p, e.secteur) : null;
+      const ids = secteur ? secteur.troncons_ids : p.troncons.map(t => t.properties.id);
+      const classe = e.filtres.tri === 'influence-decroissante' && e.filtres.effet === 'positif';
+      zonePriorites.replaceChildren(panneauPriorites(p, ids, secteur ? secteur.nom : 'Pilote', { ouvert, evidence: evidenceActive, classe }, {
+        classer: () => m.envoyer({ type: 'filtres/modifies', filtres: classe ? { tri: 'catalogue', effet: 'tous' } : { tri: 'influence-decroissante', effet: 'positif' } }),
+        ouvrir: id => {
+          declencheur = 'liste';
+          m.envoyer({ type: 'objet/selectionne', id });
+          zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+        },
+        mettreEnEvidence: active => {
+          evidenceActive = active;
+          const prio = indexPriorites(p);
+          carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
+            `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
+        },
+      }));
+    }
     chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
     if (!zoneHaies || !filtresListe) return;
     const objet = selectObjetSelectionne(e);
@@ -214,7 +245,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           const id = objet.objet.properties.id;
           m.envoyer({ type: e.selectionPersonnelle.includes(id) ? 'selection/retiree' : 'selection/ajoutee', id });
         },
-      });
+      }, objet.genre === 'troncon' ? [sectionExplication(p, objet.objet)] : []);
       filtresListe.hidden = true;
       zoneHaies.replaceChildren(fiche);
     } else {
@@ -294,6 +325,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       }
     });
     chiffres = el('div');
+    zonePriorites = el('div');
+    evidenceActive = false;
     zoneSelection=el('div');
     zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
@@ -315,7 +348,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

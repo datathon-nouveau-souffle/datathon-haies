@@ -23,7 +23,9 @@ export type CodeProbleme =
   | 'valeur_sans_indicateur'
   | 'fictif_mal_signale'
   | 'variantes_identifiants_differents'
-  | 'longueur_scenario_differente';
+  | 'longueur_scenario_differente'
+  | 'rang_incoherent'
+  | 'resultat_absent';
 
 export interface Probleme {
   readonly code: CodeProbleme;

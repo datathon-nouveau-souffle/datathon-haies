@@ -82,7 +82,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
       {
         libelle: ind ? `${ind.libelle ?? ind.id}` : 'Indicateur de connectivité',
         valeur: valeurCalculee(t.dpc, ind?.unite ?? null),
-        absent: ind ? 'non calculé' : 'non calculé (aucun indicateur livré dans ce paquet ; voir D01)',
+        absent: ind ? 'non calculé' : p.extensions.priorites.etat === 'disponible' ? 'non calculé (D01 a retenu l’influence structurelle, expliquée ci-dessous)' : 'non calculé (aucun indicateur livré dans ce paquet ; voir D01)',
         ...(t.dpc !== null ? { exacte: String(t.dpc) } : {}),
       },
     ],
@@ -92,7 +92,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
 }
 
 const CLES_FICHE: Record<Objet['genre'], readonly CleDefinition[]> = {
-  troncon: ['troncon', 'longueur_m', 'composante_id', 'dpc', 'millesime', 'parametres'],
+  troncon: ['troncon', 'longueur_m', 'composante_id', 'influence_paires_bois', 'dpc', 'millesime', 'parametres'],
   boisement: ['surface_m2', 'composante_id', 'millesime', 'parametres'],
 };
 
@@ -117,7 +117,8 @@ function liste(titre: string, lignes: readonly Ligne[]): HTMLElement {
   return el('section', { class: 'fiche-section', 'aria-label': titre }, el('h3', {}, titre), dl);
 }
 
-export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boolean, actions: ActionsFiche): HTMLElement {
+/** `complements` : sections rendues par d’autres fonctions (ex. explication F10), insérées après les résultats calculés. */
+export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boolean, actions: ActionsFiche, complements: readonly HTMLElement[] = []): HTMLElement {
   const c = contenuFiche(p, o);
   const props=o.objet.properties as unknown as Record<string,unknown>;
   const dates = ['annee_appa_brute','annee_disp_brute'].filter(k=>k in props).map(k=>el('p',{},`${k} : ${props[k] === null ? 'non renseignée' : String(props[k])}. Valeur brute ; 0/vide ne constituent pas une année.`));
@@ -132,6 +133,7 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     el('p', { class: 'fiche-reference' }, c.reference),
     liste('Attributs source', c.source), ...dates,
     liste('Résultats calculés', c.calcules),
+    ...complements,
     liste('Provenance', c.provenance),
     el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),
     el('details', { class: 'fiche-definitions' }, el('summary', {}, 'Définitions des champs'), blocDefinitions(CLES_FICHE[o.genre])),

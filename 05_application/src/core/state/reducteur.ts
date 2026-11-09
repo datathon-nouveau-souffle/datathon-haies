@@ -13,7 +13,7 @@ const objetConnu = (p: PaquetDonnees, id: string): boolean => p.index.troncons.h
 
 function memesFiltres(a: Filtres, b: Filtres): boolean {
   return (
-    a.longueurMin===b.longueurMin && a.longueurMax===b.longueurMax && a.tri===b.tri &&
+    a.longueurMin===b.longueurMin && a.longueurMax===b.longueurMax && a.tri===b.tri && a.effet===b.effet &&
     a.composanteId === b.composanteId &&
     a.texte === b.texte &&
     a.natures.length === b.natures.length &&

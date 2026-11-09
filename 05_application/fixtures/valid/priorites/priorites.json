@@ -1,0 +1,45 @@
+{
+ "schema_version": "1.0",
+ "fictif": true,
+ "millesime": 2016,
+ "metric_id": "influence_paires_bois_v1",
+ "unite": "pourcent_paires_reference",
+ "reference_paires": 1,
+ "parametres": {
+  "statut": "valeurs fictives pour tester l’interface",
+  "distance_dispersion_m": null,
+  "parametres_hash": "314dbb29e5ed433cd503f8602422d83574a5d5778c24a813a467162f50cc2841"
+ },
+ "valeurs": [
+  {
+   "source_uid": "fixture_haies:0",
+   "paires_perdues": 1,
+   "valeur": 100,
+   "rang": 1
+  },
+  {
+   "source_uid": "fixture_haies:2",
+   "paires_perdues": 1,
+   "valeur": 100,
+   "rang": 1
+  },
+  {
+   "source_uid": "fixture_haies:1",
+   "paires_perdues": 0,
+   "valeur": 0,
+   "rang": 2
+  },
+  {
+   "source_uid": "fixture_haies:3",
+   "paires_perdues": 0,
+   "valeur": 0,
+   "rang": 2
+  },
+  {
+   "source_uid": "fixture_haies:4",
+   "paires_perdues": 0,
+   "valeur": 0,
+   "rang": 2
+  }
+ ]
+}

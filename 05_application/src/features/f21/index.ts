@@ -34,10 +34,15 @@ export const DEFINITIONS = {
     definition: 'Groupe d’objets (haies et bois) qui se touchent directement, sans tolérance (0 m).',
     interpretation: 'Deux objets séparés de quelques mètres sont dans des composantes différentes : c’est un diagnostic de contacts, pas une connectivité écologique validée.',
   },
+  influence_paires_bois: {
+    terme: 'Influence sur les liaisons entre bois',
+    definition: 'Paires de bois qui ne sont plus reliées par le réseau cartographié quand le calcul retire tous les segments d’une haie, en % des paires reliées dans la référence 2016 (méthode D01 « influence_paires_bois_v1 »).',
+    interpretation: 'Mesure structurelle de contacts exacts, sans distance de déplacement ni qualité d’habitat ; ce n’est pas un dPC. « 0 (calculé) » ne signifie pas une haie sans intérêt écologique. Classement non qualifié de robuste tant que la sensibilité (D03) n’est pas évaluée.',
+  },
   dpc: {
     terme: 'Indicateur de connectivité (dPC)',
-    definition: 'Contribution d’un objet à la connectivité du réseau, selon l’indicateur retenu par l’équipe.',
-    interpretation: '« non calculé » tant que l’indicateur n’est pas choisi (décision D01). « 0 (calculé) » signifie un résultat calculé nul, pas une absence.',
+    definition: 'Contribution d’un objet à la connectivité du réseau selon un indicateur probabiliste (PC).',
+    interpretation: 'Non retenu en D01 : reste « non calculé » sur le pilote ; l’influence structurelle est publiée dans un champ séparé. « 0 (calculé) » signifie un résultat calculé nul, pas une absence.',
   },
   millesime: {
     terme: 'Millésime',

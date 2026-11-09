@@ -181,3 +181,29 @@ L’accueil est allégé : recherche/chiffres du secteur en premier, historique 
 Commandes réellement exécutées macOS arm64/Node24.16/npm11.13 : npm ci/build, npm test126+1 ignoré, HAIES_PAQUET_REEL=$PWD/data npm test127 ; browsers:install/test:smoke57+3 ignorés existants, captures bureau/mobile relues ; préparation et diff --check. Python du socle :5 tests méthode/PC et22 tests L2,32 recalculs réels structurels et24 PC concordants, reproduction du produit à l’octet près. Les commandes de calcul exactes et empreintes sont dans le README du pipeline ; environnement Python non modifié, autres navigateurs non testés.
 
 Arrêt demandé après étape11. Étape12 à lancer par Marius depuis main : contrat/validation/addition des résultats, F09/F10 et explications. D03 reste ouverte, pas de robustesse biologique annoncée.
+
+## Étape 12 — priorités structurelles et explications (F09/F10)
+
+Parcours de démonstration : chercher une commune → déplier « Haies qui relient des bois » → « Classer la liste par influence » et « Mettre en évidence sur la carte » → ouvrir une haie → lire « Pourquoi cette haie ressort ». Le panneau suit le secteur choisi (pilote ou commune) et donne les cinq haies qui séparent le plus de paires de bois, avec un libellé court (`Haie …:6271`, ID complet en infobulle et dans la fiche).
+
+| Élément | Rôle |
+|---|---|
+| `data/priorites.json` | Copie exacte du produit `04_pipeline/priorite/reference/priorites.json` (même SHA-256 `19704327…`), déclarée dans `paquet.json` |
+| Contrat `priorites` 1.0 | Validation à l’exécution : IDs du catalogue, valeur = 100 × paires / 2 719, rang dense, empreinte des paramètres, millésime et caractère fictif ; règles dans `contracts/README.md` |
+| `src/core/data/priorites.ts` | Index pur mémorisé, effet (`positif`/`nul`/`non_calcule`), ordre stable producteur |
+| `src/features/f09/` | Panneau, cellule de liste « 280 paires (10,3 %) » / « 0 (calculé) » / « non calculé », méthode et paramètres repliés |
+| `src/features/f10/` | Explications déterministes ; chaque phrase liste ses champs et valeurs exactes (« Données utilisées par chaque phrase ») ; `texteExplication` prêt pour l’export F19 |
+| F15 / état | Tri « Influence sur les liaisons entre bois » et filtre « Effet sur les liaisons entre bois », proposés seulement si l’extension est valide |
+| Carte | `mettreEnEvidence` via le port ; trait épais orangé (`--map-priorite`, contraste mesuré 5,09:1 sur le fond, 2,06:1 sur un bois) et légende ; seul `adaptateur-leaflet.ts` importe Leaflet |
+
+Invariants : `dpc` et `metadata.indicateur` restent `null` (colonne dPC masquée quand les priorités existent et que dpc est null partout ; la fiche renvoie à l’influence). Zéro calculé ≠ non calculé ; « un résultat nul ne signifie pas qu’une haie est sans intérêt écologique » affiché dans le panneau, la fiche et la légende. Réserve D03 (robustesse non évaluée) toujours visible. Aucun bouton de retrait public (F11 exclue), aucun calcul de graphe dans le navigateur. Paquets historiques : panneau indisponible avec la raison. Changement de comportement : un `dpc` fictif ne rend plus F09/F10 disponibles ; seules les priorités D01 le font.
+
+Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / npm 11.13.0 installés depuis le registre npm ; Chromium headless 1243 préinstallé, aliasé pour Playwright 1.65 car `browsers:install` est bloqué par le proxy sur `cdn.playwright.dev`) :
+
+- `npm ci` (0 vulnérabilité), `npm run build` : données 10 902 Ko → 9 523 Ko, **869 Ko gzip** pour le chargement initial (826 Ko avant, +43 Ko dus aux priorités ; historiques optionnels exclus).
+- `npm test` : 144 réussis + 1 ignoré ; `HAIES_PAQUET_REEL=$PWD/data npm test` : 145 réussis. Nouveaux : `tests/unit/f09/priorites.test.ts` (empreinte identique, contrat réel 15 520/2 719/397/280, 7 refus, tri stable, filtres, invariants dpc) et `tests/unit/f10/explication.test.ts` (positif, alternative, isolée, absente, indisponible).
+- `npm run browsers:install` : échec réseau (proxy) ; `npm run test:smoke` : **61 réussis + 3 ignorés existants** (57 + 4 nouveaux, `tests/e2e/exploration/priorites.spec.ts`). Deux attentes adaptées au comportement voulu : message dPC de la fiche réelle et arrêt clavier supplémentaire « Haies qui relient des bois ».
+- Captures bureau (1280×800) et mobile (Pixel 7) relues : panneau, carte mise en évidence, liste classée, fiche positive, fiche nulle. Défauts corrigés après relecture : identifiants complets illisibles dans la liste courte, légende recouvrant l’état du fond, accords « 1 paire … n’est plus reliée » et « autres haies ».
+- Python (3.9.25, GeoPandas 1.0.1, Shapely 2.0.7, NetworkX 3.2.1, environnement recréé selon `requirements.txt`) : 5 tests priorité, 22 tests L2, `preparer.py` reproduit `priorites.json` à l’octet près.
+
+Limites : Firefox/WebKit et macOS non testés ici ; lecteurs d’écran réels non testés ; export F19 non livré (étape 16). Une haie à effet nul n’est pas qualifiée (doublée ou hors chemin entre bois : non distingué). Le réseau associé cité dans l’explication vient des composantes L2 ; la partition des bois est identique à D01, celle des haies n’a pas été recontrôlée séparément.

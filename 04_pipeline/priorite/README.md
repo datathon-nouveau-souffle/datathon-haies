@@ -22,6 +22,8 @@ Une restauration éventuelle doit être calculée isolément sur une copie et le
 
 Le cœur v0.2 de l’application reste intact, `metadata.indicateur` et `dpc` restent null : la fonction d’affichage et le contrat exécutable du nouveau produit seront ajoutés à l’étape12. Aucun transfert vers `data/` ou `public/data/` dans cette étape.
 
+**Étape 12 :** le produit est copié sans modification dans `05_application/data/priorites.json` (test d’empreinte identique) et déclaré dans `paquet.json` ; contrat exécutable `priorites` 1.0 décrit dans `05_application/contracts/README.md`. Après un recalcul, recopier le fichier puis rejouer les tests : une copie divergente est refusée par le test d’empreinte. Le cœur v0.2 reste intact (`dpc`/`indicateur` null).
+
 ## Contrôles
 
 Le calcul optimisé ne visite que les composantes touchées par les enfants du parent. La référence de paires reste globale et constante. Recalcul complet sur 32 parents réels et sur groupes multi-arêtes synthétiques ; cinq tests réussis (les boucles synthétiques testent 80 retraits supplémentaires). Les contacts bois–bois sont indispensables : un contrôle de partition complète par IDs empêche leur omission.

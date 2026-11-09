@@ -75,6 +75,9 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
   await page.keyboard.press('Tab');
+  // Étape 12 : panneau F09 (ici sans priorités livrées : raison affichée à l’ouverture).
+  await expect(page.getByText('Haies qui relient des bois', {exact:true})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByText('Ma sélection (0)', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();

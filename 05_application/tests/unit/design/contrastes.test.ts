@@ -43,6 +43,8 @@ const PAIRES: [string, string, number, string][] = [
   ['map-haie', 'color-background', 3, 'trait de haie sur fond de carte'],
   ['map-candidat', 'color-background', 3, 'tirets de candidat'],
   ['map-chemin', 'color-background', 3, 'pointillés de chemin'],
+  ['map-priorite', 'color-background', 3, 'haie mise en évidence (F09)'],
+  ['map-priorite', 'map-bois', 1.5, 'haie mise en évidence au contact d’un bois'],
   ['color-water', 'color-background', 3, 'cours d’eau'],
 ];
 
