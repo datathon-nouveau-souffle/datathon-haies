@@ -73,6 +73,9 @@ def main():
     for nom in ['RECETTE_ETAPE18.md', 'COUVERTURE_ETAPE18.md']:
         (dossier / nom).write_text((RACINE / 'docs/mvp' / nom).read_text())
 
+    for entree, nom in [('CORRECTIONS_2026-11-09.md','CORRECTIONS_AUDIT.md'),('UTILISATION_DONNEES.md','UTILISATION_DONNEES.md'),('TRACEABILITE_DONNEES.csv','TRACEABILITE_DONNEES.csv')]:
+        (dossier / nom).write_bytes((RACINE / 'docs/mvp/audit' / entree).read_bytes())
+
     sommes = [f'{sha(p)}  {p.name}' for p in sorted(dossier.iterdir())]
     (dossier / 'SHA256SUMS.txt').write_text('\n'.join(sommes) + '\n')
     archive = a.sortie / f'{dossier.name}.zip'
