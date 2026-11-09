@@ -58,7 +58,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
     case 'F06':
       return depuisExtension(p.extensions.secteurs, 'Statistiques du secteur');
     case 'F03':
-      return CONTRAT_A_VENIR('5/7 (catalogue des couches)');
+      return p.boisements.length > 0 || p.extensions.communes.etat === 'disponible' ? ok : indispo('Aucune couche de contexte fournie.');
     case 'F05':
       return p.troncons.some(t => t.properties.composante_id !== null) ? ok : indispo('Aucune composante de réseau calculée (composante_id null partout).');
     case 'F07':

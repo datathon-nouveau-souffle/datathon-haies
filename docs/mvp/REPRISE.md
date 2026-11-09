@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-**Étape 6 terminée et vérifiée**, branche `codex/etape-06-recherche-secteurs` depuis `main` après #23 (`ff6a5e5`). Publier/fusionner sa PR vers `main`, puis étape 7. État courant : [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Recherche technique renommée ; recherche de communes et statistiques réelles disponibles.
+Étapes 6 (#24, b80ed5c) et 7 vérifiées. Étape 7 sur `codex/etape-07-contexte-reseau` depuis main : publier/fusionner puis étape 8. Rayan indique D02 validée le 9/11 ; retrouver le texte précis (appariement, tolérances, CR/ZB, cas 2000) avant toute application. Les documents précédents l'indiquent encore ouverte.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -55,9 +55,9 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 6 terminée sur `codex/etape-06-recherche-secteurs`, base `ff6a5e5`, réservation `2112dfc`. Réalisation `0856b62`, [PR #24](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24) vers `main`.
-- Fichiers : `04_pipeline/secteurs/`, registres de réception, `05_application/data/{communes.geojson,secteurs.json,paquet.json,sources.json}`, contrats/chargeur/validation, état/sélecteurs, F02/F06, coquille/styles, fixtures et tests.
-- Commandes exécutées le 9/11 : `npm ci`, `npm run build` (types inclus), `npm test` (116 + 1 ignoré), `HAIES_PAQUET_REEL=$PWD/data npm test` (117), `npm run browsers:install`, `npm run test:smoke` (41 + 3 ignorés existants), `python3 docs/mvp/verifier_preparation.py`, `git diff --check`. Captures réelles bureau/mobile relues. Environnement macOS arm64, Node 24.16.0/npm 11.13.0 ; Firefox/WebKit non contrôlés.
-- Python existant `.venv-socle` : 22 tests L2 et 3 tests de secteurs réussis. Génération répétée avec résultat identique ; 29 communes, conservation métrique vérifiée. Sources, empreintes, commandes et règle des frontières dans `04_pipeline/secteurs/README.md`.
-- Limites : géométrie administrative 2026 / haies 2016 ; chiffres limités au périmètre officiel, pas au territoire communal complet ; fragmentation non calculée. `composante_id` reste opaque et à normaliser par L2. D01–D03 ouvertes.
-- Prochaine action : PR vers `main`, fusion, puis lire étape 7/F03/F05 et inventorier les entrées réseau/contexte. Travaux locaux antérieurs de l’étape 2 Codex conservés dans leur worktree, non intégrés.
+- C0, étape 7 terminée sur `codex/etape-07-contexte-reseau`, base `b80ed5c` (main après #24). Réalisation dans la PR de cette branche, référence ajoutée après publication.
+- Fichiers : `src/features/f03/`, `f05/`, coquille, adaptateur Leaflet et port (communes), styles ; tests unitaires F05/F22 et parcours contexte/réseau.
+- Contexte initial : boisements 2016, limites communales 2026, sources/licences existantes. Aucune donnée ajoutée ; autres couches non embarquées (choix de sobriété), aucun enrichissement/jointure nouveau. L’interface réutilise les composantes L2 opaques et leurs paramètres sans recalcul ni normalisation. Surface cumulée des bois distincts, chevauchements éventuels inclus et expliqués.
+- Contrôles macOS arm64/Node24.16.0/npm11.13.0 : npm ci/build, 117 tests + 1 ignoré, 118 avec HAIES_PAQUET_REEL ; browsers:install et test:smoke 45 réussis + 3 ignorés existants. Captures réelles bureau/mobile relues. Python L2 22 réussites, préparation/diff OK. Débordement du hash corrigé après relecture des captures ; ordre clavier actualisé pour le contrôle de contexte. Commandes détaillées dans README.
+- Limites : Firefox/WebKit non vérifiés ; pas de nouveau calcul de graphe, ni de surface d’union réseau ; aucun seuil écologique adopté. Données générées toujours 795 Ko gzip. D01/D03 ouvertes. D02 annoncée validée par Rayan : référence exacte demandée, pas encore retrouvée dans main.
+- Prochaine action : fusionner étape 7, puis étape 8 en appliquant exclusivement les règles D02 consignées. Les six couches historiques sont présentes dans le socle local ; ne pas faire d’appariement par seul ID.

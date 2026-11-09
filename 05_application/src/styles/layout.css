@@ -102,3 +102,5 @@
 .suggestion { display:block; width:100%; text-align:left; padding:8px; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-control-border); }
 .suggestion[aria-selected="true"], .suggestion:hover { background:var(--color-accent-soft); }
 .tableau-secteur summary { cursor:pointer; }
+
+.parametres-reseau { overflow-wrap: anywhere; }
