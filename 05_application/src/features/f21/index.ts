@@ -58,7 +58,7 @@ export const DEFINITIONS = {
 export type CleDefinition = keyof typeof DEFINITIONS;
 
 /** Couches affichables et leur libellé. Le fond IGN n’est pas dans le paquet : sa source est embarquée ici. */
-export const COUCHES: Readonly<Record<string, string>> = { troncons: 'Haies (tronçons)', boisements: 'Boisements' };
+export const COUCHES: Readonly<Record<string, string>> = { troncons: 'Haies (tronçons)', boisements: 'Boisements', routes:'Routes (contexte)', hydrographie:'Hydrographie (contexte)' };
 
 export const SOURCE_FOND_IGN: Source = {
   source_id: 'fond-ign',
@@ -84,7 +84,7 @@ export interface Catalogue {
 export function catalogue(p: PaquetDonnees): Catalogue {
   const ext = p.extensions.sources;
   const sources = ext.etat === 'disponible' ? ext.donnees.sources : [];
-  const presentes = Object.keys(COUCHES).filter(c => (c === 'troncons' ? p.troncons.length : p.boisements.length) > 0);
+  const presentes = Object.keys(COUCHES).filter(c => c === 'troncons' ? p.troncons.length > 0 : c === 'boisements' ? p.boisements.length > 0 : p.extensions.contexte.etat === 'disponible' && p.extensions.contexte.donnees.couches.some(x=>x.id===c && x.features.length>0));
   const couvertes = new Set(sources.flatMap(s => s.couches ?? []));
   const alerte =
     ext.etat === 'disponible'

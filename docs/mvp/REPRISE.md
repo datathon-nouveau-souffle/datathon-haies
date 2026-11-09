@@ -36,3 +36,7 @@ macOS arm64, Node 24.16.0/npm 11.13.0 : `npm ci`, `npm run build`, `npm test` (1
 ## Mode de travail
 
 Mandat Rayan : terminer C1 en autonomie (fait). Étape 18 réalisée à la demande de Marius ; sa fiche fait de la fusion finale une action distincte du contrôle : PR ouverte, fusion par décision humaine. Une branche depuis main, une PR vers main, fusion après tous les contrôles requis. Écrire au journal unique, mettre à jour ce tableau, l’état des étapes et le README ; préserver les entrées et les travaux d’autrui. Arrêt sur décision scientifique réellement manquante, donnée indispensable absente ou conflit de comportement. Frontières : seul l’adaptateur Leaflet importe Leaflet, aucun calcul de graphe dans le navigateur, null = non calculé, fictif signalé, aucun déploiement.
+
+## Proposition F03 isolée après revue de PR40
+
+Branche codex/contexte-f03-separe depuis main9b696db, décision de Rayan le9/11. Cette proposition conserve uniquement les repères routes/hydro et leur contrat/provenance ; les corrections de l’audit sont enPR40 distincte. État : brouillon, ne pas fusionner. Date lue au registre et reconstruction identique vérifiées ; JSON réellement servi4833675octets, actuellement chargé au démarrage : chargement différé réel reste à développer avant toute intégration. Autres paramètres/données scientifiques inchangés.

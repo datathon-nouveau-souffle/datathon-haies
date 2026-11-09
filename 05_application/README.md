@@ -345,3 +345,7 @@ Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check
 Le paquet de livraison s’assemble avec `python3 06_livrables/preparer_livraison.py --sortie <dossier neuf>` après `npm run paquet:local`, sur un arbre Git propre. Il réunit le ZIP local, le code source, les données utilisées, les licences, les instructions et la recette ; il reste hors Git.
 
 Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Branche `etape-18-recette-livraison` depuis `cbc0b0f` ; [PR #39](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39) vers main. Aucun déploiement ; la fusion finale est une action distincte.
+
+## Proposition F03 séparée — brouillon
+
+Routes/hydrographie du socle comme repères uniquement. Après revue de PR40, Rayan demande une contribution séparée depuis main. Date de fin d’acquisition lue au registre, deux tests et archive reproduite à l’octet. Taille servie4833675octets ; chargement réseau actuellement initial malgré cases désactivées : point ouvert bloquant l’intégration. Aucun nouveau résultat scientifique ; la PR40 porte séparément les corrections A1–A6. Ne pas livrer cette branche en l’état.

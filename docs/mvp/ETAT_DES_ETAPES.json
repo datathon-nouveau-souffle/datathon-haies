@@ -316,5 +316,12 @@
     "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38",
     "proof": "Deux productions identiques à l’octet ; 6 tests C1,5 priorité,22 L2 ;85 retraits et51 restaurations vérifiés par graphe complet ; npm ci/build,199+1 ignoré puis200 réels,Chromium89+3 ignorés existants ; contrôle des contrats, exports, scénario réel hors ligne et captures bureau/mobile. Archives517942 octets.",
     "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
+  },
+  "proposition_f03": {
+    "status": "brouillon_hors_pr40",
+    "branch": "codex/contexte-f03-separe",
+    "base": "9b696db",
+    "proof": "npm ci/build ; 5 tests contexte ; 2 tests date ; archive reproduite à l’octet",
+    "blocker": "Chargement initial de 4833675octets à différer avant intégration ; décision et revue distinctes"
   }
 }

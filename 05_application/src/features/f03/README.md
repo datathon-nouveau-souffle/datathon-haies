@@ -1,7 +1,5 @@
-# F03 — Couches de contexte et croisements
+# F03 — Couches de contexte
 
-[Spécification](../../../../docs/mvp/features/F03.md) · [Ordre des étapes](../../../../docs/mvp/ORDRE_DEVELOPPEMENT.md).
+Fonction livrée : boisements H11 et communes ; complément après audit : routes et hydrographie IGN activables à la demande via contexte1.0. Couches de lecture, sans calcul de franchissement ni altération de sélection, scénario ou gains. Aucun import Leaflet ici ; MapPort gère l’activation, l’adaptateur crée les deux couches à leur première demande.
 
-Lot : C1/C2. Étape(s) : 7. Statut : emplacement réservé, fonction non implémentée.
-
-Compléter `index.ts` comme API publique étroite. Ajouter `model.ts` pour transformations/types propres à cette fonction, `view.ts` pour le rendu DOM et `styles.css` uniquement si nécessaire. Consommer les contrats/état partagés au lieu de les recopier. Les autres fonctions passent par l’API publique ; les calculs scientifiques restent hors du navigateur. Tests spécifiques dans `tests/unit/f03/`, parcours dans les dossiers e2e concernés. Aucun import Leaflet direct ici : utiliser l’interface MapPort.
+Sources, licence, date d’extraction et observation non datée sont explicites ; fichier refusé = contexte indisponible, carte/fiche maintenues. Voir 04_pipeline/contexte/README.md et les contrats. Les autres données du socle restent justifiées dans docs/mvp/audit/UTILISATION_DONNEES.md.
