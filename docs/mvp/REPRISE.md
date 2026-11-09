@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 6 terminée sur `codex/etape-06-recherche-secteurs`, base `ff6a5e5`, réservation `2112dfc`. Réalisation : commit de cette PR (référence exacte ajoutée après publication).
+- C0, étape 6 terminée sur `codex/etape-06-recherche-secteurs`, base `ff6a5e5`, réservation `2112dfc`. Réalisation `0856b62`, [PR #24](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24) vers `main`.
 - Fichiers : `04_pipeline/secteurs/`, registres de réception, `05_application/data/{communes.geojson,secteurs.json,paquet.json,sources.json}`, contrats/chargeur/validation, état/sélecteurs, F02/F06, coquille/styles, fixtures et tests.
 - Commandes exécutées le 9/11 : `npm ci`, `npm run build` (types inclus), `npm test` (116 + 1 ignoré), `HAIES_PAQUET_REEL=$PWD/data npm test` (117), `npm run browsers:install`, `npm run test:smoke` (41 + 3 ignorés existants), `python3 docs/mvp/verifier_preparation.py`, `git diff --check`. Captures réelles bureau/mobile relues. Environnement macOS arm64, Node 24.16.0/npm 11.13.0 ; Firefox/WebKit non contrôlés.
 - Python existant `.venv-socle` : 22 tests L2 et 3 tests de secteurs réussis. Génération répétée avec résultat identique ; 29 communes, conservation métrique vérifiée. Sources, empreintes, commandes et règle des frontières dans `04_pipeline/secteurs/README.md`.

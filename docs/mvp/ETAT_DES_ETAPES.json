@@ -96,11 +96,12 @@
       "lot": "C1/C2",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-06-recherche-secteurs",
-      "commit": "2112dfc (réservation ; réalisation dans la PR de cette branche)",
+      "commit": "0856b62143b5e4aea2841be3d8012b00fff9c01f",
       "proof": "Node 24.16.0 : npm ci/build ; 116 tests + 1 ignoré, 117 avec paquet réel ; Chromium 41 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 et secteurs 3 réussis ; préparation et diff --check OK.",
       "blocker": null,
       "next_action": "Publier et fusionner vers main après contrôles ; enchaîner étape 7.",
-      "spec": "etapes/06.md"
+      "spec": "etapes/06.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24"
     },
     {
       "number": 7,
