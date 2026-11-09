@@ -1,0 +1,35 @@
+{
+  "parents": 15520,
+  "segments": 16694,
+  "boisements": 610,
+  "reference_paires": 2719,
+  "parents_effet_positif": 397,
+  "parents_effet_nul": 15123,
+  "recalculs_complets_identiques": 32,
+  "maximum": [
+    {
+      "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6271",
+      "paires_perdues": 280,
+      "valeur": 10.2979036410445,
+      "rang": 1
+    },
+    {
+      "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6621",
+      "paires_perdues": 280,
+      "valeur": 10.2979036410445,
+      "rang": 1
+    },
+    {
+      "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:15589",
+      "paires_perdues": 180,
+      "valeur": 6.620080912100037,
+      "rang": 2
+    }
+  ],
+  "secondes": 18.6755025,
+  "sources_sha256": {
+    "04_pipeline/l2/segmentation_reference/reseau_segments.gpkg": "cb23e09368e5eed542bfaef84bc060d3ec05b3c11204afca13425315e8713c42",
+    "04_pipeline/l2/segmentation_reference/contacts_bois.csv": "a1cf43c167d3bae360cdc3665a35f7877f57b76eb0d1e822fef44f4425a11184",
+    "04_pipeline/l2/export_minimal/reseau.gpkg": "c890e56ce7a9cb33fbe9a5b45c6e2c7bc256944efa5accfdb3a14beedddd2ead"
+  }
+}

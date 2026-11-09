@@ -66,7 +66,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
       return depuisExtension(p.extensions.mailles,'Mailles descriptives');
     case 'F09':
     case 'F10':
-      if (p.metadata.indicateur === null) return indispo('Indicateur principal non défini (décision D01 ouverte) : aucune priorité affichable.');
+      if (p.metadata.indicateur === null) return indispo('Aucun indicateur de priorité livré dans ce paquet : intégration du modèle D01 à l’étape 12.');
       return p.troncons.some(t => t.properties.dpc !== null) ? ok : indispo('Indicateur défini mais aucune valeur calculée (dpc null partout).');
     case 'F12':
       return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucun tronçon candidat à la restauration dans le catalogue.');
