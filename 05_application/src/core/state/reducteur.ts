@@ -13,6 +13,7 @@ const objetConnu = (p: PaquetDonnees, id: string): boolean => p.index.troncons.h
 
 function memesFiltres(a: Filtres, b: Filtres): boolean {
   return (
+    a.longueurMin===b.longueurMin && a.longueurMax===b.longueurMax && a.tri===b.tri &&
     a.composanteId === b.composanteId &&
     a.texte === b.texte &&
     a.natures.length === b.natures.length &&
@@ -35,6 +36,7 @@ export function reduire(etat: EtatApplication = ETAT_INITIAL, action: Action): E
       return {
         ...ETAT_INITIAL,
         selectionPersonnelle: etat.selectionPersonnelle,
+        selectionScenarios: etat.selectionScenarios,
         chargement: { source: action.source, ...action.resultat },
       };
     }
@@ -58,6 +60,7 @@ export function reduire(etat: EtatApplication = ETAT_INITIAL, action: Action): E
       return { ...etat, scenario: { ...etat.scenario, vue: action.vue } };
 
     case 'filtres/modifies': {
+      if([action.filtres.longueurMin,action.filtres.longueurMax].some(v=>v!==undefined&&v!==null&&(!Number.isFinite(v)||v<0)))return etat;
       const suivants: Filtres = { ...etat.filtres, ...action.filtres, texte: (action.filtres.texte ?? etat.filtres.texte).trim() };
       return memesFiltres(suivants, etat.filtres) ? etat : { ...etat, filtres: suivants };
     }
@@ -83,6 +86,9 @@ export function reduire(etat: EtatApplication = ETAT_INITIAL, action: Action): E
       return { ...etat, selectionPersonnelle: etat.selectionPersonnelle.filter(id => id !== action.id) };
 
     case 'selection/videe':
-      return etat.selectionPersonnelle.length === 0 ? etat : { ...etat, selectionPersonnelle: [] };
+      return etat.selectionPersonnelle.length===0&&etat.selectionScenarios.length===0?etat:{...etat,selectionPersonnelle:[],selectionScenarios:[]};
+    case 'selection/restauree':return {...etat,selectionPersonnelle:[...new Set(action.objets)],selectionScenarios:[...new Set(action.scenarios)]};
+    case 'selection/scenario-ajoute':return etat.selectionScenarios.includes(action.id)?etat:{...etat,selectionScenarios:[...etat.selectionScenarios,action.id]};
+    case 'selection/scenario-retire':return {...etat,selectionScenarios:etat.selectionScenarios.filter(id=>id!==action.id)};
   }
 }

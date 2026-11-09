@@ -18,6 +18,9 @@ export interface Filtres {
   readonly composanteId: string | null;
   /** Recherche par identifiant (sous-chaîne, insensible à la casse). */
   readonly texte: string;
+  readonly longueurMin: number|null;
+  readonly longueurMax: number|null;
+  readonly tri: 'catalogue'|'identifiant'|'longueur-croissante'|'longueur-decroissante';
 }
 
 export type VueScenario = 'avant' | 'apres';
@@ -35,9 +38,10 @@ export interface EtatApplication {
   readonly secteur: string | null;
   /** Sélection personnelle (F18) : identifiants seulement ; persistance à l’étape 10. */
   readonly selectionPersonnelle: readonly string[];
+  readonly selectionScenarios: readonly string[];
 }
 
-export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '' });
+export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '', longueurMin:null, longueurMax:null, tri:'catalogue' });
 
 const initial: EtatApplication = {
   chargement: { etat: 'inactif' },
@@ -46,6 +50,7 @@ const initial: EtatApplication = {
   filtres: FILTRES_VIDES,
   secteur: null,
   selectionPersonnelle: [],
+  selectionScenarios: [],
 };
 export const ETAT_INITIAL: EtatApplication = Object.freeze(initial);
 
@@ -60,4 +65,7 @@ export type Action =
   | { readonly type: 'secteur/choisi'; readonly code: string | null }
   | { readonly type: 'selection/ajoutee'; readonly id: string }
   | { readonly type: 'selection/retiree'; readonly id: string }
-  | { readonly type: 'selection/videe' };
+  | { readonly type: 'selection/videe' }
+  | {readonly type:'selection/restauree';readonly objets:readonly string[];readonly scenarios:readonly string[]}
+  | {readonly type:'selection/scenario-ajoute';readonly id:string}
+  | {readonly type:'selection/scenario-retire';readonly id:string};

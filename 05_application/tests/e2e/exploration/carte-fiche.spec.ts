@@ -41,7 +41,7 @@ async function cliquerSurHaie(page: Page, id: string, decalage = 0): Promise<voi
 
 test('liste → fiche → fermeture : même ID, focus rendu au déclencheur, null « non calculé »', async ({ page }) => {
   await ouvrir(page);
-  const bouton = liste(page).getByRole('button', { name: 'fixture_haies:5' });
+  const bouton = liste(page).getByRole('button', { name: 'fixture_haies:5', exact:true });
   await bouton.click();
   await expect(titreFiche(page)).toHaveText('Croissillon fixture_haies:5');
   await expect(titreFiche(page)).toBeFocused();
@@ -51,17 +51,17 @@ test('liste → fiche → fermeture : même ID, focus rendu au déclencheur, nul
   await expect(page.getByRole('note')).toContainText('Données fictives');
   await page.keyboard.press('Escape');
   await expect(titreFiche(page)).toHaveCount(0);
-  await expect(liste(page).getByRole('button', { name: 'fixture_haies:5' })).toBeFocused();
+  await expect(liste(page).getByRole('button', { name: 'fixture_haies:5', exact:true })).toBeFocused();
 });
 
 test('« 0 (calculé) » distinct de « non calculé » ; sélection rapide sans fiche périmée', async ({ page }) => {
   await ouvrir(page);
-  await liste(page).getByRole('button', { name: 'fixture_haies:4' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:4', exact:true }).click();
   await expect(page.locator('.fiche')).toContainText('0 (calculé)');
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
-  await liste(page).getByRole('button', { name: 'fixture_haies:1' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:1', exact:true }).click();
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
-  await liste(page).getByRole('button', { name: 'fixture_haies:2' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:2', exact:true }).click();
   await expect(titreFiche(page)).toHaveText('Haie fixture_haies:2');
   await expect(page.locator('.fiche')).toHaveCount(1);
 });
@@ -88,7 +88,7 @@ test('sélection depuis la liste visible sur la carte ; boisement cliquable', as
   test.skip(isMobile, 'liste et carte côte à côte sur ordinateur');
   await ouvrir(page);
   await montrerCarte(page, false);
-  await liste(page).getByRole('button', { name: 'fixture_haies:3' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:3', exact:true }).click();
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
   const boite = (await carte(page).boundingBox())!;
   const p = positionApresCadrage(EMPRISE, boite, [0.47, 48.67]);
@@ -131,7 +131,7 @@ test('fond distant : aucune requête par défaut ; bloqué → message, couches 
 
 test('réseau associé et sélection personnelle depuis la fiche', async ({ page }) => {
   await ouvrir(page);
-  await liste(page).getByRole('button', { name: 'fixture_haies:4' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:4', exact:true }).click();
   await page.getByRole('button', { name: 'Ajouter à ma sélection' }).click();
   await expect(page.getByRole('button', { name: 'Retirer de ma sélection' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Ma sélection : 1')).toBeVisible();
@@ -145,6 +145,6 @@ test('captures du parcours (bureau et mobile)', async ({ page, isMobile }, info)
   await montrerCarte(page, isMobile);
   await page.screenshot({ path: info.outputPath('carte.png') });
   if (isMobile) await page.getByRole('button', { name: 'Liste', exact: true }).click();
-  await liste(page).getByRole('button', { name: 'fixture_haies:1' }).click();
+  await liste(page).getByRole('button', { name: 'fixture_haies:1', exact:true }).click();
   await page.screenshot({ path: info.outputPath('fiche.png') });
 });

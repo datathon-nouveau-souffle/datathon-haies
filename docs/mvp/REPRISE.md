@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-Étape9 terminée sur `codex/etape-09-mailles` depuis main123a3fe (étape8 fusionnée #26). Publier/fusionner puis étape10. Différences cartographiques uniquement, selon [D02](DECISION_D02.md). D01/D03 ouvertes.
+Étape10 terminée sur codex/etape-10-filtres-selection depuis main f0e3186. Publier/fusionner puis étape11. Rayan délègue explicitement le choix D01 le9/11 (« fait le toi-même ») : comparer les méthodes et retenir un modèle documenté après vérification, sans faire passer une métrique structurelle pour un effet biologique. D03 reste à résoudre.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -48,16 +48,16 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Décisions ouvertes et chemins de continuation
 
-- D01 : métrique principale, dénominateur, distances et représentation des bois. Rayan/équipe valident ; C1 prépare comparaison des options. Bloque classement réel F09 et résultats dépendants, pas carte/fiche.
+- D01 : choix délégué par Rayan à C0 le9/11 ; comparaison contrôlée puis modèle à consigner à l’étape11, sans conclusion biologique non démontrée. Non encore résolu.
 - D02 : Rayan indique la validation par l’équipe le 9/11. Texte reçu et consigné dans DECISION_D02.md : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. Ne pas substituer un choix C0.
 - D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
 - T01 : pile et versions vérifiées à l’étape 1 ; API, état partagé et validation du contrat livrés à l’étape 2. Extensions v0.3 adoptées par C0 (C1 peut demander une évolution versionnée). Plage Node `>=24.16.0 <25`. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
 ## Passage de relais courant
 
-- Étape9 terminée sur `codex/etape-09-mailles`, base main123a3fe. Réalisation ab4c3a3, [PR #27](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27).
-- Fichiers : pipeline `04_pipeline/mailles/`, complément mailles.geojson et contrat/validation, F08, carte/port, intégration coquille, styles/légende, tests et README.
-- 293 mailles1km, origine Lambert93(0,0), partition x/y croissants, unions Nature=haie sur périmètre commun. Revue Axel documentée ; couverture géométrique réelle au lieu d’un seuil de longueur. Écarts de conservation des trois états <0,000001m ; zéro de référence donne relative null. Aucune disparition déduite ni seuil d’appariement adopté.
-- Contrôles npm ci/build, 123 tests+1 ignoré puis124 réels, Chromium51+3 ignorés existants ; captures bureau/mobile relues, légende explicative ajoutée sur carte pour mobile. Deux tests Python frontière/traversée/superposition/zéro/signe ; préparation/diff OK. Node24.16/npm11.13/macOS arm64. Firefox/WebKit non contrôlés. Données initiales826Ko gzip, hors historiques optionnels.
-- Limites : grille descriptive uniquement, pas d’échelle écologique, couche disponible sur référence L2 puis retirée sur changement de paquet. Les trois longueurs par maille viennent des clichés découpés, pas du catalogue L2 entier. Pas de score/priorité réelle avant D01/D03.
-- Prochaine action : fusion puis étape10 (filtres et sélection personnelle versionnée).
+- Étape10 terminée, branche codex/etape-10-filtres-selection depuis main f0e3186. Réalisation abcf7a2, [PR #28](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/28).
+- Fichiers : F15/F18, état/sélecteurs/réducteur, core/storage/selection.ts et README, coquille liste/fiche, tests de persistance/filtres et parcours.
+- Bornes de longueur inclusives, tri stable et mêmes IDs carte/liste/export. Sélection locale v1 par jeu/source/millésime/fictif et empreinte de paramètres ; objets/scénarios séparés. Anciennes versions non réattribuées, références absentes signalées, sauvegarde refusée expliquée. Confirmation de vidage, favoris conservés après filtre.
+- Contrôles npm ci/build,126 unités+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures bureau/mobile relues ; refus stockage/restauration/suppression/versions/types/bornes/ex æquo vérifiés. Préparation/diff OK. macOS/Node24.16/npm11.13 ; autres moteurs non testés. Données initiales826Ko gzip.
+- Limites : sauvegarde locale à cet ordinateur/origine, aucun partage ; version inconnue invalidée avec message (pas migration aveugle). Scénarios réels encore absents, parcours scénario sur fixture uniquement.
+- Prochaine action : fusion puis étape11. Rayan autorise C0 à choisir D01 après comparaison ; ne pas présenter la délégation comme validation d’un modèle encore non exécuté. D02 descriptive validée, D03 distincte.

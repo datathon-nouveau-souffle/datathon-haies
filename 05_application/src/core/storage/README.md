@@ -1,5 +1,5 @@
-# src/core/storage
+# Sélection locale — stockage v1
 
-Persistance locale versionnée de la sélection ; migrations et erreurs.
+Clé `haies.selection.v1`, registre JSON {schema_version:1, jeux:{clé:{version,objets,scenarios}}}. Clé jeu = JSON [metadata.source, millésime, fictif] ; version = empreinte des paramètres. Aucune métrique copiée : les résumés sont relus dans le paquet. Les jeux/millésimes/fictifs et scénarios homonymes restent distincts. La validité géométrique d’un objet n’est pas déduite de la sauvegarde.
 
-Répertoire préparé avant l’étape 1. Lire [le plan de développement](../../../../docs/mvp/ORDRE_DEVELOPPEMENT.md). Les fichiers de code et contrôles sont complétés à l’étape qui les possède ; ce dossier seul ne prouve aucune implémentation.
+Référence absente : conservée et signalée dans la sélection, pas réattribuée. Empreinte modifiée : ancienne sauvegarde non restaurée, références affichées et remplacement seulement après une action de sélection explicite. Schéma inconnu/malformé : invalidation expliquée, pas d’écrasement à l’ouverture. Pas de migration implicite d’IDs. Stockage refusé/plein : état utilisable en mémoire et message de non-persistance. Aucun serveur ni partage. Les export scopes gardent les scénarios dans des champs distincts des objets.

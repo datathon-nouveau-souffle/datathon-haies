@@ -9,6 +9,9 @@ import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } f
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { creerPersistance } from '../core/storage/selection';
+import { controlesFiltres } from '../features/f15';
+import { selectionLocale } from '../features/f18';
 import { panneauMailles } from '../features/f08';
 import { explorationHistorique } from '../features/f07';
 import { chargerPaquet } from '../core/data/charger';
@@ -142,6 +145,12 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let chronologie: Chronologie | null = null;
   let anneeHistorique = 0;
   let changement = 0;
+  const persistance=creerPersistance();
+  let paquetSelection:PaquetDonnees|null=null;
+  let restauration=false;
+  let messageStockage='';
+  let zoneSelection:HTMLElement|null=null;
+  let zoneFiltresAvances:HTMLElement|null=null;
   let choisirMaille: ((id:string)=>void)|null=null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
@@ -157,6 +166,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     { titre: 'Nature', valeur: t => t.properties.nature },
     { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
     { titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true },
+    {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>bouton({libelle:`${e.selectionPersonnelle.includes(t.properties.id)?'Retirer':'Ajouter'} ${t.properties.id}`,surClic:()=>m.envoyer({type:e.selectionPersonnelle.includes(t.properties.id)?'selection/retiree':'selection/ajoutee',id:t.properties.id})})},
   ];
 
   const listeHaies = (e: EtatApplication, p: PaquetDonnees): HTMLElement => {
@@ -184,6 +194,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   };
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
+    if(zoneSelection){const ouvert=zoneSelection.querySelector('details')?.open;zoneSelection.replaceChildren(selectionLocale(p,e,a=>m.envoyer(a),messageStockage));if(ouvert)zoneSelection.querySelector('details')!.open=true;}
+    if(zoneFiltresAvances){const ouvert=zoneFiltresAvances.querySelector('details')?.open;zoneFiltresAvances.replaceChildren(controlesFiltres(e.filtres,f=>m.envoyer({type:'filtres/modifies',filtres:f}),()=>{m.envoyer({type:'secteur/choisi',code:null});m.envoyer({type:'filtres/reinitialises'});}));if(ouvert)zoneFiltresAvances.querySelector('details')!.open=true;}
     chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
     if (!zoneHaies || !filtresListe) return;
     const objet = selectObjetSelectionne(e);
@@ -213,7 +225,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const n = selectTronconsFiltres(e).length;
     pied.replaceChildren(
       el('span', { class: 'compte', role: 'status' }, `${compte(n, 'tronçon')} sur ${nombre(p.troncons.length, 0) ?? ''}`),
-      el('span', { class: 'compte' }, `Ma sélection : ${e.selectionPersonnelle.length}`),
+      el('span', { class: 'compte' }, `Ma sélection : ${e.selectionPersonnelle.length+e.selectionScenarios.length}`),
     );
   };
 
@@ -282,12 +294,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       }
     });
     chiffres = el('div');
+    zoneSelection=el('div');
+    zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
     const etatsPresents = ETATS_TRONCON.filter(s => p.troncons.some(t => t.properties.etat === s));
     filtresListe = el(
       'div',
       { class: 'defilement-interne' },
-      r.racine,
+      r.racine,zoneFiltresAvances,
       naturesPresentes.length > 1 ? cases('Nature', 'nature', naturesPresentes.map(n => ({ valeur: n, libelle: LIBELLES_NATURE[n] })), e.filtres.natures, v => m.envoyer({ type: 'filtres/modifies', filtres: { natures: v } })) : null,
       etatsPresents.length > 1 ? cases('État', 'etat', etatsPresents.map(s => ({ valeur: s, libelle: LIBELLES_ETAT[s] })), e.filtres.etats, v => m.envoyer({ type: 'filtres/modifies', filtres: { etats: v } })) : null,
     );
@@ -301,7 +315,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, historique, mailles?.element, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, zoneSelection, historique, mailles?.element, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
@@ -327,8 +341,13 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   m.abonner((e, avant) => {
     const c = e.chargement;
     if (c.etat === 'pret') {
+      if(c.paquet!==paquetSelection){
+        paquetSelection=c.paquet;const sauvegarde=persistance.charger(c.paquet);messageStockage=sauvegarde.message;
+        restauration=true;m.envoyer({type:'selection/restauree',objets:sauvegarde.objets,scenarios:sauvegarde.scenarios});restauration=false;return;
+      }
+      if(!restauration&&(e.selectionPersonnelle!==avant.selectionPersonnelle||e.selectionScenarios!==avant.selectionScenarios))messageStockage=persistance.sauver(c.paquet,{objets:e.selectionPersonnelle,scenarios:e.selectionScenarios});
       if (c.paquet !== paquetRendu) rendrePaquet(e, c.paquet);
-      else if (e.secteur !== avant.secteur || e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle) rendreHaies(e, c.paquet);
+      else if (e.secteur !== avant.secteur || e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle || e.selectionScenarios !== avant.selectionScenarios) rendreHaies(e, c.paquet);
       if (recherche && document.activeElement !== recherche) recherche.value = e.filtres.texte;
       return;
     }
