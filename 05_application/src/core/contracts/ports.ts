@@ -31,6 +31,7 @@ export interface CarteInteractive extends MapPort {
   filtrer(idsVisibles: ReadonlySet<string> | null): void;
   /** Rend l’objet visible : aucun mouvement s’il est déjà dans la vue à un zoom lisible ; sinon cadrage sur lui. */
   montrer(id: string): void;
+  afficherMailles?(mailles: import('./v0_3').Mailles | null, avant: '1947'|'2010'): void;
   cadrerInitial(): void;
   /** Recalcule la taille après un changement de disposition (bascule mobile). */
   redimensionner(): void;

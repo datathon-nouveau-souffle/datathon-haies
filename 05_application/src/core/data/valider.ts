@@ -416,6 +416,22 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         ctx.type(`${ch}.couches`, 'liste de noms de couches');
     });
   },
+  mailles(c,fichier,brut) {
+    const ctx=new Contexte(c,fichier);
+    if(!estObjet(brut))return ctx.type('','objet');ctx.version(brut,'1.0');
+    if(brut['mode']!=='descriptif'||brut['taille_m']!==1000||JSON.stringify(brut['origine'])!=='[0,0]'||brut['projection_calcul']!=='EPSG:2154'||brut['regle_frontiere']!=='x-puis-y-croissants')ctx.type('','méthode de grille v1');
+    const fs=collection(ctx,brut);if(!fs)return;const ids=new Set<string>();
+    fs.forEach((f,i)=>{
+      const ch=`features[${i}]`;if(!estObjet(f)||!estObjet(f['properties'])||!estObjet(f['geometry']))return ctx.type(ch,'Feature');
+      const p=f['properties'],g=f['geometry'];
+      if(!estChaineNonVide(p['id'])||ids.has(p['id']))ctx.type(ch,'id unique');else ids.add(p['id']);
+      ctx.enumeration(p['couverture'],COUVERTURES,ch);
+      if(!estFini(p['surface_couverte_m2'])||p['surface_couverte_m2']<=0||p['surface_couverte_m2']>1000001)ctx.type(ch,'surface positive limitée à la maille');
+      const ls=p['longueurs_m'];if(!estObjet(ls)||!['1947','2010','2016'].every(a=>estFini(ls[a])&&ls[a]>=0))ctx.type(ch,'longueurs métriques des trois états');
+      if(!['Polygon','MultiPolygon'].includes(g['type'] as string))ctx.type(ch,'polygone');
+      controlerPositions(ctx,g['coordinates'],ch);
+    });
+  },
   chronologie(c, fichier, brut) {
     const ctx = new Contexte(c,fichier);
     if (!estObjet(brut)) return ctx.type('', 'objet');

@@ -20,6 +20,7 @@ export const FOND_IGN = {
 
 export interface OptionsCarte {
   /** Clic sur un objet : son identifiant. */
+  readonly surClicMaille?: (id:string) => void;
   readonly surClicObjet: (id: string) => void;
   readonly surEtatFond?: (etat: EtatFond) => void;
   readonly fond?: { readonly url: string; readonly attribution: string };
@@ -72,6 +73,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
 
   const styles = lireStyles();
   const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
+  const grille=L.layerGroup();
+  let legendeGrille: L.Control|null=null;
   const index = new Map<string, { couche: L.Path; style: L.PathOptions }>();
   let selectionId: string | null = null;
   let visibles: ReadonlySet<string> | null = null;
@@ -99,6 +102,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
 
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
+      grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       paquet = p;
       couches.troncons.clearLayers();
       couches.boisements.clearLayers();
@@ -126,6 +130,16 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       const emprise = selectEmprise(p, [...p.index.troncons.keys(), ...p.index.boisements.keys()]);
       cadrage = emprise ? versLeaflet(emprise) : null;
       if (!conserverVue) port.cadrerInitial();
+    },
+    afficherMailles(mailles,avant) {
+      grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
+      legendeGrille=new L.Control({position:'bottomleft'});
+      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 : brun inférieur, vert supérieur, gris égal. Bord discontinu : couverture partielle. Consultation descriptive.`;return d;};
+      legendeGrille.addTo(carte);
+      grille.addLayer(L.geoJSON(mailles as unknown as GeoJSON.FeatureCollection,{
+        style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
+        onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
+      })).addTo(carte);
     },
     cadrer(emprise) {
       carte.fitBounds(versLeaflet(emprise), { padding: [24, 24] });
