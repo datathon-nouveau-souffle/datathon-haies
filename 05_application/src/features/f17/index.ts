@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { VarianteSensibilite } from '../../core/contracts/sensibilite';
 import { etatStabilite, groupeTete } from '../../core/data/sensibilite';
@@ -27,6 +28,7 @@ export function panneauSensibilite(p: PaquetDonnees, ouvrir: (id: string) => voi
   const statut = p.fictif ? 'Stabilité non évaluée sur le pilote : démonstration fictive.'
     : etat === 'stable' ? 'Classement stable dans la plage testée (1, 2 et 5 m).'
       : etat === 'sensible' ? 'Classement sensible aux raccords dans la plage testée.' : 'Stabilité non évaluée : résultats incomplets ou corrélation indéfinie.';
+  panneau.append(el('p',{class:'aide perimetre-calcul'},perimetres(p).reseau));
   panneau.append(el('p', { class: 'etat-sensibilite', role: 'status' }, statut));
   if (p.fictif) panneau.append(el('p', { class: 'aide' }, 'Données fictives de démonstration : les valeurs et la règle de raccord illustrent uniquement le fonctionnement de l’écran.'));
   panneau.append(el('p', {}, 'Les 50 premières haies à effet positif, égalités comprises. La taille du groupe peut dépasser 50. Comparaison sur tout le pilote, indépendante des filtres de la carte.'),

@@ -65,3 +65,10 @@ Six clichés H11 du socle existant traités sur le même périmètre officiel ; 
 Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
 
 34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.
+
+## Corrections de l’audit final (9 novembre 2026)
+
+
+Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.
+
+Routes/hydrographie : préparées mais non livrées dans PR40 ; fonctionnalité isolée à la demande de Rayan après revue de Marius, en attente de décision distincte.

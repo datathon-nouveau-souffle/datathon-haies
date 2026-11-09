@@ -345,3 +345,26 @@ Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check
 Le paquet de livraison s’assemble avec `python3 06_livrables/preparer_livraison.py --sortie <dossier neuf>` après `npm run paquet:local`, sur un arbre Git propre. Il réunit le ZIP local, le code source, les données utilisées, les licences, les instructions et la recette ; il reste hors Git.
 
 Limites : Firefox, WebKit, lecteurs d’écran, Linux et Windows non testés ; coupure réseau simulée par Chromium ; licence du code à décider par l’équipe. Branche `etape-18-recette-livraison` depuis `cbc0b0f` ; [PR #39](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39) vers main. Aucun déploiement ; la fusion finale est une action distincte.
+
+## Corrections de l’audit final — 9 novembre 2026
+
+Base main9b696db (PR39 fusionnée). Les corrections sont détaillées dans [le tableau de clôture](../docs/mvp/audit/CORRECTIONS_2026-11-09.md) et [la traçabilité des sources](../docs/mvp/audit/UTILISATION_DONNEES.md).
+
+- Licence MIT validée par l’équipe et confirmée par Rayan ; LICENSE à la racine et dans les paquets, données LO2 et Leaflet BSD inchangés.
+- Géométries du cœur et des extensions contrôlées structurellement avant rendu ; ligne plate, point unique, mauvaise profondeur et anneaux non fermés refusés.
+- Archives historiques régénérées : provenance propre à1947/2010/2016 et source de découpe, géométries/valeurs inchangées.
+- Périmètres expliqués dans les panneaux et exports : réseau d’étude H11 entier ; statistiques/historique découpés au site officiel. Aucun paramètre D01–D03 changé.
+- Routes/hydrographie retirées de PR40 sur demande de Rayan après revue de Marius ; proposition F03 isolée sur une branche depuis main. Aucune nouvelle couche livrée avec la correction d’audit.
+- Deux manifestes d’empreintes (sources/servis), contrôle du ZIP et du commit propre du build, MIT embarquée. Les fichiers servis ne sont plus annoncés identiques à l’octet aux archives versionnées.
+
+Poids après séparation : données1365Ko gzip, corpus43fichiers/45622695octets décompressés. Le contexte précédemment livré pesait4833675octets JSON (595747gzip) et se chargeait au démarrage ; il est retiré de cette version. Aucun téléchargement nouveau, sources originales préservées. La consultation locale se lance par Python standard sans npm, selon 06_livrables/LIRE_MOI.md.
+
+Les résultats de vérification, révision et PR de cette correction sont consignés dans le tableau de clôture et le relais. Les limites de la recette18 restent valables : pas de nouvelle preuve Firefox/WebKit/lecteur d’écran/Linux/Windows ni de validation terrain, foncière, biologique ou de coût. Aucun déploiement. Fusion de la correction après revue distincte.
+
+Réalisation principale `f31d9c0`, [PR40](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40) vers main. Contrôles corrigés :214+1ignoré,215avec paquet réel,Chromium111+5ignorés existants ; Python livraison2/historique1/C1 6/L2 22/priorité5/sensibilité6/secteurs3/mailles2/téléchargement1. Les commandes complètes sont relancées sur la révision de remise avant assemblage. Le paquet final est identifié par le SHA du commit et son manifeste ; les preuves de lancement sont jointes hors Git. Aucun autre lot fusionné ou modifié.
+
+### Reprise après revue de Marius
+
+Les anciennes preuves ci-dessus portent sur d6e3d21. `geometries.test.ts` vérifie maintenant neuf contre-exemples (sept lignes, deux polygones) et un cas de conservation des lignes valides : dix tests réussis. La recette vérifie aussi l’absence de requête contexte.json et de cases routes/hydro. `06_livrables/test_integrite.py` vérifie les refus sous Python normal et optimisé ; aucun assert ne subsiste dans les deux contrôleurs de livraison. Le workflow `.github/workflows/verification-mvp.yml` relance installation, compilation, tests, paquet réel, Chromium bureau/mobile et Python sur Ubuntu ; attendre le résultat avant fusion. Aucun résultat externe n’est supposé acquis.
+
+Contrôles de cette reprise exécutés sur macOS : npm ci/build OK ; npm test211réussis+1ignoré, HAIES_PAQUET_REEL=$PWD/data npm test212réussis ; npm run test:smoke111réussis+5ignorés existants (y compris absence de chargement contexte). Python : livraison3tests en mode normal puis3en mode -O ; historique1/C1 6/L2 22/priorité5/sensibilité6/secteurs3/mailles2/téléchargement1 réussis. L’assembleur lancé sous -O sur arbre modifié refuse avant création de sortie. Vérification préparation112documents et git diff --check OK après installation (un premier lancement concurrent avec npm ci a rencontré un fichier node_modules supprimé ; relance après installation réussie). Ces résultats ne remplacent pas le contrôle Linux en attente.

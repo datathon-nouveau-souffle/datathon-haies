@@ -13,7 +13,7 @@ def verify(root):
     state = json.loads((docs / 'ETAT_DES_ETAPES.json').read_text())
     assert [s['number'] for s in state['steps']] == list(range(1, 19))
     assert {fid for s in state['steps'] for fid in s['features']} == expected
-    assert state['next_step'] in range(1, 19)
+    assert state['next_step'] in range(1, 19) or (state['next_step'] is None and all(s['status'] == 'termine' for s in state['steps']))
     allowed = {'a_faire', 'en_cours', 'en_attente', 'a_corriger', 'termine'}
     for step in state['steps']:
         assert step['status'] in allowed

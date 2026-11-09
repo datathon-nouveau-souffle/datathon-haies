@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -24,6 +25,14 @@ export function fichiersDistribution(racine = join(RACINE, 'dist')) {
   return resultat;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Le build reste possible depuis un ZIP sans .git ; l’assemblage officiel exige un commit propre.
+  let commit = null, arbrePropre = false;
+  try {
+    commit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd:RACINE,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
+    arbrePropre = execFileSync('git', ['status', '--porcelain'], {cwd:RACINE,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim() === '';
+  } catch { /* Copie source sans Git : origine non certifiée, pas de blocage de consultation. */ }
+  writeFileSync(join(RACINE, 'dist/build.json'), JSON.stringify({schema_version:'1.0',code_commit:commit,arbre_propre:arbrePropre}));
+  writeFileSync(join(RACINE, 'dist/LICENCE_CODE.txt'), readFileSync(join(RACINE, '../LICENSE')));
   const m = construireManifeste(fichiersDistribution());
   writeFileSync(join(RACINE, 'dist/offline-manifest.json'), JSON.stringify(m));
   writeFileSync(join(RACINE, 'dist/haies-sw.js'), workerPour(m));
