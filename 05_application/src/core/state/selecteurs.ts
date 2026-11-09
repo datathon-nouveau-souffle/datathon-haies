@@ -11,7 +11,7 @@ import { paquetDe } from './reducteur';
 
 export { paquetDe as selectPaquet };
 
-const cacheFiltre = new WeakMap<PaquetDonnees, WeakMap<Filtres, readonly Troncon[]>>();
+const cacheFiltre = new WeakMap<PaquetDonnees, WeakMap<Filtres, Map<string | null, readonly Troncon[]>>>();
 
 /** Tronçons visibles après filtres, ordre du catalogue. Mémorisé par (paquet, filtres). */
 export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[] {
@@ -20,19 +20,25 @@ export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[]
   const f = etat.filtres;
   let parFiltres = cacheFiltre.get(p);
   if (!parFiltres) cacheFiltre.set(p, (parFiltres = new WeakMap()));
-  const deja = parFiltres.get(f);
+  const deja = parFiltres.get(f)?.get(etat.secteur);
   if (deja) return deja;
   const texte = f.texte.toLowerCase();
+  const secteurs = p.extensions.secteurs;
+  const secteur = etat.secteur && secteurs.etat === 'disponible' ? secteurs.donnees.secteurs.find(s => s.id === etat.secteur) : null;
+  const idsSecteur = secteur ? new Set(secteur.troncons_ids) : null;
   const resultat = Object.freeze(
     p.troncons.filter(
       t =>
+        (!idsSecteur || idsSecteur.has(t.properties.id)) &&
         (f.natures.length === 0 || f.natures.includes(t.properties.nature)) &&
         (f.etats.length === 0 || f.etats.includes(t.properties.etat)) &&
         (f.composanteId === null || t.properties.composante_id === f.composanteId) &&
         (texte === '' || t.properties.id.toLowerCase().includes(texte)),
     ),
   );
-  parFiltres.set(f, resultat);
+  let parSecteur = parFiltres.get(f);
+  if (!parSecteur) parFiltres.set(f, (parSecteur = new Map()));
+  parSecteur.set(etat.secteur, resultat);
   return resultat;
 }
 
@@ -41,7 +47,7 @@ export function selectIdsFiltres(etat: EtatApplication): readonly string[] {
 }
 
 export const selectFiltresActifs = (etat: EtatApplication): boolean =>
-  etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
+  etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
 
 export type ObjetSelectionne =
   | { readonly genre: 'troncon'; readonly objet: Troncon }

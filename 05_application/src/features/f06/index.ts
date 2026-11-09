@@ -1,3 +1,25 @@
-// F06 — Tableau de bord du secteur. Emplacement réservé ; aucune implémentation.
-// Lire docs/mvp/features/F06.md et l’étape de développement associée.
-export {};
+import type { PaquetDonnees } from '../../core/contracts/modele';
+import { bouton, el } from '../../shared/ui';
+import { longueur, surface, nombre } from '../../shared/format/nombres';
+export function secteurDe(p: PaquetDonnees, code: string | null) {
+  const ext = p.extensions.secteurs;
+  return ext.etat === 'disponible' ? ext.donnees.secteurs.find(s => s.id === (code ?? 'pilote')) ?? null : null;
+}
+export function tableauSecteur(p: PaquetDonnees, code: string | null, retour: () => void): HTMLElement {
+  const s = secteurDe(p, code);
+  const bloc = el('section', { 'aria-label':'Chiffres du secteur', class:'tableau-secteur' });
+  if (!s) { bloc.append(el('p',{},'Statistiques de secteur indisponibles (non calculées).')); return bloc; }
+  const format = (v: string | null): string => v ?? 'non calculé';
+  bloc.append(el('h3',{},s.nom),el('p',{class:'aide'},`Réseau ${p.version.millesime} · couverture ${s.couverture}${code ? ' du périmètre communal (limites 2026)' : ''}`));
+  const valeurs = [ ['Linéaire de haies',format(longueur(s.longueur_haies_m))], ['Objets intersectants',format(nombre(s.nombre_objets,0))], ['Surface boisée',format(surface(s.surface_boisee_m2))] ];
+  const dl = el('dl', {class:'chiffres-secteur'});
+  for (const [label, value] of valeurs) dl.append(el('dt',{},label!),el('dd',{},value!));
+  bloc.append(dl);
+  const details = el('details',{},el('summary',{},'Définitions et périmètre'),
+    el('p',{},'Longueur de l’union des haies (nature haie) découpées au secteur, en Lambert-93 ; boisements réunis avant mesure pour éviter les doubles comptes. Les lignes sur une limite communale sont attribuées au premier code INSEE.'),
+    el('p',{},'Un objet traversant compte dans chaque commune intersectée : les nombres d’objets ne s’additionnent pas. Les longueurs et surfaces des secteurs disjoints se conservent.'),
+    el('p',{},'Statistiques sur le périmètre officiel Natura 2000 uniquement, indépendantes du zoom et des filtres de liste. Fragmentation : non calculé (définition à valider).'));
+  bloc.append(details);
+  if (code) bloc.append(bouton({libelle:'Revenir aux chiffres du pilote',surClic:retour}));
+  return bloc;
+}

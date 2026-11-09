@@ -55,10 +55,8 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
       return ok;
     case 'F02':
       return depuisExtension(p.extensions.communes, 'Communes du pilote');
-    case 'F06': {
-      const c = depuisExtension(p.extensions.communes, 'Communes du pilote');
-      return c.etat === 'disponibles' ? CONTRAT_A_VENIR('6 (statistiques de secteur)') : c;
-    }
+    case 'F06':
+      return depuisExtension(p.extensions.secteurs, 'Statistiques du secteur');
     case 'F03':
       return CONTRAT_A_VENIR('5/7 (catalogue des couches)');
     case 'F05':

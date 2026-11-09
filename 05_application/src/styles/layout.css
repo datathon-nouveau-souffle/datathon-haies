@@ -95,3 +95,10 @@
 .fiche-definitions[open] summary { margin-bottom: var(--space-2); }
 .source ul { font-size: var(--text-sm); margin: var(--space-2) 0; }
 .source p:last-child { margin: 0; font-size: var(--text-sm); }
+
+.tableau-secteur { border-block: 1px solid var(--color-border); padding-block: 12px; }
+.chiffres-secteur { display:grid; grid-template-columns:1fr auto; gap:8px; font-variant-numeric:tabular-nums; }
+.chiffres-secteur dd { margin:0; text-align:right; }
+.suggestion { display:block; width:100%; text-align:left; padding:8px; background:var(--color-surface); color:var(--color-text); border:1px solid var(--color-control-border); }
+.suggestion[aria-selected="true"], .suggestion:hover { background:var(--color-accent-soft); }
+.tableau-secteur summary { cursor:pointer; }

@@ -1,0 +1,66 @@
+{
+ "schema_version": "1.0",
+ "millesime": 2016,
+ "projection_calcul": "EPSG:2154",
+ "regle": "union-geometrique-frontiere-code-croissant-v1",
+ "sources_ids": [
+  "fixture_haies"
+ ],
+ "secteurs": [
+  {
+   "id": "pilote",
+   "nom": "Pilote fictif",
+   "couverture": "complete",
+   "emprise": [
+    0,
+    48,
+    1,
+    49
+   ],
+   "longueur_haies_m": 100,
+   "nombre_objets": 1,
+   "surface_boisee_m2": 100,
+   "surface_couverte_m2": 1000,
+   "troncons_ids": [
+    "fixture_haies:1"
+   ],
+   "fragmentation": null
+  },
+  {
+   "id": "99001",
+   "nom": "École fictive",
+   "couverture": "complete",
+   "emprise": [
+    0,
+    48,
+    1,
+    49
+   ],
+   "longueur_haies_m": 100,
+   "nombre_objets": 1,
+   "surface_boisee_m2": 100,
+   "surface_couverte_m2": 1000,
+   "troncons_ids": [
+    "fixture_haies:1"
+   ],
+   "fragmentation": null
+  },
+  {
+   "id": "99002",
+   "nom": "École fictive",
+   "couverture": "partielle",
+   "emprise": [
+    0,
+    48,
+    1,
+    49
+   ],
+   "longueur_haies_m": null,
+   "nombre_objets": 0,
+   "surface_boisee_m2": 0,
+   "surface_couverte_m2": 1000,
+   "troncons_ids": [],
+   "fragmentation": null
+  }
+ ]
+}

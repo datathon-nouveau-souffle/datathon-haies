@@ -85,5 +85,14 @@
     "extensions": {
       "sources": "erreur"
     }
+  },
+  "valid/secteurs": {
+    "etat": "pret"
+  },
+  "invalid/secteur-orphelin": {
+    "etat": "pret",
+    "extensions": {
+      "secteurs": "invalide"
+    }
   }
 }

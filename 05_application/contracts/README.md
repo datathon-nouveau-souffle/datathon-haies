@@ -89,3 +89,13 @@ entreesFonction(paquet, 'F09');      // → { etat: 'indisponibles', raison: 'In
 ```
 
 La carte (étape 4) implémente `MapPort` (`src/core/contracts/ports.ts`) : cadrer, sélectionner, surligner, activer une couche et libérer. Aucun module n’importe Leaflet directement.
+
+## Étape 6 — statistiques de secteurs v1.0 (addition compatible)
+
+Le manifeste v0.3 accepte une entrée facultative `secteurs: "secteurs.json"`. Les quatre fichiers du cœur v0.2 et les extensions v0.3 existantes sont inchangés. Les anciens paquets restent lisibles : `extensions.secteurs.etat = absente`, sans chiffres inventés. Les fixtures `valid/complet` et `valid/sans-indicateur` restent sans statistiques pour tester cette compatibilité ; `valid/secteurs` illustre le nouveau format fictif.
+
+`secteurs.json` : `schema_version="1.0"`, `millesime` identique au cœur, `projection_calcul="EPSG:2154"`, `regle="union-geometrique-frontiere-code-croissant-v1"`, `sources_ids[]` et `secteurs[]`. Chaque secteur a `id` (`pilote` ou code communal), `nom`, `couverture`, `emprise=[ouest,sud,est,nord]`, `longueur_haies_m`, `nombre_objets`, `surface_boisee_m2` (nombres ≥0 ou null), `surface_couverte_m2` (>0), `troncons_ids[]` distincts et `fragmentation=null`. Les règles de mesure et de frontière sont décrites dans `04_pipeline/secteurs/README.md`.
+
+Validation : version, projection, millésime, unités, emprise, références de tronçons, unicité, comptage et surface boisée bornée par la surface du secteur. Après lecture parallèle, références des sources et des communes vérifiées ; une extension invalide reste isolée et n’empêche pas la carte/fiche. Aucun chiffre réel ne provient des fixtures.
+
+API : `creerIndex(paquet)(texte)` (F02) retourne les communes exactes avant les préfixes, triées par nom/code, et les IDs de haies exacts. `secteurDe(paquet, code|null)` (F06) retourne les statistiques ou null ; `secteur/choisi` alimente l’état partagé, les IDs de la liste et l’atténuation de la carte. Le tableau reste indépendant des filtres et du zoom. `null` comme secteur signifie pilote ; les statistiques de pilote sont limitées au périmètre officiel, même si le catalogue contient des objets entiers qui le traversent.

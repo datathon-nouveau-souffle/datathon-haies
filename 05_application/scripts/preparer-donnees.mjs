@@ -53,10 +53,10 @@ for (const f of new Set(['paquet.json', ...fichiers])) {
   const texteSource = readFileSync(join(SOURCE, f), 'utf8');
   let json = JSON.parse(texteSource);
   if (f.endsWith('.geojson')) {
-    const ids = json.features.map(x => x.properties.id);
+    const ids = json.features.map(x => (x.properties.id ?? x.properties.code));
     if (new Set(ids).size !== ids.length) echouer(`${f} : identifiants dupliqués.`);
     json = { ...json, features: json.features.map(x => ({ ...x, geometry: { ...x.geometry, coordinates: arrondir(x.geometry.coordinates) } })) };
-    if (json.features.map(x => x.properties.id).join('\n') !== ids.join('\n')) echouer(`${f} : identifiants modifiés.`);
+    if (json.features.map(x => (x.properties.id ?? x.properties.code)).join('\n') !== ids.join('\n')) echouer(`${f} : identifiants modifiés.`);
   }
   if (f === 'sources.json') json = { ...json, sources: json.sources.map(s => ({ ...s, transformations: [...s.transformations, TRANSFORMATION] })) };
   const sortie = JSON.stringify(json);

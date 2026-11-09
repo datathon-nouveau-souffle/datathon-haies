@@ -129,6 +129,16 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     }),
   );
 
+  // Liens entre extensions, après leurs lectures parallèles.
+  const secteurs = extensions.secteurs;
+  if (secteurs.etat === 'disponible') {
+    const sources = extensions.sources;
+    const communes = extensions.communes;
+    const refsOk = sources.etat === 'disponible' && secteurs.donnees.sources_ids.every(id => sources.donnees.sources.some(s => s.source_id === id));
+    const codesOk = communes.etat === 'disponible' && secteurs.donnees.secteurs.every(s => s.id === 'pilote' || communes.donnees.features.some(c => c.properties.code === s.id));
+    if (!refsOk || !codesOk) extensions.secteurs = { etat: 'invalide', problemes: [{ code: 'reference_orpheline', gravite: 'erreur', fichier: 'secteurs.json', chemin: '', message: 'Sources ou communes des statistiques absentes ou invalides.' }] };
+  }
+
   // 5. Gel et index
   gelerProfond(coeur);
   for (const e of Object.values(extensions)) gelerProfond(e);

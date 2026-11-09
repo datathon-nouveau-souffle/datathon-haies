@@ -9,6 +9,8 @@ import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } f
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { rechercheSecteur } from '../features/f02';
+import { tableauSecteur, secteurDe } from '../features/f06';
 import { brancherCarte } from '../features/f01';
 import { construireFiche } from '../features/f04';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
@@ -129,6 +131,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let recherche: HTMLInputElement | null = null;
   let zoneHaies: HTMLElement | null = null;
   let filtresListe: HTMLElement | null = null;
+  let chiffres: HTMLElement | null = null;
   let paquetRendu: PaquetDonnees | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
@@ -171,6 +174,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   };
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
+    chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
     if (!zoneHaies || !filtresListe) return;
     const objet = selectObjetSelectionne(e);
     if (objet) {
@@ -238,8 +242,19 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     paquetRendu = p;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
-    const r = champ({ libelle: 'Rechercher une haie', nom: 'recherche', type: 'search', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
+    const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
     recherche = r.input;
+    const lieu = rechercheSecteur(p, resultat => {
+      if (resultat.genre === 'haie') {
+        declencheur = 'liste'; m.envoyer({ type: 'objet/selectionne', id: resultat.id });
+        zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+      } else {
+        m.envoyer({ type: 'objet/selectionne', id: null });
+        m.envoyer({ type: 'secteur/choisi', code: resultat.id });
+        if (resultat.emprise) carte?.cadrer(resultat.emprise);
+      }
+    });
+    chiffres = el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
     const etatsPresents = ETATS_TRONCON.filter(s => p.troncons.some(t => t.properties.etat === s));
     filtresListe = el(
@@ -259,7 +274,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
@@ -285,7 +300,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const c = e.chargement;
     if (c.etat === 'pret') {
       if (c.paquet !== paquetRendu) rendrePaquet(e, c.paquet);
-      else if (e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle) rendreHaies(e, c.paquet);
+      else if (e.secteur !== avant.secteur || e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle) rendreHaies(e, c.paquet);
       if (recherche && document.activeElement !== recherche) recherche.value = e.filtres.texte;
       return;
     }

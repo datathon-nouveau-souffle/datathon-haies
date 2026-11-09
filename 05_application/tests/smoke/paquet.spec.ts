@@ -22,9 +22,9 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 tronçons sur 8');
   await expect(liste(page).locator('tbody tr').filter({ hasText: 'fixture_haies:5' }).locator('td').nth(2)).toHaveText('non calculé');
 
-  await page.getByRole('searchbox', { name: 'Rechercher une haie' }).fill('candidats');
+  await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('candidats');
   await expect(liste(page).locator('tbody tr')).toHaveCount(2);
-  await page.getByRole('searchbox', { name: 'Rechercher une haie' }).fill('zzz');
+  await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('zzz');
   await expect(page.getByRole('heading', { name: 'Aucun tronçon ne correspond' })).toBeVisible();
   await page.getByRole('button', { name: 'Retirer les filtres' }).click();
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
@@ -73,7 +73,9 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await expect(ongletHaies).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('searchbox', { name: 'Rechercher une haie' })).toBeFocused();
+  await expect(page.getByRole('combobox')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' })).toBeFocused();
 });
 
 test('forme L2 sans indicateur : dPC « non calculé », priorités indisponibles (D01)', async ({ page }) => {

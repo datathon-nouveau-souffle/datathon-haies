@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 6,
+  "next_step": 7,
   "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
   "steps": [
     {
@@ -88,7 +88,7 @@
     {
       "number": 6,
       "title": "Ajouter recherche et indicateurs de secteur",
-      "status": "en_cours",
+      "status": "termine",
       "features": [
         "F02",
         "F06"
@@ -96,10 +96,10 @@
       "lot": "C1/C2",
       "owner": "Codex (Rayan)",
       "branch": "codex/etape-06-recherche-secteurs",
-      "commit": "ff6a5e5",
-      "proof": null,
+      "commit": "2112dfc (réservation ; réalisation dans la PR de cette branche)",
+      "proof": "Node 24.16.0 : npm ci/build ; 116 tests + 1 ignoré, 117 avec paquet réel ; Chromium 41 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 et secteurs 3 réussis ; préparation et diff --check OK.",
       "blocker": null,
-      "next_action": "Préparer communes et statistiques contrôlées, recherche et secteur partagé.",
+      "next_action": "Publier et fusionner vers main après contrôles ; enchaîner étape 7.",
       "spec": "etapes/06.md"
     },
     {
