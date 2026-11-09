@@ -122,6 +122,18 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
 
   let carte: CarteInteractive | null = null;
   let carteMontree = false;
+  /** Scénario choisi avant la fin du chargement différé de la carte : tracé et cadrage réappliqués à sa création. */
+  const appliquerScenarioCarte = (c: CarteInteractive): void => {
+    const etat = m.lire();
+    if (etat.chargement.etat !== 'pret' || !etat.scenario.id) return;
+    const p = etat.chargement.paquet;
+    const s = scenariosRestauration(p).find(x => x.id === etat.scenario.id);
+    if (!s) return;
+    c.afficherScenario?.(s.troncons_ids, etat.scenario.vue);
+    const emprise = selectEmprise(p, s.troncons_ids);
+    if (emprise) c.cadrer(emprise);
+    if (s.candidat) c.afficherRestauration?.(s.candidat.geometry, etat.scenario.vue, true);
+  };
   const vue = (v: 'liste' | 'carte'): void => {
     app.dataset['vue'] = v;
     boutonListe.setAttribute('aria-pressed', String(v === 'liste'));
@@ -334,7 +346,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           },
         });
         new ResizeObserver(() => carte?.redimensionner()).observe(conteneurCarte);
-        if (!petitEcran()) carteMontree = true;
+        if (!petitEcran()) { carteMontree = true; appliquerScenarioCarte(carte); }
         zoneCarte.querySelector('.legende-bloc')?.remove();
         zoneCarte.append(
           el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),

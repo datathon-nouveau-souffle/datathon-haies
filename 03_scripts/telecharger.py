@@ -14,6 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
+def label_brut(entry):
+    """Dossier sous 02_donnees/brut, ou None pour une entrée tracée ailleurs (release, produit dérivé)."""
+    parent = Path(entry['manifest']).parent
+    try:
+        return str(parent.relative_to('02_donnees/brut'))
+    except ValueError:
+        return None
+
 def verify(folder, records):
     items = records if isinstance(records, list) else [records]
     for i, record in enumerate(items):
@@ -35,11 +43,16 @@ def main():
     args = ap.parse_args()
     entries = json.loads((ROOT/'02_donnees/registre_telechargements.json').read_text())
     if args.source:
-        assert any(str(Path(e['manifest']).parent.relative_to('02_donnees/brut')) == args.source for e in entries), 'Source inconnue'
+        assert any(label_brut(e) == args.source for e in entries), 'Source inconnue'
     for entry in entries:
+        label = label_brut(entry)
+        if label is None:
+            # Release GitHub ou produit dérivé : tracés dans le registre, hors de cette procédure.
+            if not args.source:
+                print(entry['manifest'], ': hors 02_donnees/brut, non téléchargé ici')
+            continue
         target = ROOT/entry['manifest']
         folder = target.parent
-        label = str(folder.relative_to(ROOT/'02_donnees/brut'))
         if args.source and args.source != label:
             continue
         if target.exists():

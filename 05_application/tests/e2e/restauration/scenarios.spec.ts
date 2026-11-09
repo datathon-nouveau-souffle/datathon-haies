@@ -69,3 +69,34 @@ test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le 
   if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
   await expect(page.locator('.leaflet-container')).toBeVisible();
 });
+
+test('scénario choisi avant le chargement de la carte : tracé et cadrage appliqués à son arrivée', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'sur mobile, la carte est montrée par le bouton Carte, qui réapplique déjà le scénario');
+  let liberer: () => void = () => {};
+  const attente = new Promise<void>(r => { liberer = r; });
+  await page.route('**/assets/adaptateur-leaflet-*.js', async route => { await attente; await route.continue(); });
+  await page.goto('/');
+  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  const pan = page.locator('details.scenarios');
+  const choix = pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' });
+  await expect(choix.locator('option')).toHaveCount(14);
+  await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
+  await pan.getByRole('button', { name: 'Avec la liaison', exact: true }).click();
+  await expect(page.locator('.leaflet-container')).toHaveCount(0);
+  liberer();
+  await expect(page.locator('.legende-restauration')).toBeVisible();
+  await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
+});
+
+test('scénario choisi pendant une animation de zoom : cadrage appliqué, pas ignoré', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'liste et carte alternées sur mobile ; couvert par le parcours réel');
+  await page.goto('/');
+  await expect(page.locator('.leaflet-control-scale-line').first()).toContainText('km');
+  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  const choix = page.locator('details.scenarios').getByRole('combobox', { name: 'Choisir un scénario de restauration' });
+  await expect(choix.locator('option')).toHaveCount(14);
+  const id = (await choix.locator('option').nth(2).getAttribute('value'))!;
+  await page.getByRole('button', { name: 'Zoom arrière' }).click();
+  await choix.selectOption(id);
+  await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
+});
