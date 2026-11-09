@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 13 terminée, branche `claude/etape-13-candidats` depuis main `af6368b` (inclut #31). Reprise d'un commit WIP antérieur `03e8799` (contrat `candidats` 1.0, préservé), complété par l'UI, les fixtures et les tests. Réalisation et PR : voir ETAT_DES_ETAPES (ligne 13). Vérifier l'état fusionné à la reprise.
+- C0, étape 13 terminée, branche `claude/etape-13-candidats` depuis main `af6368b` (inclut #31). Reprise d'un commit WIP antérieur `03e8799` (contrat `candidats` 1.0, préservé), complété par l'UI, les fixtures et les tests. Réalisation `8a183df`, [PR #32](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/32) vers main. Vérifier l'état fusionné à la reprise.
 - Fichiers à relire : `05_application/src/core/contracts/v0_3.ts` (contrat candidats), `src/core/data/valider.ts` + `charger.ts` (validation + empreinte), `src/features/f12/index.ts`, `src/app/coquille.ts`, `src/map/adaptateur-leaflet.ts` (afficherCandidats/montrerCandidat), `contracts/README.md` (section étape 13), fixtures `valid/candidats` + 4 cas refusés, tests `tests/unit/f12/`, `tests/e2e/exploration/candidats.spec.ts`.
 - Produit : contrat additif `candidats` 1.0 validé au chargement (couverture < seuil pour un candidat, raison obligatoire indéterminé/exclu, traçabilité source, gain nullable) ; panneau F12 par statut/année, détail par liaison, surlignage carte (tirets), réserves D02. Aucun calcul navigateur.
 - Preuves : npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1. 869 Ko gzip.
