@@ -233,11 +233,12 @@
       "lot": "C1/C4",
       "owner": "Claude (pour Marius)",
       "branch": "claude/etape-14-scenarios",
-      "commit": null,
+      "commit": "97e83b4",
       "proof": "F13 sur scenarios.json v0.2 (restauration seule, bascule réversible par style, valeurs nulle/zéro distinctes, remise à zéro) ; npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
       "blocker": null,
-      "next_action": "PR vers main puis fusion. Limite : aucun scénario réel (producteur) ; contrat indicateur v0.2 / métrique D01 à trancher avec C1.",
-      "spec": "etapes/14.md"
+      "next_action": "Livrée via #33. Limite : aucun scénario réel ; contrat indicateur à trancher avec C1.",
+      "spec": "etapes/14.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/33"
     },
     {
       "number": 15,

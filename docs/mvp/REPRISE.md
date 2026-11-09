@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape 14 terminée, branche `claude/etape-14-scenarios` depuis main `b1b5b25` (#32). Réalisation et PR : voir ETAT_DES_ETAPES (ligne 14).
+- C0, étape 14 terminée, branche `claude/etape-14-scenarios` depuis main `b1b5b25` (#32). Réalisation `97e83b4`, [PR #33](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/33) vers main.
 - Fichiers à relire : `05_application/src/features/f13/index.ts`, `src/app/coquille.ts` (zone scénarios), `src/map/adaptateur-leaflet.ts` (`afficherScenario`), `contracts/README.md` (section étape 14), tests `tests/unit/f13/`, `tests/e2e/restauration/scenarios.spec.ts`.
 - Preuves : npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé ; préparation/diff OK. Linux x64, Node 24.22.1.
 - Limites : aucun scénario réel ; contrat indicateur v0.2 / métrique D01 à trancher avec C1 ; macOS/Firefox/WebKit non testés.
