@@ -41,9 +41,11 @@ def main():
               f'Commit {commit}. Ces fichiers sont embarqués dans `{local.name}` (dossier `site/data/`) et versionnés dans le code source.',
               'Licence de toutes les données : Licence Ouverte 2.0 (Etalab). Producteurs et attribution ci-dessous.', '',
               '| Fichier | Octets | SHA-256 |', '|---|---:|---|']
-    for f in sorted((APP / 'data').iterdir()):
-        if f.is_file() and f.name != 'README.md' and not (f.suffix == '.json' and (APP / 'data' / (f.name + '.gz')).exists()):
+    for chemin in git('ls-files', '05_application/data').splitlines():
+        f = RACINE / chemin
+        if f.name != 'README.md':
             lignes.append(f'| `{f.name}` | {f.stat().st_size} | `{sha(f)}` |')
+    lignes += ['', 'Les archives `c1-*.json.gz` et `h11-*.json.gz` sont décompressées au build ; le site embarque ces copies décompressées (mêmes octets).']
     lignes += ['', '## Sources', '', '| Source | Producteur | Licence | Statut | Référence |', '|---|---|---|---|---|']
     for s in sources.values():
         lignes.append(f"| {s['source_id']} | {s.get('producteur', '')} | {s.get('licence', '')} | {s.get('statut', '')} | {s.get('url', '')} |")
