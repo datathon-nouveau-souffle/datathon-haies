@@ -128,3 +128,9 @@
 .candidat-candidat summary { font-weight: 600; }
 .chiffres-candidats { font-variant-numeric: tabular-nums; }
 .legende-candidats { border-left: 4px solid var(--map-candidat); }
+
+/* F13 — scénarios de restauration (étape 14) */
+.scenarios summary { cursor: pointer; }
+.bascule-scenario { margin: 8px 0; }
+.liste-ajouts { padding-left: 1.2em; overflow-wrap: anywhere; }
+.etat-scenario { font-weight: 600; }

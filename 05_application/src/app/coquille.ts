@@ -8,7 +8,7 @@ import type { CarteInteractive, EtatFond } from '../core/contracts/ports';
 import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } from '../core/contracts/v0_2';
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
-import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { selectEmprise, selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
 import { creerPersistance } from '../core/storage/selection';
 import { controlesFiltres } from '../features/f15';
 import { selectionLocale } from '../features/f18';
@@ -24,6 +24,7 @@ import { brancherCarte } from '../features/f01';
 import { construireFiche } from '../features/f04';
 import { celluleInfluence, effetDe, indexPriorites, panneauPriorites } from '../features/f09';
 import { panneauCandidats } from '../features/f12';
+import { panneauScenarios, scenariosRestauration } from '../features/f13';
 import { sectionExplication } from '../features/f10';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
 import { ancre, sourceDeCouche, vueSources } from '../features/f21';
@@ -159,6 +160,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let evidenceActive = false;
   let zoneCandidats: HTMLElement | null = null;
   let evidenceCandidats = false;
+  let zoneScenarios: HTMLElement | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -242,6 +244,30 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         },
         montrer: id => { carte?.montrerCandidat?.(id); if (petitEcran()) vue('carte'); },
       }));
+    }
+    if (zoneScenarios) {
+      const ouvert = zoneScenarios.querySelector('details')?.open ?? false;
+      zoneScenarios.replaceChildren(panneauScenarios(p, e.scenario, e.selectionScenarios, ouvert, {
+        choisir: id => {
+          m.envoyer({ type: 'scenario/choisi', id });
+          const s = id ? scenariosRestauration(p).find(x => x.id === id) : null;
+          const emprise = s ? selectEmprise(p, s.troncons_ids) : null;
+          if (emprise) carte?.cadrer(emprise);
+          zoneScenarios?.querySelector<HTMLSelectElement>('select[aria-label="Choisir un scénario de restauration"]')?.focus();
+        },
+        vue: v => {
+          m.envoyer({ type: 'scenario/vue', vue: v });
+          zoneScenarios?.querySelector<HTMLButtonElement>('.bascule-scenario button[aria-pressed="true"]')?.focus();
+        },
+        ouvrir: id => {
+          declencheur = 'liste';
+          m.envoyer({ type: 'objet/selectionne', id });
+          zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+        },
+        ajouterSelection: id => m.envoyer({ type: 'selection/scenario-ajoute', id }),
+      }));
+      const actif = e.scenario.id ? scenariosRestauration(p).find(x => x.id === e.scenario.id) : null;
+      carte?.afficherScenario?.(actif ? actif.troncons_ids : null, e.scenario.vue);
     }
     chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
     if (!zoneHaies || !filtresListe) return;
@@ -345,6 +371,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     evidenceActive = false;
     zoneCandidats = el('div');
     evidenceCandidats = false;
+    zoneScenarios = el('div');
     zoneSelection=el('div');
     zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
@@ -366,7 +393,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
@@ -398,7 +425,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       }
       if(!restauration&&(e.selectionPersonnelle!==avant.selectionPersonnelle||e.selectionScenarios!==avant.selectionScenarios))messageStockage=persistance.sauver(c.paquet,{objets:e.selectionPersonnelle,scenarios:e.selectionScenarios});
       if (c.paquet !== paquetRendu) rendrePaquet(e, c.paquet);
-      else if (e.secteur !== avant.secteur || e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle || e.selectionScenarios !== avant.selectionScenarios) rendreHaies(e, c.paquet);
+      else if (e.secteur !== avant.secteur || e.filtres !== avant.filtres || e.objetId !== avant.objetId || e.selectionPersonnelle !== avant.selectionPersonnelle || e.selectionScenarios !== avant.selectionScenarios || e.scenario !== avant.scenario) rendreHaies(e, c.paquet);
       if (recherche && document.activeElement !== recherche) recherche.value = e.filtres.texte;
       return;
     }

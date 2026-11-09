@@ -38,6 +38,8 @@ export interface CarteInteractive extends MapPort {
   afficherCandidats?(candidats: readonly { readonly id: string; readonly statut: string; readonly geometry: import('./v0_2').LigneGeo }[] | null, legende?: string): void;
   /** F12 : cadre la carte sur une liaison candidate entière (jamais tronquée). */
   montrerCandidat?(id: string): void;
+  /** F13 : tronçons ajoutés par un scénario ; « avant » les masque (référence), « après » les trace en plein. `null` rétablit le style du catalogue. */
+  afficherScenario?(ids: readonly string[] | null, vue: 'avant' | 'apres'): void;
   cadrerInitial(): void;
   /** Recalcule la taille après un changement de disposition (bascule mobile). */
   redimensionner(): void;
