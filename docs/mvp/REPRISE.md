@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Mise à jour : 9 novembre2026, Codex pour Rayan. Étapes1–18 **fusionnées** : PR39, main9b696db. C1 réel intégré par PR38. Corrections après audit sur `codex/corrections-audit-final`, depuis9b696db ; publication et preuves dans [le tableau de clôture](audit/CORRECTIONS_2026-11-09.md). Aucun déploiement.
+Mise à jour : 9 novembre2026, Codex pour Rayan. Étapes1–18 **fusionnées** : PR39, main9b696db. C1 réel intégré par PR38. Corrections après audit sur `codex/corrections-audit-final`, depuis9b696db ; réalisation principale f31d9c0, [PR40](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40), preuves dans [le tableau de clôture](audit/CORRECTIONS_2026-11-09.md). Aucun déploiement.
 
 ## Première action de reprise
 
@@ -10,7 +10,7 @@ Vérifier Git et la PR de correction avant toute action. PR anciennes2/3/5 intac
 
 | Lot | État | Preuve | Suite |
 |---|---|---|---|
-| C0 | Étapes1–18 fusionnées | PR35–39, main9b696db | Revue des corrections audit |
+| C0 | Étapes1–18 fusionnées | PR35–39, main9b696db | Revue PR40 de corrections audit |
 | C1 | D01/D02/D03 et scénarios réels | PR38 ; calculs inchangés par les corrections | Continuer à signaler limites et classement sensible |
 | C2/C3/C4 | Carte, fiche, candidats, scénarios, sensibilité | Paquet réel, contrats stricts ; repères routes/eau F03 après audit | Aucun calcul de faisabilité |
 | C5 | Sources, sélection et exports | Provenance par année ; périmètres explicites et manifestes distincts | Contrôler le paquet du commit à livrer |
@@ -34,3 +34,7 @@ macOS arm64, Node 24.16.0/npm 11.13.0 : `npm ci`, `npm run build`, `npm test` (1
 ## Mode de travail
 
 Mandat actuel : corriger les constats de l’audit et démontrer la livraison. Une branche dédiée depuis main, une PR de correction ; revue/fusion distincte selon le processus final. Journal unique, reprise, état et README à actualiser ; les entrées historiques restent préservées. Arrêt sur décision scientifique manquante, donnée indispensable absente ou conflit de comportement. Seul l’adaptateur importe Leaflet ; aucun calcul de graphe navigateur ; null = non calculé ; fictif signalé ; aucun déploiement.
+
+## Vérifications des corrections
+
+Réalisation f31d9c0 et clôture enPR40 : npm ci/build,214+1ignoré puis215réels,Chromium111+5ignorés existants ; provenance historique et intégrité du paquet, anciens testsPython réussis. Les contrôles sont relancés sur la révision finale avant livraison. Corpus44fichiers/≈50,5Mo décompressés, données1936Ko gzip. Les données scientifiques sont inchangées ; seuls la provenance historique et les repères routes/eau évoluent. Les libellés de périmètre sont repris aux exports. Paquet officiel : rebuild sur commit propre, contrôle de son ZIP/manifestes/licences, code MIT. Le tableau de clôture et les preuves jointes au paquet donnent le détail.
