@@ -55,7 +55,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Étape16 sur `codex/etape-16-exports`, depuis main `38bf7eb` (#35). Références de publication à compléter après commit/PR.
+- Étape16 sur `codex/etape-16-exports`, depuis main `38bf7eb` (#35). Réalisation `fcb8e06`, [PR #36](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36) vers main.
 - Fichiers : `05_application/src/features/f19/` (instantané, CSV/JSON, HTML/SVG, aperçu isolé), `src/styles/print.css`, tests `unit/f19/` et `e2e/export/`. Contrat de sortie étape16 documenté ; cœur et données réelles inchangés.
 - Preuves : npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.
 - PDF : carte de portée sans tuile distante, en-têtes répétés, aucun gain additionné. Fiche unique = explications F10 ; listes complètes = valeurs et définitions. Null reste non calculé.
