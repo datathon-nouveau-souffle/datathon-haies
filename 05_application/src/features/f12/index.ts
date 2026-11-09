@@ -98,7 +98,7 @@ export function panneauCandidats(p: PaquetDonnees, etat: { readonly ouvert: bool
   const enfants: (Node | null)[] = [
     el('p', {}, `Tracés d’anciens clichés (${f.parametres.source_annees.join(', ')}) dont moins de ${nombre(100 * f.parametres.seuil_couverture, 0)} % du linéaire est couvert par le réseau ${f.millesime_reference} (à ${longueur(f.parametres.tolerance_m)} près) : des liaisons à examiner, pas des disparitions prouvées.`),
     el('p', { class: 'chiffres-candidats', role: 'status' },
-      `${compte(r.candidats, 'liaison')} à examiner${parAnnee ? ` (${parAnnee})` : ''} ; ${compte(r.indetermines, 'cas')} indéterminé${r.indetermines > 1 ? 's' : ''}, ${compte(r.exclus, 'tracé')} maintenu${r.exclus > 1 ? 's' : ''} écarté${r.exclus > 1 ? 's' : ''}.`,
+      `${compte(r.candidats, 'liaison')} à examiner${parAnnee ? ` (${parAnnee})` : ''} ; ${compte(r.indetermines, 'cas', 'cas')} indéterminé${r.indetermines > 1 ? 's' : ''}, ${compte(r.exclus, 'tracé')} maintenu${r.exclus > 1 ? 's' : ''} écarté${r.exclus > 1 ? 's' : ''}.`,
       r.candidats > 0 && r.gainsCalcules === 0 ? ' Gains structurels non calculés dans ce paquet.' : ''),
     retenus.length ? listeProgressive(retenus, actions, 'liste-candidats')
       : el('p', { class: 'aide' }, 'Aucune liaison candidate retenue dans ce produit.'),
