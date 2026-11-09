@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "next_step": 16,
-  "mode": "Étape15 livrée sur fixtures (contrat/interface F17). Calcul réel en attente de la règle de raccord C1. Arrêt avant étape16 ; une branche depuis main et une PR par étape.",
+  "mode": "Rayan autorise les étapes16 et17 sans nouvelle intervention ; arrêt avant18. Calculs réels C1 toujours attendus.",
   "steps": [
     {
       "number": 1,
@@ -260,13 +260,13 @@
     {
       "number": 16,
       "title": "Livrer exports et impression fiables",
-      "status": "a_faire",
+      "status": "en_cours",
       "features": [
         "F19"
       ],
       "lot": "C5",
-      "owner": null,
-      "branch": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-16-exports",
       "commit": null,
       "proof": null,
       "blocker": null,
