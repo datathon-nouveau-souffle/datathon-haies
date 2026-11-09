@@ -18,6 +18,12 @@ const attendre = (w: ServiceWorker): Promise<void> => new Promise((resolve, reje
 export function installerRechargeCoherente(): void {
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
 }
+/** Marque de session : le rechargement voulu après préparation rouvre le panneau et y rend le focus. */
+const CLE_REOUVRIR = 'haies-mvp:hors-ligne:reouvrir';
+const marquer = (v: boolean): void => { try { if (v) sessionStorage.setItem(CLE_REOUVRIR, String(Date.now())); else sessionStorage.removeItem(CLE_REOUVRIR); } catch { /* stockage refusé : simple confort */ } };
+/** Valable 15 s : le rechargement suit l’activation du contrôleur, après la fin de la préparation. */
+const marque = (): boolean => { try { const t = Number(sessionStorage.getItem(CLE_REOUVRIR)); return t > 0 && Date.now() - t < 15_000; } catch { return false; } };
+
 export function panneauHorsLigne(): HTMLElement {
   const statut = el('p', { class: 'etat-offline', role: 'status' }, 'Copie hors ligne non préparée. Une première ouverture nécessite les fichiers.');
   const info = el('p', { class: 'aide' });
@@ -42,10 +48,11 @@ export function panneauHorsLigne(): HTMLElement {
   };
   const preparer = bouton({ libelle: 'Préparer ou mettre à jour la copie', surClic: async () => {
     preparer.disabled = true;
+    marquer(true);
     statut.textContent = 'Préparation et vérification des fichiers… L’application sera rechargée.';
     try {
       // Détecte un stockage refusé avant d’enregistrer un service worker.
-      try { await caches.keys(); } catch { statut.textContent = 'Stockage hors ligne indisponible. Autorisez le stockage ou utilisez le paquet local.'; return; }
+      try { await caches.keys(); } catch { marquer(false); statut.textContent = 'Stockage hors ligne indisponible. Autorisez le stockage ou utilisez le paquet local.'; return; }
       const reg = await navigator.serviceWorker.register(new URL('haies-sw.js', base()), { scope: base().href, updateViaCache: 'none' });
       await reg.update();
       const worker = reg.installing ?? reg.waiting ?? reg.active;
@@ -58,7 +65,8 @@ export function panneauHorsLigne(): HTMLElement {
         worker.postMessage({ type: 'PREPARER' }, [canal.port2]);
       });
       await actualiser();
-    } catch { statut.textContent = 'Préparation impossible : vérifiez la connexion et l’espace de stockage, puis réessayez. La copie précédente est conservée si elle était complète.'; }
+      marquer(true); // rechargement attendu à l’activation : rouvrir le panneau ensuite
+    } catch { marquer(false); statut.textContent = 'Préparation impossible : vérifiez la connexion et l’espace de stockage, puis réessayez. La copie précédente est conservée si elle était complète.'; }
     finally { preparer.disabled = false; }
   } });
   preparer.disabled = !possible;
@@ -80,5 +88,10 @@ export function panneauHorsLigne(): HTMLElement {
     if (m) info.textContent = `${m.fichiers.length} fichiers embarqués, ${mo(m.octets)} à stocker. Paquet local également disponible à la livraison.`;
   }).catch(() => { info.textContent = 'Poids de la copie indisponible ; utilisez un build de production pour préparer le hors ligne.'; });
   void actualiser();
+  if (marque()) {
+    marquer(false);
+    panneau.open = true;
+    requestAnimationFrame(() => { panneau.scrollIntoView({ block: 'nearest' }); panneau.querySelector('summary')?.focus(); });
+  }
   return panneau;
 }

@@ -36,7 +36,13 @@ Le serveur écoute uniquement cet ordinateur (127.0.0.1). Arrêt : Ctrl+C.
 Ne pas ouvrir directement site/index.html en file://.
 
 Le pilote et ses sources sont embarqués. Le fond IGN facultatif requiert Internet.
-Les candidats/scénarios/variantes réels absents restent non calculés ou indisponibles.
+Résultats réels C1 embarqués : 6 224 tracés anciens à examiner (D02), 13 scénarios
+isolés de restauration (gains à ne jamais additionner), variantes de raccord D03
+(classement sensible aux raccords : ne pas le présenter comme robuste).
+Un fichier manquant reste signalé indisponible, jamais remplacé par un chiffre.
+Données : DREAL Normandie (H11) et IGN (ADMIN EXPRESS), Licence Ouverte 2.0 ;
+détail dans l’onglet « Données et sources ». Leaflet : LICENCE_LEAFLET.txt.
+2016 ne décrit pas le terrain actuel ; aucun effet biologique, foncier ou coût validé.
 Le fichier offline-manifest.json décrit les empreintes des fichiers distribués.
 Pour une nouvelle version, extraire la nouvelle archive dans un autre dossier ;
 utiliser un port distinct (python3 demarrer.py --port 8001) pour isoler aussi les sélections et copies web.

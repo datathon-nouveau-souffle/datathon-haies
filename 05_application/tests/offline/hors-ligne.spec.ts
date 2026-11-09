@@ -74,9 +74,21 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
   await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(page.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
+  if(!(await page.locator('details.hors-ligne').evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await page.screenshot({path:info.outputPath('copie-hors-ligne.png')});
   await info.attach('mesures.json',{body:JSON.stringify({octets:manifeste.octets,fichiers:manifeste.fichiers.length,preparation_ms:preparation,recharge_et_parcours_ms:Date.now()-recharge}),contentType:'application/json'});
+});
+
+test('recette 18 — après la préparation et le rechargement voulu, panneau rouvert et focus rendu',async({page})=>{
+  test.setTimeout(60_000);
+  await page.goto(origine);
+  await preparer(page);
+  const d=page.locator('details.hors-ligne');
+  await expect(d).toHaveJSProperty('open',true);
+  await expect(page.locator('.etat-offline')).toBeVisible();
+  await expect(d.locator('summary')).toBeFocused();
+  await page.reload();
+  await expect(d).toHaveJSProperty('open',false); // marque consommée : simple rechargement sans réouverture
 });
 
 test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, export JSON exact et remise à zéro',async({page,context})=>{
@@ -149,7 +161,7 @@ test('mise à jour cohérente : nouveau cache seul ; candidat corrompu refusé e
   expect(nouveaux).not.toEqual(ancien);
   changer('v3');mauvais=true;
   const d=page.locator('details.hors-ligne');
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
+  if(!(await d.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await d.getByRole('button',{name:'Préparer ou mettre à jour la copie'}).click();
   await expect(d.locator('.etat-offline')).toContainText('Préparation impossible',{timeout:30_000});
   expect(await page.evaluate(()=>caches.keys())).toEqual(nouveaux);
@@ -174,8 +186,8 @@ test('effacement confirmé : annulation possible et sélection personnelle conse
   await page.goto(origine);await preparer(page);
   await page.locator('.zone-haies button').filter({hasText:'Ajouter'}).first().click();
   const stockage=await page.evaluate(()=>JSON.stringify(localStorage));
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
   const pan=page.locator('details.hors-ligne');
+  if(!(await pan.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await pan.getByRole('button',{name:'Effacer la copie hors ligne'}).click();
   await pan.getByRole('button',{name:'Annuler l’effacement'}).click();
   expect((await page.evaluate(()=>caches.keys())).length).toBeGreaterThan(0);
