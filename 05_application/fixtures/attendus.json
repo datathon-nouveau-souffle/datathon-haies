@@ -115,5 +115,32 @@
     "extensions": {
       "priorites": "invalide"
     }
+  },
+  "valid/candidats": {
+    "etat": "pret"
+  },
+  "invalid/candidats-maintenu-en-candidat": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-indetermine-sans-raison": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-millesime": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-annee-hors-source": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
   }
 }

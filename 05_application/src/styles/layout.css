@@ -121,3 +121,10 @@
 .refs-explication { font-size: var(--text-xs); overflow-wrap: anywhere; padding-left: 1.4em; }
 .refs-explication ul { padding-left: 1em; color: var(--color-text-secondary); }
 .leaflet-top .legende-priorites { margin-top: 8px; max-width: 240px; }
+
+/* F12 — liaisons candidates à restaurer (étape 13) */
+.candidats summary, .methode-candidats summary, .candidats-ecartes summary, .candidat summary { cursor: pointer; }
+.liste-candidats .candidat { margin: 4px 0; }
+.candidat-candidat summary { font-weight: 600; }
+.chiffres-candidats { font-variant-numeric: tabular-nums; }
+.legende-candidats { border-left: 4px solid var(--map-candidat); }

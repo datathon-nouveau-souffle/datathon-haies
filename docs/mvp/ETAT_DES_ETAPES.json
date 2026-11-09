@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 13,
-  "mode": "Étape12 livrée par Claude pour Marius ; étape13 bloquée par une décision D02 complémentaire (seuils/critères de candidats). Une branche depuis main et une PR par étape.",
+  "next_step": 14,
+  "mode": "Étape 13 (interface F12 + contrat candidats, sur fixtures) livrée par Claude pour Marius ; candidats réels en attente du socle EPSG:2154 (C1). Étape 14 (F13) non lancée. Une branche depuis main et une PR par étape.",
   "steps": [
     {
       "number": 1,
@@ -209,17 +209,17 @@
     {
       "number": 13,
       "title": "Préparer les liaisons candidates à restaurer",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F12"
       ],
       "lot": "C1/C3",
-      "owner": null,
-      "branch": null,
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-13-candidats",
       "commit": null,
-      "proof": null,
-      "blocker": "D02 : aucune tolérance d’appariement ni critère de sélection automatique de candidats validés (DECISION_D02 §2 et conséquence).",
-      "next_action": "Attendre la validation par l’équipe des seuils géométriques et critères de candidats, puis lire la fiche.",
+      "proof": "Contrat candidats 1.0 (couverture par objet, T=10 m/<50 %, raison obligatoire indéterminé/exclu, couverture<seuil pour candidat, traçabilité source, gain nullable) + UI F12 sur fixtures ; npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
+      "blocker": null,
+      "next_action": "PR vers main puis fusion après contrôles. Limite : candidats réels en attente du socle EPSG:2154 (producteur C1) ; valeurs D02 à reconfirmer sur le socle avant production.",
       "spec": "etapes/13.md"
     },
     {

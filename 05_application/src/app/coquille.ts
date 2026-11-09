@@ -23,6 +23,7 @@ import { tableauSecteur, secteurDe } from '../features/f06';
 import { brancherCarte } from '../features/f01';
 import { construireFiche } from '../features/f04';
 import { celluleInfluence, effetDe, indexPriorites, panneauPriorites } from '../features/f09';
+import { panneauCandidats } from '../features/f12';
 import { sectionExplication } from '../features/f10';
 import { FONCTIONS, entreesFonction, resumerChargement } from '../features/f22';
 import { ancre, sourceDeCouche, vueSources } from '../features/f21';
@@ -156,6 +157,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let choisirMaille: ((id:string)=>void)|null=null;
   let zonePriorites: HTMLElement | null = null;
   let evidenceActive = false;
+  let zoneCandidats: HTMLElement | null = null;
+  let evidenceCandidats = false;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -225,6 +228,19 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
             `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
         },
+      }));
+    }
+    if (zoneCandidats) {
+      const ouvert = zoneCandidats.querySelector('details')?.open ?? false;
+      const ext = p.extensions.candidats;
+      zoneCandidats.replaceChildren(panneauCandidats(p, { ouvert, evidence: evidenceCandidats }, {
+        mettreEnEvidence: actif => {
+          evidenceCandidats = actif;
+          const cands = ext.etat === 'disponible' ? ext.donnees.candidats.map(c => ({ id: c.id, statut: c.statut, geometry: c.geometry })) : null;
+          carte?.afficherCandidats?.(actif && cands ? cands : null,
+            `Tirets : tracés d’anciens clichés peu couverts aujourd’hui (${p.version.millesime}). Indices à examiner, pas des disparitions prouvées.`);
+        },
+        montrer: id => { carte?.montrerCandidat?.(id); if (petitEcran()) vue('carte'); },
       }));
     }
     chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
@@ -327,6 +343,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     chiffres = el('div');
     zonePriorites = el('div');
     evidenceActive = false;
+    zoneCandidats = el('div');
+    evidenceCandidats = false;
     zoneSelection=el('div');
     zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
@@ -348,7 +366,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

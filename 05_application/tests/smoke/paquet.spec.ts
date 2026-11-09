@@ -78,6 +78,9 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   // Étape 12 : panneau F09 (ici sans priorités livrées : raison affichée à l’ouverture).
   await expect(page.getByText('Haies qui relient des bois', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
+  // Étape 13 : panneau F12 (ici sans candidats livrés : raison affichée à l’ouverture).
+  await expect(page.getByText('Liaisons candidates à restaurer', {exact:true})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByText('Ma sélection (0)', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();
