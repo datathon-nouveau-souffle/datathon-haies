@@ -1,14 +1,14 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–11 fusionnées dans main, étape12 réalisée et vérifiée, livrée par sa PR. Vérifier Git et l’état des PR à la reprise.
+Dernière mise à jour : 9 novembre 2026, Claude (pour Marius). Étapes1–12 fusionnées dans main, complément D02 fusionné (#31), étape13 réalisée (interface F12 sur fixtures). Vérifier Git et l’état des PR à la reprise.
 
 ## Publication
 
-Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29 fusionnées. Étape12 : référence de réalisation et PR dans le relais ci-dessous.
+Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30 et complément D02 #31 fusionnés. Étape13 : référence et PR dans le relais ci-dessous.
 
-## Prochaine action — arrêt sur décision D02
+## Prochaine action — étape 14 ou reconfirmation sur le socle
 
-**Étape12 livrée (priorités D01 et explications dans l’application). Étape13 non lancée : elle exige de « résoudre D02 pour la sélection de candidats ».** DECISION_D02 n’autorise aucune tolérance d’appariement ni sélection automatique de candidats sans validation complémentaire. Décision attendue de l’équipe : distance et critères de recouvrement géométriques, traitement des cas ambigus, règle de regroupement des tracés contigus. Sans elle, C0 ne crée aucun candidat. D03 reste ouverte (bloque toute qualification de robustesse, étape15).
+**Étape 13 livrée : interface F12 (liaisons candidates) + contrat `candidats` 1.0, sur fixtures conformes.** Le complément D02 est validé et fusionné (#31 : couverture par objet, T=10 m, <50 %). **Aucun candidat réel sur le pilote** : les tracés métriques historiques 1947/2010 (EPSG:2154) et le recalcul des gains ne sont pas disponibles dans l'environnement de développement — production en attente du producteur C1 sur le socle, puis reconfirmation des valeurs D02. L'étape 14 (F13, scénarios de restauration précalculés) peut avancer sur fixtures de la même façon ; D03 reste ouverte et bloque F17 (étape 15).
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -41,7 +41,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 | C0 | étapes1–11 intégrées, étape12 livrée | Claude (pour Marius) | PR étape12, voir ci-dessous | étape13 bloquée par D02 complémentaire |
 | C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
 | C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
-| C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
+| C3 | F12 (candidats) livrée sur fixtures à l'étape 13 | Claude (pour Marius) | PR étape13 | candidats réels en attente du socle (C1) ; F13/étape 14 |
 | C4 | attend contrat C0 | non réservé | F13 spécifiée | scénario fictif complet |
 | C5 | attend contrat C0 | non réservé | F18/F19/F21 spécifiées | sélection versionnée et restitution |
 | C6 | attend premier chemin C0 | non réservé | F22/F24 spécifiées | protocole intégration et offline |
@@ -55,11 +55,11 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- C0, étape12 terminée, branche `claude/etape-12-priorites` depuis main `20d3deb` (fusion #29). Réalisation `4a67a2c`, [PR #30](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/30) vers main. Vérifier son état fusionné à la reprise.
-- Fichiers à relire : `05_application/src/core/data/{valider.ts,charger.ts,priorites.ts}`, `src/features/{f09,f10}/index.ts`, `src/app/coquille.ts`, `contracts/README.md` (section étape12), `data/priorites.json` (copie octet du produit D01), tests `tests/unit/{f09,f10}/`, `tests/e2e/exploration/priorites.spec.ts`.
-- Produit : contrat additif `priorites` 1.0 validé au chargement ; panneau « Haies qui relient des bois » (par secteur), colonne « Paires de bois séparées », tri d’influence et filtre d’effet, mise en évidence carte, explication de fiche avec champs sources. `dpc`/`metadata.indicateur` toujours null. Un `dpc` fictif ne rend plus F09/F10 disponibles.
-- Preuves : npm ci/build ; 144+1 ignoré puis 145 réels ; Chromium 61+3 ignorés existants ; captures bureau/mobile relues ; Python priorité 5 et L2 22, produit reproduit à l’octet ; préparation/diff OK. Linux x64, Node 24.22.1/npm 11.13.0, Chromium 1243 aliasé (browsers:install bloqué par le proxy). Données initiales 869 Ko gzip.
-- Limites : macOS, Firefox/WebKit et lecteurs d’écran non contrôlés ; export F19 à l’étape16 (`texteExplication` prêt) ; zéro non qualifié (doublée ou hors chemin) ; robustesse non évaluée (D03).
-- Première action suivante : obtenir de l’équipe la validation D02 complémentaire, la consigner dans DECISION_D02.md, puis lancer l’étape13 depuis main.
+- C0, étape 13 terminée, branche `claude/etape-13-candidats` depuis main `af6368b` (inclut #31). Reprise d'un commit WIP antérieur `03e8799` (contrat `candidats` 1.0, préservé), complété par l'UI, les fixtures et les tests. Réalisation `8a183df`, [PR #32](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/32) vers main. Vérifier l'état fusionné à la reprise.
+- Fichiers à relire : `05_application/src/core/contracts/v0_3.ts` (contrat candidats), `src/core/data/valider.ts` + `charger.ts` (validation + empreinte), `src/features/f12/index.ts`, `src/app/coquille.ts`, `src/map/adaptateur-leaflet.ts` (afficherCandidats/montrerCandidat), `contracts/README.md` (section étape 13), fixtures `valid/candidats` + 4 cas refusés, tests `tests/unit/f12/`, `tests/e2e/exploration/candidats.spec.ts`.
+- Produit : contrat additif `candidats` 1.0 validé au chargement (couverture < seuil pour un candidat, raison obligatoire indéterminé/exclu, traçabilité source, gain nullable) ; panneau F12 par statut/année, détail par liaison, surlignage carte (tirets), réserves D02. Aucun calcul navigateur.
+- Preuves : npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants ; captures bureau/mobile relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1. 869 Ko gzip.
+- Limites : **candidats réels absents** (socle 1947/2010 EPSG:2154 indisponible ici) ; gains non calculés ; valeurs D02 à reconfirmer sur le socle ; macOS/Firefox/WebKit non testés ; F13 (étape 14) et F17 (étape 15, D03) hors périmètre.
+- Première action suivante : soit lancer l'étape 14 (F13, scénarios de restauration sur fixtures), soit, dès le socle disponible chez C1, produire `candidats.json` réel et reconfirmer T/seuil.
 
 Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.

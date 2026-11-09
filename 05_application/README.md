@@ -207,3 +207,27 @@ Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / 
 - Python (3.9.25, GeoPandas 1.0.1, Shapely 2.0.7, NetworkX 3.2.1, environnement recréé selon `requirements.txt`) : 5 tests priorité, 22 tests L2, `preparer.py` reproduit `priorites.json` à l’octet près.
 
 Limites : Firefox/WebKit et macOS non testés ici ; lecteurs d’écran réels non testés ; export F19 non livré (étape 16). Une haie à effet nul n’est pas qualifiée (doublée ou hors chemin entre bois : non distingué). Le réseau associé cité dans l’explication vient des composantes L2 ; la partition des bois est identique à D01, celle des haies n’a pas été recontrôlée séparément.
+
+## Étape 13 — liaisons candidates à restaurer (F12)
+
+Parcours : déplier « Liaisons candidates à restaurer » → lire les tracés anciens peu couverts aujourd'hui, par statut → cocher « Mettre en évidence sur la carte » → ouvrir une liaison → « Montrer sur la carte ». Les cas indéterminés/maintenus et la méthode sont repliés.
+
+| Élément | Rôle |
+|---|---|
+| Contrat `candidats` 1.0 | Extension descriptive validée à l'exécution (statut, raison obligatoire pour indéterminé/exclu, couverture < seuil pour un candidat, traçabilité source, gain nullable) ; règles dans `contracts/README.md` |
+| `src/features/f12/` | Panneau, résumé par statut et par année, détail par liaison, réserves D02, méthode/paramètres repliés |
+| Carte | `afficherCandidats`/`montrerCandidat` via le port ; tracés en tirets, liaison entière non tronquée (MultiLineString) ; seul `adaptateur-leaflet.ts` importe Leaflet |
+| F22 | F12 disponible si l'extension est valide ; sinon repli catalogue, sinon « en attente du socle EPSG:2154 » |
+
+Invariants : aucune disparition prouvée (« un tracé ancien n'est pas une parcelle disponible », « 2016 ne décrit pas le terrain actuel » affichés) ; cas ambigus marqués « indéterminé » avec raison ; aucun regroupement automatique ; aucun calcul dans le navigateur ; gain « non calculé » tant que le pipeline ne l'a pas produit. Conforme au complément D02 (T = 10 m, couverture < 50 %).
+
+**Portée de cette livraison :** interface et contrat livrés **sur fixtures conformes**. Les tracés métriques historiques 1947/2010 (EPSG:2154) et le recalcul des gains ne sont pas disponibles dans cet environnement (seuls les GeoPackages 2016 du socle y sont) : **aucune liaison candidate réelle sur le pilote** — le panneau l'indique. Production réelle en attente du producteur C1 sur le socle, comme le prévoit le complément D02. Ce n'est pas un échec : la fiche F12 admet une fin « limites déclarées ».
+
+Commandes réellement exécutées le 9 novembre 2026 (Linux x64, Node 24.22.1 / npm 11.13.0 ; Chromium 1243 aliasé, `browsers:install` bloqué par le proxy) :
+- `npm ci` (0 vulnérabilité), `npm run build` : 869 Ko gzip (inchangé vs étape 12).
+- `npm test` : 152 réussis + 1 ignoré ; `HAIES_PAQUET_REEL=$PWD/data npm test` : 153 réussis. Nouveaux : `tests/unit/f12/candidats.test.ts` (contrat : couverture < seuil, raison, millésime, année, doublon ; résumé ; multi-tronçons ; disponibilité) et fixtures d'intégration.
+- `npm run test:smoke` : **65 réussis + 3 ignorés existants** (4 nouveaux via `tests/e2e/exploration/candidats.spec.ts` ; 1 attente clavier adaptée au nouveau panneau).
+- Python inchangé (aucune modification) : priorité 5, L2 22 rejoués OK. `verifier_preparation.py` et `git diff --check` OK.
+- Captures bureau/mobile relues (panneau, carte tirets, détail liaison).
+
+Limites : macOS, Firefox/WebKit, lecteurs d'écran non testés ; **candidats réels absents** (socle historique indisponible ici) ; gains non calculés ; scénarios de restauration (F13) et sensibilité (F17) hors périmètre (étapes 14/15). Les valeurs du complément D02 restent à reconfirmer sur le socle avant toute production réelle.

@@ -77,6 +77,9 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
   const grille=L.layerGroup();
   let legendeGrille: L.Control|null=null;
+  const candidatsLayer=L.layerGroup();
+  let legendeCandidats: L.Control|null=null;
+  const bornesCandidats=new Map<string,L.LatLngBounds>();
   const index = new Map<string, { couche: L.Path; style: L.PathOptions }>();
   let selectionId: string | null = null;
   let visibles: ReadonlySet<string> | null = null;
@@ -108,6 +111,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
+      candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
       paquet = p;
       couches.troncons.clearLayers();
@@ -146,6 +150,27 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
       })).addTo(carte);
+    },
+    afficherCandidats(cands, texte) {
+      candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
+      if(!cands) return;
+      const couleurs: Record<string,string> = { candidat: couleur('--map-candidat'), indetermine: couleur('--map-chemin'), exclu: couleur('--map-bois') };
+      for(const c of cands){
+        const couche=L.geoJSON({type:'Feature',properties:{},geometry:c.geometry} as unknown as GeoJSON.Feature,{
+          style:{color:couleurs[c.statut]??couleur('--map-candidat'),weight:c.statut==='candidat'?4:2.5,dashArray:'6 4',lineCap:'butt'}});
+        candidatsLayer.addLayer(couche);
+        const b=couche.getBounds(); if(b.isValid()) bornesCandidats.set(c.id,b);
+      }
+      candidatsLayer.addTo(carte);
+      if(texte){
+        legendeCandidats=new L.Control({position:'topleft'});
+        legendeCandidats.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-candidats');d.textContent=texte;return d;};
+        legendeCandidats.addTo(carte);
+      }
+    },
+    montrerCandidat(id) {
+      const b=bornesCandidats.get(id);
+      if(b) carte.fitBounds(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
     },
     mettreEnEvidence(ids, texte) {
       const avant = evidence;

@@ -248,6 +248,31 @@ CAS['invalid/priorites-rang-incoherent'] = [muter(prioritesFixture(), f => (f['p
 CAS['invalid/priorites-millesime'] = [muter(prioritesFixture(), f => (f['priorites.json'].millesime = 2010)), { etat: 'pret', extensions: { priorites: 'invalide' } }];
 CAS['invalid/priorites-reel-dans-fictif'] = [muter(prioritesFixture(), f => (f['priorites.json'].fictif = false)), { etat: 'pret', extensions: { priorites: 'invalide' } }];
 
+// Étape 13 : liaisons candidates FICTIVES (contrat candidats 1.0, méthode D02 T=10 m / <50 %).
+// candidat disparu (couverture < seuil, gain calculé), candidat multi-tronçons (gain non calculé),
+// indéterminé (raison, couverture null) et exclu (tracé maintenu). Tracés inventés, pas un calcul réel.
+const candidatsFixture = () => {
+  const f = sansIndicateur();
+  const params = { tolerance_m: 10, seuil_couverture: 0.5, source_annees: [1947, 2010], statut: 'valeurs fictives pour tester l’interface' };
+  f['paquet.json'] = { schema_version: '0.3', contrat_coeur: '0.2', fictif: true, fichiers: { troncons: 'troncons.geojson', boisements: 'boisements.geojson', scenarios: 'scenarios.json', metadata: 'metadata.json', candidats: 'candidats.json' } };
+  f['candidats.json'] = {
+    schema_version: '1.0', mode: 'descriptif', millesime_reference: 2016,
+    parametres: { ...params, parametres_hash: hash(params) },
+    candidats: [
+      { id: 'fixture_cand:1947_a', source_annee: 1947, source_uid: 'fixture_1947:0', statut: 'candidat', raison: null, longueur_m: 180, couverture: 0.12, gain_paires: 2, geometry: { type: 'LineString', coordinates: [P(0.002, -0.006), P(0.004, -0.006)] } },
+      { id: 'fixture_cand:1947_b', source_annee: 1947, source_uid: 'fixture_1947:1', statut: 'candidat', raison: null, longueur_m: 240, couverture: 0.0, gain_paires: null, geometry: { type: 'MultiLineString', coordinates: [[P(0.006, -0.006), P(0.0075, -0.006)], [P(0.0075, -0.006), P(0.009, -0.0055)]] } },
+      { id: 'fixture_cand:2010_amb', source_annee: 2010, source_uid: 'fixture_2010:0', statut: 'indetermine', raison: 'Regroupement plusieurs-à-plusieurs non résolu ; correspondance ambiguë.', longueur_m: 95, couverture: null, gain_paires: null, geometry: { type: 'LineString', coordinates: [P(0.001, -0.003), P(0.001, -0.0045)] } },
+      { id: 'fixture_cand:2010_maint', source_annee: 2010, source_uid: 'fixture_2010:1', statut: 'exclu', raison: 'Tracé maintenu : 78 % couvert par le réseau 2016 (±10 m).', longueur_m: 130, couverture: 0.78, gain_paires: null, geometry: { type: 'LineString', coordinates: [P(0.003, -0.001), P(0.0045, -0.001)] } },
+    ],
+  };
+  return f;
+};
+CAS['valid/candidats'] = [candidatsFixture(), { etat: 'pret' }];
+CAS['invalid/candidats-maintenu-en-candidat'] = [muter(candidatsFixture(), f => (f['candidats.json'].candidats[0].couverture = 0.8)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
+CAS['invalid/candidats-indetermine-sans-raison'] = [muter(candidatsFixture(), f => (f['candidats.json'].candidats[2].raison = null)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
+CAS['invalid/candidats-millesime'] = [muter(candidatsFixture(), f => (f['candidats.json'].millesime_reference = 2010)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
+CAS['invalid/candidats-annee-hors-source'] = [muter(candidatsFixture(), f => (f['candidats.json'].candidats[0].source_annee = 1999)), { etat: 'pret', extensions: { candidats: 'invalide' } }];
+
 for (const d of ['valid', 'empty', 'invalid']) {
   for (const cas of Object.keys(CAS).filter(c => c.startsWith(`${d}/`))) rmSync(join(RACINE, cas), { recursive: true, force: true });
 }

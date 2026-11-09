@@ -123,6 +123,11 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
           if (p) ps.push(p);
         }
       }
+      if (v.ok && nom === 'candidats') {
+        const fc = v.valeur as FichiersExtensions['candidats'];
+        const pb = await controleEmpreinte(fichier, 'parametres.parametres_hash', fc.parametres, fc.parametres.parametres_hash);
+        if (pb) ps.push(pb);
+      }
       if (v.ok && nom === 'priorites') {
         const fp = v.valeur as FichiersExtensions['priorites'];
         const p = await controleEmpreinte(fichier, 'parametres.parametres_hash', fp.parametres, fp.parametres.parametres_hash);

@@ -1,0 +1,121 @@
+{
+ "schema_version": "1.0",
+ "mode": "descriptif",
+ "millesime_reference": 2016,
+ "parametres": {
+  "tolerance_m": 10,
+  "seuil_couverture": 0.5,
+  "source_annees": [
+   1947,
+   2010
+  ],
+  "statut": "valeurs fictives pour tester l’interface",
+  "parametres_hash": "2bd7e4a2253ecb6bce2076e0992aa07657259b0c99cb56a5475de909e56f1e58"
+ },
+ "candidats": [
+  {
+   "id": "fixture_cand:1947_a",
+   "source_annee": 1947,
+   "source_uid": "fixture_1947:0",
+   "statut": "candidat",
+   "raison": null,
+   "longueur_m": 180,
+   "couverture": 0.8,
+   "gain_paires": 2,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.462,
+      48.664
+     ],
+     [
+      0.464,
+      48.664
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fixture_cand:1947_b",
+   "source_annee": 1947,
+   "source_uid": "fixture_1947:1",
+   "statut": "candidat",
+   "raison": null,
+   "longueur_m": 240,
+   "couverture": 0,
+   "gain_paires": null,
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       0.466,
+       48.664
+      ],
+      [
+       0.4675,
+       48.664
+      ]
+     ],
+     [
+      [
+       0.4675,
+       48.664
+      ],
+      [
+       0.469,
+       48.6645
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fixture_cand:2010_amb",
+   "source_annee": 2010,
+   "source_uid": "fixture_2010:0",
+   "statut": "indetermine",
+   "raison": "Regroupement plusieurs-à-plusieurs non résolu ; correspondance ambiguë.",
+   "longueur_m": 95,
+   "couverture": null,
+   "gain_paires": null,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.461,
+      48.667
+     ],
+     [
+      0.461,
+      48.6655
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fixture_cand:2010_maint",
+   "source_annee": 2010,
+   "source_uid": "fixture_2010:1",
+   "statut": "exclu",
+   "raison": "Tracé maintenu : 78 % couvert par le réseau 2016 (±10 m).",
+   "longueur_m": 130,
+   "couverture": 0.78,
+   "gain_paires": null,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.463,
+      48.669
+     ],
+     [
+      0.4645,
+      48.669
+     ]
+    ]
+   }
+  }
+ ]
+}
