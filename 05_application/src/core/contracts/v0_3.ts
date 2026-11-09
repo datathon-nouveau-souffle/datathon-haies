@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles', 'priorites', 'candidats'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles', 'priorites', 'candidats', 'sensibilite'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -209,6 +209,7 @@ export interface FichierPriorites {
 }
 
 export interface FichiersExtensions {
+ readonly sensibilite: import('./sensibilite').FichierSensibilite;
  readonly candidats: FichierCandidats;
  readonly priorites: FichierPriorites;
  readonly mailles:Mailles;

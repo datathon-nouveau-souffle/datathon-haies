@@ -1,3 +1,4 @@
+import { verifierSensibilite } from './valider-sensibilite';
 /**
  * Validation à l’exécution des paquets v0.2 (cœur) et v0.3 (extensions).
  * Structure d’abord, puis règles métier. Ne modifie jamais l’entrée.
@@ -659,6 +660,10 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
           c.erreur('reference_orpheline', fichier, `${mc}.source_uid`, `« ${mb['source_uid']} » (${millesime}) absent de troncons.geojson.`);
       });
     });
+  },
+  sensibilite(c, fichier, brut, troncons, millesime) {
+    const message = verifierSensibilite(brut, troncons, millesime);
+    if (message) c.erreur('valeur_interdite', fichier, '', message);
   },
   variantes(c, fichier, brut, troncons) {
     const ctx = new Contexte(c, fichier);

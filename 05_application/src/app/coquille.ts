@@ -1,3 +1,4 @@
+import { panneauSensibilite } from '../features/f17';
 /**
  * Coquille de l’application : disposition DESIGN.md branchée sur l’état partagé.
  * Étape 4 : carte (F01, via CarteInteractive), liste cliquable et fiche (F04), même identifiant partout.
@@ -372,6 +373,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     zoneCandidats = el('div');
     evidenceCandidats = false;
     zoneScenarios = el('div');
+    const sensibilite = panneauSensibilite(p, id => {
+      declencheur = 'liste';
+      m.envoyer({ type: 'objet/selectionne', id });
+      zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+    });
     zoneSelection=el('div');
     zoneFiltresAvances=el('div');
     const naturesPresentes = NATURES.filter(n => p.troncons.some(t => t.properties.nature === n));
@@ -393,7 +399,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, sensibilite, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

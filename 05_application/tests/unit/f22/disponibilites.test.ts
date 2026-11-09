@@ -32,9 +32,9 @@ describe('F22', () => {
   it('paquet complet : extensions et scénarios disponibles ; contrats futurs annoncés comme tels', async () => {
     const r = await charger('valid/complet');
     if (r.etat !== 'pret') throw new Error(r.etat);
-    for (const f of ['F02', 'F03', 'F05', 'F07', 'F12', 'F13', 'F17', 'F21'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('disponibles');
+    for (const f of ['F02', 'F03', 'F05', 'F07', 'F12', 'F13', 'F21'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('disponibles');
     // Étape 12 : un dpc fictif ne suffit plus ; F09/F10 lisent seulement l’extension priorites (D01).
-    for (const f of ['F06', 'F08', 'F09', 'F10'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('indisponibles');
+    for (const f of ['F06', 'F08', 'F09', 'F10', 'F17'] as const) expect(entreesFonction(r.paquet, f).etat, f).toBe('indisponibles');
   });
 
   it('priorités D01 : disponibles avec l’extension, en erreur si elle est refusée', async () => {
@@ -50,10 +50,10 @@ describe('F22', () => {
   });
 
   it('extension invalide → « en erreur » pour sa seule fonction', async () => {
-    const r = await charger('invalid/extension-variantes-invalide');
+    const r = await charger('invalid/sensibilite-statistique');
     if (r.etat !== 'pret') throw new Error(r.etat);
     expect(entreesFonction(r.paquet, 'F17').etat).toBe('en_erreur');
-    expect(entreesFonction(r.paquet, 'F21').etat).toBe('disponibles');
+    expect(entreesFonction(r.paquet, 'F01').etat).toBe('disponibles');
   });
 
   it('résumé : bannière fictive persistante ; paquet refusé sans chiffre', async () => {
