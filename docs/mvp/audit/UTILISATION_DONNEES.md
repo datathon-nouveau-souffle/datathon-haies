@@ -12,13 +12,11 @@
 | H11 CR/ZB | Même source | Nature, geometry | Catégories historiques et ambiguïtés D02 ; exclus du graphe classé | Pas d’assimilation à une haie du graphe |
 | Périmètre FR2502014 | DREAL, LO2, millésime d’observation non fixé | SITECODE, geometry | Sélection du site, découpe statistiques/historique/grille ; provenance historique désormais incluse | Calcul de délimitation conservé ; ne découpe pas le réseau H11 |
 | ADMIN EXPRESS2026 | IGN, LO2 documentée ; réception8/11 | code_insee, nom_officiel, geometry | 29 communes, recherche et statistiques : secteurs/preparer.py ; F02/F03/F06 | Calcul/affichage, limites2026 distinctes des haies2016 |
-| IGN routes,20 617objets | LO2 relue sur fiche IGN BD TOPO et texte Etalab le9/11 ; extrait WFS reçu7/11, observation non datée | geometry/source_uid seulement | **Ajout pertinent F03** : repérage autour d’une liaison. contexte/preparer.py, contexte1.0, port de carte, sources et exports. Entrée SHA dans contexte/controle.json | Contexte visuel activable, désactivé au départ. Aucune coupure, trafic ou faisabilité déduits |
-| IGN hydrographie,3 160objets | Même licence/réception ; observation non datée | geometry/source_uid seulement | **Ajout pertinent F03** : repérage hydrographique. Même chaîne de contexte et contrôles | Affichage uniquement ; aucun effet hydrologique ou écologique déduit |
+| IGN routes,20 617objets | LO2 relue sur fiche IGN BD TOPO et texte Etalab le9/11 ; extrait WFS reçu7/11, observation non datée | geometry/source_uid seulement | Préparées ; proposition de repères visuels isolée après revue, aucune lecture par PR40 | Hors livraison PR40 ; décision distincte requise, aucune coupure, trafic ou faisabilité déduits |
+| IGN hydrographie,3 160objets | Même licence/réception ; observation non datée | geometry/source_uid seulement | Préparée ; proposition isolée après revue, aucune lecture par PR40 | Hors livraison PR40 ; aucun effet hydrologique ou écologique déduit |
 | Fond IGN facultatif | Attribution/conditions documentées dans F21, pas de tuile embarquée | Images demandées si activées | Adaptateur uniquement, nécessiteInternet ; aucune donnée du graphe | Contexte distant explicite |
 
-Les deux ajouts utilisent les copies déjà reçues : aucune acquisition ou base de données distante nouvelle. Projection de calcul EPSG:2154 ; les deux lignes de contexte sont simplifiées à5m, passées en2D et publiées en EPSG:4326/6décimales. Aucune longueur de contexte n’est injectée dans les métriques des haies. Archive595747octets,44 fichiers/≈50,5Mo dans le corpus complet après ajout et licence. Les valeurs D01/D03 et les13scénarios restent identiques.
-
-Les GeoPackages du socle comprennent19 copies (dont sixH11 et un dérivé vergers duMOS), pas19sources indépendantes. Neuf alimentent maintenant la chaîne livrée : les sixH11, limite officielle, routes et hydrographie. Dix restent préparés hors du MVP ; ADMIN EXPRESS provient d’une réception séparée documentée.
+Après revue de Marius, Rayan demande de sortir les routes et l’hydrographie de PR40. Ces données sont préparées mais ne sont plus consommées par cette version. Aucun calcul scientifique n'en dépend. Le socle comprend 19 copies, dont sept alimentent cette livraison : six H11 et la limite officielle. Douze restent hors du MVP ; ADMIN EXPRESS est reçu séparément.
 
 ## Sources reçues non intégrées : motifs et dépendances
 
@@ -46,7 +44,5 @@ Pour les jeux non intégrés, le CSV conserve la licence et le statut tels que r
 ## Preuves
 
 - Géométries/mesures des archives historiques comparées avant/après : seuls sources.json et les empreintes d’archive changent.
-- Contexte : deux productions identiques à l’octet ; conservation de tous les IDs et effectifs, contrôle EPSG/validité, SHA des entrées. Contrat et liens aux sources testés, source/empreinte/fictif mal formés refusés.
 - D01, candidats, restaurations et sensibilité : fichiers producteurs non modifiés ; mêmes paramètres, rangs et dénominateurs.
-- Interface : activer/désactiver les deux repères conserve la sélection ; sources et millésimes lisibles. La copie hors connexion inclut aussi ces couches.
 - La livraison distingue SHA/tailles des archives versionnées et des fichiers réellement servis, et refuse les builds d’un autre commit ou d’un arbre modifié.

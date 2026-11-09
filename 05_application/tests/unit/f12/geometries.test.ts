@@ -16,6 +16,14 @@ describe('audit A2 — forme des tracés avant leur affichage',()=>{
    const f=base();f.candidats[0].geometry={type,coordinates};
    expect(validerExtension('candidats','candidats.json',f,new Map(),2016).ok).toBe(false);
  });
+ for(const [nom,anneau] of [
+  ['anneau non fermé',[[0,48],[1,48],[1,49],[0,49]]],
+  ['anneau de moins de quatre positions',[[0,48],[1,48],[0,48]]],
+ ] as const)it(`refuse un polygone avec ${nom}`,()=>{
+  const f=JSON.parse(readFileSync('fixtures/valid/complet/communes.geojson','utf8'));
+  f.features[0].geometry={type:'Polygon',coordinates:[anneau]};
+  expect(validerExtension('communes','communes.geojson',f,new Map(),2016).ok).toBe(false);
+ });
  it('conserve les lignes et multi-lignes valides',()=>{
   const f=base();expect(validerExtension('candidats','candidats.json',f,new Map(),2016).ok).toBe(true);
  });

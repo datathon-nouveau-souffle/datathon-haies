@@ -688,30 +688,6 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
       });
     });
   },
-  contexte(c, fichier, brut) {
-    const ctx=new Contexte(c,fichier);
-    if(!estObjet(brut))return ctx.type('', 'objet');
-    ctx.version(brut,'1.0');
-    if(typeof brut['fictif']!=='boolean' || brut['usage']!=='contexte_visuel')ctx.type('', 'contexte visuel signalé réel/fictif');
-    if(!Array.isArray(brut['couches']))return ctx.type('couches','liste');
-    const ids=new Set<string>();
-    brut['couches'].forEach((x,i)=>{
-      const ch=`couches[${i}]`;if(!estObjet(x))return ctx.type(ch,'couche');
-      if(!['routes','hydrographie'].includes(String(x['id'])) || ids.has(String(x['id'])))ctx.type(ch,'identifiant de couche reconnu et unique');
-      ids.add(String(x['id']));
-      if(!estChaineNonVide(x['source_id'])||!estChaineNonVide(x['libelle'])||!(x['millesime']===null||estEntier(x['millesime']))||
-         typeof x['date_recuperation']!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x['date_recuperation'])||typeof x['entree_sha256']!=='string'||!HEX64.test(x['entree_sha256']))ctx.type(ch,'provenance, date et empreinte complètes');
-      if(!Array.isArray(x['features']))return ctx.type(ch,'features');
-      const objets=new Set<string>();
-      x['features'].forEach((f,j)=>{
-        const fc=`${ch}.features[${j}]`;
-        if(!estObjet(f)||f['type']!=='Feature'||!estObjet(f['properties'])||!estObjet(f['geometry']))return ctx.type(fc,'Feature');
-        const id=f['properties']['id'];if(!estChaineNonVide(id)||objets.has(id))ctx.type(fc,'id unique');else objets.add(id);
-        if(!['LineString','MultiLineString'].includes(String(f['geometry']['type'])))ctx.type(fc,'ligne');
-        else controlerGeometrie(ctx,f['geometry'],fc);
-      });
-    });
-  },
   restaurations(c, fichier, brut, _troncons, millesime) {
     const message = verifierRestaurations(brut, millesime);
     if (message) c.erreur('valeur_interdite', fichier, '', message);

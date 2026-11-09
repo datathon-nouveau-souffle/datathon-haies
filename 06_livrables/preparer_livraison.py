@@ -22,16 +22,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--sortie', type=Path, required=True)
     a = ap.parse_args()
-    assert not git('status', '--porcelain'), 'Arbre Git modifié : livrer un commit propre.'
+    if not (not git('status', '--porcelain')):
+        raise ValueError('Arbre Git modifié : livrer un commit propre.')
     commit = git('rev-parse', 'HEAD')
     locaux = sorted((APP / 'livraison').glob('haies-local-*.zip'), key=lambda p: p.stat().st_mtime)
-    assert locaux, 'Lancer npm --prefix 05_application run paquet:local avant.'
+    if not (locaux):
+        raise ValueError('Lancer npm --prefix 05_application run paquet:local avant.')
     manifeste = json.loads((APP / 'dist/offline-manifest.json').read_text())
     local = APP / 'livraison' / f"haies-local-{manifeste['version'][:12]}.zip"
-    assert local.exists(), 'Paquet local absent ou d’une autre version que dist/ : relancer paquet:local.'
+    if not (local.exists()):
+        raise ValueError('Paquet local absent ou d’une autre version que dist/ : relancer paquet:local.')
     verifier_paquet(local, manifeste, commit, (RACINE / 'LICENSE').read_bytes())
     dossier = a.sortie / f'haies-livraison-{commit[:12]}'
-    assert not dossier.exists(), f'{dossier} existe déjà : choisir une sortie neuve.'
+    if not (not dossier.exists()):
+        raise ValueError(f'{dossier} existe déjà : choisir une sortie neuve.')
     dossier.mkdir(parents=True)
 
     (dossier / local.name).write_bytes(local.read_bytes())

@@ -89,8 +89,7 @@ function legendeCarte(p: PaquetDonnees): HTMLElement {
     { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
     { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
     { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
-    { motif: 'route', libelle: 'Routes (contexte)', disponible: p.extensions.contexte.etat === 'disponible' && p.extensions.contexte.donnees.couches.some(c=>c.id==='routes') },
-    { motif: 'eau', libelle: 'Hydrographie (contexte)', disponible: p.extensions.contexte.etat === 'disponible' && p.extensions.contexte.donnees.couches.some(c=>c.id==='hydrographie') },
+    { motif: 'eau', libelle: 'Cours d’eau', disponible: false },
   ]);
 }
 
@@ -346,7 +345,6 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
             requestAnimationFrame(() => zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus());
           },
         });
-        defilement.querySelectorAll<HTMLInputElement>('.contexte-couches input[data-couche]').forEach(i=>carte?.activerCouche(i.dataset['couche']!,i.checked));
         new ResizeObserver(() => carte?.redimensionner()).observe(conteneurCarte);
         if (!petitEcran()) { carteMontree = true; appliquerScenarioCarte(carte); }
         zoneCarte.querySelector('.legende-bloc')?.remove();

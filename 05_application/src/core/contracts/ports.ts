@@ -16,7 +16,7 @@ export interface MapPort {
 }
 
 /** Couches activables par l’interface. `fond` est facultatif et distant (désactivé par défaut). */
-export type CoucheCarte = 'troncons' | 'boisements' | 'communes' | 'fond' | 'routes' | 'hydrographie';
+export type CoucheCarte = 'troncons' | 'boisements' | 'communes' | 'fond';
 
 export type EtatFond = 'inactif' | 'chargement' | 'affiche' | 'indisponible';
 

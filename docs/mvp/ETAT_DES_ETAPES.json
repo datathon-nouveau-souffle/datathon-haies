@@ -318,13 +318,13 @@
     "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
   },
   "corrections_audit": {
-    "status": "realise_pr_40",
+    "status": "reprise_apres_revue_marius",
     "branch": "codex/corrections-audit-final",
     "base": "9b696db",
     "commit": "f31d9c0c90e7ac557bce976f074c3a216dfe3f99",
     "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40",
-    "scope": "A1 MIT ; A2 structure GeoJSON ; A3 provenance historique ; A4 empreintes sources/servis et build identifié ; A5 périmètres expliqués ; A6 relais. Repères F03 routes/hydro, sans modifier D01/D03.",
+    "scope": "A1–A6, durcissement sous python -O ; polygones ; F03 routes/hydro retiré et isolé sur codex/contexte-f03-separe",
     "proof": "Tableau de clôture audit/CORRECTIONS_2026-11-09.md ;214+1ignoré,215réels,Chromium111+5ignorés ; données scientifiques inchangées, archives historiques comparées, contexte reproduit, paquet final contrôlé avant remise.",
-    "limits": "Pas de terrain/faisabilité/effet biologique ; autres bases justifiées dans traçabilité ; autres navigateurs non testés."
+    "limits": "Revalidation Linux et paquet du nouveau commit à constater avant fusion ; pas de validation écologique."
   }
 }

@@ -81,44 +81,6 @@
         "13 restaurations isolées à gain positif, référence 2 719 paires ; 6 211 candidats à gain nul restent consultables. Ni dPC, ni coût, disponibilité foncière ou effet biologique déduits.",
         "Tracé affiché simplifié à 1 m, EPSG:4326, 6 décimales ; mesures sur sources EPSG:2154 ; dates brutes conservées."
       ]
-    },
-    {
-      "source_id": "IGN_routes",
-      "titre": "Routes — BD TOPO, repère de contexte",
-      "producteur": "IGN",
-      "licence": "Licence Ouverte 2.0",
-      "statut": "controlee",
-      "url": "https://www.data.gouv.fr/datasets/bd-topo-r",
-      "millesime": null,
-      "date_recuperation": "2026-11-07",
-      "empreinte_sha256": "21da974ecb8964268e80f098a991b7b5c912a7628327d65b80b2f6407de7b971",
-      "couches": [
-        "routes"
-      ],
-      "transformations": [
-        "Extrait WFS du 7 novembre 2026, objets entiers intersectant le rectangle du pilote et sa marge technique ; date de réception distincte de la date d’observation, non renseignée.",
-        "Affichage seulement : simplification 5 m en EPSG:2154, passage en 2D puis EPSG:4326 et arrondi à six décimales. Aucun graphe, obstacle, gain, trafic ou franchissabilité déduit.",
-        "Licence BD TOPO et texte LO2 relus le 9 novembre 2026 : https://www.data.gouv.fr/pages/legal/licences/etalab-2-0 ."
-      ]
-    },
-    {
-      "source_id": "IGN_hydrographie",
-      "titre": "Hydrographie — BD TOPO, repère de contexte",
-      "producteur": "IGN",
-      "licence": "Licence Ouverte 2.0",
-      "statut": "controlee",
-      "url": "https://www.data.gouv.fr/datasets/bd-topo-r",
-      "millesime": null,
-      "date_recuperation": "2026-11-07",
-      "empreinte_sha256": "436355ffffe905bca0ad1f8e4d1f88782f58e927bb8a620c11c5c51b7345f8a6",
-      "couches": [
-        "hydrographie"
-      ],
-      "transformations": [
-        "Extrait WFS du 7 novembre 2026, objets entiers intersectant le rectangle du pilote et sa marge technique ; date de réception distincte de la date d’observation, non renseignée.",
-        "Affichage seulement : simplification 5 m en EPSG:2154, passage en 2D puis EPSG:4326 et arrondi à six décimales. Aucun graphe, obstacle, gain, trafic ou franchissabilité déduit.",
-        "Licence BD TOPO et texte LO2 relus le 9 novembre 2026 : https://www.data.gouv.fr/pages/legal/licences/etalab-2-0 ."
-      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-import hashlib,json,tempfile,unittest,zipfile
+import hashlib,json,tempfile,unittest,zipfile,subprocess,sys
 from pathlib import Path
 from integrite import verifier_paquet
 
@@ -18,6 +18,21 @@ class IntegriteTest(unittest.TestCase):
         for kwargs in [{'commit':'ancien'},{'propre':False},{'contenu':b'autre!'}]:
             with self.subTest(kwargs=kwargs),tempfile.TemporaryDirectory() as d:
                 p,m=self.paquet(Path(d),**kwargs)
-                with self.assertRaises(AssertionError):verifier_paquet(p,m,'actuel',b'MIT')
+                with self.assertRaises(ValueError):verifier_paquet(p,m,'actuel',b'MIT')
+
+    def test_refus_sous_python_optimise(self):
+        script = """import json,sys
+from integrite import verifier_paquet
+try:
+    verifier_paquet(sys.argv[1],json.loads(sys.argv[2]),'actuel',b'MIT')
+except ValueError:
+    sys.exit(0)
+sys.exit(1)
+"""
+        for kwargs in [{'commit':'ancien'},{'propre':False},{'contenu':b'autre!'}]:
+            with self.subTest(kwargs=kwargs),tempfile.TemporaryDirectory() as d:
+                p,m=self.paquet(Path(d),**kwargs)
+                r=subprocess.run([sys.executable,'-O','-c',script,str(p),json.dumps(m)],cwd=Path(__file__).parent,capture_output=True,text=True)
+                self.assertEqual(r.returncode,0,r.stderr)
 
 if __name__=='__main__':unittest.main()

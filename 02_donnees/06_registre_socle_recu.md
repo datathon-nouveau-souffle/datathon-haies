@@ -68,6 +68,7 @@ Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, E
 
 ## Corrections de l’audit final (9 novembre 2026)
 
-Routes IGN (20 617) et hydrographie IGN (3 160) du socle reçu le7/11 utilisées désormais comme repères cartographiques facultatifs F03. Geometry/source_uid seulement ; simplification5m/2D pour dessin, aucune jointure de faisabilité ou influence sur D01/D03. Licence BD TOPO et texte LO2 relus sur les pages officielles IGN/data.gouv (fiche bd-topo-r, licence etalab-2-0). Millésime d’observation non connu : null ; acquisition7/11 conservée. Produit, empreintes et reproduction dans 04_pipeline/contexte/.
 
 Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.
+
+Routes/hydrographie : préparées mais non livrées dans PR40 ; fonctionnalité isolée à la demande de Rayan après revue de Marius, en attente de décision distincte.

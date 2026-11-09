@@ -425,17 +425,5 @@
         }
       ]
     }
-  },
-  {
-    "manifest": "04_pipeline/contexte/controle.json",
-    "details": {
-      "title": "Repères F03 routes/hydrographie du socle existant, aucune nouvelle acquisition",
-      "date_transformation": "2026-11-09",
-      "licence": "Licence Ouverte 2.0",
-      "fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
-      "lecture_licence": "2026-11-09",
-      "usage": "contexte_visuel seulement",
-      "controle": "04_pipeline/contexte/controle.json"
-    }
   }
 ]

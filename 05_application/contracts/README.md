@@ -172,10 +172,9 @@ Candidats 1.0 : `bilan` optionnel par année (haies examinées, effectifs par st
 
 Sensibilité 1.0 : contrat de l’étape 15 inchangé, désormais alimenté par les cinq variantes réelles. Référence 0 m égale exactement D01, critères D03 non satisfaits ; message « classement sensible aux raccords ». Provenance et méthode dans `04_pipeline/c1/README.md`. Archives `data/c1-{candidats,restaurations,sensibilite}.json.gz` déterministes, décompressées automatiquement au build ; aucun graphe calculé dans le navigateur.
 
-## Corrections après audit final — géométrie et contexte (9 novembre 2026)
+## Corrections après audit final — géométrie (9 novembre 2026)
 
 Les géométries du cœur, candidats, communes et mailles passent désormais une validation structurelle partagée avant le parcours des positions : lignes à au moins deux positions, multi-lignes non vides, anneaux fermés à au moins quatre positions, bonne profondeur, positions numériques finies à2/3coordonnées puis plage longitude/latitude. Aucun tracé n’est réparé par le navigateur. Les contre-exemples de l’audit (ligne plate et point seul) sont refusés avant affichage.
 
-`contexte`1.0 est une extension facultative du manifeste v0.3 : `schema_version`, `fictif`, `usage=contexte_visuel`, `couches`. Chaque couche a un id connu routes/hydrographie, libelle, source_id, millesime (null admis), date_recuperation, entree_sha256 et features GeoJSON linéaires à IDs uniques. Les références doivent correspondre à une source contrôlée du paquet, même millésime, date et empreinte. Contrat invalide ou fichier absent n’affecte pas le cœur ; anciens paquets sans extension compatibles. Aucun obstacle ou résultat scientifique calculé à partir de ces couches.
 
 Les sources historiques sont spécifiques à chaque année et à leur limite de découpe. Les exports décrivent séparément le réseau d’étude H11 entier et les statistiques/historiques découpés au périmètre officiel. Les paramètres et valeurs de D01/D03, candidats et restaurations sont inchangés.
