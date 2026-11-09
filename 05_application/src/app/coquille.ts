@@ -315,7 +315,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, zoneSelection, historique, mailles?.element, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zoneSelection, historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );

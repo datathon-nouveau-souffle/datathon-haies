@@ -82,7 +82,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
       {
         libelle: ind ? `${ind.libelle ?? ind.id}` : 'Indicateur de connectivité',
         valeur: valeurCalculee(t.dpc, ind?.unite ?? null),
-        absent: ind ? 'non calculé' : 'non calculé (indicateur non défini, décision D01)',
+        absent: ind ? 'non calculé' : 'non calculé (aucun indicateur livré dans ce paquet ; voir D01)',
         ...(t.dpc !== null ? { exacte: String(t.dpc) } : {}),
       },
     ],

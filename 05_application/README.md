@@ -171,3 +171,13 @@ Plage de longueur en mètres (bornes inclusives), tri par identifiant ou longueu
 Ajout/retrait depuis liste/fiche, panneau « Ma sélection », scénarios séparés des objets, confirmation en deux actions pour vider. Sauvegarde locale v1 par source/millésime/fictif et version de paramètres ; le rechargement restaure les IDs de ce jeu. Références absentes signalées, version incompatible non réattribuée. Stockage refusé ou plein : message et sélection temporaire. Schéma et comportement : `src/core/storage/README.md`. ExportScope distingue objets et scénarios (préparation de F19).
 
 Vérifications macOS arm64/Node24.16/npm11.13 : npm ci/build, npm test126+1 ignoré, HAIES_PAQUET_REEL=$PWD/data npm test127, browsers:install et test:smoke57+3 ignorés existants ; stockage/rechargement/filtre/suppression/refus testés au navigateur, captures bureau/mobile relues. Trois tests nouveaux (stockage, versions/types, bornes/tri/IDs export) et vérification documentaire/diff réussis. Sélecteurs navigateur précisés pour distinguer les nouveaux boutons favoris ; aucun contrôle retiré. Données initiales826Ko gzip, autres moteurs non vérifiés.
+
+## Étape 11 — méthode D01 et relais à Marius
+
+D01 choisie par C0 après délégation de Rayan : influence structurelle des paires de bois, sans distance/probabilité d’espèce. Définition, résultats et limites : [DECISION_D01](../docs/mvp/DECISION_D01.md), pipeline `04_pipeline/priorite/`.15 520 parents évalués ;2719 paires de référence ;397 effets positifs,15123 nuls. Un zéro calculé ne signifie pas une haie sans intérêt écologique. Résultats conservés au pipeline : aucune priorité réelle affichée à cette étape, aucune modification du cœur L2.
+
+L’accueil est allégé : recherche/chiffres du secteur en premier, historique replié. Les messages de disponibilité distinguent maintenant méthode D01 retenue et indicateur encore absent du paquet (intégration étape12).
+
+Commandes réellement exécutées macOS arm64/Node24.16/npm11.13 : npm ci/build, npm test126+1 ignoré, HAIES_PAQUET_REEL=$PWD/data npm test127 ; browsers:install/test:smoke57+3 ignorés existants, captures bureau/mobile relues ; préparation et diff --check. Python du socle :5 tests méthode/PC et22 tests L2,32 recalculs réels structurels et24 PC concordants, reproduction du produit à l’octet près. Les commandes de calcul exactes et empreintes sont dans le README du pipeline ; environnement Python non modifié, autres navigateurs non testés.
+
+Arrêt demandé après étape11. Étape12 à lancer par Marius depuis main : contrat/validation/addition des résultats, F09/F10 et explications. D03 reste ouverte, pas de robustesse biologique annoncée.

@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "next_step": 11,
-  "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
+  "next_step": 12,
+  "mode": "Arrêt demandé par Rayan après étape11 ; relais à Marius pour étape12. Une branche depuis main et une PR par étape.",
   "steps": [
     {
       "number": 1,
@@ -169,22 +169,22 @@
       "commit": "abcf7a21ee986940735a1991af578eccd6d042a0",
       "proof": "npm ci/build ;126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; stockage bloqué/restauration/version/types/tri/bornes vérifiés ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Publier/fusionner puis comparer les méthodes D01 à l’étape11, choix délégué par Rayan.",
+      "next_action": "Fusionnée via #28 (e85f375).",
       "spec": "etapes/10.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/28"
     },
     {
       "number": 11,
       "title": "Valider la méthode de priorité avant les classements",
-      "status": "a_faire",
+      "status": "termine",
       "features": [],
       "lot": "C1",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-11-methode-priorite",
+      "commit": "e85f375",
+      "proof": "D01 déléguée puis choisie,5 tests Python méthode/PC,32 recalculs structurels réels identiques,24 PC, reproduction à l’octet ; L2 22 ; npm ci/build,126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Publier/fusionner puis arrêter. Marius reprendra étape12 sur demande de Rayan.",
       "spec": "etapes/11.md"
     },
     {

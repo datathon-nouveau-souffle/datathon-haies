@@ -1,0 +1,232 @@
+{
+  "statut": "comparaison diagnostique, aucune distance biologique adoptée",
+  "revision_axel_l2": "copie versionnée axel_graphe.py",
+  "poids_chemins": "demi-longueurs des objets, approximation non retenue pour le modèle structurel",
+  "comparaisons": [
+    {
+      "reference_num": 68251.70135913049,
+      "reference_inter": 22964.863680318136,
+      "controles": [
+        {
+          "parent": "('h', 5388)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6271",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 5667)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6621",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 13666)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:15589",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 14717)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:16851",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 8730)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9996",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8731)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9997",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8732)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9998",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8733)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9999",
+          "structure_pct": 0.0
+        }
+      ],
+      "parametres_experimentaux": {
+        "dmax_m": 100,
+        "k_proba": 0.5,
+        "cutoff_facteur": 3
+      }
+    },
+    {
+      "reference_num": 77608.46393015984,
+      "reference_inter": 32321.626251347487,
+      "controles": [
+        {
+          "parent": "('h', 5388)",
+          "pc_total_pct": 2.586331836818913,
+          "pc_inter_pct": 6.210121963179889,
+          "ecart_complet": 1.532107773982716e-13,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6271",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 5667)",
+          "pc_total_pct": 2.586331836818913,
+          "pc_inter_pct": 6.210121963179889,
+          "ecart_complet": 1.532107773982716e-13,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6621",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 13666)",
+          "pc_total_pct": 0.6781932028419515,
+          "pc_inter_pct": 1.62843083176376,
+          "ecart_complet": 1.609823385706477e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:15589",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 14717)",
+          "pc_total_pct": 0.6781932028419517,
+          "pc_inter_pct": 1.6284308317637606,
+          "ecart_complet": 1.587618925213974e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:16851",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 8730)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9996",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8731)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9997",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8732)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9998",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8733)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9999",
+          "structure_pct": 0.0
+        }
+      ],
+      "parametres_experimentaux": {
+        "dmax_m": 500,
+        "k_proba": 0.5,
+        "cutoff_facteur": 3
+      }
+    },
+    {
+      "reference_num": 84477.41639315175,
+      "reference_inter": 39190.578714339405,
+      "controles": [
+        {
+          "parent": "('h', 5388)",
+          "pc_total_pct": 3.289975944461891,
+          "pc_inter_pct": 7.091721451974089,
+          "ecart_complet": 9.325873406851315e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6271",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 5667)",
+          "pc_total_pct": 3.289975944461892,
+          "pc_inter_pct": 7.091721451974091,
+          "ecart_complet": 9.237055564881302e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:6621",
+          "structure_pct": 10.2979036410445
+        },
+        {
+          "parent": "('h', 13666)",
+          "pc_total_pct": 1.4132372339938961,
+          "pc_inter_pct": 3.046309449743495,
+          "ecart_complet": 1.3988810110276972e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:15589",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 14717)",
+          "pc_total_pct": 1.4132372339938963,
+          "pc_inter_pct": 3.0463094497434957,
+          "ecart_complet": 1.3766765505351941e-14,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:16851",
+          "structure_pct": 6.620080912100037
+        },
+        {
+          "parent": "('h', 8730)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9996",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8731)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9997",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8732)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9998",
+          "structure_pct": 0.0
+        },
+        {
+          "parent": "('h', 8733)",
+          "pc_total_pct": 0.0,
+          "pc_inter_pct": 0.0,
+          "ecart_complet": 0.0,
+          "source_uid": "drealnorm_haies_n2000_fr2502014_2016_l_061:9999",
+          "structure_pct": 0.0
+        }
+      ],
+      "parametres_experimentaux": {
+        "dmax_m": 1000,
+        "k_proba": 0.5,
+        "cutoff_facteur": 3
+      }
+    }
+  ]
+}
