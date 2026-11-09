@@ -26,7 +26,7 @@ export type EtatFond = 'inactif' | 'chargement' | 'affiche' | 'indisponible';
  */
 export interface CarteInteractive extends MapPort {
   /** Dessine le paquet et cadre sur son emprise (cadrage initial mémorisé). */
-  afficher(paquet: import('./modele').PaquetDonnees): void;
+  afficher(paquet: import('./modele').PaquetDonnees, conserverVue?: boolean): void;
   /** `null` : tout est visible ; sinon les autres objets sont atténués (même ensemble que la liste). */
   filtrer(idsVisibles: ReadonlySet<string> | null): void;
   /** Rend l’objet visible : aucun mouvement s’il est déjà dans la vue à un zoom lisible ; sinon cadrage sur lui. */

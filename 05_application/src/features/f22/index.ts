@@ -62,7 +62,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
     case 'F05':
       return p.troncons.some(t => t.properties.composante_id !== null) ? ok : indispo('Aucune composante de réseau calculée (composante_id null partout).');
     case 'F07':
-      return depuisExtension(p.extensions.historique, 'Historique et appariements');
+      return p.extensions.chronologie.etat === 'disponible' ? ok : depuisExtension(p.extensions.historique, 'Historique et appariements');
     case 'F08':
       return CONTRAT_A_VENIR('9 (mailles)');
     case 'F09':

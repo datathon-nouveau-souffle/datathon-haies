@@ -9,6 +9,7 @@
     "metadata": "metadata.json",
     "sources": "sources.json",
     "communes": "communes.geojson",
-    "secteurs": "secteurs.json"
+    "secteurs": "secteurs.json",
+    "chronologie": "chronologie.json"
   }
 }

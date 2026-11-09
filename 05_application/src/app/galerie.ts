@@ -43,7 +43,7 @@ export function mountGalerie(root: HTMLElement): void {
       panneau('Légende', legende('Légende exemple', [
         { motif: 'haie', libelle: 'Haie existante' },
         { motif: 'candidat', libelle: 'Liaison candidate' },
-        { motif: 'chemin', libelle: 'Chemin rural' },
+        { motif: 'chemin', libelle: 'Croissillon' },
         { motif: 'bois', libelle: 'Boisement' },
         { motif: 'eau', libelle: 'Cours d’eau', disponible: false },
       ])),

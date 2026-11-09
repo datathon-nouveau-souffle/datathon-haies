@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = join(RACINE, 'data');
@@ -69,3 +69,17 @@ const meta = lire('metadata.json');
 console.log(
   `preparer-donnees : ${meta.source} ${meta.millesime} (fictif=${meta.fictif}) → public/data/ : ${ko(brut)} → ${ko(compact)} (${ko(compactGz)} compressé gzip).`,
 );
+
+// Paquets historiques préparés : archives locales, aucun téléchargement au build.
+if (existsSync(join(SOURCE,'chronologie.json'))) {
+ const chronologie=lire('chronologie.json');
+ for(const e of chronologie.etats) {
+  if(![1947,2010,2016].includes(e.annee) || e.archive !== `h11-${e.annee}.json.gz` || e.dossier !== `etats/${e.annee}/`) echouer('Chemin historique refusé');
+  const contenus=JSON.parse(gunzipSync(readFileSync(join(SOURCE,e.archive))).toString('utf8'));
+  const cible=join(CIBLE,e.dossier);mkdirSync(cible,{recursive:true});
+  for(const [nom,v] of Object.entries(contenus)) {
+   if(!['paquet.json','metadata.json','troncons.geojson','boisements.geojson','sources.json','scenarios.json'].includes(nom)) echouer('Fichier historique inattendu');
+   writeFileSync(join(cible,nom),JSON.stringify(v));
+  }
+ }
+}

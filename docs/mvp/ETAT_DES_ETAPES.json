@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 8,
+  "next_step": 9,
   "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
   "steps": [
     {
@@ -117,25 +117,26 @@
       "commit": "36e064a0e1ded5ad32a7e043ac7259490c6a374c",
       "proof": "npm ci/build ; 117 tests + 1 ignoré, 118 avec paquet réel ; Chromium 45 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 réussis (isolé/chaîne/boucle/haie-bois), préparation et diff --check OK.",
       "blocker": null,
-      "next_action": "Publier/fusionner la PR vers main puis reprendre étape 8 avec la décision D02 signalée validée par Rayan.",
+      "next_action": "Fusionnée via #25 (d34ee0b).",
       "spec": "etapes/07.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25"
     },
     {
       "number": 8,
       "title": "Construire l’exploration historique contrôlée",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F07"
       ],
       "lot": "C1/C2",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-08-historique",
+      "commit": "06b418b33e55782596c17a917eb232746230ca36",
+      "proof": "npm ci/build ; 121 + 1 ignoré puis 122 avec réel ; Chromium 49 réussis + 3 ignorés existants, captures relues ; 3 états historiques au contrat ; Python L2 22 ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
-      "spec": "etapes/08.md"
+      "next_action": "Publier/fusionner, puis étape 9 descriptive selon D02.",
+      "spec": "etapes/08.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26"
     },
     {
       "number": 9,

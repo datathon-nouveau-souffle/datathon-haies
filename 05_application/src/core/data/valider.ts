@@ -416,6 +416,22 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         ctx.type(`${ch}.couches`, 'liste de noms de couches');
     });
   },
+  chronologie(c, fichier, brut) {
+    const ctx = new Contexte(c,fichier);
+    if (!estObjet(brut)) return ctx.type('', 'objet');
+    ctx.version(brut,'1.0');
+    if(brut['mode'] !== 'descriptif') ctx.type('mode','descriptif');
+    const etats=brut['etats']; if(!Array.isArray(etats) || etats.length !== 3) return ctx.type('etats','trois états');
+    const annees=new Set<number>();
+    etats.forEach((e,i)=>{
+      const ch=`etats[${i}]`; if(!estObjet(e)) return ctx.type(ch,'objet');
+      if(![1947,2010,2016].includes(e['annee'] as number) || annees.has(e['annee'] as number)) ctx.type(ch,'année distincte 1947/2010/2016');
+      annees.add(e['annee'] as number);
+      if(e['dossier'] !== `etats/${e['annee']}/` || e['archive'] !== `h11-${e['annee']}.json.gz`) ctx.type(ch,'chemins locaux versionnés');
+      for(const k of ['haies','bois','longueur_haies_m','surface_boisee_m2']) if(!estFini(e[k]) || e[k]<0) ctx.type(`${ch}.${k}`,'nombre positif ou nul');
+      if(!Array.isArray(e['anomalies_2000']) || !e['anomalies_2000'].every(estChaineNonVide)) ctx.type(ch,'identifiants des anomalies');
+    });
+  },
   secteurs(c, fichier, brut, troncons, millesime) {
     const ctx = new Contexte(c, fichier);
     if (!estObjet(brut)) return ctx.type('', 'objet');

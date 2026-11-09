@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-Étapes 6 (#24, b80ed5c) et 7 vérifiées. Étape 7 sur `codex/etape-07-contexte-reseau` depuis main : publier/fusionner puis étape 8. Rayan indique D02 validée le 9/11 ; retrouver le texte précis (appariement, tolérances, CR/ZB, cas 2000) avant toute application. Les documents précédents l'indiquent encore ouverte.
+Étape 8 terminée sur `codex/etape-08-historique`, depuis main `d34ee0b`, selon [D02 validée](DECISION_D02.md). Publier/fusionner sa PR puis lire l’étape 9 ; aucune qualification automatique de disparition ni de candidat autorisée. Étapes 6/7 fusionnées (#24/#25).
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -49,15 +49,15 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 ## Décisions ouvertes et chemins de continuation
 
 - D01 : métrique principale, dénominateur, distances et représentation des bois. Rayan/équipe valident ; C1 prépare comparaison des options. Bloque classement réel F09 et résultats dépendants, pas carte/fiche.
-- D02 : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. C1 documente ; bloque qualification des candidats et certaines variations historiques.
+- D02 : Rayan indique la validation par l’équipe le 9/11. Texte reçu et consigné dans DECISION_D02.md : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. Ne pas substituer un choix C0.
 - D03 : paramètres et variantes de sensibilité justifiés. Bloque qualification de robustesse réelle F17.
 - T01 : pile et versions vérifiées à l’étape 1 ; API, état partagé et validation du contrat livrés à l’étape 2. Extensions v0.3 adoptées par C0 (C1 peut demander une évolution versionnée). Plage Node `>=24.16.0 <25`. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
 
 ## Passage de relais courant
 
-- C0, étape 7 terminée sur `codex/etape-07-contexte-reseau`, base `b80ed5c` (main après #24). Réalisation `36e064a`, [PR #25](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25) vers main.
-- Fichiers : `src/features/f03/`, `f05/`, coquille, adaptateur Leaflet et port (communes), styles ; tests unitaires F05/F22 et parcours contexte/réseau.
-- Contexte initial : boisements 2016, limites communales 2026, sources/licences existantes. Aucune donnée ajoutée ; autres couches non embarquées (choix de sobriété), aucun enrichissement/jointure nouveau. L’interface réutilise les composantes L2 opaques et leurs paramètres sans recalcul ni normalisation. Surface cumulée des bois distincts, chevauchements éventuels inclus et expliqués.
-- Contrôles macOS arm64/Node24.16.0/npm11.13.0 : npm ci/build, 117 tests + 1 ignoré, 118 avec HAIES_PAQUET_REEL ; browsers:install et test:smoke 45 réussis + 3 ignorés existants. Captures réelles bureau/mobile relues. Python L2 22 réussites, préparation/diff OK. Débordement du hash corrigé après relecture des captures ; ordre clavier actualisé pour le contrôle de contexte. Commandes détaillées dans README.
-- Limites : Firefox/WebKit non vérifiés ; pas de nouveau calcul de graphe, ni de surface d’union réseau ; aucun seuil écologique adopté. Données générées toujours 795 Ko gzip. D01/D03 ouvertes. D02 annoncée validée par Rayan : référence exacte demandée, pas encore retrouvée dans main.
-- Prochaine action : fusionner étape 7, puis étape 8 en appliquant exclusivement les règles D02 consignées. Les six couches historiques sont présentes dans le socle local ; ne pas faire d’appariement par seul ID.
+- Étape 8 terminée, branche `codex/etape-08-historique` depuis main `d34ee0b`. Réalisation `06b418b`, [PR #26](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26) vers main.
+- D02 reçue et consignée dans DECISION_D02.md : descriptif uniquement, aucun seuil géométrique adopté, dates brutes/cas 2000 conservés, CR croissillon et ZB haie devenue friche. D01/D03 restent ouvertes.
+- Fichiers : `04_pipeline/historique/` (script, rapport, README), `data/chronologie.json` et trois archives gzip, manifeste, extraction build, contrat/validation de chronologie, F07 et intégration coquille, cadrage carte, dates dans F04, libellés corrigés et tests.
+- Contrôles : npm ci/build, 121 unités + 1 ignoré, 122 avec réel ; Chromium 49 + 3 ignorés existants, captures bureau/mobile relues ; trois états au contrat, panne conserve ancien paquet, cadrage conservé et focus rendu au sélecteur ; Python L2 22 tests, préparation et diff OK. Node24.16/npm11.13/macOS arm64 ; autres moteurs non vérifiés.
+- Limites : aucune correspondance temporelle calculée (seuils non validés), tous rapprochements non résolus ; statistiques communales et composantes historiques non calculées. Référence L2 entière distincte des trois clichés découpés au périmètre commun. Archives optionnelles 3 654 844 octets gzip ; initial 795 Ko gzip. Données originales et dépendances Python préservées.
+- Prochaine action : fusionner puis étape 9, en conservant une restitution strictement descriptive. Aucun score/priorité/scénario réel avant D01/D03.

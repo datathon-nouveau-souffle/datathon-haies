@@ -9,6 +9,9 @@ import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } f
 import type { EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
+import { explorationHistorique } from '../features/f07';
+import { chargerPaquet } from '../core/data/charger';
+import type { Chronologie } from '../core/contracts/v0_3';
 import { controlesContexte } from '../features/f03';
 import { panneauReseau, reseauAssocie } from '../features/f05';
 import { rechercheSecteur } from '../features/f02';
@@ -26,7 +29,7 @@ import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, 
 /** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
 
-const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Chemins ruraux', ZB: 'Zones boisées linéaires' };
+const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Croissillons', ZB: 'Haies devenues friches' };
 const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants', candidat_restauration: 'Candidats à restaurer' };
 const MESSAGES_FOND: Record<EtatFond, string> = {
   inactif: 'Sans fond de carte : aucune requête externe.',
@@ -73,7 +76,7 @@ function legendeCarte(p: PaquetDonnees): HTMLElement {
   return legende('Légende de la carte', [
     { motif: 'haie', libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
     { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') },
-    { motif: 'chemin', libelle: 'Chemin rural', disponible: a(t => t.properties.nature === 'CR') },
+    { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
     { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
     { motif: 'eau', libelle: 'Cours d’eau', disponible: false },
   ]);
@@ -135,6 +138,9 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let filtresListe: HTMLElement | null = null;
   let chiffres: HTMLElement | null = null;
   let paquetRendu: PaquetDonnees | null = null;
+  let chronologie: Chronologie | null = null;
+  let anneeHistorique = 0;
+  let changement = 0;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -243,6 +249,19 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
 
   const rendrePaquet = (e: EtatApplication, p: PaquetDonnees): void => {
     paquetRendu = p;
+    if(p.extensions.chronologie.etat === 'disponible') chronologie=p.extensions.chronologie.donnees;
+    const historique = chronologie ? explorationHistorique(chronologie,anneeHistorique,async annee=>{
+      const ticket=++changement;
+      const entree=chronologie?.etats.find(e=>e.annee===annee);
+      const dossier=annee===0?source:new URL(entree!.dossier,new URL(source,base)).href;
+      const resultat=await chargerPaquet(dossier);
+      if(ticket!==changement || resultat.etat!=='pret' || (annee!==0 && resultat.paquet.version.millesime!==annee)) return false;
+      anneeHistorique=annee;
+      m.envoyer({type:'chargement/demarre',source:dossier});
+      m.envoyer({type:'chargement/termine',source:dossier,resultat});
+      defilement.querySelector<HTMLSelectElement>('select[aria-label="Millésime historique"]')?.focus();
+      return true;
+    }) : null;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
     const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
@@ -277,12 +296,13 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     defilement.replaceChildren(
       onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
+        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, historique, lieu, chiffres, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
         { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
       ], ongletActif, id => (ongletActif = id)),
     );
     rendreHaies(e, p);
     if (!carte) chargerCarte(p);
+    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
   };
 
   /** Ouvre l’onglet Données, éventuellement sur une ancre (source, définition), et y place le focus. */
