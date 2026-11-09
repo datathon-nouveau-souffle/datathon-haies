@@ -7,6 +7,7 @@ import { effetDe, indexPriorites, type IndexPriorites } from '../../core/data/pr
 import { compte, nombre } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
 import { entreesFonction } from '../f22';
+import { etatStabilite } from '../../core/data/sensibilite';
 
 export { effetDe, indexPriorites, type IndexPriorites };
 
@@ -52,6 +53,19 @@ export function resumer(index: IndexPriorites, ids: readonly string[], n = 5): R
 
 export const RESERVE_ZERO = 'Un résultat nul ne signifie pas qu’une haie est sans intérêt écologique : abri, alimentation ou chemin plus court ne sont pas mesurés ici.';
 export const RESERVE_ROBUSTESSE = 'Classement non qualifié de robuste : la sensibilité aux hypothèses (D03) n’est pas encore évaluée.';
+export const RESERVE_SENSIBLE = 'Classement sensible aux raccords (D03 : critères non satisfaits à 1, 2 ou 5 m) : ne pas le présenter comme robuste.';
+export const RESERVE_INDISPONIBLE = 'Classement non qualifié de robuste : le résultat de sensibilité (D03) n’a pas pu être chargé.';
+export const RESERVE_STABLE = 'Classement stable selon D03 dans la plage testée (1, 2 et 5 m) : pas une robustesse écologique.';
+
+/** Réserve de robustesse fondée sur le fichier de sensibilité chargé, jamais sur un état figé du projet. */
+export function reserveRobustesse(p: PaquetDonnees): { texte: string; refs: { champ: string; valeur: string }[] } {
+  const ext = p.extensions.sensibilite;
+  if (ext.etat === 'erreur') return { texte: RESERVE_INDISPONIBLE, refs: [{ champ: 'sensibilite.json (D03)', valeur: 'non chargé' }] };
+  if (ext.etat !== 'disponible' || p.fictif) return { texte: RESERVE_ROBUSTESSE, refs: [{ champ: 'sensibilite.json (D03)', valeur: p.fictif && ext.etat === 'disponible' ? 'fictif' : 'absent du paquet' }] };
+  const etat = etatStabilite(ext.donnees);
+  const texte = etat === 'sensible' ? RESERVE_SENSIBLE : etat === 'stable' ? RESERVE_STABLE : RESERVE_ROBUSTESSE;
+  return { texte, refs: [{ champ: 'sensibilite.json › comparaison à 0 m, tolérances 1/2/5 m (critères D03)', valeur: etat }] };
+}
 export const RESERVE_PORTEE = 'Mesure structurelle du réseau cartographié en 2016 (contacts exacts) : ni déplacement d’espèces, ni état actuel du terrain.';
 
 export interface ActionsPriorites {
@@ -116,7 +130,7 @@ export function panneauPriorites(p: PaquetDonnees, ids: readonly string[], porte
     el('div', { class: 'rangee' }, bouton({ libelle: etat.classe ? 'Liste classée par influence' : 'Classer la liste par influence', presse: etat.classe, surClic: actions.classer })),
     el('label', {}, evidence, 'Mettre en évidence sur la carte'),
     el('p', { class: 'aide' }, RESERVE_ZERO),
-    el('p', { class: 'aide' }, RESERVE_ROBUSTESSE),
+    el('p', { class: 'aide' }, reserveRobustesse(p).texte),
     blocMethode(index),
   );
   return details;

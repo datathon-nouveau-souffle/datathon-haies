@@ -8,7 +8,7 @@ import { indexPriorites } from '../../core/data/priorites';
 import { compte, nombre } from '../../shared/format/nombres';
 import { el } from '../../shared/ui';
 import { reseauAssocie } from '../f05';
-import { RESERVE_PORTEE, RESERVE_ROBUSTESSE, RESERVE_ZERO, blocMethode } from '../f09';
+import { RESERVE_PORTEE, RESERVE_ZERO, blocMethode, reserveRobustesse } from '../f09';
 import { entreesFonction } from '../f22';
 
 export interface Reference {
@@ -86,7 +86,7 @@ export function expliquer(p: PaquetDonnees, t: Troncon): Explication {
     const r = reseauAssocie(p, c);
     faits.push({ texte: `Elle fait partie d’un réseau associé de ${compte(r.haies, 'haie')} et ${compte(r.bois, 'boisement')} en contact direct.`, refs: [{ champ: `troncons.geojson › ${id}.composante_id`, valeur: c }, { champ: `boisements.geojson › composante_id = ${c}`, valeur: String(r.bois) }] });
   }
-  reserves.push(portee, { texte: RESERVE_ROBUSTESSE, refs: [{ champ: 'docs/mvp (décision D03)', valeur: 'ouverte' }] });
+  reserves.push(portee, reserveRobustesse(p));
   return {
     etat: v.paires_perdues > 0 ? 'positif' : 'nul',
     titre: v.paires_perdues > 0 ? 'Pourquoi cette haie ressort' : 'Influence sur les liaisons entre bois : nulle dans ce calcul',

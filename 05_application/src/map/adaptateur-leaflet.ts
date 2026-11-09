@@ -72,6 +72,17 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Zoom avant', zoomOutTitle: 'Zoom arrière' }).addTo(carte);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(carte);
   carte.setView([48.67, 0.46], 12);
+  /**
+   * Leaflet 1.9 ignore silencieusement un nouveau cadrage avec changement de zoom pendant une
+   * animation de zoom (_tryAnimatedZoom). Un choix rapide de l'utilisateur serait perdu : le cadrage
+   * demandé pendant l'animation est appliqué à sa fin (le dernier demandé l'emporte).
+   */
+  let cadrageEnAttente: (() => void) | null = null;
+  carte.on('zoomend', () => { const f = cadrageEnAttente; cadrageEnAttente = null; f?.(); });
+  const ajuster = (b: L.LatLngBounds, o: L.FitBoundsOptions): void => {
+    if ((carte as unknown as { _animatingZoom?: boolean })._animatingZoom) cadrageEnAttente = () => carte.fitBounds(b, o);
+    else { cadrageEnAttente = null; carte.fitBounds(b, o); }
+  };
 
   const styles = lireStyles();
   const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
@@ -150,7 +161,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       );
       const emprise = selectEmprise(p, [...p.index.troncons.keys(), ...p.index.boisements.keys()]);
       cadrage = emprise ? versLeaflet(emprise) : null;
-      if (!conserverVue) port.cadrerInitial();
+      // Premier cadrage sans animation : aucune fenêtre où un choix rapide serait ignoré.
+      if (!conserverVue && cadrage) { cadrageEnAttente = null; carte.fitBounds(cadrage, { padding: [24, 24], animate: false }); }
     },
     afficherMailles(mailles,avant) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
@@ -190,7 +202,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         legendeRestauration.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-restauration');d.textContent='Avec la liaison historique : trait plein ajouté au réseau 2016. Scénario calculé, pas un état observé.';return d;};
         legendeRestauration.addTo(carte);
       }
-      if (cadrer && couche.getBounds().isValid()) carte.fitBounds(couche.getBounds(), {padding:[48,48],maxZoom:16});
+      if (cadrer && couche.getBounds().isValid()) ajuster(couche.getBounds(), {padding:[48,48],maxZoom:16});
     },
     afficherScenario(ids, vue) {
       const avant = scenarioIds;
@@ -208,7 +220,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         if (c) { const couche = L.geoJSON({type:'Feature',properties:{},geometry:c.geometry} as unknown as GeoJSON.Feature, {style:{color:couleur('--map-candidat'),weight:4,dashArray:'6 4'}});
           candidatsLayer.clearLayers();candidatsLayer.addLayer(couche).addTo(carte);b=couche.getBounds(); }
       }
-      if(b) carte.fitBounds(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
+      if(b) ajuster(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
     },
     mettreEnEvidence(ids, texte) {
       const avant = evidence;
@@ -226,10 +238,10 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       if (selectionId) index.get(selectionId)?.couche.bringToFront();
     },
     cadrer(emprise) {
-      carte.fitBounds(versLeaflet(emprise), { padding: [24, 24] });
+      ajuster(versLeaflet(emprise), { padding: [24, 24] });
     },
     cadrerInitial() {
-      if (cadrage) carte.fitBounds(cadrage, { padding: [24, 24] });
+      if (cadrage) ajuster(cadrage, { padding: [24, 24] });
     },
     selectionner(id) {
       const avant = selectionId;
@@ -245,7 +257,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       if (!e) return;
       const b = versLeaflet(e);
       // Hors de la vue, ou trop petit pour être vu (zoom < 14 sur un pilote de 15 000 objets) : on s’en approche.
-      if (!carte.getBounds().contains(b) || carte.getZoom() < ZOOM_LISIBLE) carte.fitBounds(b, { padding: [48, 48], maxZoom: Math.max(carte.getZoom(), 16) });
+      if (!carte.getBounds().contains(b) || carte.getZoom() < ZOOM_LISIBLE) ajuster(b, { padding: [48, 48], maxZoom: Math.max(carte.getZoom(), 16) });
     },
     surligner(ids) {
       const anciens = surlignes;

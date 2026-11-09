@@ -37,7 +37,7 @@ export const DEFINITIONS = {
   influence_paires_bois: {
     terme: 'Influence sur les liaisons entre bois',
     definition: 'Paires de bois qui ne sont plus reliées par le réseau cartographié quand le calcul retire tous les segments d’une haie, en % des paires reliées dans la référence 2016 (méthode D01 « influence_paires_bois_v1 »).',
-    interpretation: 'Mesure structurelle de contacts exacts, sans distance de déplacement ni qualité d’habitat ; ce n’est pas un dPC. « 0 (calculé) » ne signifie pas une haie sans intérêt écologique. Classement non qualifié de robuste tant que la sensibilité (D03) n’est pas évaluée.',
+    interpretation: 'Mesure structurelle de contacts exacts, sans distance de déplacement ni qualité d’habitat ; ce n’est pas un dPC. « 0 (calculé) » ne signifie pas une haie sans intérêt écologique. Ne pas présenter ce classement comme robuste : sa sensibilité aux raccords (D03) est restituée à part (F17).',
   },
   dpc: {
     terme: 'Indicateur de connectivité (dPC)',

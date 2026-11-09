@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createServer, type Server } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { construireManifeste, fichiersDistribution, workerPour } from '../../scripts/preparer-offline.mjs';
 
@@ -73,9 +74,60 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
   await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(page.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
+  if(!(await page.locator('details.hors-ligne').evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await page.screenshot({path:info.outputPath('copie-hors-ligne.png')});
   await info.attach('mesures.json',{body:JSON.stringify({octets:manifeste.octets,fichiers:manifeste.fichiers.length,preparation_ms:preparation,recharge_et_parcours_ms:Date.now()-recharge}),contentType:'application/json'});
+});
+
+test('recette 18 — après la préparation et le rechargement voulu, panneau rouvert et focus rendu',async({page})=>{
+  test.setTimeout(60_000);
+  await page.goto(origine);
+  await preparer(page);
+  const d=page.locator('details.hors-ligne');
+  await expect(d).toHaveJSProperty('open',true);
+  await expect(page.locator('.etat-offline')).toBeVisible();
+  await expect(d.locator('summary')).toBeFocused();
+  await page.reload();
+  await expect(d).toHaveJSProperty('open',false); // marque consommée : simple rechargement sans réouverture
+});
+
+test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, export JSON exact et remise à zéro',async({page,context})=>{
+  test.setTimeout(60_000);
+  const TETE='drealnorm_haies_n2000_fr2502014_2016_l_061:6271', S='restauration:c1:1947:H11_haies_1947:11982';
+  await page.goto(origine);
+  await preparer(page);
+  await context.setOffline(true);
+  const echecs:string[]=[]; page.on('requestfailed',r=>echecs.push(r.url()));
+  await page.reload();
+  await expect(page.locator('.etat-offline')).toContainText('coupé');
+  await expect(page.locator('.banniere-fictive')).toHaveCount(0);
+  const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
+  await q.fill(TETE); await q.press('Enter');
+  await expect(page.locator('.fiche-titre')).toContainText(TETE);
+  await expect(page.locator('.zone-haies')).toContainText('280 paires de bois sur 2 719');
+  await page.getByRole('button',{name:'Ajouter à ma sélection'}).click();
+  await page.getByRole('button',{name:'Fermer la fiche'}).click();
+  await page.getByText('Scénarios de restauration',{exact:true}).click();
+  const pan=page.locator('details.scenarios');
+  await pan.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption(S);
+  await pan.getByRole('button',{name:'Avec la liaison',exact:true}).click();
+  await expect(pan.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
+  await pan.getByRole('button',{name:'Ajouter le scénario à ma sélection',exact:true}).click();
+  await page.getByText('Exporter / imprimer',{exact:true}).click();
+  const [d]=await Promise.all([page.waitForEvent('download'),page.locator('details.exports').getByRole('button',{name:'Télécharger le JSON'}).click()]);
+  const json=JSON.parse(await readFile((await d.path())!,'utf8'));
+  expect(json.objets.map((o:{id:string})=>o.id)).toEqual([TETE]);
+  expect(json.objets[0].priorite.paires_perdues).toBe(280);
+  expect(json.scenarios.map((x:{id:string})=>x.id)).toEqual([S]);
+  expect([json.scenarios[0].indicateur_avant,json.scenarios[0].indicateur_apres]).toEqual([2719,2739]);
+  expect(json.metadata.fictif).toBe(false);
+  await pan.getByRole('button',{name:'Référence',exact:true}).click();
+  await expect(pan.locator('.etat-scenario')).toContainText('la liaison n’est pas dessinée');
+  await pan.getByRole('button',{name:'Remettre à zéro'}).click();
+  await expect(pan.getByRole('combobox',{name:'Choisir un scénario de restauration'})).toHaveValue('');
+  await page.reload();
+  await expect(page.locator('.pied')).toContainText('Ma sélection : 2');
+  expect(echecs).toEqual([]);
 });
 
 test('scénario fictif hors ligne : bascule, remise à zéro et fiche HTML exportée',async({page,context})=>{
@@ -109,7 +161,7 @@ test('mise à jour cohérente : nouveau cache seul ; candidat corrompu refusé e
   expect(nouveaux).not.toEqual(ancien);
   changer('v3');mauvais=true;
   const d=page.locator('details.hors-ligne');
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
+  if(!(await d.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await d.getByRole('button',{name:'Préparer ou mettre à jour la copie'}).click();
   await expect(d.locator('.etat-offline')).toContainText('Préparation impossible',{timeout:30_000});
   expect(await page.evaluate(()=>caches.keys())).toEqual(nouveaux);
@@ -134,8 +186,8 @@ test('effacement confirmé : annulation possible et sélection personnelle conse
   await page.goto(origine);await preparer(page);
   await page.locator('.zone-haies button').filter({hasText:'Ajouter'}).first().click();
   const stockage=await page.evaluate(()=>JSON.stringify(localStorage));
-  await page.getByText('Consulter hors connexion',{exact:true}).click();
   const pan=page.locator('details.hors-ligne');
+  if(!(await pan.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();
   await pan.getByRole('button',{name:'Effacer la copie hors ligne'}).click();
   await pan.getByRole('button',{name:'Annuler l’effacement'}).click();
   expect((await page.evaluate(()=>caches.keys())).length).toBeGreaterThan(0);
