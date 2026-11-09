@@ -70,7 +70,8 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
       if (p.extensions.priorites.etat !== 'absente') return depuisExtension(p.extensions.priorites, 'Priorités structurelles (D01)');
       return indispo('Aucune priorité livrée pour ce paquet : l’influence structurelle D01 n’est calculée que sur la référence L2 2016.');
     case 'F12':
-      return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucun tronçon candidat à la restauration dans le catalogue.');
+      if (p.extensions.candidats.etat !== 'absente') return depuisExtension(p.extensions.candidats, 'Liaisons candidates (D02)');
+      return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucune liaison candidate livrée pour ce paquet : producteur D02 en attente du socle EPSG:2154.');
     case 'F13':
       return p.scenarios.length > 0 ? ok : indispo('Aucun scénario précalculé dans ce paquet (liste vide, pas une erreur).');
     case 'F17':

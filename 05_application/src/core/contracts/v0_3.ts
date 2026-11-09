@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles', 'priorites'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles', 'priorites', 'candidats'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -143,6 +143,42 @@ export interface Maille {
 export interface Mailles extends CollectionGeo<Maille> {
  readonly schema_version:'1.0'; readonly mode:'descriptif'; readonly taille_m:1000; readonly origine:readonly [0,0]; readonly projection_calcul:'EPSG:2154'; readonly regle_frontiere:'x-puis-y-croissants';
 }
+// ── Liaisons candidates à restaurer (F12) — méthode D02, étape 13 ───────────
+export const STATUTS_CANDIDAT = ['candidat', 'indetermine', 'exclu'] as const;
+export type StatutCandidat = (typeof STATUTS_CANDIDAT)[number];
+
+export interface Candidat {
+  readonly id: string;
+  /** Année source du tracé historique (dans `parametres.source_annees`). */
+  readonly source_annee: number;
+  /** Identifiant de l’objet historique : traçabilité à la source. */
+  readonly source_uid: string;
+  readonly statut: StatutCandidat;
+  /** Obligatoire (texte) pour `indetermine`/`exclu` ; `null` pour `candidat`. */
+  readonly raison: string | null;
+  readonly longueur_m: number;
+  /** Part du tracé couverte par le réseau récent (±T), dans [0,1] ; `null` si indéterminé. */
+  readonly couverture: number | null;
+  /** Gain structurel du rétablissement isolé (méthode D01) ; `null` = non calculé. */
+  readonly gain_paires: number | null;
+  readonly geometry: import('./v0_2').LigneGeo;
+}
+
+/** `candidats.json` : produit descriptif du pipeline (D02) ; aucune disparition prouvée ni parcelle disponible. */
+export interface FichierCandidats {
+  readonly schema_version: '1.0';
+  readonly mode: 'descriptif';
+  /** Cliché « présent » servant de référence de couverture ; doit égaler le millésime du paquet. */
+  readonly millesime_reference: number;
+  readonly parametres: Readonly<Record<string, unknown>> & {
+    readonly tolerance_m: number;
+    readonly seuil_couverture: number;
+    readonly source_annees: readonly number[];
+    readonly parametres_hash: string;
+  };
+  readonly candidats: readonly Candidat[];
+}
+
 // ── Priorités structurelles (F09/F10/F15) — méthode D01, étape 12 ───────────
 /** Seule métrique prise en charge : influence structurelle sur les paires de bois reliées (DECISION_D01). Ce n’est pas un dPC. */
 export const METRIQUE_PRIORITE = 'influence_paires_bois_v1' as const;
@@ -173,6 +209,7 @@ export interface FichierPriorites {
 }
 
 export interface FichiersExtensions {
+ readonly candidats: FichierCandidats;
  readonly priorites: FichierPriorites;
  readonly mailles:Mailles;
  readonly chronologie: Chronologie;

@@ -19,6 +19,7 @@ import {
   NOM_MANIFESTE,
   STATUTS_APPARIEMENT,
   METRIQUE_PRIORITE,
+  STATUTS_CANDIDAT,
   STATUTS_SOURCE,
   UNITE_PRIORITE,
   VERSION_EXTENSIONS,
@@ -495,6 +496,61 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
     const absents = [...troncons.keys()].filter(id => !vus.has(id));
     if (absents.length)
       c.avertissement('resultat_absent', fichier, 'valeurs', `${absents.length} objet(s) du catalogue sans résultat de priorité (par ex. « ${absents[0]} ») : affichés « non calculé ».`);
+  },
+  candidats(c, fichier, brut, _troncons, millesime) {
+    // Contrat additif « candidats » 1.0 (étape 13, méthode D02). Descriptif : aucune disparition prouvée.
+    const ctx = new Contexte(c, fichier);
+    if (!estObjet(brut)) return ctx.type('', 'objet JSON');
+    if (!ctx.version(brut, '1.0')) return;
+    if (brut['mode'] !== 'descriptif') ctx.type('mode', '« descriptif »');
+    for (const k of ['millesime_reference', 'parametres', 'candidats']) ctx.champ(brut, k, '');
+    if (brut['millesime_reference'] !== millesime)
+      c.erreur('reference_orpheline', fichier, 'millesime_reference', `Candidats référencés sur ${JSON.stringify(brut['millesime_reference'])}, paquet ${millesime} : couverture non transposable.`);
+    const params = brut['parametres'];
+    let seuil = NaN;
+    let sourceAnnees: readonly number[] = [];
+    if (!estObjet(params)) ctx.type('parametres', 'objet');
+    else {
+      if (!(estFini(params['tolerance_m']) && params['tolerance_m'] > 0)) ctx.type('parametres.tolerance_m', 'nombre positif (m)');
+      if (!(estFini(params['seuil_couverture']) && params['seuil_couverture'] > 0 && params['seuil_couverture'] <= 1)) ctx.type('parametres.seuil_couverture', 'fraction dans ]0,1]');
+      else seuil = params['seuil_couverture'];
+      if (!(Array.isArray(params['source_annees']) && params['source_annees'].length && params['source_annees'].every(estEntier))) ctx.type('parametres.source_annees', 'liste d’années');
+      else sourceAnnees = params['source_annees'] as number[];
+      if (!(typeof params['parametres_hash'] === 'string' && HEX64.test(params['parametres_hash']))) ctx.type('parametres.parametres_hash', 'SHA-256 hexadécimal minuscule (64 caractères)');
+    }
+    const liste = brut['candidats'];
+    if (!Array.isArray(liste)) return ctx.type('candidats', 'liste');
+    const ids = new Set<string>();
+    liste.forEach((x, i) => {
+      const ch = `candidats[${i}]`;
+      if (!estObjet(x) || !estObjet(x['geometry'])) return ctx.type(ch, 'objet { id, source_uid, statut, longueur_m, geometry }');
+      for (const k of ['id', 'source_annee', 'source_uid', 'statut', 'raison', 'longueur_m', 'couverture', 'gain_paires']) ctx.champ(x, k, ch);
+      if (!estChaineNonVide(x['id'])) return ctx.type(`${ch}.id`, 'texte non vide');
+      if (ids.has(x['id'])) c.erreur('id_duplique', fichier, `${ch}.id`, `Candidat « ${x['id']} » en double.`);
+      ids.add(x['id']);
+      if (!estChaineNonVide(x['source_uid'])) ctx.type(`${ch}.source_uid`, 'texte non vide (traçabilité source)');
+      if (!estEntier(x['source_annee'])) ctx.type(`${ch}.source_annee`, 'année entière');
+      else if (sourceAnnees.length && !sourceAnnees.includes(x['source_annee'])) c.erreur('reference_orpheline', fichier, `${ch}.source_annee`, `Année ${x['source_annee']} hors de parametres.source_annees.`);
+      const statut = ctx.enumeration(x['statut'], STATUTS_CANDIDAT, `${ch}.statut`) ? (x['statut'] as string) : null;
+      const raison = x['raison'];
+      if (statut === 'candidat') {
+        if (raison !== null) ctx.type(`${ch}.raison`, 'null pour un candidat retenu');
+      } else if (statut) {
+        if (!estChaineNonVide(raison)) c.erreur('valeur_interdite', fichier, `${ch}.raison`, `Un candidat « ${statut} » doit porter une raison (texte).`);
+      }
+      if (!(estFini(x['longueur_m']) && x['longueur_m'] > 0)) ctx.type(`${ch}.longueur_m`, 'nombre strictement positif (m)');
+      const couv = x['couverture'];
+      if (couv !== null && !(estFini(couv) && couv >= 0 && couv <= 1)) ctx.type(`${ch}.couverture`, 'fraction dans [0,1] ou null');
+      else if (statut === 'candidat') {
+        if (couv === null) c.erreur('valeur_interdite', fichier, `${ch}.couverture`, 'Un candidat retenu doit porter sa couverture (non null).');
+        else if (!Number.isNaN(seuil) && couv >= seuil) c.erreur('valeur_interdite', fichier, `${ch}.couverture`, `Couverture ${couv} ≥ seuil ${seuil} : ce tracé est maintenu, pas un candidat « disparu ».`);
+      }
+      if (x['gain_paires'] !== null && !(estFini(x['gain_paires']) && x['gain_paires'] >= 0)) ctx.type(`${ch}.gain_paires`, 'entier ≥ 0 ou null (non calculé)');
+      const g = x['geometry'];
+      if (g['type'] !== 'LineString' && g['type'] !== 'MultiLineString') ctx.type(`${ch}.geometry.type`, 'LineString ou MultiLineString');
+      else controlerPositions(ctx, g['coordinates'], `${ch}.geometry`);
+    });
+    if (!ids.size) c.avertissement('resultat_absent', fichier, 'candidats', 'Aucun candidat dans ce produit (liste vide).');
   },
   chronologie(c, fichier, brut) {
     const ctx = new Contexte(c,fichier);
