@@ -29,12 +29,14 @@ export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[]
   const resultat = Object.freeze(
     p.troncons.filter(
       t =>
+        (f.longueurMin===null||t.properties.longueur_m>=f.longueurMin) &&
+        (f.longueurMax===null||t.properties.longueur_m<=f.longueurMax) &&
         (!idsSecteur || idsSecteur.has(t.properties.id)) &&
         (f.natures.length === 0 || f.natures.includes(t.properties.nature)) &&
         (f.etats.length === 0 || f.etats.includes(t.properties.etat)) &&
         (f.composanteId === null || t.properties.composante_id === f.composanteId) &&
         (texte === '' || t.properties.id.toLowerCase().includes(texte)),
-    ),
+    ).sort((a,b)=>f.tri==='catalogue'?0:f.tri==='identifiant'?a.properties.id.localeCompare(b.properties.id,'fr'):(f.tri==='longueur-croissante'?1:-1)*(a.properties.longueur_m-b.properties.longueur_m)||a.properties.id.localeCompare(b.properties.id,'fr')),
   );
   let parSecteur = parFiltres.get(f);
   if (!parSecteur) parFiltres.set(f, (parSecteur = new Map()));
@@ -47,7 +49,7 @@ export function selectIdsFiltres(etat: EtatApplication): readonly string[] {
 }
 
 export const selectFiltresActifs = (etat: EtatApplication): boolean =>
-  etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
+  etat.filtres.longueurMin!==null || etat.filtres.longueurMax!==null || etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
 
 export type ObjetSelectionne =
   | { readonly genre: 'troncon'; readonly objet: Troncon }
@@ -103,7 +105,7 @@ export interface SelectionPersonnelle {
 export function selectSelectionPersonnelle(etat: EtatApplication): SelectionPersonnelle {
   const p = paquetDe(etat);
   if (!p) return { connus: [], inconnus: [...etat.selectionPersonnelle] };
-  const connu = (id: string): boolean => p.index.troncons.has(id) || p.index.boisements.has(id) || p.index.scenarios.has(id);
+  const connu = (id: string): boolean => p.index.troncons.has(id) || p.index.boisements.has(id);
   return {
     connus: etat.selectionPersonnelle.filter(connu),
     inconnus: etat.selectionPersonnelle.filter(id => !connu(id)),
@@ -115,6 +117,8 @@ export interface ExportScope {
   readonly mode: 'selection' | 'filtered';
   readonly ids: readonly string[];
   readonly idsInconnus: readonly string[];
+  readonly scenariosIds: readonly string[];
+  readonly scenariosInconnus: readonly string[];
   readonly fictif: boolean;
   readonly version: PaquetDonnees['version'];
   readonly filtres: Filtres | null;
@@ -125,7 +129,7 @@ export function selectExportScope(etat: EtatApplication, mode: ExportScope['mode
   if (!p) return null;
   if (mode === 'selection') {
     const s = selectSelectionPersonnelle(etat);
-    return { mode, ids: s.connus, idsInconnus: s.inconnus, fictif: p.fictif, version: p.version, filtres: null };
+    return { mode, ids: s.connus, idsInconnus: s.inconnus, scenariosIds:etat.selectionScenarios.filter(id=>p.index.scenarios.has(id)),scenariosInconnus:etat.selectionScenarios.filter(id=>!p.index.scenarios.has(id)), fictif: p.fictif, version: p.version, filtres: null };
   }
-  return { mode, ids: selectIdsFiltres(etat), idsInconnus: [], fictif: p.fictif, version: p.version, filtres: etat.filtres };
+  return { mode, ids: selectIdsFiltres(etat), idsInconnus: [],scenariosIds:[],scenariosInconnus:[], fictif: p.fictif, version: p.version, filtres: etat.filtres };
 }

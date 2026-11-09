@@ -73,6 +73,8 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await expect(ongletHaies).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
+  await expect(page.getByText('Ma sélection (0)', {exact:true})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();

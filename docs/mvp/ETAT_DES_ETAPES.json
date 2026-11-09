@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "next_step": 10,
+  "next_step": 11,
   "mode": "C0 : branche depuis main, PR vers main, fusion après contrôles, enchaînement ; arrêt sur blocage ou D01–D03",
   "steps": [
     {
@@ -151,25 +151,25 @@
       "commit": "ab4c3a37c2d156c4de345f834d22de596befa85a",
       "proof": "npm ci/build ; 123 +1 ignoré puis124 avec réel ; Chromium51 +3 ignorés existants, captures relues ; 2 tests Python grille et conservation réelle <0,000001m ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Publier/fusionner puis étape10.",
+      "next_action": "Fusionnée via #27 (f0e3186).",
       "spec": "etapes/09.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27"
     },
     {
       "number": 10,
       "title": "Stabiliser filtres et sélection personnelle",
-      "status": "a_faire",
+      "status": "termine",
       "features": [
         "F15",
         "F18"
       ],
       "lot": "C3/C5",
-      "owner": null,
-      "branch": null,
-      "commit": null,
-      "proof": null,
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-10-filtres-selection",
+      "commit": "f0e3186",
+      "proof": "npm ci/build ;126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; stockage bloqué/restauration/version/types/tri/bornes vérifiés ; préparation/diff OK.",
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Publier/fusionner puis comparer les méthodes D01 à l’étape11, choix délégué par Rayan.",
       "spec": "etapes/10.md"
     },
     {
