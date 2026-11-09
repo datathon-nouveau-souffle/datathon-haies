@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { servirFixtures } from '../../aide-navigateur';
 test('contexte et réseau complet : sélection conservée, bois distincts, annulation',async({page},info)=>{
  await servirFixtures(page);await page.goto('/?paquet=essai/valid/complet/');
- await page.getByRole('combobox').fill('fixture_haies:4');await page.getByRole('combobox').press('Enter');
+ await page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true }).fill('fixture_haies:4');await page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true }).press('Enter');
  await expect(page.locator('.fiche-titre')).toContainText('fixture_haies:4');
  await page.getByText('Couches de contexte',{exact:true}).click();
  const bois=page.getByRole('checkbox',{name:/Boisements — état/});
@@ -20,7 +20,7 @@ test('contexte et réseau complet : sélection conservée, bois distincts, annul
 });
 test('réseau réel : bois reliés, paramètres, limites communales',async({page},info)=>{
  await page.goto('/');
- const q=page.getByRole('combobox');
+ const q=page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true });
  await q.fill('drealnorm_haies_n2000_fr2502014_2016_l_061:1');await q.press('Enter');
  await expect(page.locator('.fiche-titre')).toContainText('061:1');
  await page.getByText('Couches de contexte',{exact:true}).click();

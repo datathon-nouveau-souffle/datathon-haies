@@ -55,3 +55,7 @@ Les fichiers permettent l'ouverture cartographique, les croisements et la prépa
 ## Réception complémentaire C0 — 8 novembre 2026, étape 6
 
 D46 ADMIN EXPRESS COG 2026 (IGN) reçu depuis la Release du lot L1, sans intégrer sa branche : archive de 15 493 460 octets, SHA-256 `2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2` contrôlé. 2 644 communes EPSG:2154, géométries valides/non vides ; 29 intersectent avec une surface positive le périmètre officiel FR2502014. Licence Ouverte 2.0 relue sur la [fiche IGN](https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe). Les limites 2026 ne changent pas le millésime 2016 des haies. Extrait compact et statistiques produits par `04_pipeline/secteurs/preparer.py`, conservation des longueurs/surfaces contrôlée ; commandes, règles et empreintes dans son README et `controle.json`. Bruts non versionnés, fichiers H11 et L2 préservés.
+
+## Produits historiques descriptifs — 9 novembre 2026
+
+Six clichés H11 du socle existant traités sur le même périmètre officiel ; aucune nouvelle acquisition. Trois archives de distribution gzip (3 654 844 octets au total), dates brutes et catégories conservées, métriques EPSG:2154 avant rendu. Empreintes de chaque entrée et archive, effectifs et anomalie `H11_haies_2010:17107` (annee_disp=2000) dans `04_pipeline/historique/controle.json`. Règles et reproduction dans son README, D02 validée dans docs/mvp/DECISION_D02.md. Aucun appariement ni candidat automatique.

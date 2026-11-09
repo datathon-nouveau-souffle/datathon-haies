@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -131,7 +131,14 @@ export interface FichierSecteurs {
   readonly secteurs: readonly Secteur[];
 }
 
+export interface EtatHistorique {
+ readonly annee: number; readonly dossier: string; readonly archive: string;
+ readonly haies: number; readonly bois: number; readonly longueur_haies_m: number;
+ readonly surface_boisee_m2: number; readonly anomalies_2000: readonly string[];
+}
+export interface Chronologie { readonly schema_version: '1.0'; readonly mode:'descriptif'; readonly etats:readonly EtatHistorique[] }
 export interface FichiersExtensions {
+ readonly chronologie: Chronologie;
   readonly secteurs: FichierSecteurs;
   readonly sources: FichierSources;
   readonly communes: FichierCommunes;

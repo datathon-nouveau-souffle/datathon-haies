@@ -43,7 +43,7 @@ test('liste → fiche → fermeture : même ID, focus rendu au déclencheur, nul
   await ouvrir(page);
   const bouton = liste(page).getByRole('button', { name: 'fixture_haies:5' });
   await bouton.click();
-  await expect(titreFiche(page)).toHaveText('Chemin rural fixture_haies:5');
+  await expect(titreFiche(page)).toHaveText('Croissillon fixture_haies:5');
   await expect(titreFiche(page)).toBeFocused();
   await expect(page.locator('.fiche')).toContainText('Présente dans la référence 2016');
   await expect(page.locator('.fiche dd.valeur-absente').first()).toHaveText('non calculée');

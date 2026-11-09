@@ -3,9 +3,9 @@ import { servirFixtures } from '../../aide-navigateur';
 
 test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async ({ page }, info) => {
   await servirFixtures(page); await page.goto('/?paquet=essai/valid/secteurs/');
-  const recherche = page.getByRole('combobox');
+  const recherche = page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true });
   await recherche.fill('ecole');
-  await expect(page.getByRole('option')).toHaveCount(2);
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
   await recherche.press('ArrowDown'); await recherche.press('ArrowDown'); await recherche.press('Enter');
   const chiffres = page.getByRole('region', { name: 'Chiffres du secteur' });
   await expect(chiffres).toContainText('partielle');
@@ -16,7 +16,7 @@ test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async (
   await page.getByRole('button', { name: 'Revenir aux chiffres du pilote' }).click();
   await expect(chiffres).toContainText('Pilote fictif');
   await recherche.fill('École'); await recherche.press('Escape');
-  await expect(page.getByRole('option')).toHaveCount(0);
+  await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(0);
   await recherche.fill('inconnu'); await recherche.press('Enter');
   await expect(page.getByText(/Aucune correspondance dans le paquet/)).toBeVisible();
   await expect(chiffres).toContainText('Pilote fictif');
@@ -34,8 +34,8 @@ test('statistiques réelles indépendantes du zoom et retour au pilote', async (
   await page.getByRole('button', { name: 'Zoom avant' }).click();
   if (isMobile) await page.getByRole('button', { name: 'Liste', exact: true }).click();
   expect(await chiffres.textContent()).toBe(avant);
-  await page.getByRole('combobox').fill('61002');
-  const options = page.getByRole('option');
+  await page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true }).fill('61002');
+  const options = page.getByRole('listbox').getByRole('option');
   await expect(options).toHaveCount(1);
   await options.first().click();
   await expect(chiffres).toContainText('Almenêches');

@@ -29,7 +29,7 @@ export interface ContenuFiche {
   readonly composanteId: string | null;
 }
 
-const NATURES: Record<string, string> = { haie: 'Haie', CR: 'Chemin rural', ZB: 'Zone boisée linéaire' };
+const NATURES: Record<string, string> = { haie: 'Haie', CR: 'Croissillon', ZB: 'Haie devenue friche' };
 const ETATS: Record<string, string> = { existant: 'Existante dans la référence', candidat_restauration: 'Candidate à la restauration (non existante)' };
 
 /** dPC : null → non calculé ; 0 → « 0 (calculé) » pour ne jamais confondre absence et zéro mesuré. */
@@ -119,6 +119,8 @@ function liste(titre: string, lignes: readonly Ligne[]): HTMLElement {
 
 export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boolean, actions: ActionsFiche): HTMLElement {
   const c = contenuFiche(p, o);
+  const props=o.objet.properties as unknown as Record<string,unknown>;
+  const dates = ['annee_appa_brute','annee_disp_brute'].filter(k=>k in props).map(k=>el('p',{},`${k} : ${props[k] === null ? 'non renseignée' : String(props[k])}. Valeur brute ; 0/vide ne constituent pas une année.`));
   const titre = el('h2', { tabindex: '-1', class: 'fiche-titre' }, c.titre);
   const fermer = bouton({ libelle: 'Fermer la fiche', surClic: actions.fermer });
   const selection = bouton({ libelle: dansSelection ? 'Retirer de ma sélection' : 'Ajouter à ma sélection', presse: dansSelection, surClic: actions.basculerSelection });
@@ -128,7 +130,7 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     { class: 'fiche', 'aria-labelledby': '' },
     el('div', { class: 'fiche-entete' }, el('p', { class: 'fiche-genre' }, c.sousTitre), titre),
     el('p', { class: 'fiche-reference' }, c.reference),
-    liste('Attributs source', c.source),
+    liste('Attributs source', c.source), ...dates,
     liste('Résultats calculés', c.calcules),
     liste('Provenance', c.provenance),
     el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),

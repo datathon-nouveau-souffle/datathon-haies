@@ -28,9 +28,9 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('heading', { name: 'Aucun tronçon ne correspond' })).toBeVisible();
   await page.getByRole('button', { name: 'Retirer les filtres' }).click();
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
-  await page.getByRole('checkbox', { name: 'Chemins ruraux' }).check();
+  await page.getByRole('checkbox', { name: 'Croissillons' }).check();
   await expect(liste(page).locator('tbody tr')).toHaveCount(1);
-  await page.getByRole('checkbox', { name: 'Chemins ruraux' }).uncheck();
+  await page.getByRole('checkbox', { name: 'Croissillons' }).uncheck();
 
   expect(await pasDeDebordement(page)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('app-liste.png') });
@@ -73,7 +73,7 @@ test('clavier : lien d’évitement, onglets aux flèches, focus visible', async
   await expect(ongletHaies).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox')).toBeFocused();
+  await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Couches de contexte', { exact:true })).toBeFocused();
   await page.keyboard.press('Tab');

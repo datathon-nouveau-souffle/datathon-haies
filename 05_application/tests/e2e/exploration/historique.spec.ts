@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+test('historique réel : états synchronisés, dates brutes, sélection annulée et cadrage conservé',async({page},info)=>{
+ await page.goto('/');
+ const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
+ await q.fill('drealnorm_haies_n2000_fr2502014_2016_l_061:1');await q.press('Enter');
+ await expect(page.locator('.fiche-titre')).toBeVisible();
+ const pane=page.locator('.leaflet-map-pane');
+ await expect(page.locator('.leaflet-zoom-anim')).toHaveCount(0);
+ const position=await pane.getAttribute('style');
+ await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('2010');
+ await expect(page.locator('.contexte')).toContainText('état 2010');
+ await expect(page.locator('.fiche-titre')).toHaveCount(0);
+ await expect(page.getByRole('region',{name:'Consultation historique'})).toContainText('annee_disp=2000');
+ expect(await pane.getAttribute('style')).toBe(position);
+ await page.screenshot({path:info.outputPath('historique-2010.png')});
+ await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('1947');
+ await expect(page.locator('.contexte')).toContainText('état 1947');
+ await expect(page.getByRole('region',{name:'Consultation historique'})).not.toContainText('annee_disp=2000');
+ await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('2016');
+ await expect(page.locator('.contexte')).toContainText('état 2016');
+ await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('reference');
+ await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
+});
+test('échec d’un millésime : vue précédente conservée',async({page})=>{
+ await page.goto('/');
+ await page.route('**/data/etats/1947/**',r=>r.abort());
+ await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('1947');
+ await expect(page.getByText('Millésime indisponible : la vue précédente est conservée.')).toBeVisible();
+ await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
+});

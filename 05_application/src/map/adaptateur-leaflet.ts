@@ -98,12 +98,14 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   };
 
   const port: CarteInteractive = {
-    afficher(p) {
+    afficher(p, conserverVue = false) {
       paquet = p;
       couches.troncons.clearLayers();
       couches.boisements.clearLayers();
       index.clear();
       couches.communes.clearLayers();
+      couches.communes.remove();
+      couches.boisements.addTo(carte);
       if (p.extensions.communes.etat === 'disponible') couches.communes.addLayer(L.geoJSON(p.extensions.communes.donnees as unknown as GeoJSON.FeatureCollection, { interactive:false, style:{color:couleur('--map-chemin'), weight:2, dashArray:'8 5', fill:false} }));
       selectionId = null;
       visibles = null;
@@ -123,7 +125,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       );
       const emprise = selectEmprise(p, [...p.index.troncons.keys(), ...p.index.boisements.keys()]);
       cadrage = emprise ? versLeaflet(emprise) : null;
-      port.cadrerInitial();
+      if (!conserverVue) port.cadrerInitial();
     },
     cadrer(emprise) {
       carte.fitBounds(versLeaflet(emprise), { padding: [24, 24] });
