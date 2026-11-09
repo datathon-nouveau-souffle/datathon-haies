@@ -6,7 +6,7 @@ export function panneau(titre: string, ...contenu: Node[]): HTMLElement {
 }
 
 // ── Légende ──────────────────────────────────────────────────────────────
-export type MotifLegende = 'haie' | 'bois' | 'candidat' | 'chemin' | 'eau' | 'route';
+export type MotifLegende = 'haie' | 'bois' | 'candidat' | 'chemin' | 'eau';
 
 export interface EntreeLegende {
   readonly motif: MotifLegende;
@@ -18,7 +18,6 @@ export interface EntreeLegende {
 /** Échantillon dessiné : épaisseur et tirets différencient les couches, la couleur n’est qu’un appui. */
 export function echantillon(motif: MotifLegende): SVGElement {
   const traits: Record<Exclude<MotifLegende, 'bois' | 'eau'>, Record<string, string>> = {
-    route: { stroke: 'var(--map-chemin)', 'stroke-width': '1.5' },
     haie: { stroke: 'var(--map-haie)', 'stroke-width': '3' },
     candidat: { stroke: 'var(--map-candidat)', 'stroke-width': '3', 'stroke-dasharray': '5 3' },
     chemin: { stroke: 'var(--map-chemin)', 'stroke-width': '2', 'stroke-dasharray': '1.5 3', 'stroke-linecap': 'round' },
