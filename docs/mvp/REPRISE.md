@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Mise à jour : 9 novembre 2026, Codex (Rayan). Étapes 1–17 fusionnées ; étape 18 non commencée. Production réelle C1 réalisée sur `codex/c1-resultats-reels` depuis main `bd9baf8` ; publication/fusion à vérifier dans Git. Aucun déploiement.
+Mise à jour : 9 novembre 2026, Codex (Rayan). Étapes 1–17 fusionnées ; étape 18 non commencée. Production réelle C1 réalisée sur `codex/c1-resultats-reels` depuis main `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Aucun déploiement.
 
 ## Première action de reprise
 
@@ -11,7 +11,7 @@ Vérifier `git status`, `git log` et les PR ouvertes. Préserver les modificatio
 | Lot | État | Preuve / propriétaire | Suite |
 |---|---|---|---|
 | C0 | Étapes 1–17 intégrées | #30/#32/#33 pour 12–14 ; #35/#36/#37 pour 15–17 ; dernière fusion bd9baf8 | Recette finale 18 distincte |
-| C1 | Production réelle D02/D03 et restaurations intégrée à l’application | Codex pour Rayan, branche codex/c1-resultats-reels ; contrôle et README dans 04_pipeline/c1 | Publication puis recette sur le même paquet |
+| C1 | Production réelle D02/D03 et restaurations intégrée à l’application | Codex pour Rayan, réalisation f4bb60d, PR #38 ; contrôle et README dans 04_pipeline/c1 | Publication puis recette sur le même paquet |
 | C2 | Carte, liste, fiche livrées | F01/F04, catalogue L2 préservé | Recette transversale |
 | C3 | F12 et F17 alimentées par les données réelles | 6 224 candidats, 165 indéterminés ; cinq variantes de raccord | Revue terrain des cas, pas de décision de plantation automatique |
 | C4 | F13 réel via extension restaurations 1.0 | 13 scénarios isolés à gain positif, sans dPC | Ne pas sommer les gains |
