@@ -376,5 +376,20 @@
       "sha256": "9f8ab6b025c09163f77ee567e83df946b68153c463ad26a0d39ddad84d994afb",
       "bytes": 19757409
     }
+  },
+  {
+    "manifest": "Release donnees-regionales-2026-11-08 / D46 / PROVENANCE.json",
+    "details": {
+      "title": "ADMIN EXPRESS COG 2026 — communes de Normandie",
+      "producer": "IGN",
+      "licence": "lov2",
+      "url": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_commune_normandie_20261108.zip",
+      "date_reception": "2026-11-08",
+      "sha256": "2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2",
+      "bytes": 15493460,
+      "features": 2644,
+      "selection_sha256": "cb4ba4dda47f85f0d7e5d8dd754049aab0179f84f165a2534cb251b9e8094502",
+      "derive": "05_application/data/communes.geojson — 29 communes du pilote, voir 04_pipeline/secteurs/controle.json"
+    }
   }
 ]

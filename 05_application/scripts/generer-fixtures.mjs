@@ -212,6 +212,22 @@ const CAS = {
   'invalid/extension-sources-absente': [muter(complet(), f => delete f['sources.json']), { etat: 'pret', extensions: { sources: 'erreur' } }],
 };
 
+// Étape 6 : homonymes et statistiques explicitement synthétiques.
+const secteursFixture = clone(complet());
+secteursFixture['communes.geojson'].features.forEach(c => { c.properties.nom = 'École fictive'; });
+secteursFixture['paquet.json'].fichiers.secteurs = 'secteurs.json';
+const secteurs = {
+  schema_version: '1.0', millesime: 2016, projection_calcul: 'EPSG:2154',
+  regle: 'union-geometrique-frontiere-code-croissant-v1', sources_ids: ['fixture_haies'],
+  secteurs: ['pilote','99001','99002'].map((id,i) => ({ id, nom: i === 0 ? 'Pilote fictif' : 'École fictive', couverture: i === 2 ? 'partielle' : 'complete',
+    emprise: [0,48,1,49], longueur_haies_m: i === 2 ? null : 100, nombre_objets: i === 2 ? 0 : 1,
+    surface_boisee_m2: i === 2 ? 0 : 100, surface_couverte_m2: 1000,
+    troncons_ids: i === 2 ? [] : ['fixture_haies:1'], fragmentation: null })),
+};
+secteursFixture['secteurs.json'] = secteurs;
+CAS['valid/secteurs'] = [secteursFixture, {etat:'pret'}];
+CAS['invalid/secteur-orphelin'] = [muter(secteursFixture, f => { f['secteurs.json'].secteurs[0].troncons_ids = ['inconnu']; }), {etat:'pret',extensions:{secteurs:'invalide'}}];
+
 for (const d of ['valid', 'empty', 'invalid']) {
   for (const cas of Object.keys(CAS).filter(c => c.startsWith(`${d}/`))) rmSync(join(RACINE, cas), { recursive: true, force: true });
 }

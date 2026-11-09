@@ -1,6 +1,6 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 8 novembre 2026, Claude (pour Marius). **Étapes 1 à 4 dans `main` (PR #21), PR #14 et #15 de Rayan fusionnées, étape 5 terminée (pilote réel par défaut, sources). Étapes 6–18 : voir ETAT_DES_ETAPES.json.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
+Dernière mise à jour : 9 novembre 2026, Codex (Rayan). **Étapes 1 à 4 dans `main` (PR #21), PR #14 et #15 de Rayan fusionnées, étape 5 terminée (pilote réel par défaut, sources). Étapes 6–18 : voir ETAT_DES_ETAPES.json.** Vérifier Git et les PR à chaque reprise avant de traiter ce tableau comme actuel.
 
 ## Publication
 
@@ -8,7 +8,7 @@ Conception (#16), étapes 1–4 (#17–#21), contrats et exports L2 de Rayan (#1
 
 ## Prochaine action
 
-**Étape 6** ([etapes/06.md](etapes/06.md)), sur une branche partant de `main`. Ordre des 18 étapes : [ORDRE_DEVELOPPEMENT.md](ORDRE_DEVELOPPEMENT.md) ; état courant : [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Petite amélioration en attente (non faite) : le champ de recherche ne cherche que dans les identifiants techniques ; renommer son libellé et son aide en conséquence.
+**Étape 6 terminée et vérifiée**, branche `codex/etape-06-recherche-secteurs` depuis `main` après #23 (`ff6a5e5`). Publier/fusionner sa PR vers `main`, puis étape 7. État courant : [ETAT_DES_ETAPES.json](ETAT_DES_ETAPES.json). Recherche technique renommée ; recherche de communes et statistiques réelles disponibles.
 
 ## Mode de travail (décision de Marius, 8 novembre 2026)
 
@@ -38,7 +38,7 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 | Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
 |---|---|---|---|---|
-| C0 | étapes 1–5 dans `main` ; relais au Codex de Rayan | Codex (Rayan), mode « push et PR automatiques » | `main` (`49e1627`) | étape 6 |
+| C0 | étape 6 vérifiée, publication en cours | Codex (Rayan), mode « push et PR automatiques » | `main` (`49e1627`) | étape 6 |
 | C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
 | C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
 | C3 | attend contrat C0 | non réservé | fiches spécifiées | fiche puis listes indisponibles/réelles |
@@ -55,8 +55,9 @@ Ces révisions sont des repères de lecture, pas des dépendances déjà fusionn
 
 ## Passage de relais courant
 
-- Lot C0 (pour C1/C5), étape 5, statut `termine`. Branche `claude/etape-05-socle-sources` créée depuis `main` (`af8b05b`, après fusion de #14 et #15), [PR #22](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/22) vers `main`, commit `a336739`.
-- Fichiers : `05_application/data/{sources,paquet}.json`, `data/README.md`, `scripts/preparer-donnees.mjs`, `package.json` (scripts `donnees` et `build`), `.gitignore` (`public/data/*`), `public/data/README.md`, `src/features/f21/`, `src/features/f04/`, `src/app/coquille.ts`, `src/main.ts` (pilote réel par défaut), extension `couches` des sources (`v0_3.ts`, `valider.ts`), fixtures régénérées, tests (`unit/f21`, `integration/donnees-reelles`, `e2e/exploration/pilote-reel`, `smoke/startup` → `?accueil`).
-- Vérifications : build avec copie générée, 104 tests Vitest, 24 tests d’intégration avec données réelles, 37 tests Playwright, captures inspectées, `verifier_preparation.py`, `git diff --check`.
-- Limites : tests Python L2 non rejoués ici (geopandas absent) ; `composante_id` non normalisé (C1) ; aucune priorité (D01).
-- Prochaine action : étape 6 (`etapes/06.md`), reprise par le Codex de Rayan selon « Mode de travail » ci-dessus.
+- C0, étape 6 terminée sur `codex/etape-06-recherche-secteurs`, base `ff6a5e5`, réservation `2112dfc`. Réalisation `0856b62`, [PR #24](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24) vers `main`.
+- Fichiers : `04_pipeline/secteurs/`, registres de réception, `05_application/data/{communes.geojson,secteurs.json,paquet.json,sources.json}`, contrats/chargeur/validation, état/sélecteurs, F02/F06, coquille/styles, fixtures et tests.
+- Commandes exécutées le 9/11 : `npm ci`, `npm run build` (types inclus), `npm test` (116 + 1 ignoré), `HAIES_PAQUET_REEL=$PWD/data npm test` (117), `npm run browsers:install`, `npm run test:smoke` (41 + 3 ignorés existants), `python3 docs/mvp/verifier_preparation.py`, `git diff --check`. Captures réelles bureau/mobile relues. Environnement macOS arm64, Node 24.16.0/npm 11.13.0 ; Firefox/WebKit non contrôlés.
+- Python existant `.venv-socle` : 22 tests L2 et 3 tests de secteurs réussis. Génération répétée avec résultat identique ; 29 communes, conservation métrique vérifiée. Sources, empreintes, commandes et règle des frontières dans `04_pipeline/secteurs/README.md`.
+- Limites : géométrie administrative 2026 / haies 2016 ; chiffres limités au périmètre officiel, pas au territoire communal complet ; fragmentation non calculée. `composante_id` reste opaque et à normaliser par L2. D01–D03 ouvertes.
+- Prochaine action : PR vers `main`, fusion, puis lire étape 7/F03/F05 et inventorier les entrées réseau/contexte. Travaux locaux antérieurs de l’étape 2 Codex conservés dans leur worktree, non intégrés.

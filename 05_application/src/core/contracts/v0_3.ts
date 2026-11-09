@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -109,7 +109,30 @@ export interface FichierVariantes {
   readonly variantes: readonly Variante[];
 }
 
+/** Statistiques F06, format indépendant 1.0 ; cœur v0.2 et manifeste v0.3 conservés. */
+export interface Secteur {
+  readonly id: string;
+  readonly nom: string;
+  readonly couverture: Couverture;
+  readonly emprise: readonly [number, number, number, number];
+  readonly longueur_haies_m: number | null;
+  readonly nombre_objets: number | null;
+  readonly surface_boisee_m2: number | null;
+  readonly surface_couverte_m2: number;
+  readonly troncons_ids: readonly string[];
+  readonly fragmentation: null;
+}
+export interface FichierSecteurs {
+  readonly schema_version: '1.0';
+  readonly millesime: number;
+  readonly projection_calcul: 'EPSG:2154';
+  readonly regle: 'union-geometrique-frontiere-code-croissant-v1';
+  readonly sources_ids: readonly string[];
+  readonly secteurs: readonly Secteur[];
+}
+
 export interface FichiersExtensions {
+  readonly secteurs: FichierSecteurs;
   readonly sources: FichierSources;
   readonly communes: FichierCommunes;
   readonly historique: FichierHistorique;

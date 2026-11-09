@@ -416,6 +416,40 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         ctx.type(`${ch}.couches`, 'liste de noms de couches');
     });
   },
+  secteurs(c, fichier, brut, troncons, millesime) {
+    const ctx = new Contexte(c, fichier);
+    if (!estObjet(brut)) return ctx.type('', 'objet');
+    ctx.version(brut, '1.0');
+    if (brut['projection_calcul'] !== 'EPSG:2154' || brut['millesime'] !== millesime)
+      c.erreur('unite_incoherente', fichier, '', 'Projection ou millésime incompatible avec le cœur.');
+    if (brut['regle'] !== 'union-geometrique-frontiere-code-croissant-v1') ctx.type('regle', 'règle versionnée connue');
+    if (!Array.isArray(brut['sources_ids']) || !brut['sources_ids'].length || !brut['sources_ids'].every(estChaineNonVide)) ctx.type('sources_ids', 'références de sources');
+    const liste = brut['secteurs'];
+    if (!Array.isArray(liste)) return ctx.type('secteurs', 'liste');
+    const ids = new Set<string>();
+    liste.forEach((s, i) => {
+      const ch = `secteurs[${i}]`;
+      if (!estObjet(s)) return ctx.type(ch, 'objet');
+      if (!estChaineNonVide(s['id']) || !estChaineNonVide(s['nom'])) return ctx.type(ch, 'id et nom non vides');
+      if (ids.has(s['id'])) c.erreur('id_duplique', fichier, ch, 'Secteur en double.');
+      ids.add(s['id']);
+      ctx.enumeration(s['couverture'], COUVERTURES, `${ch}.couverture`);
+      const b = s['emprise'];
+      if (!(Array.isArray(b) && b.length === 4 && b.every(estFini) && b[0]! <= b[2]! && b[1]! <= b[3]! && Math.abs(b[0]!) <= 180 && Math.abs(b[2]!) <= 180 && Math.abs(b[1]!) <= 90 && Math.abs(b[3]!) <= 90)) ctx.type(`${ch}.emprise`, 'emprise longitude/latitude');
+      for (const k of ['longueur_haies_m', 'nombre_objets', 'surface_boisee_m2']) {
+        if (!(k in s) || !(s[k] === null || (estFini(s[k]) && s[k] >= 0))) ctx.type(`${ch}.${k}`, 'nombre positif ou nul, ou null');
+      }
+      if (!(estFini(s['surface_couverte_m2']) && s['surface_couverte_m2'] > 0)) ctx.type(`${ch}.surface_couverte_m2`, 'surface positive en m²');
+      if (estFini(s['surface_boisee_m2']) && estFini(s['surface_couverte_m2']) && s['surface_boisee_m2'] > s['surface_couverte_m2'] + 1) ctx.type(`${ch}.surface_boisee_m2`, 'surface sans double compte');
+      if (s['fragmentation'] !== null) ctx.type(`${ch}.fragmentation`, 'null tant que la définition scientifique est ouverte');
+      const refs = s['troncons_ids'];
+      if (!Array.isArray(refs) || !refs.every(estChaineNonVide)) return ctx.type(`${ch}.troncons_ids`, 'liste d’identifiants');
+      if (new Set(refs).size !== refs.length) c.erreur('id_duplique', fichier, ch, 'Objet de secteur en double.');
+      if (refs.some(id => !troncons.has(id))) c.erreur('reference_orpheline', fichier, ch, 'Objet de secteur absent du catalogue.');
+      if (s['nombre_objets'] !== null && s['nombre_objets'] !== refs.length) ctx.type(`${ch}.nombre_objets`, 'nombre des identifiants intersectants distincts');
+    });
+    if (!ids.has('pilote')) ctx.type('secteurs', 'secteur pilote obligatoire');
+  },
   communes(c, fichier, brut) {
     const ctx = new Contexte(c, fichier);
     const features = collection(ctx, brut);

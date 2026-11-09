@@ -127,3 +127,13 @@ Limites : géométries métriques (EPSG:2154) conservées par le producteur dans
 ## Reprise
 
 Branche `codex/etape-01-base-technique`, basée sur `5d8f1db` de `docs/conception-mvp-19` (PR #16 encore ouverte lors du contrôle). Réalisation vérifiée : `b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9`, publiée dans la [PR #17](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17). Voir [REPRISE](../docs/mvp/REPRISE.md) pour le passage de relais courant. Étape 2 : branche `claude/etape-02-contrats` (PR #18). Étape 3 : `claude/etape-03-design` (PR #19). Étape 4 : `claude/etape-04-carte-fiche`, empilée sur #19. Données, contrats, Python et calculs existants préservés.
+
+## Étape 6 — recherche et secteurs (vérifiée le 9 novembre 2026)
+
+Recherche par nom de commune avec/sans accents, code INSEE ou ID exact de haie ; homonymes distingués par leur code, navigation aux flèches/Entrée/Échap. Le champ existant est renommé « Filtrer les identifiants de haie » et son aide explicite la recherche technique par fragment. Le tableau affiche les chiffres du pilote ou de la commune, sa couverture et les définitions, avec retour au pilote. Zoom et filtres de liste ne changent pas les chiffres.
+
+29 communes réelles préparées ; limites administratives 2026 croisées avec le réseau 2016 et le périmètre officiel Natura 2000. Préparation et règles : `04_pipeline/secteurs/README.md`. Complément `secteurs.json` v1.0, compatible avec les paquets précédents. L’application charge toujours le réel par défaut, sans fond distant. Fixtures F02/F06 : `?paquet=fixtures/valid/secteurs/` avec `npm run dev:fixtures`.
+
+Les tests Python L2 ont été rejoués : 22 réussites dans l’environnement existant du socle. Les trois tests synthétiques de secteur passent ; les 29 communes conservent longueurs et surfaces à la précision flottante indiquée dans le contrôle du pipeline. Aucune décision D01–D03 prise, pas de fragmentation ou classement réel. `composante_id` reste un identifiant opaque du producteur L2, non normalisé ici.
+
+Contrôles exécutés sous macOS arm64, Node 24.16.0/npm 11.13.0 : `npm ci`, `npm run build` (inclut types et génération), `npm test` (116 réussis, 1 ignoré), `HAIES_PAQUET_REEL=$PWD/data npm test` (117 réussis), `npm run browsers:install`, `npm run test:smoke` (41 réussis, 3 cas mobile préexistants ignorés). Captures bureau/mobile relues, parcours accents/homonymes/clavier/lieu inconnu/ID exact et stabilité des chiffres au zoom vérifiés. Paquet généré : 7 771 Ko bruts / 795 Ko gzip. Depuis la racine : vérificateur de préparation et `git diff --check` réussis. Firefox/WebKit non testés.

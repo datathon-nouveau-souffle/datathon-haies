@@ -29,8 +29,8 @@ export interface EtatApplication {
   readonly scenario: { readonly id: string | null; readonly vue: VueScenario };
   readonly filtres: Filtres;
   /**
-   * Secteur choisi (code commune). Stocké ici ; l’appartenance spatiale des objets sera
-   * fournie par C1 (F02/F06). Il ne filtre PAS encore les identifiants.
+   * Secteur choisi (code commune). Les identifiants sont filtrés par le complément
+   * de secteurs contrôlé (F02/F06), indépendamment des chiffres précalculés.
    */
   readonly secteur: string | null;
   /** Sélection personnelle (F18) : identifiants seulement ; persistance à l’étape 10. */

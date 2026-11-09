@@ -23,7 +23,7 @@ export function brancherCarte(carte: CarteInteractive, magasin: Magasin, options
     if (!p) return;
     const nouveauPaquet = !avant || selectPaquet(avant) !== p;
     if (nouveauPaquet) carte.afficher(p);
-    if (nouveauPaquet || e.filtres !== avant?.filtres) carte.filtrer(selectFiltresActifs(e) ? new Set(selectIdsFiltres(e)) : null);
+    if (nouveauPaquet || e.filtres !== avant?.filtres || e.secteur !== avant?.secteur) carte.filtrer(selectFiltresActifs(e) ? new Set(selectIdsFiltres(e)) : null);
     if (nouveauPaquet || e.objetId !== avant?.objetId) {
       carte.selectionner(e.objetId);
       if (e.objetId !== null && !origineCarte) carte.montrer(e.objetId);
