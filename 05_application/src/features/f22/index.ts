@@ -66,8 +66,9 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
       return depuisExtension(p.extensions.mailles,'Mailles descriptives');
     case 'F09':
     case 'F10':
-      if (p.metadata.indicateur === null) return indispo('Aucun indicateur de priorité livré dans ce paquet : intégration du modèle D01 à l’étape 12.');
-      return p.troncons.some(t => t.properties.dpc !== null) ? ok : indispo('Indicateur défini mais aucune valeur calculée (dpc null partout).');
+      // Étape 12 : priorités D01 dans l’extension séparée `priorites` ; le champ dpc v0.2 n’est pas réutilisé.
+      if (p.extensions.priorites.etat !== 'absente') return depuisExtension(p.extensions.priorites, 'Priorités structurelles (D01)');
+      return indispo('Aucune priorité livrée pour ce paquet : l’influence structurelle D01 n’est calculée que sur la référence L2 2016.');
     case 'F12':
       return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucun tronçon candidat à la restauration dans le catalogue.');
     case 'F13':

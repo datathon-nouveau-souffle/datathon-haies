@@ -228,6 +228,26 @@ secteursFixture['secteurs.json'] = secteurs;
 CAS['valid/secteurs'] = [secteursFixture, {etat:'pret'}];
 CAS['invalid/secteur-orphelin'] = [muter(secteursFixture, f => { f['secteurs.json'].secteurs[0].troncons_ids = ['inconnu']; }), {etat:'pret',extensions:{secteurs:'invalide'}}];
 
+// Étape 12 : priorités structurelles FICTIVES (contrat priorites 1.0). Deux bois → 1 paire de référence.
+// haies 0 et 2 : liaison unique (1 paire perdue) ; 1 : alternative par 3 (0) ; 3 : alternative (0) ;
+// 4 : isolée (0) ; croissillon 5 : absent du produit → « non calculé ». Valeurs inventées, pas un calcul.
+const prioritesFixture = () => {
+  const f = sansIndicateur();
+  const params = { statut: 'valeurs fictives pour tester l’interface', distance_dispersion_m: null };
+  const pp = { 'fixture_haies:0': 1, 'fixture_haies:1': 0, 'fixture_haies:2': 1, 'fixture_haies:3': 0, 'fixture_haies:4': 0 };
+  f['paquet.json'] = { schema_version: '0.3', contrat_coeur: '0.2', fictif: true, fichiers: { troncons: 'troncons.geojson', boisements: 'boisements.geojson', scenarios: 'scenarios.json', metadata: 'metadata.json', priorites: 'priorites.json' } };
+  f['priorites.json'] = {
+    schema_version: '1.0', fictif: true, millesime: 2016, metric_id: 'influence_paires_bois_v1', unite: 'pourcent_paires_reference', reference_paires: 1,
+    parametres: { ...params, parametres_hash: hash(params) },
+    valeurs: Object.entries(pp).sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1)).map(([source_uid, n]) => ({ source_uid, paires_perdues: n, valeur: 100 * n, rang: n > 0 ? 1 : 2 })),
+  };
+  return f;
+};
+CAS['valid/priorites'] = [prioritesFixture(), { etat: 'pret' }];
+CAS['invalid/priorites-rang-incoherent'] = [muter(prioritesFixture(), f => (f['priorites.json'].valeurs[0].rang = 2)), { etat: 'pret', extensions: { priorites: 'invalide' } }];
+CAS['invalid/priorites-millesime'] = [muter(prioritesFixture(), f => (f['priorites.json'].millesime = 2010)), { etat: 'pret', extensions: { priorites: 'invalide' } }];
+CAS['invalid/priorites-reel-dans-fictif'] = [muter(prioritesFixture(), f => (f['priorites.json'].fictif = false)), { etat: 'pret', extensions: { priorites: 'invalide' } }];
+
 for (const d of ['valid', 'empty', 'invalid']) {
   for (const cas of Object.keys(CAS).filter(c => c.startsWith(`${d}/`))) rmSync(join(RACINE, cas), { recursive: true, force: true });
 }

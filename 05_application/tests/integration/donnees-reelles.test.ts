@@ -30,7 +30,9 @@ describe.skipIf(!existsSync(`${COPIE}troncons.geojson`))('pilote réel — copie
     expect(c.alerte).toBeNull();
     expect(c.couchesSansSource).toEqual([]);
     expect(entreesFonction(p, 'F21').etat).toBe('disponibles');
-    expect(entreesFonction(p, 'F09').etat).toBe('indisponibles');
+    expect(p.metadata.indicateur).toBeNull();
+    expect(entreesFonction(p, 'F09').etat).toBe('disponibles');
+    expect(p.extensions.priorites.etat).toBe('disponible');
   }, 60_000);
 
   it('identifiants et mesures identiques aux exports du producteur (seules les coordonnées sont arrondies)', () => {

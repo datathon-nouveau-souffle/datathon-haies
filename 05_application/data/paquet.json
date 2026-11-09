@@ -11,6 +11,7 @@
     "communes": "communes.geojson",
     "secteurs": "secteurs.json",
     "chronologie": "chronologie.json",
-    "mailles": "mailles.geojson"
+    "mailles": "mailles.geojson",
+    "priorites": "priorites.json"
   }
 }

@@ -94,5 +94,26 @@
     "extensions": {
       "secteurs": "invalide"
     }
+  },
+  "valid/priorites": {
+    "etat": "pret"
+  },
+  "invalid/priorites-rang-incoherent": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
+  },
+  "invalid/priorites-millesime": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
+  },
+  "invalid/priorites-reel-dans-fictif": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
   }
 }

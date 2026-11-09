@@ -23,6 +23,7 @@
   --map-bois: #8fa596;
   --map-candidat: #486557;
   --map-chemin: #7b8981;
+  --map-priorite: #a5532b; /* F09 : haie qui relie des bois (épaisseur + teinte distincte) */
 
   /* Typographie système locale, échelle courte (rapport ≈ 1,125) */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

@@ -9,7 +9,7 @@ import type { CollectionGeo, PolygoneGeo } from './v0_2';
 export const VERSION_EXTENSIONS = '0.3' as const;
 export const NOM_MANIFESTE = 'paquet.json' as const;
 
-export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles'] as const;
+export const EXTENSIONS = ['sources', 'communes', 'historique', 'variantes', 'secteurs', 'chronologie', 'mailles', 'priorites'] as const;
 export type NomExtension = (typeof EXTENSIONS)[number];
 
 /** `paquet.json` : index des fichiers ; évite de deviner par des requêtes 404. */
@@ -143,7 +143,37 @@ export interface Maille {
 export interface Mailles extends CollectionGeo<Maille> {
  readonly schema_version:'1.0'; readonly mode:'descriptif'; readonly taille_m:1000; readonly origine:readonly [0,0]; readonly projection_calcul:'EPSG:2154'; readonly regle_frontiere:'x-puis-y-croissants';
 }
+// ── Priorités structurelles (F09/F10/F15) — méthode D01, étape 12 ───────────
+/** Seule métrique prise en charge : influence structurelle sur les paires de bois reliées (DECISION_D01). Ce n’est pas un dPC. */
+export const METRIQUE_PRIORITE = 'influence_paires_bois_v1' as const;
+export const UNITE_PRIORITE = 'pourcent_paires_reference' as const;
+
+export interface ValeurPriorite {
+  /** Parent H11 : en v0.2, égal à l’id du tronçon. */
+  readonly source_uid: string;
+  /** Paires de bois qui ne sont plus reliées après retrait interne de tous les segments du parent. Entier ≥ 0. */
+  readonly paires_perdues: number;
+  /** 100 × paires_perdues / reference_paires ; `null` si la référence est nulle (jamais 0 par substitution). */
+  readonly valeur: number | null;
+  /** Rang dense décroissant sur paires_perdues ; `null` si valeur `null`. Ex æquo = même rang. */
+  readonly rang: number | null;
+}
+
+/** `priorites.json` : produit séparé du pipeline (04_pipeline/priorite/reference/), copié sans modification. */
+export interface FichierPriorites {
+  readonly schema_version: '1.0';
+  readonly fictif: boolean;
+  readonly millesime: number;
+  readonly metric_id: typeof METRIQUE_PRIORITE;
+  readonly unite: typeof UNITE_PRIORITE;
+  /** Paires non ordonnées de bois reliées dans la référence (dénominateur global fixe). */
+  readonly reference_paires: number;
+  readonly parametres: Readonly<Record<string, unknown>> & { readonly parametres_hash: string };
+  readonly valeurs: readonly ValeurPriorite[];
+}
+
 export interface FichiersExtensions {
+ readonly priorites: FichierPriorites;
  readonly mailles:Mailles;
  readonly chronologie: Chronologie;
   readonly secteurs: FichierSecteurs;
