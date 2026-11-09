@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "next_step": 18,
-  "mode": "Étapes16 et17 livrées selon mandat de Rayan. Arrêt avant18 (recette finale non lancée). Règle de raccord et résultats réels C1 toujours attendus.",
+  "mode": "Étapes 1–17 fusionnées. C1 réel réalisé à la demande de Rayan : candidats, restaurations et sensibilité ; étape 18 non effectuée, recette finale distincte.",
   "steps": [
     {
       "number": 1,
@@ -219,7 +219,7 @@
       "commit": "8a183df",
       "proof": "Contrat candidats 1.0 (couverture par objet, T=10 m/<50 %, raison obligatoire indéterminé/exclu, couverture<seuil pour candidat, traçabilité source, gain nullable) + UI F12 sur fixtures ; npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
       "blocker": null,
-      "next_action": "Livrée via #32 ; fusion après contrôles. Limite : candidats réels en attente du socle EPSG:2154 (C1).",
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
       "spec": "etapes/13.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/32"
     },
@@ -236,7 +236,7 @@
       "commit": "97e83b4",
       "proof": "F13 sur scenarios.json v0.2 (restauration seule, bascule réversible par style, valeurs nulle/zéro distinctes, remise à zéro) ; npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
       "blocker": null,
-      "next_action": "Livrée via #33. Limite : aucun scénario réel ; contrat indicateur à trancher avec C1.",
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
       "spec": "etapes/14.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/33"
     },
@@ -253,7 +253,7 @@
       "commit": "9bd13e06bcab5a7d4b0275e55a44e906f28ae8ed",
       "proof": "Contrat sensibilite 1.0 et F17 sur fixtures ; 6 tests Python rapport ; npm ci/build,181+1 ignoré puis182 réels ; Chromium75+3 ignorés existants, captures relues ; préparation108 documents et diff OK. macOS arm64, Node24.16.0.",
       "blocker": null,
-      "next_action": "Fusionnée via #35 ; C1 : règle de raccord puis variantes réelles.",
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
       "spec": "etapes/15.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35"
     },
@@ -287,7 +287,7 @@
       "commit": "83f4e15e68b79ab9e14f0981f5c1fc0e3cb0a5ee",
       "proof": "npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.",
       "blocker": null,
-      "next_action": "Livrée via #37 ; fusion après contrôles puis arrêt avant18. Attendre C1 et la demande de recette finale.",
+      "next_action": "Fusionnée via #37 (bd9baf8), complétée par les produits C1 réels. Recette18 distincte.",
       "spec": "etapes/17.md",
       "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37"
     },
@@ -302,8 +302,18 @@
       "commit": null,
       "proof": null,
       "blocker": null,
-      "next_action": "Lire la fiche et vérifier ses prérequis.",
+      "next_action": "Sur demande de recette finale : lire la fiche18, vérifier fusion C1 et tester le même paquet réel ; données C1 désormais livrées.",
       "spec": "etapes/18.md"
     }
-  ]
+  ],
+  "c1": {
+    "status": "realise_pr_38",
+    "owner": "Codex (Rayan)",
+    "branch": "codex/c1-resultats-reels",
+    "base": "bd9baf8",
+    "commit": "f4bb60dff6028416e7dfc85902d2b42b2cf3a16e",
+    "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38",
+    "proof": "Deux productions identiques à l’octet ; 6 tests C1,5 priorité,22 L2 ;85 retraits et51 restaurations vérifiés par graphe complet ; npm ci/build,199+1 ignoré puis200 réels,Chromium89+3 ignorés existants ; contrôle des contrats, exports, scénario réel hors ligne et captures bureau/mobile. Archives517942 octets.",
+    "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
+  }
 }

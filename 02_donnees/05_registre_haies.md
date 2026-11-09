@@ -89,3 +89,9 @@ Dépôt : `02_donnees/brut/<id>/` (un dossier par jeu, fichier d'origine intact)
 
 ## 7. Sobriété
 Léger : H1/H2, H5 (Shapefile ZIP), CSV communal H13. Lourd : H3 (géométries 1/5000), H5 en JSON/GeoJSON. Poids réels des autres jeux : non mesurés (les fiches indiquent « 0 Mo »).
+
+## C1 : produits réels du 9 novembre 2026
+
+Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
+
+34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.

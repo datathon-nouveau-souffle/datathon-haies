@@ -86,7 +86,7 @@ function legendeCarte(p: PaquetDonnees): HTMLElement {
   const a = (pred: (t: Troncon) => boolean): boolean => p.troncons.some(pred);
   return legende('Légende de la carte', [
     { motif: 'haie', libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
-    { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') },
+    { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
     { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
     { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
     { motif: 'eau', libelle: 'Cours d’eau', disponible: false },
@@ -130,6 +130,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       carte.redimensionner();
       if (!carteMontree) carte.cadrerInitial();
       carteMontree = true;
+      const etat = m.lire();
+      if (etat.chargement.etat === 'pret' && etat.scenario.id) {
+        const s = etat.chargement.paquet.index.scenarios.get(etat.scenario.id);
+        if (s?.candidat) carte.afficherRestauration?.(s.candidat.geometry, etat.scenario.vue, true);
+      }
     }
   };
   boutonListe.addEventListener('click', () => vue('liste'));
@@ -247,7 +252,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           carte?.afficherCandidats?.(actif && cands ? cands : null,
             `Tirets : tracés d’anciens clichés peu couverts aujourd’hui (${p.version.millesime}). Indices à examiner, pas des disparitions prouvées.`);
         },
-        montrer: id => { carte?.montrerCandidat?.(id); if (petitEcran()) vue('carte'); },
+        montrer: id => { if (petitEcran()) vue('carte'); carte?.montrerCandidat?.(id); },
       }));
     }
     if (zoneScenarios) {
@@ -258,6 +263,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           const s = id ? scenariosRestauration(p).find(x => x.id === id) : null;
           const emprise = s ? selectEmprise(p, s.troncons_ids) : null;
           if (emprise) carte?.cadrer(emprise);
+          if (s?.candidat) carte?.afficherRestauration?.(s.candidat.geometry, m.lire().scenario.vue, true);
           zoneScenarios?.querySelector<HTMLSelectElement>('select[aria-label="Choisir un scénario de restauration"]')?.focus();
         },
         vue: v => {
@@ -273,6 +279,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       }));
       const actif = e.scenario.id ? scenariosRestauration(p).find(x => x.id === e.scenario.id) : null;
       carte?.afficherScenario?.(actif ? actif.troncons_ids : null, e.scenario.vue);
+      carte?.afficherRestauration?.(actif?.candidat?.geometry ?? null, e.scenario.vue);
     }
     chiffres?.replaceChildren(tableauSecteur(p, e.secteur, () => { m.envoyer({ type: 'secteur/choisi', code: null }); const secteur = secteurDe(p, null); if (secteur) carte?.cadrer(secteur.emprise); }));
     if (!zoneHaies || !filtresListe) return;

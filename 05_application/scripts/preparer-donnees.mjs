@@ -40,6 +40,11 @@ if (!COEUR.every(f => existsSync(join(SOURCE, f)))) {
   process.exit(0);
 }
 
+// Produits C1 compacts versionnés ; extraction exacte avant les contrôles et la copie.
+for (const nom of ['sensibilite', 'candidats', 'restaurations']) {
+  const archive = join(SOURCE, `c1-${nom}.json.gz`);
+  if (existsSync(archive)) writeFileSync(join(SOURCE, `${nom}.json`), gunzipSync(readFileSync(archive)));
+}
 const lire = f => JSON.parse(readFileSync(join(SOURCE, f), 'utf8'));
 const fichiers = existsSync(join(SOURCE, 'paquet.json')) ? Object.values(lire('paquet.json').fichiers) : COEUR;
 vider();

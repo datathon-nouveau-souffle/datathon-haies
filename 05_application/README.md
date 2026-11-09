@@ -293,3 +293,25 @@ Recette du 9 novembre2026, macOSarm64 / Node24.16.0 / npm11.13.0 / Python3.9.6 /
 - Captures bureau/mobile et paquet extrait relues. `python3 docs/mvp/verifier_preparation.py` :108documents ; `git diff --check` OK ;6tests Python du rapport D03 inchangé rejoués avec succès. Aucun calcul scientifique relancé.
 
 Limites : garantie limitée au corpus du manifeste (pas à un dossier arbitraire passé en URL), stockage navigateur disponible ou paquet local extrait, pas de première ouverture web sans fichiers ; Firefox/WebKit/lecteurs d’écran non testés. Les scénarios hors ligne testés sont fictifs ; C1 doit encore fournir règle de raccord et résultats réels. Aucun déploiement. Branche `codex/etape-17-hors-ligne` depuis `766445b` ; réalisation `83f4e15`, [PR #37](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37) vers main. **Arrêt avant l’étape18 : recette finale non lancée.**
+
+## C1 — résultats réels intégrés (9 novembre 2026)
+
+Les indisponibilités réelles décrites dans les comptes rendus précédents des étapes 13–17 sont levées par cette livraison. Le pilote propose 6 224 objets historiques candidats, 165 indéterminés et le bilan de 28 525 maintenus. F12 charge les fiches progressivement par 50, avec filtre par année ; un même lieu peut figurer dans plusieurs clichés. Les 13 restaurations isolées à gain positif sont lisibles et réversibles sur la carte, sélectionnables et exportables, y compris hors connexion. Les 6 211 gains nuls restent consultables en F12, sans déduction d’un intérêt écologique nul.
+
+D03 est calculée sur les cinq tolérances : groupes de tête de 56/50/50/50/76 haies ; critères de stabilité non satisfaits à 1/2/5 m, **classement sensible aux raccords**. Le raccord utilise toutes les proximités haie–haie/haie–bois ≤ T avec liens supportés par les parents, référence L2 exacte conservée à 0 m. Règle et preuves dans [le README C1](../04_pipeline/c1/README.md), contrat `restaurations` 1.0 dans [contracts](contracts/README.md). Le cœur v0.2 et les 15 520 haies/610 bois restent intacts ; tous les dpc et metadata.indicateur sont null. Ni dispersion ni poids de bois ajouté.
+
+Les produits sont versionnés en trois archives gzip déterministes : **517 942 octets** au total. `npm run build` les extrait dans `data/` (copies ignorées par Git) et génère `public/data/` ; aucun accès réseau pour ces données au build. Copie de données 1 365 Ko gzip ; corpus hors ligne complet d’environ 45,6 Mo décompressés (41 fichiers). Aucune acquisition supplémentaire ni donnée brute ajoutée à Git. Provenance, licence H11 et empreintes dans les registres et le contrôle C1.
+
+Commandes réellement exécutées dans `05_application/`, macOS arm64/Node24.16.0/npm11.13.0 :
+
+```sh
+npm ci
+npm run build
+npm test                              # 199 réussis + 1 ignoré
+HAIES_PAQUET_REEL=$PWD/data npm test    # 200 réussis
+npm run test:smoke                     # 89 réussis + 3 ignorés existants
+```
+
+Depuis la racine : `python3 docs/mvp/verifier_preparation.py` et `git diff --check` ; Python du socle : six tests C1, cinq priorité, 22 L2 ; 85 retraits réels et 51 restaurations vérifiés par copies complètes, deux productions identiques à l’octet. Captures bureau/mobile relues ; correction du cadrage à la première ouverture mobile d’un scénario, légende de la liaison et reset vérifiés. Le parcours réel hors ligne inclut maintenant sensibilité et restauration.
+
+Limites : référence 2016, pas de terrain actuel, faisabilité, foncier, coût, effet biologique ou risque de franchissement évalué ; pas de somme des gains. Firefox/WebKit/lecteurs d’écran non testés ; pas de nouvelle preuve Linux. Sources et autres lots préservés. Branche `codex/c1-resultats-reels` depuis `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Étape 18 (recette finale) non effectuée ici. Aucun déploiement.

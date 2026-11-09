@@ -1,3 +1,4 @@
+import { verifierRestaurations } from './valider-restaurations';
 import { verifierSensibilite } from './valider-sensibilite';
 /**
  * Validation à l’exécution des paquets v0.2 (cœur) et v0.3 (extensions).
@@ -546,11 +547,28 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
         if (couv === null) c.erreur('valeur_interdite', fichier, `${ch}.couverture`, 'Un candidat retenu doit porter sa couverture (non null).');
         else if (!Number.isNaN(seuil) && couv >= seuil) c.erreur('valeur_interdite', fichier, `${ch}.couverture`, `Couverture ${couv} ≥ seuil ${seuil} : ce tracé est maintenu, pas un candidat « disparu ».`);
       }
-      if (x['gain_paires'] !== null && !(estFini(x['gain_paires']) && x['gain_paires'] >= 0)) ctx.type(`${ch}.gain_paires`, 'entier ≥ 0 ou null (non calculé)');
+      if (x['gain_paires'] !== null && !(Number.isSafeInteger(x['gain_paires']) && estFini(x['gain_paires']) && x['gain_paires'] >= 0)) ctx.type(`${ch}.gain_paires`, 'entier ≥ 0 ou null (non calculé)');
       const g = x['geometry'];
       if (g['type'] !== 'LineString' && g['type'] !== 'MultiLineString') ctx.type(`${ch}.geometry.type`, 'LineString ou MultiLineString');
       else controlerPositions(ctx, g['coordinates'], `${ch}.geometry`);
     });
+    if ('bilan' in brut) {
+      const bilan = brut['bilan'];
+      if (!Array.isArray(bilan) || bilan.length !== sourceAnnees.length) ctx.type('bilan', 'bilan par année source');
+      else {
+        const annees = new Set<number>();
+        for (const b of bilan) {
+          if (!estObjet(b) || !estEntier(b['annee']) || !sourceAnnees.includes(b['annee']) || annees.has(b['annee']) ||
+              !estEntier(b['haies']) || b['haies'] < 0 || !estObjet(b['statuts'])) { ctx.type('bilan', 'année et effectifs valides'); continue; }
+          annees.add(b['annee']);
+          const st = b['statuts'];
+          if (!STATUTS_CANDIDAT.every(k => estEntier(st[k]) && st[k] >= 0) ||
+              STATUTS_CANDIDAT.reduce((n, k) => n + Number(st[k]), 0) !== b['haies'] ||
+              ['candidat', 'indetermine'].some(k => st[k] !== liste.filter(x => estObjet(x) && x['source_annee'] === b['annee'] && x['statut'] === k).length))
+            ctx.type('bilan', 'effectifs cohérents avec les candidats et indéterminés chargés');
+        }
+      }
+    }
     if (!ids.size) c.avertissement('resultat_absent', fichier, 'candidats', 'Aucun candidat dans ce produit (liste vide).');
   },
   chronologie(c, fichier, brut) {
@@ -660,6 +678,10 @@ const validateurs: { readonly [E in NomExtension]: ValidateurExtension } = {
           c.erreur('reference_orpheline', fichier, `${mc}.source_uid`, `« ${mb['source_uid']} » (${millesime}) absent de troncons.geojson.`);
       });
     });
+  },
+  restaurations(c, fichier, brut, _troncons, millesime) {
+    const message = verifierRestaurations(brut, millesime);
+    if (message) c.erreur('valeur_interdite', fichier, '', message);
   },
   sensibilite(c, fichier, brut, troncons, millesime) {
     const message = verifierSensibilite(brut, troncons, millesime);

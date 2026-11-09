@@ -24,7 +24,8 @@ export function creerRapport(p: PaquetDonnees, e: EtatApplication, mode: ExportS
     priorites_methode: pr ? { metric_id: pr.fichier.metric_id, unite: pr.fichier.unite, reference_paires: pr.fichier.reference_paires, parametres: pr.fichier.parametres } : null,
     sensibilite: p.extensions.sensibilite.etat === 'disponible' ? { fictif: p.fictif, reference_id: p.extensions.sensibilite.donnees.reference_id, provenance: p.extensions.sensibilite.donnees.provenance, variantes: p.extensions.sensibilite.donnees.variantes.map(v => ({ id: v.variante_id, tolerance_m: v.tolerance_m, reference_paires: v.reference_paires, comparaison: v.comparaison })) } : null,
     objets, scenarios,
-    geometries_scenarios: [...new Set(scenarios.flatMap(s => s.troncons_ids))].map(id => p.index.troncons.get(id)!),
+    restaurations_methode: p.extensions.restaurations.etat === 'disponible' ? { ...p.extensions.restaurations.donnees, scenarios: undefined } : null,
+    geometries_scenarios: [...[...new Set(scenarios.flatMap(s => s.troncons_ids))].map(id => p.index.troncons.get(id)!), ...scenarios.filter(s => s.candidat).map(s => ({ properties: { id: s.candidat!.id }, geometry: s.candidat!.geometry }))],
     limites_export: ['Carte schématique sans fond distant ; coordonnées du paquet d’affichage, mesures du producteur conservées.', '2016 ne décrit pas le terrain actuel. Aucun effet biologique ni travaux validés.', 'Les gains de scénarios isolés ne sont jamais additionnés.', 'Les explications détaillées par phrase sont incluses pour une fiche à un seul objet ; les définitions accompagnent aussi les listes.', 'CSV : null = non calculé ; cellules textuelles sensibles aux formules préfixées par une apostrophe ; id_json conserve chaque identifiant exact.'],
   } as const;
 }
@@ -46,7 +47,7 @@ export function rapportCsv(r: Rapport): string {
   for (const o of r.objets) lignes.push({ ...o.properties, ligne_type: o.genre, id_json: JSON.stringify(o.id),
     paires_perdues: o.priorite?.paires_perdues ?? null, influence_pourcent: o.priorite?.valeur ?? null, rang_dense: o.priorite?.rang ?? null,
     unite: 'longueur_m / surface_m2 / influence_pourcent', details_json: { source_uid: o.properties.source_uid ?? o.id, explication: o.explication } });
-  for (const s of r.scenarios) lignes.push({ ...s, ligne_type: 'scenario', id_json: JSON.stringify(s.id), details_json: { type: s.type, troncons_ids: s.troncons_ids } });
+  for (const s of r.scenarios) lignes.push({ ...s, ligne_type: 'scenario', id_json: JSON.stringify(s.id), details_json: { type: s.type, troncons_ids: s.troncons_ids, candidat: s.candidat ?? null, metric_id: s.metric_id ?? null, parametres: r.restaurations_methode } });
   for (const s of r.sources.sources) lignes.push({ ligne_type: 'source', id: s.source_id, id_json: JSON.stringify(s.source_id), statut: s.statut, details_json: s });
   lignes.push({ ligne_type: 'definitions', details_json: r.definitions });
   return '\ufeff' + [colonnes.map(celluleCsv).join(';'), ...lignes.map(l => colonnes.map(c => celluleCsv(l[c] ?? null)).join(';'))].join('\r\n') + '\r\n';

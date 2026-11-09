@@ -74,12 +74,12 @@ describe('F17 — résultats D03, aucune géométrie calculée', () => {
     expect(entreesFonction(p, 'F17').etat).toBe('en_erreur');
     expect(entreesFonction(p, 'F01').etat).toBe('disponibles');
   });
-  it('ancien format conservé, sans qualification D03 ; paquet réel inchangé', async () => {
+  it('ancien format conservé, sans qualification D03 ; produit réel C1 déclaré', async () => {
     const p = await charger('valid/complet');
     expect(p.extensions.variantes.etat).toBe('disponible');
     expect(entreesFonction(p, 'F17').etat).toBe('indisponibles');
     const manifeste = JSON.parse(readFileSync(new URL('../../../data/paquet.json', import.meta.url), 'utf8'));
-    expect(manifeste.fichiers.sensibilite).toBeUndefined();
+    expect(manifeste.fichiers.sensibilite).toBe('sensibilite.json');
   });
 });
 

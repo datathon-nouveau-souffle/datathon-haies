@@ -59,3 +59,9 @@ D46 ADMIN EXPRESS COG 2026 (IGN) reçu depuis la Release du lot L1, sans intégr
 ## Produits historiques descriptifs — 9 novembre 2026
 
 Six clichés H11 du socle existant traités sur le même périmètre officiel ; aucune nouvelle acquisition. Trois archives de distribution gzip (3 654 844 octets au total), dates brutes et catégories conservées, métriques EPSG:2154 avant rendu. Empreintes de chaque entrée et archive, effectifs et anomalie `H11_haies_2010:17107` (annee_disp=2000) dans `04_pipeline/historique/controle.json`. Règles et reproduction dans son README, D02 validée dans docs/mvp/DECISION_D02.md. Aucun appariement ni candidat automatique.
+
+## C1 : produits réels du 9 novembre 2026
+
+Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
+
+34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.

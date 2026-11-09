@@ -2,8 +2,9 @@
  * Modèle interne consommé par les fonctions F01–F24 : paquet validé, gelé et indexé.
  * Il ne modifie aucune valeur source ; les vues dérivées vivent dans `core/state`.
  */
-import type { Boisement, FichiersCoeur, Metadata, Scenario, Troncon } from './v0_2';
+import type { Boisement, FichiersCoeur, Metadata, Troncon } from './v0_2';
 import type { FichiersExtensions, Manifeste, NomExtension } from './v0_3';
+import type { ScenarioAffichable } from './restaurations';
 import type { Probleme } from '../errors/problemes';
 
 /** Disponibilité d’une entrée facultative : absente ≠ en erreur ≠ invalide. */
@@ -28,11 +29,11 @@ export interface PaquetDonnees {
   readonly metadata: Metadata;
   readonly troncons: readonly Troncon[];
   readonly boisements: readonly Boisement[];
-  readonly scenarios: readonly Scenario[];
+  readonly scenarios: readonly ScenarioAffichable[];
   readonly index: {
     readonly troncons: ReadonlyMap<string, Troncon>;
     readonly boisements: ReadonlyMap<string, Boisement>;
-    readonly scenarios: ReadonlyMap<string, Scenario>;
+    readonly scenarios: ReadonlyMap<string, ScenarioAffichable>;
   };
   readonly extensions: { readonly [E in NomExtension]: Disponibilite<FichiersExtensions[E]> };
   readonly manifeste: Manifeste | null;

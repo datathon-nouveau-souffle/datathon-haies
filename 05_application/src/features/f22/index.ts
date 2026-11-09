@@ -73,7 +73,7 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
       if (p.extensions.candidats.etat !== 'absente') return depuisExtension(p.extensions.candidats, 'Liaisons candidates (D02)');
       return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucune liaison candidate livrée pour ce paquet : producteur D02 en attente du socle EPSG:2154.');
     case 'F13':
-      return p.scenarios.length > 0 ? ok : indispo('Aucun scénario précalculé dans ce paquet (liste vide, pas une erreur).');
+      return p.scenarios.length > 0 ? ok : p.extensions.restaurations.etat !== 'absente' ? depuisExtension(p.extensions.restaurations, 'Restaurations C1') : indispo('Aucun scénario précalculé dans ce paquet (liste vide, pas une erreur).');
     case 'F17':
       return depuisExtension(p.extensions.sensibilite, 'Sensibilité D03 (règle de raccord et variantes attendues de C1)');
     case 'F21':

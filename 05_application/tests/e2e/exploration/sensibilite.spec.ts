@@ -59,13 +59,14 @@ test('sensibilité : calcul incomplet et fichier invalide restent distincts', as
   await expect(page.locator('.leaflet-container')).toHaveCount(1);
 });
 
-test('sensibilité réelle absente : aucune qualification de stabilité, carte conservée', async ({ page, isMobile }) => {
+test('sensibilité réelle C1 : classement sensible, tailles et carte conservée', async ({ page, isMobile }) => {
   await page.goto('/');
   await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   const pan = page.locator('details.sensibilite');
-  await expect(pan).toContainText('Stabilité non évaluée');
-  await expect(pan).toContainText('règle de raccord exacte');
-  await expect(pan.getByRole('combobox')).toHaveCount(0);
+  await expect(pan).toContainText('Classement sensible aux raccords');
+  await expect(pan).toContainText('56 haies en tête');
+  await expect(pan).toContainText('76 haies en tête');
+  await expect(pan.getByRole('combobox')).toHaveCount(2);
   if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
   await expect(page.locator('.leaflet-container')).toBeVisible();
 });

@@ -1,3 +1,4 @@
+import type { ScenarioAffichable } from '../contracts/restaurations';
 /**
  * Chargement d’un paquet depuis un dossier (URL relative ou absolue se terminant par « / »).
  *
@@ -9,7 +10,7 @@
  * 5. Paquet gelé en profondeur et indexé par identifiant.
  */
 import type { Disponibilite, PaquetDonnees, ResultatChargement } from '../contracts/modele';
-import { NOMS_FICHIERS_COEUR, type Boisement, type FichiersCoeur, type Scenario, type Troncon } from '../contracts/v0_2';
+import { NOMS_FICHIERS_COEUR, type Boisement, type FichiersCoeur, type Troncon } from '../contracts/v0_2';
 import { EXTENSIONS, NOM_MANIFESTE, type FichiersExtensions, type Manifeste, type NomExtension } from '../contracts/v0_3';
 import { messageEchec, type EchecChargement, type Probleme } from '../errors/problemes';
 import { empreinteParametres } from './canonique';
@@ -97,7 +98,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
   const index = {
     troncons: new Map<string, Troncon>(coeur.troncons.features.map(f => [f.properties.id, f])),
     boisements: new Map<string, Boisement>(coeur.boisements.features.map(f => [f.properties.id, f])),
-    scenarios: new Map<string, Scenario>(coeur.scenarios.scenarios.map(s => [s.id, s])),
+    scenarios: new Map<string, ScenarioAffichable>(coeur.scenarios.scenarios.map(s => [s.id, s])),
   };
 
   // 4. Extensions, indépendamment
@@ -125,7 +126,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
           if (p) ps.push(p);
         }
       }
-      if (v.ok && nom === 'candidats') {
+      if (v.ok && (nom === 'candidats' || nom === 'restaurations')) {
         const fc = v.valeur as FichiersExtensions['candidats'];
         const pb = await controleEmpreinte(fichier, 'parametres.parametres_hash', fc.parametres, fc.parametres.parametres_hash);
         if (pb) ps.push(pb);
@@ -174,6 +175,26 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     if (ps.length) extensions.sensibilite = { etat: 'invalide', problemes: ps };
   }
 
+  // Extension C1 : références croisées obligatoires ; aucune valeur dpc fabriquée.
+  const restaurations = extensions.restaurations;
+  const scenarios: ScenarioAffichable[] = [...coeur.scenarios.scenarios];
+  if (restaurations.etat === 'disponible') {
+    const f = restaurations.donnees, cs = extensions.candidats, pr = extensions.priorites;
+    const candidats = new Map(cs.etat === 'disponible' ? cs.donnees.candidats.map(c => [c.id, c]) : []);
+    const message = f.fictif !== coeur.metadata.fictif || f.paquet_parametres_hash !== coeur.metadata.parametres.parametres_hash ||
+      cs.etat !== 'disponible' || f.candidats_parametres_hash !== cs.donnees.parametres.parametres_hash ||
+      pr.etat !== 'disponible' || f.reference_paires !== pr.donnees.reference_paires ||
+      f.scenarios.some(s => { const c = candidats.get(s.candidat_id); return !c || c.statut !== 'candidat' ||
+        c.gain_paires !== s.gain_paires || c.longueur_m !== s.longueur_m || index.scenarios.has(s.id); });
+    if (message) extensions.restaurations = { etat: 'invalide', problemes: [{ code: 'reference_orpheline', gravite: 'erreur', fichier: 'restaurations.json', chemin: '', message: 'Restaurations incompatibles avec le paquet, les priorités ou les candidats contrôlés.' }] };
+    else for (const s of f.scenarios) {
+      const vue: ScenarioAffichable = { id: s.id, type: 'restauration', troncons_ids: [], longueur_m: s.longueur_m,
+        indicateur_avant: f.reference_paires, indicateur_apres: s.paires_apres, unite: f.unite, statut: s.statut,
+        candidat: candidats.get(s.candidat_id)!, metric_id: f.metric_id };
+      scenarios.push(vue); index.scenarios.set(vue.id, vue);
+    }
+  }
+
   // 5. Gel et index
   gelerProfond(coeur);
   for (const e of Object.values(extensions)) gelerProfond(e);
@@ -188,7 +209,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     metadata: coeur.metadata,
     troncons: coeur.troncons.features,
     boisements: coeur.boisements.features,
-    scenarios: coeur.scenarios.scenarios,
+    scenarios,
     index,
     extensions,
     manifeste: manifeste ? gelerProfond(manifeste) : null,

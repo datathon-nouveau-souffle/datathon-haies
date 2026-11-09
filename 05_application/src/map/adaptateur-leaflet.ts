@@ -77,6 +77,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
   const grille=L.layerGroup();
   let legendeGrille: L.Control|null=null;
+  const restaurationLayer=L.layerGroup();
+  let legendeRestauration:L.Control|null=null;
   const candidatsLayer=L.layerGroup();
   let legendeCandidats: L.Control|null=null;
   const bornesCandidats=new Map<string,L.LatLngBounds>();
@@ -120,6 +122,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
+      restaurationLayer.clearLayers();restaurationLayer.remove();legendeRestauration?.remove();legendeRestauration=null;
       scenarioIds = null;scenarioVue = 'avant';
       paquet = p;
       couches.troncons.clearLayers();
@@ -176,6 +179,19 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         legendeCandidats.addTo(carte);
       }
     },
+    afficherRestauration(geometry, vue, cadrer = false) {
+      restaurationLayer.clearLayers();restaurationLayer.remove();legendeRestauration?.remove();legendeRestauration=null;
+      if (!geometry) return;
+      const couche = L.geoJSON({type:'Feature',properties:{},geometry} as unknown as GeoJSON.Feature,
+        {interactive:false,style:{color:couleur('--map-candidat'),weight:5,opacity:1,dashArray:''}});
+      if (vue === 'apres') {
+        restaurationLayer.addLayer(couche).addTo(carte);
+        legendeRestauration=new L.Control({position:'topleft'});
+        legendeRestauration.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-restauration');d.textContent='Avec la liaison historique : trait plein ajouté au réseau 2016. Scénario calculé, pas un état observé.';return d;};
+        legendeRestauration.addTo(carte);
+      }
+      if (cadrer && couche.getBounds().isValid()) carte.fitBounds(couche.getBounds(), {padding:[48,48],maxZoom:16});
+    },
     afficherScenario(ids, vue) {
       const avant = scenarioIds;
       scenarioIds = ids ? new Set(ids) : null;
@@ -186,7 +202,12 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       }
     },
     montrerCandidat(id) {
-      const b=bornesCandidats.get(id);
+      let b=bornesCandidats.get(id);
+      if (!b && paquet?.extensions.candidats.etat === 'disponible') {
+        const c = paquet.extensions.candidats.donnees.candidats.find(x => x.id === id);
+        if (c) { const couche = L.geoJSON({type:'Feature',properties:{},geometry:c.geometry} as unknown as GeoJSON.Feature, {style:{color:couleur('--map-candidat'),weight:4,dashArray:'6 4'}});
+          candidatsLayer.clearLayers();candidatsLayer.addLayer(couche).addTo(carte);b=couche.getBounds(); }
+      }
       if(b) carte.fitBounds(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
     },
     mettreEnEvidence(ids, texte) {

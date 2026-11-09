@@ -1,68 +1,38 @@
 # État courant et reprise autonome
 
-Dernière mise à jour : 9 novembre2026, Codex (Rayan). Étapes1–16 fusionnées dans main ; étape17 réalisée, PR de livraison à vérifier dans Git. Arrêt avant18 demandé par Rayan.
+Mise à jour : 9 novembre 2026, Codex (Rayan). Étapes 1–17 fusionnées ; étape 18 non commencée. Production réelle C1 réalisée sur `codex/c1-resultats-reels` depuis main `bd9baf8` ; réalisation `f4bb60d`, [PR #38](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38) vers main, fusion après contrôles. Aucun déploiement.
 
-## Publication
+## Première action de reprise
 
-Conception #16, étapes1–5 #17–#22 et exports L2 #14/#15 intégrés. Mode de travail #23 fusionné ; étapes6–11 #24–#29, étape12 #30, complément D02 #31 et étape13 #32 fusionnés. Étape14 : référence et PR dans le relais ci-dessous.
+Vérifier `git status`, `git log` et les PR ouvertes. Préserver les modifications locales, le relais local `codex/relais-c1` (`f61f36a`) et les anciens lots #2/#3/#5. Lire D01/D02/D03 et [la production C1](../../04_pipeline/c1/README.md), puis la fiche [18](etapes/18.md) si la recette finale est demandée. Ne plus annoncer les variantes ou les données historiques métriques absentes : elles ont été calculées sur le socle local de Rayan et les produits compacts sont livrés dans le paquet.
 
-## Prochaine action — arrêt avant la recette finale
+## Tableau courant
 
-Étapes16 et17 réalisées selon le mandat de Rayan. Après vérification de la PR de l’étape17 et de sa fusion, **arrêter avant l’étape18**. Le prochain jalon est la recette finale, à lancer sur demande ; C1 reste attendu pour la règle de raccord, les variantes de sensibilité et les candidats/scénarios réels. Aucun résultat réel absent n’a été complété, aucun raccord scientifique décidé, aucun déploiement.
+| Lot | État | Preuve / propriétaire | Suite |
+|---|---|---|---|
+| C0 | Étapes 1–17 intégrées | #30/#32/#33 pour 12–14 ; #35/#36/#37 pour 15–17 ; dernière fusion bd9baf8 | Recette finale 18 distincte |
+| C1 | Production réelle D02/D03 et restaurations intégrée à l’application | Codex pour Rayan, réalisation f4bb60d, PR #38 ; contrôle et README dans 04_pipeline/c1 | Publication puis recette sur le même paquet |
+| C2 | Carte, liste, fiche livrées | F01/F04, catalogue L2 préservé | Recette transversale |
+| C3 | F12 et F17 alimentées par les données réelles | 6 224 candidats, 165 indéterminés ; cinq variantes de raccord | Revue terrain des cas, pas de décision de plantation automatique |
+| C4 | F13 réel via extension restaurations 1.0 | 13 scénarios isolés à gain positif, sans dPC | Ne pas sommer les gains |
+| C5 | Sélection, sources, exports livrés | #36 + géométrie/métrique/provenance C1 dans les exports | Recette finale |
+| C6 | Consultation hors connexion livrée | #37 + résultats C1 sous coupure réseau | Étape 18 non effectuée |
 
-F19 : exports CSV/JSON et fiche HTML/SVG locale, sélection ou résultats filtrés complets. F24 : copie web versionnée préparée explicitement, corpus vérifié avant activation, ancienne copie conservée si échec ; archive locale avec lanceur Python sans dépendance supplémentaire. Corps du pilote et historiques embarqués, fond IGN distant facultatif.
+## Décisions et limites actuelles
 
-## Mode de travail (décision de Marius, 8 novembre 2026)
+- D01 reste `influence_paires_bois_v1`, 2 719 paires reliées à 0 m, 15 520 haies, 610 bois. Tous les `dpc` et `metadata.indicateur` restent null. Référence reproduite exactement.
+- D02 applique la couverture par objet, 10 m et seuil strict 50 %. 34 914 objets historiques examinés ; 28 525 maintenus comptés au bilan, sans charger leurs géométries. Catégorie ambiguë, trace non simple ou date brute 2000 : indéterminé. Pas de regroupement entre années, donc pas 6 224 projets distincts.
+- D03 précise maintenant la règle de proximité haie–haie et haie–bois avec liens virtuels supprimés avec leurs parents. Toutes les paires admissibles, pas de nouveau lien bois–bois. Résultat réel : **classement sensible aux raccords** ; Jaccard/Spearman sous les seuils à 1/2/5 m. 10 m séparé. Dispersion et poids des bois non décidés ni testés.
+- Contrat scénarios résolu par `restaurations` 1.0 : métrique `paires_bois_reliees_v1`, liaison historique hors catalogue 2016, références/valeurs/empreintes contrôlées. 13 gains positifs de 1 à 27 paires ; 6 211 gains nuls consultables en F12. Un même lieu peut apparaître dans deux années.
+- Ni validation biologique, ni terrain actuel, foncier, coût ou franchissement de routes/bâtiments évalués. Les libellés historiques de composantes L2 sont conservés ; ils ne pilotent pas les calculs C1.
+- Firefox, WebKit, lecteurs d’écran et Linux non retestés ici. Aucun déploiement automatique.
 
-Remplace, pour l’IA qui développe (C0), l’arrêt après chaque étape prévu par les fiches et la fusion par un tiers :
+## Preuves C1 et reproduction
 
-1. L’IA développeuse **pousse automatiquement** sa branche d’étape et **ouvre elle-même la PR**, sans attendre de validation : une étape = une branche partant de `main` = une PR **vers `main`** (jamais de PR empilée sur une autre branche ; si c’est inévitable, rebasculer la base sur `main` avant fusion).
-2. Quand tous les contrôles de la fiche passent (typecheck, build, Vitest, Playwright, `verifier_preparation.py`, captures relues), elle **fusionne elle-même** si son outil le permet. Sinon, elle demande à Marius un clic sur « Merge pull request ».
-3. Une fois la PR fusionnée, elle **enchaîne l’étape suivante** sans attendre de demande. **Exception de session, décision Rayan du 9/11 : arrêt après étape11 et relais à Marius ; étape12 non lancée.**
-4. Elle s’arrête et demande uniquement en cas de problème bloquant, de conflit qui change un comportement, de donnée manquante, ou de décision scientifique (D01–D03 : indicateur, historique, sensibilité). Elle ne tranche jamais ces décisions.
-5. Journal, `ETAT_DES_ETAPES.json` et ce fichier sont mis à jour à chaque étape ; un conflit de journal se résout en gardant les deux versions (entrées les plus anciennes d’abord), par commit de fusion, sans réécrire l’historique d’autrui.
+Python du socle conservé : 3.9.6, GeoPandas 1.0.1, Shapely 2.0.7, NetworkX 3.2.1. Six tests C1, cinq priorité et 22 L2 réussis. 85 retraits réels et 51 restaurations comparés au graphe complet (tous les scénarios positifs inclus). Deux productions indépendantes : trois JSON et audit CSV identiques à l’octet ; sources et L2 intacts. Archives déterministes : 517 942 octets, extraction locale automatique au build.
 
-Architecture décidée : TypeScript strict + Vite + Leaflet 1.9.4 + CSS natif ; Vitest et Playwright pour les contrôles. Pipeline Python existant préservé. Design sobre et peu saturé dans DESIGN.md. Node `>=24.16.0 <25` / npm `>=11.13.0 <12` ; commandes dans `05_application/README.md`.
+macOS arm64, Node 24.16.0/npm 11.13.0 : `npm ci`, `npm run build`, `npm test` (199 + 1 ignoré), `HAIES_PAQUET_REEL=$PWD/data npm test` (200), `npm run test:smoke` (89 + 3 ignorés existants). Contrôles des scénarios réels sur bureau/mobile et sous coupure réseau ; captures relues, cadrage mobile corrigé. Depuis la racine : `python3 docs/mvp/verifier_preparation.py`, `git diff --check`. Résultats détaillés, commandes et limites dans le README applicatif et le journal unique. Corpus hors ligne : 41 fichiers, environ 45,6 Mo décompressés.
 
-## Révisions observées pendant la rédaction
+## Mode de travail
 
-| Travail | Révision | Où et limite |
-|---|---|---|
-| Socle sur main | 54a447c | Documentation et scripts du socle, pas l’ensemble des autres branches |
-| Pipeline et carte Axel | 1ecdee0 | branche claude/project-thread-f9xtgf, PR pipeline ; premiers calculs H11 réels, paramètres non validés |
-| Contrats MVP | ea8081f | branche mvp/contrats-lots, PR contrats |
-| Exports et segmentation L2 | 0c5cfb9 | branche l2/diagnostic-h11-2016 ; 15 520 haies/610 bois, dpc null et scénarios vides dans exports du site |
-| Collecte régionale | bec9064 | branche codex/donnees-mvp ; réception distincte du pilote, pas validation d’un modèle régional |
-
-Ces révisions sont des repères de lecture, pas des dépendances déjà fusionnées. Commandes depuis la racine : `git status --short`, `git fetch origin`, `git log -1 --oneline origin/main`, puis inspecter la PR du lot. Reconstituer les données selon GUIDE_SOCLE seulement si absentes.
-
-## Tableau des lots
-
-| Lot | État | Propriétaire | Branche / preuve | Prochaine étape |
-|---|---|---|---|---|
-| C0 | étapes1–16 intégrées, étape17 réalisée | Codex (Rayan) | `codex/etape-17-hors-ligne`, voir relais | publication/fusion puis arrêt avant18 |
-| C1 | exports L2 et catalogue des sources sur main | coordonner avec responsables existants | `data/` + `sources.json` + `paquet.json` ; `composante_id` au format `c('h', 10)` à normaliser | normaliser `composante_id` ; extensions communes/historique/variantes ; D01–D03 |
-| C2 | carte/liste/fiche sur main | non réservé | F01/F04 livrées | suite selon ORDRE_DEVELOPPEMENT |
-| C3 | F12 (candidats) livrée sur fixtures à l'étape 13 | Claude (pour Marius) | PR étape13 | candidats réels en attente du socle (C1) ; F13/étape 14 |
-| C4 | F13 livrée sur fixtures à l'étape 14 | Claude (pour Marius) | PR étape14 | scénarios réels (C1) ; contrat indicateur à trancher |
-| C5 | F18/F21 intégrées, F19 livrée | Codex (Rayan) pour F19 | PR #36, fusion766445b | recette finale sur demande |
-| C6 | F22 intégrée, F24 réalisée | Codex (Rayan) pour F24 | étape17, voir relais | arrêt avant18 |
-
-## Décisions ouvertes et chemins de continuation
-
-- D01 : [méthode structurelle influence_paires_bois_v1](DECISION_D01.md) choisie par C0 après délégation explicite de Rayan ; comparaison exécutée, aucune distance/probabilité d’espèce adoptée. Distincte de dPC. Intégrée à l’étape12 (extension `priorites` 1.0) ; D03 nécessaire avant toute qualification de robustesse.
-- D02 : Rayan indique la validation par l’équipe le 9/11. Texte reçu et consigné dans DECISION_D02.md : rapprochement historique, tolérances, CR/ZB et cas annee_disp=2000. Ne pas substituer un choix C0.
-- D03 : [proposée par Rayan, acceptée par Marius le 9 novembre](DECISION_D03.md) : tolérances de raccord 0/1/2/5 m (+10 m à part), top 50 avec égalités, Jaccard ≥ 0,80 et Spearman ≥ 0,90. Règle de raccord exacte à préciser par C1 avant calcul ; dispersion et poids des bois hors décision.
-- T01 : pile et versions vérifiées à l’étape 1 ; API, état partagé et validation du contrat livrés à l’étape 2. Extensions v0.3 adoptées par C0 (C1 peut demander une évolution versionnée). Plage Node `>=24.16.0 <25`. Les choix techniques réversibles sont résolus et expliqués par l’IA ; les décisions scientifiques D01–D03 restent distinctes.
-
-## Passage de relais courant
-
-- Étape17 sur `codex/etape-17-hors-ligne`, depuis main `766445b` (#36). Réalisation `83f4e15`, [PR #37](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37) vers main.
-- Fichiers : `05_application/src/offline/` (cache/versions/interface), `scripts/preparer-offline.mjs`, `scripts/paquet-local.py`, `tests/offline/hors-ligne.spec.ts` et unités F24. Détails de lancement et de garanties dans `05_application/README.md` et `src/offline/README.md`.
-- Preuves : npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.
-- Corpus de recette :38 fichiers /35120602 octets, version `a34a09760845`. ZIP généré non commité, lanceur `python3 demarrer.py`, serveur127.0.0.1 seulement. Mesures ponctuelles : liste236ms, préparation231ms, liste après recharge hors ligne224ms ; aucune requête distante. Pas de garantie de ces temps ailleurs.
-- Tests sous réseau réellement coupé : pilote réel fiche/source/export ; scénario fictif signalé dans un manifeste de test uniquement ; mises à jour v1→v2, refus v3 corrompue en conservant v2, stockage refusé et effacement confirmé préservant les sélections. Les fixtures n’entrent pas dans l’archive réelle.
-- Limites : première ouverture sans fichiers non promise ; garantie limitée au corpus préparé ; fond IGN distant ; C1 réel et question indicateur v0.2 toujours attendus ; Firefox/WebKit/lecteurs d’écran non testés. Données réelles inchangées.
-- Première action suivante : vérifier publication/fusion17 puis **arrêt avant18**. Sur demande ultérieure, recette finale avec état explicite des livraisons C1.
-
-Aperçu local : `npm run build` puis `npm run preview` dans `05_application/`. Les commandes de lancement reproductibles restent dans `05_application/README.md` ; cet aperçu ne constitue pas un déploiement.
+Mandat Rayan : terminer C1 en autonomie ; recette 18 reste une étape distincte. Une branche depuis main, une PR vers main, fusion après tous les contrôles requis. Écrire au journal unique, mettre à jour ce tableau, l’état des étapes et le README ; préserver les entrées et les travaux d’autrui. Arrêt sur décision scientifique réellement manquante, donnée indispensable absente ou conflit de comportement. Frontières : seul l’adaptateur Leaflet importe Leaflet, aucun calcul de graphe dans le navigateur, null = non calculé, fictif signalé, aucun déploiement.

@@ -4,18 +4,19 @@
 // sont proposés (le retrait public F11 est exclu du périmètre).
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { Scenario } from '../../core/contracts/v0_2';
+import type { ScenarioAffichable } from '../../core/contracts/restaurations';
 import type { VueScenario } from '../../core/state/etat';
 import { compte, longueur, nombre } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
 import { LIBELLES_STATUT_SCENARIO, entreesFonction } from '../f22';
 
 /** Scénarios affichables : restauration seulement ; ordre du producteur conservé. */
-export const scenariosRestauration = (p: PaquetDonnees): readonly Scenario[] => p.scenarios.filter(s => s.type === 'restauration');
+export const scenariosRestauration = (p: PaquetDonnees): readonly ScenarioAffichable[] => p.scenarios.filter(s => s.type === 'restauration');
 
 /** null → « non calculé » ; 0 → « 0 (calculé) » ; jamais de substitution. */
 export function valeurIndicateur(v: number | null, unite: string | null): string {
   if (v === null) return 'non calculé';
-  const u = unite && unite !== 'sans_unite' ? ` ${unite}` : '';
+  const u = unite === 'paires_bois' ? ' paires de bois' : unite && unite !== 'sans_unite' ? ` ${unite}` : '';
   return v === 0 ? `0 (calculé)${u}` : `${nombre(v, 3)}${u}`;
 }
 
@@ -65,10 +66,10 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
     const dl = el('dl', { class: 'fiche-attributs' });
     const lignes: [string, string][] = [
       ['Statut', LIBELLES_STATUT_SCENARIO[s.statut]],
-      ['Tronçons ajoutés', compte(s.troncons_ids.length, 'tronçon')],
+      [s.candidat ? 'Tracé historique ajouté' : 'Tronçons ajoutés', s.candidat ? `${s.candidat.source_uid} (${s.candidat.source_annee})` : compte(s.troncons_ids.length, 'tronçon')],
       ['Longueur ajoutée', longueur(s.longueur_m) ?? '—'],
-      [`${ind?.libelle ?? ind?.id ?? 'Indicateur'} — référence`, valeurIndicateur(s.indicateur_avant, s.unite)],
-      [`${ind?.libelle ?? ind?.id ?? 'Indicateur'} — avec la liaison`, valeurIndicateur(s.indicateur_apres, s.unite)],
+      [`${s.metric_id ? 'Paires de bois reliées' : ind?.libelle ?? ind?.id ?? 'Indicateur'} — référence`, valeurIndicateur(s.indicateur_avant, s.unite)],
+      [`${s.metric_id ? 'Paires de bois reliées' : ind?.libelle ?? ind?.id ?? 'Indicateur'} — avec la liaison`, valeurIndicateur(s.indicateur_apres, s.unite)],
       ['Variation', variation ?? 'non calculée (une des deux valeurs manque)'],
     ];
     for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
@@ -83,9 +84,9 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
       el('div', { class: 'rangee bascule-scenario', role: 'group', 'aria-label': 'Afficher la référence ou le résultat' }, avant, apres),
       el('p', { class: 'etat-scenario', role: 'status' }, actif.vue === 'avant'
         ? `Référence ${p.version.millesime} : la liaison n’est pas dessinée.`
-        : `Avec la liaison : ${compte(s.troncons_ids.length, 'tronçon ajouté', 'tronçons ajoutés')} en trait plein. Projection calculée, pas un état observé.`),
+        : `Avec la liaison : ${s.candidat ? '1 liaison historique ajoutée' : compte(s.troncons_ids.length, 'tronçon ajouté', 'tronçons ajoutés')} en trait plein. Projection calculée, pas un état observé.`),
       dl,
-      el('h3', {}, 'Tronçons ajoutés'),
+      s.candidat ? el('p', { class: 'aide' }, 'La liaison conserve son identifiant historique ; elle ne fait pas partie des haies observées de 2016.') : el('h3', {}, 'Tronçons ajoutés'),
       ajoutes,
       el('div', { class: 'rangee' },
         bouton({ libelle: dejaSelection ? 'Scénario dans ma sélection' : 'Ajouter le scénario à ma sélection', presse: dejaSelection, surClic: () => { if (!dejaSelection) actions.ajouterSelection(s.id); } }),
@@ -94,6 +95,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
   }
   enfants.push(
     p.fictif ? el('p', { class: 'aide' }, 'Scénarios fictifs de démonstration : aucun chiffre ne décrit le territoire réel.') : null,
+    p.extensions.restaurations.etat === 'disponible' ? el('p', { class: 'aide' }, 'Scénarios réels : seules les liaisons à gain structurel positif sont proposées. Les gains nuls restent consultables parmi les candidats. Chaque scénario est isolé : ne pas additionner les gains. Tracé ancien à vérifier sur le terrain, référence 2016.') : null,
     el('p', { class: 'aide' }, 'Une seule référence et un seul jeu de paramètres pour avant et après. Une valeur calculée n’est pas un effet biologique validé.'),
     retraits > 0 ? el('p', { class: 'aide' }, `${compte(retraits, 'scénario')} de retrait non proposé${retraits > 1 ? 's' : ''} : la simulation publique de retrait (F11) est hors périmètre.`) : null,
   );
