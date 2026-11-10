@@ -10,7 +10,7 @@ Application statique TypeScript strict, Vite pour lancer/construire, Leaflet sta
 
 Les décisions techniques ordinaires sont prises dans ce cadre et expliquées. Les paramètres scientifiques D01–D03 sont proposés avec preuves puis validés par l’équipe : choisir une pile n’autorise pas à inventer une dispersion écologique.
 
-[Design sobre](DESIGN.md) · [Arborescence préparée](ARBORESCENCE.md) · [État machine des étapes](ETAT_DES_ETAPES.json) · [Reprise humaine](REPRISE.md).
+[Design sobre](DESIGN.md) · [Arborescence préparée](ARBORESCENCE.md) · [État machine des étapes](ETAT_DES_ETAPES.json) · [Reprise humaine](../../GUIDE_PROJET.md#etat).
 
 ## Ordre à suivre
 

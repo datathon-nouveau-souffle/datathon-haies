@@ -34,7 +34,7 @@ def verify(root):
         sous_dossiers[:] = [n for n in sous_dossiers if n not in ignores]
         if 'README.md' in noms:
             files.append(Path(dossier) / 'README.md')
-    files += [root / 'DEMARRER_ICI.md']
+    files += [root / 'GUIDE_PROJET.md']
     errors = []
     for file in files:
         for target in re.findall(r'\]\(([^)]+)\)', file.read_text()):

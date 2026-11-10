@@ -1,6 +1,6 @@
 # Conception et développement du MVP Haies
 
-**Point d’entrée : [DEMARRER_ICI.md](../../DEMARRER_ICI.md).** Version du 8 novembre 2026. Ce dossier est une spécification et un processus de travail ; il ne prétend pas que l’application est développée.
+**Point courant : [REPRISE.md](../../GUIDE_PROJET.md#etat).** Les spécifications et le processus du 8 novembre sont conservés ; les étapes1–18 et PR40/41 sont désormais fusionnées. Pour utiliser la version publiée, lire le [README principal](../../README.md). Les missions et fiches ne constituent pas de nouveaux mandats.
 
 ## Périmètre décidé par Rayan
 
@@ -14,7 +14,7 @@
 - [Toutes les fonctionnalités](#fiches-fonctionnelles) : une fiche complète par fonction.
 - [Processus entre IA](PROCESSUS_MULTI_IA.md) : lots, dépendances, étapes et passage de relais.
 - [Contrats et règles communes](CONTRATS_ET_REGLES.md) : invariants et extensions à décider.
-- [État de reprise](REPRISE.md) : tableau courant, décisions ouvertes et prochain travail.
+- [État de reprise](../../GUIDE_PROJET.md#etat) : tableau courant, décisions ouvertes et prochain travail.
 - [Skills par IA](SKILLS_PAR_IA.md) : sources figées, installation et compatibilité.
 - [Missions](missions/README.md) : fiches de mandat des lots C0 à C6.
 - [Contrôles de cette livraison](VERIFICATIONS.md) : résultats réellement vérifiés.
