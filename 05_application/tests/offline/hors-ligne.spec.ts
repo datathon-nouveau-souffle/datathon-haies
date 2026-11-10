@@ -89,7 +89,8 @@ test('recette 18 — après la préparation et le rechargement voulu, panneau ro
   await expect(page.locator('.etat-offline')).toBeVisible();
   await expect(d.locator('summary')).toBeFocused();
   await page.reload();
-  await expect(d).toHaveJSProperty('open',false); // marque consommée : simple rechargement sans réouverture
+  // Marque consommée : simple rechargement sans réouverture du panneau Hors connexion (Explorer par défaut).
+  await expect(page.locator('#titre-panneau')).toHaveText('Explorer');
 });
 
 test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, export JSON exact et remise à zéro',async({page,context})=>{

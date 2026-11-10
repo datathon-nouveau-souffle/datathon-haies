@@ -41,9 +41,9 @@ async function cliquerSurHaie(page: Page, id: string, decalage = 0): Promise<voi
 
 test('liste → fiche → fermeture : même ID, focus rendu au déclencheur, null « non calculé »', async ({ page }) => {
   await ouvrir(page);
-  const bouton = liste(page).getByRole('button', { name: 'Haie 5', exact: true });
+  const bouton = liste(page).getByRole('button', { name: 'Croissillon 5', exact: true });
   await bouton.click();
-  await expect(titreFiche(page)).toHaveText('Croissillon fixture_haies:5');
+  await expect(titreFiche(page)).toHaveText('Croissillon 5');
   await expect(titreFiche(page)).toBeFocused();
   await expect(page.locator('.fiche')).toContainText('Présente dans la référence 2016');
   await expect(page.locator('.fiche dd.valeur-absente').first()).toHaveText('non calculée');
@@ -62,7 +62,7 @@ test('« 0 (calculé) » distinct de « non calculé » ; sélection rapide sans
   await liste(page).getByRole('button', { name: 'Haie 1', exact: true }).click();
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
   await liste(page).getByRole('button', { name: 'Haie 2', exact: true }).click();
-  await expect(titreFiche(page)).toHaveText('Haie fixture_haies:2');
+  await expect(titreFiche(page)).toHaveText('Haie 2');
   await expect(page.locator('.fiche')).toHaveCount(1);
 });
 
@@ -71,7 +71,7 @@ test('clic sur la carte → fiche du même ID ; clic à 4 px de la haie accepté
   await montrerCarte(page, isMobile);
   const avant = await transformCarte(page);
   await cliquerSurHaie(page, 'fixture_haies:1', 4);
-  await expect(titreFiche(page)).toHaveText('Haie fixture_haies:1');
+  await expect(titreFiche(page)).toHaveText('Haie 1');
   if (isMobile) {
     // Mobile : la fiche s’ouvre en plein écran par-dessus la carte.
     await expect(page.locator('.fiche-flottante')).toBeInViewport({ ratio: 0.9 });
@@ -94,7 +94,7 @@ test('sélection depuis la liste visible sur la carte ; boisement cliquable', as
   const boite = (await carte(page).boundingBox())!;
   const p = positionApresCadrage(EMPRISE, boite, [0.47, 48.67]);
   await page.mouse.click(boite.x + p.x, boite.y + p.y);
-  await expect(titreFiche(page)).toHaveText('Boisement fixture_bois:1');
+  await expect(titreFiche(page)).toHaveText('Boisement 1');
   await expect(page.locator('.fiche')).toContainText('Composante de réseau');
 });
 
@@ -112,7 +112,7 @@ test('retour au cadrage initial après déplacement au clavier', async ({ page, 
   await expect(page.locator('.leaflet-control-scale-line')).toBeVisible();
   // Le cadrage initial est retrouvé : la haie est de nouveau à la position calculée pour ce cadrage.
   await cliquerSurHaie(page, 'fixture_haies:2');
-  await expect(titreFiche(page)).toHaveText('Haie fixture_haies:2');
+  await expect(titreFiche(page)).toHaveText('Haie 2');
 });
 
 test('fond distant : aucune requête par défaut ; bloqué → message, couches toujours là', async ({ page, isMobile }) => {
@@ -128,7 +128,7 @@ test('fond distant : aucune requête par défaut ; bloqué → message, couches 
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   if (isMobile) await voirCarte(page);
   await cliquerSurHaie(page, 'fixture_haies:2');
-  await expect(titreFiche(page)).toHaveText('Haie fixture_haies:2');
+  await expect(titreFiche(page)).toHaveText('Haie 2');
 });
 
 test('réseau associé et sélection personnelle depuis la fiche', async ({ page }) => {

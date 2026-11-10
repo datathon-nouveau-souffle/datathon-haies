@@ -33,7 +33,7 @@ test('fiche réelle → source et licence ; définitions identiques à l’ongle
   await liste.getByRole('button').first().click();
   await expect(page.locator('.fiche')).toContainText('Licence Ouverte 2.0');
   // Étape 12 : dpc reste null ; la fiche renvoie à l’influence structurelle D01, publiée à part.
-  await expect(page.locator('.fiche')).toContainText('non calculé (D01 a retenu l’influence structurelle, expliquée ci-dessous)');
+  await expect(page.locator('.fiche')).toContainText('non calculé (l’influence sur les liaisons entre bois est expliquée ci-dessous)');
   await page.locator('.fiche-definitions summary').click();
   const defFiche = await page.locator('.fiche-definitions dd').first().textContent();
   await page.getByRole('button', { name: 'Voir la source et la licence' }).click();

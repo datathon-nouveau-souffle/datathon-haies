@@ -16,7 +16,7 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   await expect(panneau.locator('.liste-priorites li').first()).toContainText('rang 1');
   expect(sansNbsp(await panneau.locator('.liste-priorites li').first().innerText())).toContain('280 paires de bois (10,3 %)');
   await expect(panneau).toContainText('sans intérêt écologique');
-  await expect(panneau).toContainText('D03');
+  await expect(panneau).toContainText('sensible aux raccords');
   await panneau.getByText('Méthode et paramètres').click();
   await expect(panneau).toContainText('362a2c0c08848aa50dc2f9ebf91281024986fd85f4ddf388cd052acd18cba3f2');
 
@@ -61,7 +61,7 @@ test('priorités : indisponibles sur un millésime historique, retour à la réf
   await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('2010');
   await expect(page.locator('.contexte')).toContainText('état 2010');
   await ouvrirSection(page,'cles','Haies qui relient des bois', { exact: true });
-  await expect(page.locator('details.priorites')).toContainText('référence L2 2016');
+  await expect(page.locator('details.priorites')).toContainText('référence 2016');
   await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('reference');
   await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
   await expect(page.locator('details.priorites')).toContainText('2 719 paires');

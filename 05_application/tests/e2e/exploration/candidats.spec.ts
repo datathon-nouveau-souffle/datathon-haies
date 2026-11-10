@@ -21,7 +21,7 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
   await expect(panneau.locator('.candidats-ecartes')).toContainText('maintenu');
   // méthode
   await panneau.getByText('Méthode et paramètres', { exact: true }).click();
-  await expect(panneau.locator('.methode-candidats')).toContainText('socle EPSG:2154');
+  await expect(panneau.locator('.methode-candidats')).toContainText('Lambert 93');
 
   await page.getByRole('checkbox', { name: /Mettre en évidence les liaisons candidates/ }).check();
   if (isMobile) await voirCarte(page);

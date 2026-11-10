@@ -155,9 +155,8 @@ test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et 
   // Le rail précède le panneau dans l’ordre du document : retour arrière jusqu’à « Restaurer », puis le panneau.
   await atteindre(page.locator('nav.rail button[data-panneau="restaurer"]'), 'Shift+Tab');
   await page.keyboard.press('Enter');
-  await atteindre(page.locator('details.scenarios > summary'));
-  await page.keyboard.press('Enter');
-  await atteindre(page.locator('details.scenarios select'));
+  // Sections dépliées d’office : on traverse les liaisons candidates jusqu’au choix du scénario.
+  await atteindre(page.locator('details.scenarios select'), 'Tab', 600);
   await page.keyboard.type('r'); // frappe : première option « restauration:… » (flèches : menu natif sur macOS)
   await expect(page.getByRole('combobox', { name: 'Choisir un scénario de restauration' })).not.toHaveValue('');
   await atteindre(page.getByRole('button', { name: 'Avec la liaison', exact: true }));
