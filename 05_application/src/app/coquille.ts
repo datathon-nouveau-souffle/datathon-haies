@@ -119,7 +119,9 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, puces);
   const messageCarte = el('div', { class: 'message-carte' });
   const zoneFiche = el('div', { class: 'zone-fiche' });
-  const ficheFlottante = el('div', { class: 'fiche-flottante', hidden: true }, zoneFiche);
+  // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
+  const retourFiche = el('button', { type: 'button', class: 'fiche-retour' }, '← Retour');
+  const ficheFlottante = el('div', { class: 'fiche-flottante', hidden: true }, retourFiche, zoneFiche);
   const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
 
   app.append(el('a', { class: 'lien-evitement', href: '#panneau' }, 'Aller au panneau'), banniere, entete, el('div', { class: 'espace' }, nav.rail, lateral, zoneCarte));
@@ -238,6 +240,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       ...(evidenceCandidats ? [puce('Liaisons candidates affichées', 'candidat', () => { evidenceCandidats = false; carte?.afficherCandidats?.(null, ''); })] : []),
     );
   };
+
+  retourFiche.addEventListener('click', () => fermerFiche());
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
     actualiserExport?.();

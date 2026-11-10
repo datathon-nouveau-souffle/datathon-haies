@@ -88,6 +88,7 @@
   z-index: 900; display: flex; flex-direction: column;
   background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
 }
+.fiche-retour { display: none; }
 .zone-fiche { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); }
 
 .fond-carte { display: grid; gap: var(--space-2); justify-items: start; }
@@ -125,6 +126,8 @@
   .poignee::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 4px; border-radius: 2px; background: var(--color-control-border); }
   .poignee:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-control); }
   .panneau-entete { padding-top: 0; }
+  .fiche-retour { display: flex; align-items: center; flex: none; min-height: 44px; padding: 0 var(--space-4); font: inherit; font-weight: var(--weight-strong); color: var(--color-accent); background: var(--color-surface); border: 0; border-bottom: var(--border-width) solid var(--color-border); cursor: pointer; text-align: left; }
+  .fiche-retour:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
   .fiche-flottante { position: fixed; inset: 0 0 var(--tabbar-height) 0; width: auto; max-width: none; border-radius: 0; border: 0; z-index: 950; }
   .zone-carte[data-fiche] .legende-bloc { right: var(--space-3); }
   /* Le dernier ouvert (panneau ou fiche) passe devant l’autre. */
