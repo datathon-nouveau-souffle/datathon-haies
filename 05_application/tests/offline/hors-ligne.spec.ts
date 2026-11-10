@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ouvrirPanneau } from '../aide-navigateur';
+import { ouvrirPanneau, ouvrirSection } from '../aide-navigateur';
 import { createServer, type Server } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -61,15 +61,15 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   await ouvrirPanneau(page,'sources');
   await expect(page.getByRole('heading',{name:'Sources des couches'})).toBeVisible();
   await ouvrirPanneau(page,'explorer');
-  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
+  await ouvrirSection(page,'selection','Exporter / imprimer',{exact:true});
   const pan=page.locator('details.exports');
   await pan.getByRole('combobox',{name:'Portée de l’export'}).selectOption('filtered');
   const [d]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger le CSV'}).click()]);
   expect((await d.path())).toBeTruthy();
   // Les résultats réels C1 font aussi partie de la copie intégrale vérifiée.
-  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords',{exact:true}).click();
+  await ouvrirSection(page,'cles','Sensibilité aux raccords',{exact:true});
   await expect(page.locator('.etat-sensibilite')).toContainText('Classement sensible');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirSection(page,'restaurer','Scénarios de restauration',{exact:true});
   const choix = page.getByRole('combobox',{name:'Choisir un scénario de restauration'});
   await expect(choix.locator('option')).toHaveCount(14);
   await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
@@ -89,7 +89,8 @@ test('recette 18 — après la préparation et le rechargement voulu, panneau ro
   await expect(page.locator('.etat-offline')).toBeVisible();
   await expect(d.locator('summary')).toBeFocused();
   await page.reload();
-  await expect(d).toHaveJSProperty('open',false); // marque consommée : simple rechargement sans réouverture
+  // Marque consommée : simple rechargement sans réouverture du panneau Hors connexion (Explorer par défaut).
+  await expect(page.locator('#titre-panneau')).toHaveText('Explorer');
 });
 
 test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, export JSON exact et remise à zéro',async({page,context})=>{
@@ -102,22 +103,22 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await page.reload();
   await expect(page.locator('.etat-offline')).toContainText('coupé');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
-  await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();
+  await ouvrirSection(page,'couches','Couches de contexte',{exact:true});
   await page.getByRole('checkbox',{name:'Routes — contexte IGN'}).check();
   await page.getByRole('checkbox',{name:'Hydrographie — contexte IGN'}).check();
   const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
   await ouvrirPanneau(page,'explorer');await q.fill(TETE); await q.press('Enter');
-  await expect(page.locator('.fiche-titre')).toContainText(TETE);
+  await expect(page.locator('.fiche-identifiant')).toContainText(TETE);
   await expect(page.locator('.zone-fiche')).toContainText('280 paires de bois sur 2 719');
   await page.getByRole('button',{name:'Ajouter à ma sélection'}).click();
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirSection(page,'restaurer','Scénarios de restauration',{exact:true});
   const pan=page.locator('details.scenarios');
   await pan.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption(S);
   await pan.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(pan.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
   await pan.getByRole('button',{name:'Ajouter le scénario à ma sélection',exact:true}).click();
-  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
+  await ouvrirSection(page,'selection','Exporter / imprimer',{exact:true});
   const [d]=await Promise.all([page.waitForEvent('download'),page.locator('details.exports').getByRole('button',{name:'Télécharger le JSON'}).click()]);
   const json=JSON.parse(await readFile((await d.path())!,'utf8'));
   expect(json.objets.map((o:{id:string})=>o.id)).toEqual([TETE]);
@@ -141,12 +142,12 @@ test('scénario fictif hors ligne : bascule, remise à zéro et fiche HTML expor
   await context.setOffline(true);
   await page.goto(origine+'/?paquet=essai/valid/complet/');
   await expect(page.locator('.banniere-fictive')).toBeVisible();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirSection(page,'restaurer','Scénarios de restauration',{exact:true});
   await page.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption('fixture_restauration_0');
   await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(page.locator('.etat-scenario')).toContainText('pas un état observé');
   await page.getByRole('button',{name:'Ajouter le scénario à ma sélection'}).click();
-  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
+  await ouvrirSection(page,'selection','Exporter / imprimer',{exact:true});
   const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Télécharger la fiche HTML'}).click()]);
   expect((await d.path())).toBeTruthy();
   await ouvrirPanneau(page,'restaurer');await page.getByRole('button',{name:'Remettre à zéro'}).click();
@@ -177,7 +178,7 @@ test('mise à jour cohérente : nouveau cache seul ; candidat corrompu refusé e
 test('stockage refusé : message explicite, carte conservée et préparation réessayable',async({page})=>{
   await page.addInitScript(()=>{CacheStorage.prototype.keys=()=>Promise.reject(new Error('Stockage refusé'));});
   await page.goto(origine);
-  await ouvrirPanneau(page,'offline');await page.getByText('Consulter hors connexion',{exact:true}).click();
+  await ouvrirSection(page,'offline','Consulter hors connexion',{exact:true});
   const d=page.locator('details.hors-ligne');
   await d.getByRole('button',{name:'Préparer ou mettre à jour la copie'}).click();
   await expect(d).toContainText('Stockage hors ligne indisponible');
@@ -188,7 +189,7 @@ test('stockage refusé : message explicite, carte conservée et préparation ré
 test('effacement confirmé : annulation possible et sélection personnelle conservée',async({page})=>{
   test.setTimeout(60_000);
   await page.goto(origine);await preparer(page);
-  await ouvrirPanneau(page,'explorer');await page.locator('.zone-haies button').filter({hasText:'Ajouter'}).first().click();
+  await ouvrirPanneau(page,'explorer');await page.locator('.zone-haies button.bouton-selection[aria-pressed="false"]').first().click();
   const stockage=await page.evaluate(()=>JSON.stringify(localStorage));
   const pan=page.locator('details.hors-ligne');
   await ouvrirPanneau(page,'offline');if(!(await pan.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();

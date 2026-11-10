@@ -20,7 +20,7 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('note')).toContainText('Données fictives de démonstration');
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
   await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 tronçons sur 8');
-  await expect(liste(page).locator('tbody tr').filter({ hasText: 'fixture_haies:5' }).locator('td').nth(2)).toHaveText('non calculé');
+  await expect(liste(page).locator('tbody tr').filter({ has: page.getByRole('button', { name: 'Croissillon 5', exact: true }) }).locator('td').nth(2)).toHaveText('non calculé');
 
   await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('candidats');
   await expect(liste(page).locator('tbody tr')).toHaveCount(2);
@@ -45,7 +45,9 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
     await voirCarte(page);
     await expect(page.locator('.lateral')).toBeHidden();
   }
-  await expect(page.getByRole('list', { name: 'Légende de la carte' })).toContainText('Hydrographie (contexte) (indisponible)');
+  // Légende limitée aux couches actives : l’hydrographie non cochée n’y figure pas.
+  await expect(page.getByRole('list', { name: 'Légende de la carte' })).toContainText('Haie existante');
+  await expect(page.getByRole('list', { name: 'Légende de la carte' })).not.toContainText('Hydrographie');
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('app-carte.png') });
   expect(erreurs).toEqual([]);
@@ -84,12 +86,14 @@ test('clavier : lien d’évitement, rail aux flèches, Échap rend le focus, fo
   // Ordre de tabulation dans le panneau : bouton Fermer, puis le premier contrôle de la section ouverte.
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
+  // Explorer commence par les vues de démo.
+  await expect(page.locator('.vue-demo').first()).toBeFocused();
   await entree('cles').focus();
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Haies qui relient des bois', {exact:true})).toBeFocused();
+  // Section dépliée d’office, sans commande dans ce jeu d’essai : la tabulation suivante atteint la section d’après.
   await page.keyboard.press('Tab');
   await expect(page.getByText('Sensibilité aux raccords', {exact:true})).toBeFocused();
 });
@@ -100,13 +104,13 @@ test('forme L2 sans indicateur : dPC « non calculé », priorités indisponible
   await expect(liste(page).locator('tbody tr').first().locator('td').nth(2)).toHaveText('non calculé');
   await expect(page.getByRole('note')).toBeVisible();
   await ouvrirPanneau(page,'sources');
-  await expect(page.locator('tr[data-fonction="F09"]')).toContainText('D01');
+  await expect(page.locator('tr[data-fonction="F09"]')).toContainText('influence structurelle');
 });
 
 test('paquet invalide : alerte lisible, aucun tableau ni chiffre', async ({ page }, testInfo) => {
   await servirFixtures(page);
   await page.goto('/?paquet=essai/invalid/id-duplique/');
-  await expect(page.getByRole('alert')).toContainText('Paquet refusé');
+  await expect(page.getByRole('alert')).toContainText('Données refusées');
   await expect(page.getByText(/présent plusieurs fois/)).toBeVisible();
   await expect(page.locator('.tableau')).toHaveCount(0);
   await expect(page.getByRole('note')).toHaveCount(0);

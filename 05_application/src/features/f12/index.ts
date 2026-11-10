@@ -67,7 +67,7 @@ const ligneCandidat = (c: Candidat, actions: ActionsCandidats): HTMLElement => {
     ['Tracé source', `${c.source_uid} (cliché ${c.source_annee})`],
     ['Longueur', longueur(c.longueur_m) ?? '—'],
     ['Couverture', c.couverture === null ? 'non mesurée' : `${nombre(100 * c.couverture, 0)} %`],
-    ['Gain structurel (D01)', c.gain_paires === null ? 'non calculé' : `${compte(c.gain_paires, 'paire')} de bois`],
+    ['Gain structurel', c.gain_paires === null ? 'non calculé' : `${compte(c.gain_paires, 'paire')} de bois`],
   ];
   if (c.raison !== null) lignes.push(['Raison', c.raison]);
   for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
@@ -100,7 +100,7 @@ export function panneauCandidats(p: PaquetDonnees, etat: { readonly ouvert: bool
     el('p', {}, `Tracés d’anciens clichés (${f.parametres.source_annees.join(', ')}) dont moins de ${nombre(100 * f.parametres.seuil_couverture, 0)} % du linéaire est couvert par le réseau ${f.millesime_reference} (à ${longueur(f.parametres.tolerance_m)} près) : des liaisons à examiner, pas des disparitions prouvées.`),
     el('p', { class: 'chiffres-candidats', role: 'status' },
       `${compte(r.candidats, 'liaison')} à examiner${parAnnee ? ` (${parAnnee})` : ''} ; ${compte(r.indetermines, 'cas', 'cas')} indéterminé${r.indetermines > 1 ? 's' : ''}, ${compte(r.exclus, 'tracé')} maintenu${r.exclus > 1 ? 's' : ''} écarté${r.exclus > 1 ? 's' : ''}.`,
-      r.candidats > 0 && r.gainsCalcules === 0 ? ' Gains structurels non calculés dans ce paquet.' : ''),
+      r.candidats > 0 && r.gainsCalcules === 0 ? ' Gains structurels non calculés pour ces données.' : ''),
     retenus.length ? listeProgressive(retenus, actions, 'liste-candidats')
       : el('p', { class: 'aide' }, 'Aucune liaison candidate retenue dans ce produit.'),
     el('label', {}, evidence, 'Mettre en évidence sur la carte'),
@@ -136,13 +136,13 @@ export function blocMethodeCandidats(f: FichierCandidats): HTMLElement {
   const dl = el('dl', { class: 'fiche-attributs' });
   const lignes: [string, string][] = [
     ['Méthode', 'couverture par objet (DECISION_D02, complément) — pas d’appariement 1-à-1'],
-    ['Tolérance', `${longueur(f.parametres.tolerance_m)} (EPSG:2154)`],
+    ['Tolérance', `${longueur(f.parametres.tolerance_m)} (Lambert 93)`],
     ['Seuil de couverture', `candidate si moins de ${nombre(100 * f.parametres.seuil_couverture, 0)} % du tracé couvert`],
     ['Clichés comparés', `${f.parametres.source_annees.join(', ')} → ${f.millesime_reference}`],
     ['Empreinte des paramètres', f.parametres.parametres_hash],
   ];
   for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
   return el('details', { class: 'methode-candidats' }, el('summary', {}, 'Méthode et paramètres'), dl,
-    el('p', { class: 'aide' }, 'Couverture calculée sur le socle EPSG:2154. Paramètres D02 exploratoires, sans précision de source démontrée. Les tracés maintenus peuvent être omis de la liste mais sont comptés au bilan. Aucune liaison n’est fusionnée automatiquement.'),
+    el('p', { class: 'aide' }, 'Couverture calculée en Lambert 93. Paramètres exploratoires, sans précision de source démontrée. Les tracés maintenus peuvent être omis de la liste mais sont comptés au bilan. Aucune liaison n’est fusionnée automatiquement.'),
     el('p', { class: 'parametres-reseau' }, JSON.stringify(f.parametres)));
 }

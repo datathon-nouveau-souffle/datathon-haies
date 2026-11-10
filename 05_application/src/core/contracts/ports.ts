@@ -35,6 +35,20 @@ export interface CarteInteractive extends MapPort {
   afficherMailles?(mailles: import('./v0_3').Mailles | null, avant: '1947'|'2010'): void;
   /** F09 : met en évidence les haies données (effet structurel positif) ; `null` retire la mise en évidence et sa légende. */
   mettreEnEvidence?(ids: ReadonlySet<string> | null, legende?: string): void;
+  /**
+   * A1 « Colorer selon » : valeur par tronçon (absent ou `null` = non calculé, 0 = calculé nul).
+   * Rampe séquentielle sur échelle logarithmique de 1 à `max` ; épaisseur 1,5 + 4,5 × valeur normalisée si demandé.
+   * `null` retire la coloration.
+   */
+  colorerSelon?(valeurs: ReadonlyMap<string, number | null> | null, max: number, epaisseur: boolean): void;
+  /**
+   * Écran C : carte partagée. `gauche` (ancien millésime) est dessiné à gauche du partage, le paquet courant à droite.
+   * `null` arrête la comparaison. `positionComparaison` : 0 (tout à droite visible) à 1 (tout à gauche visible).
+   */
+  comparer?(gauche: import('./modele').PaquetDonnees | null): void;
+  positionComparaison?(position: number): void;
+  /** Écran G : image de la zone visible (fond blanc, couches vectorielles seulement, fond IGN exclu). */
+  capturer?(): HTMLCanvasElement | null;
   /** F12 : dessine les liaisons candidates (tracés historiques) ; `null` les retire. */
   afficherCandidats?(candidats: readonly { readonly id: string; readonly statut: string; readonly geometry: import('./v0_2').LigneGeo }[] | null, legende?: string): void;
   /** F12 : cadre la carte sur une liaison candidate entière (jamais tronquée). */

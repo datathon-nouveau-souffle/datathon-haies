@@ -56,6 +56,10 @@ const PAIRES: [string, string, number, string][] = [
   ['map-maille-partielle', 'color-background', 3, 'contour de maille de bord'],
   ['map-diff-non-calcule', 'color-surface', 3, 'points « non calculé » des différences'],
   ['map-densite-5', 'color-background', 3, 'classe de densité la plus forte'],
+  ['map-rampe-1', 'color-background', 3, 'A1 : palier le plus clair de la rampe'],
+  ['map-rampe-1', 'color-surface', 3, 'A1 : palier clair sur blanc (export)'],
+  ['map-rampe-5', 'color-background', 3, 'A1 : palier le plus foncé'],
+  ['map-non-calcule', 'color-background', 3, 'A1 : non calculé (tirets)'],
 ];
 
 describe('contrastes des tokens', () => {

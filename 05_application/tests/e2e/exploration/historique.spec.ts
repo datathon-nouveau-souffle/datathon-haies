@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
-import { ouvrirPanneau } from '../../aide-navigateur';
+import { ouvrirPanneau, ouvrirSection } from '../../aide-navigateur';
 test('historique réel : états synchronisés, dates brutes, sélection annulée et cadrage conservé',async({page},info)=>{
  await page.goto('/');
- await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années',{exact:true}).click();
+ await ouvrirSection(page,'historique','Explorer les années',{exact:true});
  const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
  await ouvrirPanneau(page,'explorer');await q.fill('drealnorm_haies_n2000_fr2502014_2016_l_061:1');await q.press('Enter');
  await expect(page.locator('.fiche-titre')).toBeVisible();
@@ -25,7 +25,7 @@ test('historique réel : états synchronisés, dates brutes, sélection annulée
 });
 test('échec d’un millésime : vue précédente conservée',async({page})=>{
  await page.goto('/');
- await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années',{exact:true}).click();
+ await ouvrirSection(page,'historique','Explorer les années',{exact:true});
  await page.route('**/data/etats/1947/**',r=>r.abort());
  await ouvrirPanneau(page,'historique');await page.getByRole('combobox',{name:'Millésime historique',exact:true}).selectOption('1947');
  await expect(page.getByText('Millésime indisponible : la vue précédente est conservée.')).toBeVisible();
