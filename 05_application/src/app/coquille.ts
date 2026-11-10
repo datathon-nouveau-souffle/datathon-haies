@@ -14,6 +14,7 @@ import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectEmprise, selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
 import { creerPersistance } from '../core/storage/selection';
 import { controlesFiltres } from '../features/f15';
+import { filtresPlages } from '../features/f15/plages';
 import { selectionLocale } from '../features/f18';
 import { panneauMailles } from '../features/f08';
 import { explorationHistorique } from '../features/f07';
@@ -201,6 +202,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let messageStockage='';
   let zoneSelection:HTMLElement|null=null;
   let zoneFiltresAvances:HTMLElement|null=null;
+  let zonePlages: HTMLElement | null = null;
   let choisirMaille: ((id:string)=>void)|null=null;
   let zonePriorites: HTMLElement | null = null;
   let evidenceActive = false;
@@ -388,6 +390,12 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
     actualiserExport?.();
     if(zoneSelection){const ouvert=zoneSelection.querySelector('details')?.open;zoneSelection.replaceChildren(selectionLocale(p,e,a=>m.envoyer(a),messageStockage));if(ouvert)zoneSelection.querySelector('details')!.open=true;}
+    if (zonePlages) {
+      // Le curseur manipulé au clavier garde le focus après la reconstruction.
+      const actif = zonePlages.contains(document.activeElement) ? document.activeElement?.getAttribute('aria-label') : null;
+      zonePlages.replaceChildren(filtresPlages(p, e.filtres, f => m.envoyer({ type: 'filtres/modifies', filtres: f })));
+      if (actif) zonePlages.querySelector<HTMLElement>(`[aria-label="${CSS.escape(actif)}"]`)?.focus();
+    }
     if(zoneFiltresAvances){const ouvert=zoneFiltresAvances.querySelector('details')?.open;zoneFiltresAvances.replaceChildren(controlesFiltres(e.filtres,f=>m.envoyer({type:'filtres/modifies',filtres:f}),()=>{m.envoyer({type:'secteur/choisi',code:null});m.envoyer({type:'filtres/reinitialises'});},indexPriorites(p)!==null));if(ouvert)zoneFiltresAvances.querySelector('details')!.open=true;}
     if (zonePriorites) {
       const ouvert = zonePriorites.querySelector('details')?.open ?? false;
@@ -611,7 +619,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     defilement.replaceChildren();
     // Un panneau par intention ; les sections gardent leurs classes (tests, impression, export).
     const remplir = (id: IdPanneau, ...enfants: (HTMLElement | null | undefined)[]): void => { nav.section(id).replaceChildren(...enfants.filter((x): x is HTMLElement => Boolean(x))); };
-    remplir('explorer', vues, lieu, chiffres, filtresListe, zoneHaies);
+    zonePlages = el('div');
+    remplir('explorer', vues, lieu, chiffres, zonePlages, filtresListe, zoneHaies);
     if (!indexPriorites(p)) colorationActive = false;
     const colorer = el('fieldset', { class: 'colorer-selon', disabled: indexPriorites(p) ? undefined : true },
       el('legend', {}, 'Colorer la carte selon'),

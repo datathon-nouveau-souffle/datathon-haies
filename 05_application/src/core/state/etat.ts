@@ -20,6 +20,9 @@ export interface Filtres {
   readonly texte: string;
   readonly longueurMin: number|null;
   readonly longueurMax: number|null;
+  /** A2 : plage de paires de bois séparées (bornes incluses) ; une plage active exclut les « non calculé ». */
+  readonly influenceMin: number|null;
+  readonly influenceMax: number|null;
   readonly tri: 'catalogue'|'identifiant'|'longueur-croissante'|'longueur-decroissante'|'influence-decroissante';
   /** Effet structurel D01 (F09) : `tous` sans filtre ; `non_calcule` = absent du produit ou valeur null. */
   readonly effet: 'tous'|'positif'|'nul'|'non_calcule';
@@ -43,7 +46,7 @@ export interface EtatApplication {
   readonly selectionScenarios: readonly string[];
 }
 
-export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '', longueurMin:null, longueurMax:null, tri:'catalogue', effet:'tous' });
+export const FILTRES_VIDES: Filtres = Object.freeze({ natures: [], etats: [], composanteId: null, texte: '', longueurMin:null, longueurMax:null, influenceMin:null, influenceMax:null, tri:'catalogue', effet:'tous' });
 
 const initial: EtatApplication = {
   chargement: { etat: 'inactif' },

@@ -13,7 +13,7 @@ const objetConnu = (p: PaquetDonnees, id: string): boolean => p.index.troncons.h
 
 function memesFiltres(a: Filtres, b: Filtres): boolean {
   return (
-    a.longueurMin===b.longueurMin && a.longueurMax===b.longueurMax && a.tri===b.tri && a.effet===b.effet &&
+    a.longueurMin===b.longueurMin && a.longueurMax===b.longueurMax && a.influenceMin===b.influenceMin && a.influenceMax===b.influenceMax && a.tri===b.tri && a.effet===b.effet &&
     a.composanteId === b.composanteId &&
     a.texte === b.texte &&
     a.natures.length === b.natures.length &&
@@ -60,7 +60,7 @@ export function reduire(etat: EtatApplication = ETAT_INITIAL, action: Action): E
       return { ...etat, scenario: { ...etat.scenario, vue: action.vue } };
 
     case 'filtres/modifies': {
-      if([action.filtres.longueurMin,action.filtres.longueurMax].some(v=>v!==undefined&&v!==null&&(!Number.isFinite(v)||v<0)))return etat;
+      if([action.filtres.longueurMin,action.filtres.longueurMax,action.filtres.influenceMin,action.filtres.influenceMax].some(v=>v!==undefined&&v!==null&&(!Number.isFinite(v)||v<0)))return etat;
       const suivants: Filtres = { ...etat.filtres, ...action.filtres, texte: (action.filtres.texte ?? etat.filtres.texte).trim() };
       return memesFiltres(suivants, etat.filtres) ? etat : { ...etat, filtres: suivants };
     }

@@ -11,6 +11,9 @@ import { comparerInfluence, effetDe, indexPriorites } from '../data/priorites';
 import type { EtatApplication, Filtres, VueScenario } from './etat';
 import { paquetDe } from './reducteur';
 
+/** Valeur dans [min, max] (bornes facultatives) ; valeur absente (non calculé) : hors plage. */
+const dansPlage = (v: number | undefined, min: number | null, max: number | null): boolean => v !== undefined && (min === null || v >= min) && (max === null || v <= max);
+
 export { paquetDe as selectPaquet };
 
 const cacheFiltre = new WeakMap<PaquetDonnees, WeakMap<Filtres, Map<string | null, readonly Troncon[]>>>();
@@ -48,6 +51,7 @@ export function selectTronconsFiltres(etat: EtatApplication): readonly Troncon[]
         (f.etats.length === 0 || f.etats.includes(t.properties.etat)) &&
         (f.composanteId === null || t.properties.composante_id === f.composanteId) &&
         (f.effet === 'tous' || effetDe(prio, t.properties.id) === f.effet) &&
+        (f.influenceMin === null && f.influenceMax === null || dansPlage(prio?.parId.get(t.properties.id)?.paires_perdues, f.influenceMin, f.influenceMax)) &&
         (texte === '' || t.properties.id.toLowerCase().includes(texte)),
     ).sort(ordre),
   );
@@ -62,7 +66,7 @@ export function selectIdsFiltres(etat: EtatApplication): readonly string[] {
 }
 
 export const selectFiltresActifs = (etat: EtatApplication): boolean =>
-  etat.filtres.longueurMin!==null || etat.filtres.longueurMax!==null || etat.filtres.effet!=='tous' || etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
+  etat.filtres.longueurMin!==null || etat.filtres.longueurMax!==null || etat.filtres.influenceMin!==null || etat.filtres.influenceMax!==null || etat.filtres.effet!=='tous' || etat.secteur !== null || etat.filtres.natures.length > 0 || etat.filtres.etats.length > 0 || etat.filtres.composanteId !== null || etat.filtres.texte !== '';
 
 export type ObjetSelectionne =
   | { readonly genre: 'troncon'; readonly objet: Troncon }

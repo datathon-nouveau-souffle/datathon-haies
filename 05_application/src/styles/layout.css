@@ -342,3 +342,23 @@
 .export-image { display: grid; gap: var(--space-2); justify-items: start; }
 .export-image h3 { font-size: var(--text-md); }
 @media (max-width: 760px) { .dialogue-corps { grid-template-columns: 1fr; } }
+
+/* A2 : filtres par plage, histogramme 44 px, double curseur (deux curseurs natifs superposés). */
+.filtres-plages { display: grid; gap: var(--space-3); }
+.filtres-plages h3 { font-size: var(--text-md); }
+.plage { display: grid; gap: var(--space-1); }
+.plage-titre { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.plage-resume { font-weight: var(--weight-regular); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.histogramme { width: 100%; height: 44px; display: block; }
+.double-curseur { position: relative; height: 24px; }
+.double-curseur input[type="range"] { position: absolute; inset: 0; width: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; height: 24px; }
+.double-curseur input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: var(--color-border); border-radius: 2px; }
+.double-curseur input[type="range"] + input[type="range"]::-webkit-slider-runnable-track { background: transparent; }
+.double-curseur input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: var(--color-surface); border: 2px solid var(--color-accent); cursor: pointer; }
+.double-curseur input[type="range"]::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--color-surface); border: 2px solid var(--color-accent); cursor: pointer; }
+.double-curseur input[type="range"]:focus-visible { outline: none; }
+.double-curseur input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--focus-ring); }
+.plage-bornes { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.puces-filtres { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.puce-filtre { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--chip-height); padding: 0 var(--space-2) 0 var(--space-3); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-text); background: var(--color-accent-soft); border: var(--border-width) solid var(--color-accent); border-radius: var(--radius-pill); cursor: pointer; }
+.puce-filtre:focus-visible { outline: none; box-shadow: var(--focus-ring); }
