@@ -84,7 +84,8 @@ test('clavier : lien d’évitement, rail aux flèches, Échap rend le focus, fo
   // Ordre de tabulation dans le panneau : bouton Fermer, puis le premier contrôle de la section ouverte.
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
+  // Explorer commence par les vues de démo.
+  await expect(page.locator('.vue-demo').first()).toBeFocused();
   await entree('cles').focus();
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
