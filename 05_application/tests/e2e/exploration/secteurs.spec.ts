@@ -18,10 +18,10 @@ test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async (
   await ouvrirPanneau(page,'explorer');await recherche.fill('École'); await recherche.press('Escape');
   await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(0);
   await ouvrirPanneau(page,'explorer');await recherche.fill('inconnu'); await recherche.press('Enter');
-  await expect(page.getByText(/Aucune correspondance dans le paquet/)).toBeVisible();
+  await expect(page.getByText(/Aucune correspondance dans les données/)).toBeVisible();
   await expect(chiffres).toContainText('Pilote fictif');
   await ouvrirPanneau(page,'explorer');await recherche.fill('fixture_haies:1'); await recherche.press('Enter');
-  await expect(page.locator('.fiche-titre')).toContainText('fixture_haies:1');
+  await expect(page.locator('.fiche-identifiant')).toContainText('fixture_haies:1');
   await expect(page.getByRole('note').filter({ hasText: 'fictives' })).toBeVisible();
 });
 

@@ -32,7 +32,14 @@
   --map-candidat-dash: 6 4;
   --map-selection: #24312e;       /* NOUVEAU : 6 px + halo blanc 2 px */
   --map-selection-halo: #ffffff;
-  --map-chemin: #7b8981;          /* limites communales : 1,5 px, tirets 8/5 */
+  --map-chemin: #7b8981;
+  /* A1 « Colorer selon » : rampe terre séquentielle, interpolée (handoff) ; gris foncés pour passer 3:1 */
+  --map-rampe-1: #9c8452;
+  --map-rampe-2: #9a6a3c;
+  --map-rampe-3: #8a4b2c;
+  --map-rampe-4: #6e3324;
+  --map-rampe-5: #4a2420;
+  --map-non-calcule: #76807a;     /* tirets 2/4, 1,5 px (handoff #8d958f = 2,89:1, trop pâle) */          /* limites communales : 1,5 px, tirets 8/5 */
   --map-limite-dash: 8 5;
 
   /* NOUVEAU : densité par maille (vue d’ensemble, zoom < 13), km de haies / km² */

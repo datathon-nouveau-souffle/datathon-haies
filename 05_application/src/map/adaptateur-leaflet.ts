@@ -5,6 +5,7 @@
  *   Le fond IGN est facultatif ; son échec n’empêche jamais l’affichage des couches.
  * - Aucun texte issu des données n’est injecté dans le HTML de Leaflet (attribution statique).
  */
+import { couleurRampe, normaliserLog } from './rampe';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { PaquetDonnees } from '../core/contracts/modele';
@@ -26,7 +27,9 @@ export interface OptionsCarte {
   readonly fond?: { readonly url: string; readonly attribution: string };
 }
 
+export { couleurRampe, normaliserLog };
 const couleur = (nom: string): string => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || '#3f5a4d';
+
 
 interface Styles {
   troncon(t: Troncon): L.PathOptions;
@@ -100,6 +103,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let visibles: ReadonlySet<string> | null = null;
   let surlignes = new Set<string>();
   let evidence: ReadonlySet<string> | null = null;
+  let coloration: { readonly valeurs: ReadonlyMap<string, number | null>; readonly max: number; readonly epaisseur: boolean } | null = null;
+  const paliers = (): string[] => [1, 2, 3, 4, 5].map(k => couleur(`--map-rampe-${k}`));
   let scenarioIds: ReadonlySet<string> | null = null;
   let scenarioVue: 'avant' | 'apres' = 'avant';
   let legendeEvidence: L.Control | null = null;
@@ -122,7 +127,14 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
     const enEvidence = evidence?.has(id) ?? false;
-    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), opacity: visible ? 1 : styles.attenue };
+    let colore: L.PathOptions = {};
+    if (coloration && !o.style.fillColor) {
+      const v = coloration.valeurs.get(id) ?? null;
+      if (v === null) colore = { color: couleur('--map-non-calcule'), weight: 1.5, dashArray: '2 4' };
+      else if (v === 0) colore = { color: couleur('--map-haie'), weight: 1.2, dashArray: '' };
+      else { const t = normaliserLog(v, coloration.max); colore = { color: couleurRampe(t, paliers()), weight: coloration.epaisseur ? 1.5 + 4.5 * t : 3, dashArray: '' }; }
+    }
+    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), ...colore, opacity: visible ? 1 : styles.attenue };
     return o.style.fillColor ? { ...base, fillOpacity: visible ? 0.55 : 0.12 } : base;
   };
   const restyler = (id: string): void => {
@@ -137,6 +149,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
+      coloration = null;
       restaurationLayer.clearLayers();restaurationLayer.remove();legendeRestauration?.remove();legendeRestauration=null;
       scenarioIds = null;scenarioVue = 'avant';
       paquet = p;
@@ -225,6 +238,13 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
           candidatsLayer.clearLayers();candidatsLayer.addLayer(couche).addTo(carte);b=couche.getBounds(); }
       }
       if(b) ajuster(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
+    },
+    colorerSelon(valeurs, max, epaisseur) {
+      coloration = valeurs ? { valeurs, max, epaisseur } : null;
+      for (const id of index.keys()) restyler(id);
+      // Les valeurs fortes passent devant les faibles ; la haie ouverte reste au-dessus.
+      if (valeurs) [...valeurs].filter(([, v]) => v !== null && v > 0).sort((a, b) => a[1]! - b[1]!).forEach(([id]) => index.get(id)?.couche.bringToFront());
+      if (selectionId) index.get(selectionId)?.couche.bringToFront();
     },
     mettreEnEvidence(ids, texte) {
       const avant = evidence;

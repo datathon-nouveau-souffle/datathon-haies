@@ -238,3 +238,56 @@
 
 /* Les contrôles Leaflet (échelle, attribution, légendes) restent sous le panneau, la feuille et la fiche. */
 .zone-carte .leaflet-top, .zone-carte .leaflet-bottom { z-index: 550; }
+
+/* Fond IGN : bouton toujours visible sur la carte ; état actif marqué par le fond accent et une coche. */
+.outils-carte .bouton { background: var(--color-surface); box-shadow: var(--shadow-float); }
+.bouton-fond[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+.choix-fond { display: grid; gap: var(--space-1); border: 0; padding: 0; margin: 0; }
+.choix-fond legend { font-weight: var(--weight-strong); margin-bottom: var(--space-1); }
+
+/* Liste du panneau Explorer : nom court, colonnes resserrées, sélection en bouton compact. */
+.zone-haies table { font-size: var(--text-sm); }
+.zone-haies th, .zone-haies td { padding-inline: var(--space-2); }
+.bouton-selection { min-height: 32px; min-width: 32px; padding: 0 var(--space-2); font-size: var(--text-md); line-height: 1; }
+.bouton-selection[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); font-weight: var(--weight-strong); }
+.fiche-identifiant { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.fiche-identifiant code { font-family: var(--font-mono); font-size: 12px; }
+
+/* Filtres dépliés : une commande par ligne, libellé au-dessus, largeur du panneau. */
+.filtres-avances { display: grid; gap: var(--space-2); }
+.filtres-avances[open] { padding-bottom: var(--space-2); }
+.filtres-avances > label { display: grid; gap: var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.filtres-avances input, .filtres-avances select { width: 100%; min-height: var(--control-height); padding: 0 var(--space-2); font: inherit; font-size: var(--text-sm); border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.filtres-avances > summary { font-weight: var(--weight-strong); cursor: pointer; }
+.zone-haies .lien-objet { white-space: nowrap; }
+/* Titres des sections principales d’un panneau : lisibles comme des intertitres, repliables au besoin. */
+.panneau-section > details > summary, .panneau-section > div > details > summary { font-size: var(--text-md); font-weight: var(--weight-strong); cursor: pointer; padding-block: var(--space-1); }
+
+/* Vues de démo (écran F) : grille 2 × 2 en tête d’Explorer, message d’état sous la grille. */
+.vues-demo { display: grid; gap: var(--space-2); }
+.vues-demo h3 { font-size: var(--text-md); }
+.vues-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.vue-demo {
+  display: grid; gap: 2px; align-content: start; min-height: 56px; padding: var(--space-2) var(--space-3); text-align: left;
+  font: inherit; color: var(--color-text); background: var(--color-surface); cursor: pointer;
+  border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-panel);
+}
+.vue-demo:hover:not(:disabled) { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.vue-demo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.vue-demo:disabled { cursor: not-allowed; color: var(--color-text-secondary); border-style: dashed; }
+.vue-titre { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.vue-detail { font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.vues-message:empty { display: none; }
+.vues-message { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); background: var(--color-accent-soft); border-radius: var(--radius-control); }
+
+/* A1 « Colorer selon » : commandes du panneau et légende dégradée sur la carte. */
+.colorer-selon { display: grid; gap: var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); padding: var(--space-3); margin: 0; }
+.colorer-selon legend { font-weight: var(--weight-strong); padding: 0 var(--space-1); }
+.legende-coloration { display: grid; gap: var(--space-1); }
+.legende-coloration .legende-titre { margin: 0; font-weight: var(--weight-strong); font-size: var(--text-sm); }
+.legende-coloration .rampe { height: 10px; border-radius: 2px; background: linear-gradient(90deg, var(--map-rampe-1), var(--map-rampe-2), var(--map-rampe-3), var(--map-rampe-4), var(--map-rampe-5)); }
+.legende-coloration .rampe-bornes { display: flex; justify-content: space-between; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.legende-coloration ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: var(--text-xs); }
+.legende-coloration li { display: flex; align-items: center; gap: var(--space-2); }
+.echantillon-trait { display: inline-block; width: 28px; height: 0; }
+.puce-trait--rampe { border-top: 4px solid; border-image: linear-gradient(90deg, var(--map-rampe-1), var(--map-rampe-5)) 1; }

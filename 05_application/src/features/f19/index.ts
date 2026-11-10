@@ -44,7 +44,7 @@ export function panneauExport(p: PaquetDonnees, lire: () => EtatApplication) {
           }
           retour.textContent = `Export préparé : ${r.objets.length} objet(s), ${r.scenarios.length} scénario(s).${p.fictif ? ' Données fictives.' : ''}`;
         } catch {
-          retour.textContent = 'Export impossible. Réessayez avec une portée plus petite ou rechargez le paquet.';
+          retour.textContent = 'Export impossible. Réessayez avec une portée plus petite ou rechargez la page.';
         } finally { boutons.forEach(x => x.disabled = false); }
       }, 0));
     } });
