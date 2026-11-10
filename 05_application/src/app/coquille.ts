@@ -134,7 +134,16 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
   const retourFiche = el('button', { type: 'button', class: 'fiche-retour' }, '← Retour');
   const ficheFlottante = el('div', { class: 'fiche-flottante', hidden: true }, retourFiche, zoneFiche);
-  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
+  // Écran C : partage de carte (curseur central au clavier et à la souris ; bascule d’année sur mobile).
+  const poigneePartage = el('div', { class: 'partage-poignee', role: 'slider', tabindex: '0', 'aria-label': 'Position du partage entre les deux années', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', 'aria-valuetext': 'moitié gauche ancienne année' });
+  const etiquetteGauche = el('span', { class: 'partage-annee partage-annee--gauche' });
+  const etiquetteDroite = el('span', { class: 'partage-annee partage-annee--droite' });
+  const basculeGauche = el('button', { type: 'button', class: 'bouton', 'aria-pressed': 'false' });
+  const basculeDroite = el('button', { type: 'button', class: 'bouton', 'aria-pressed': 'true' });
+  const partage = el('div', { class: 'partage', hidden: true }, el('span', { class: 'partage-trait', 'aria-hidden': 'true' }), poigneePartage);
+  const basculeAnnee = el('div', { class: 'partage-bascule', role: 'group', 'aria-label': 'Année affichée sur la carte', hidden: true }, basculeGauche, basculeDroite);
+  outils.append(basculeAnnee);
+  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, partage, etiquetteGauche, etiquetteDroite, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
 
   app.append(el('a', { class: 'lien-evitement', href: '#panneau' }, 'Aller au panneau'), banniere, entete, el('div', { class: 'espace' }, nav.rail, lateral, zoneCarte));
   root.replaceChildren(app);
@@ -197,6 +206,9 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let messageVue = '';
   /** A1 « Colorer selon » : conservé entre millésimes, désactivé si le classement manque. */
   let colorationActive = false;
+  /** Écran C : millésime ancien affiché à gauche du partage (paquet chargé à part, sans changer l’état courant). */
+  let comparaison: { readonly annee: number; readonly paquet: PaquetDonnees } | null = null;
+  let positionPartage = 0.5;
   let epaisseurActive = true;
   const legendeColoration = el('div', { class: 'legende legende-coloration', hidden: true });
   let actualiserExport: (() => void) | null = null;
@@ -280,6 +292,62 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     zoneCarte.querySelector('.legende-bloc')?.prepend(legendeColoration);
   };
 
+  const placerPartage = (position: number): void => {
+    positionPartage = Math.min(1, Math.max(0, position));
+    const pct = Math.round(positionPartage * 100);
+    partage.style.left = `${pct}%`;
+    poigneePartage.setAttribute('aria-valuenow', String(pct));
+    poigneePartage.setAttribute('aria-valuetext', `${pct} % de la largeur en ${comparaison?.annee ?? ''}`);
+    basculeGauche.setAttribute('aria-pressed', String(positionPartage === 1));
+    basculeDroite.setAttribute('aria-pressed', String(positionPartage === 0));
+    carte?.positionComparaison?.(positionPartage);
+  };
+  const arreterComparaison = (): void => {
+    comparaison = null;
+    carte?.comparer?.(null);
+    partage.hidden = true; etiquetteGauche.hidden = true; etiquetteDroite.hidden = true; basculeAnnee.hidden = true;
+    zoneCarte.removeAttribute('data-comparaison');
+    lateral.querySelectorAll<HTMLButtonElement>('.comparer-annees button[data-comparer]').forEach(b => { b.textContent = 'Comparer avec 2016'; b.setAttribute('aria-pressed', 'false'); });
+    rendrePuces();
+  };
+  /** Charge l’ancien millésime à part et l’affiche à gauche du partage ; fiche, secteur, filtres et sélection inchangés. */
+  const demarrerComparaison = async (annee: number): Promise<boolean> => {
+    const entree = chronologie?.etats.find(e => e.annee === annee);
+    if (!entree || anneeHistorique !== 0) return false;
+    const resultat = await chargerPaquet(new URL(entree.dossier, new URL(source, base)).href);
+    if (resultat.etat !== 'pret' || resultat.paquet.version.millesime !== annee) return false;
+    comparaison = { annee, paquet: resultat.paquet };
+    carte?.comparer?.(resultat.paquet);
+    etiquetteGauche.textContent = String(annee);
+    etiquetteDroite.textContent = '2016';
+    basculeGauche.textContent = `Voir ${annee}`;
+    basculeDroite.textContent = 'Voir 2016';
+    partage.hidden = false; etiquetteGauche.hidden = false; etiquetteDroite.hidden = false; basculeAnnee.hidden = false;
+    zoneCarte.dataset['comparaison'] = '';
+    placerPartage(matchMedia('(max-width: 760px)').matches ? 1 : 0.5);
+    lateral.querySelectorAll<HTMLButtonElement>('.comparer-annees button[data-comparer]').forEach(b => { b.textContent = 'Arrêter la comparaison'; b.setAttribute('aria-pressed', 'true'); });
+    rendrePuces();
+    return true;
+  };
+  poigneePartage.addEventListener('keydown', ev => {
+    const pas: Record<string, number> = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05 };
+    if (ev.key in pas) placerPartage(positionPartage + pas[ev.key]!);
+    else if (ev.key === 'Home') placerPartage(0);
+    else if (ev.key === 'End') placerPartage(1);
+    else return;
+    ev.preventDefault();
+  });
+  poigneePartage.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    poigneePartage.setPointerCapture(ev.pointerId);
+    const suivre = (e: PointerEvent): void => { const r = conteneurCarte.getBoundingClientRect(); placerPartage((e.clientX - r.left) / r.width); };
+    const fin = (): void => { poigneePartage.removeEventListener('pointermove', suivre); poigneePartage.removeEventListener('pointerup', fin); };
+    poigneePartage.addEventListener('pointermove', suivre);
+    poigneePartage.addEventListener('pointerup', fin);
+  });
+  basculeGauche.addEventListener('click', () => placerPartage(1));
+  basculeDroite.addEventListener('click', () => placerPartage(0));
+
   /** Puces de rappel en haut de carte : une par mise en évidence active, visibles même panneau fermé. */
   const rendrePuces = (): void => {
     const puce = (libelle: string, motif: string, couper: () => void): HTMLElement => {
@@ -295,6 +363,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     puces.replaceChildren(
       ...(evidenceActive ? [puce('Haies clés affichées', 'cle', () => { evidenceActive = false; carte?.mettreEnEvidence?.(null, ''); })] : []),
       ...(evidenceCandidats ? [puce('Liaisons candidates affichées', 'candidat', () => { evidenceCandidats = false; carte?.afficherCandidats?.(null, ''); })] : []),
+      ...(comparaison ? [puce(`Comparaison ${comparaison.annee} | 2016`, 'partage', () => arreterComparaison())] : []),
       ...(colorationActive ? [puce('Coloré selon : influence', 'rampe', () => {
         colorationActive = false;
         lateral.querySelector<HTMLInputElement>('.colorer-selon input[value="rien"]')?.click();
@@ -450,6 +519,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     paquetRendu = p;
     if(p.extensions.chronologie.etat === 'disponible') chronologie=p.extensions.chronologie.donnees;
     const changerAnnee = async (annee: number): Promise<boolean> => {
+      if (comparaison) arreterComparaison();
       const ticket=++changement;
       const entree=chronologie?.etats.find(e=>e.annee===annee);
       const dossier=annee===0?source:new URL(entree!.dossier,new URL(source,base)).href;
@@ -482,8 +552,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       pilote: () => { m.envoyer({ type: 'secteur/choisi', code: null }); carte?.cadrerInitial(); },
       commune: code => { m.envoyer({ type: 'secteur/choisi', code }); const s = secteurDe(p, code); if (s) carte?.cadrer(s.emprise); },
       haie: id => { declencheur = 'liste'; m.envoyer({ type: 'secteur/choisi', code: null }); m.envoyer({ type: 'objet/selectionne', id }); const em = selectEmprise(p, [id]); if (em) carte?.cadrer(em); focusFiche(); },
-      // Le message est posé avant le rechargement : la reconstruction des panneaux l’affiche aussitôt.
-      annee: async (a, msg) => { const avant = messageVue; messageVue = msg; const ok = await changerAnnee(a); if (!ok) messageVue = avant; return ok; },
+      comparer: async a => { if (comparaison?.annee === a) return true; if (comparaison) arreterComparaison(); return demarrerComparaison(a); },
       // Filtres seulement (le secteur choisi par une vue n’en est pas un).
       filtresActifs: () => JSON.stringify(m.lire().filtres) !== JSON.stringify(FILTRES_VIDES),
       // Le message survit à la reconstruction des panneaux (changement d’année).
@@ -541,7 +610,32 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     });
     remplir('cles', colorer, zonePriorites, sensibilite);
     remplir('restaurer', zoneCandidats, zoneScenarios);
-    remplir('historique', historique, mailles?.element);
+    const anciens = chronologie ? chronologie.etats.filter(x => x.annee < 2016) : [];
+    const choixAnnee = el('select', { 'aria-label': 'Année à comparer avec 2016' }, ...anciens.map(x => el('option', { value: String(x.annee) }, String(x.annee))));
+    const boutonComparer = el('button', { type: 'button', class: 'bouton bouton--principal', 'data-comparer': '', 'aria-pressed': String(Boolean(comparaison)), disabled: anciens.length && anneeHistorique === 0 ? undefined : true },
+      comparaison ? 'Arrêter la comparaison' : 'Comparer avec 2016');
+    const messageComparer = el('p', { class: 'aide', role: 'status' });
+    boutonComparer.addEventListener('click', async () => {
+      if (comparaison) { arreterComparaison(); messageComparer.textContent = 'Comparaison arrêtée.'; return; }
+      boutonComparer.disabled = true; messageComparer.textContent = 'Chargement de l’année…';
+      const ok = await demarrerComparaison(Number(choixAnnee.value));
+      boutonComparer.disabled = false;
+      messageComparer.textContent = ok ? `${choixAnnee.value} à gauche, 2016 à droite. Faites glisser le partage ou utilisez les flèches. Tracés différents ne veut pas dire disparition.` : 'Année indisponible : carte inchangée.';
+    });
+    const chrono = chronologie;
+    const comparer = chrono ? el('section', { class: 'comparer-annees', 'aria-labelledby': 'titre-comparer' },
+      el('h3', { id: 'titre-comparer' }, 'Comparer sur la carte'),
+      el('div', { class: 'rangee' }, el('label', {}, 'Année ', choixAnnee), boutonComparer),
+      anneeHistorique === 0 ? null : el('p', { class: 'aide' }, 'Revenez à « Référence — 2016 » pour comparer.'),
+      messageComparer,
+      tableau('Haies et linéaire par année (clichés découpés au même périmètre)', [
+        { titre: 'Année', valeur: (x: (typeof chrono.etats)[number]) => String(x.annee), entete: true },
+        { titre: 'Haies', valeur: x => nombre(x.haies, 0) ?? '—', numerique: true },
+        { titre: 'Linéaire', valeur: x => longueur(x.longueur_haies_m) ?? '—', numerique: true },
+      ], chrono.etats),
+      el('p', { class: 'aide' }, 'Écrire « tracés différents », jamais « disparition » : les clichés n’ont pas la même précision.'),
+    ) : null;
+    remplir('historique', comparer, historique, mailles?.element);
     remplir('selection', zoneSelection, exports.element);
     remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, choixFond, el('p', { class: 'aide' }, 'Raccourci : bouton « Fond IGN » en haut de la carte. Sans fond, aucune requête ne sort du site.')));
     remplir('sources', vueDonnees(p));

@@ -13,8 +13,8 @@ export interface ActionsVues {
   pilote(): void;
   commune(code: string): void;
   haie(id: string): void;
-  /** `message` : texte à afficher si le changement d’année réussit (posé avant la reconstruction des panneaux). */
-  annee(annee: number, message: string): Promise<boolean>;
+  /** Carte partagée : ancienne année à gauche, 2016 à droite, sans changer fiche, secteur ni filtres. */
+  comparer(annee: number): Promise<boolean>;
   /** Vrai si des filtres de liste sont actifs au moment du clic. */
   filtresActifs(): boolean;
   /** Conserve le dernier message pour la prochaine reconstruction du panneau. */
@@ -43,10 +43,9 @@ export function vuesDemo(p: PaquetDonnees, actions: ActionsVues, messageInitial 
       ? { titre: 'Haie n° 1', detail: `${nomCourt(premiere.source_uid)}, rang ${premiere.rang}`, agir: () => { actions.haie(premiere.source_uid); return `Vue : ${nomCourt(premiere.source_uid)}, première du classement des haies clés. ${rappel()}`; } }
       : { titre: 'Haie n° 1', detail: 'Classement', indisponible: 'Classement des haies clés indisponible pour ces données.', agir: () => '' },
     a1947
-      ? { titre: '1947 contre 2016', detail: 'Anciens clichés', agir: async () => {
-          const ok = 'Vue : clichés de 1947. Changer d’année annule la fiche, le secteur et les filtres (les identifiants diffèrent entre années). Pour revenir : Historique, « Référence — 2016 ».';
-          return (await actions.annee(1947, ok)) ? ok : 'Millésime 1947 indisponible : la vue précédente est conservée.';
-        } }
+      ? { titre: '1947 contre 2016', detail: 'Carte partagée', agir: async () => (await actions.comparer(1947))
+          ? `Vue : 1947 à gauche, 2016 à droite. Faites glisser le partage. Tracés différents ne veut pas dire disparition. ${rappel()}`
+          : 'Comparaison indisponible : revenez à la référence 2016 dans Historique.' }
       : { titre: '1947 contre 2016', detail: 'Anciens clichés', indisponible: 'Clichés de 1947 absents de ces données.', agir: () => '' },
   ];
 

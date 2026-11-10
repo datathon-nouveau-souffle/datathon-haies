@@ -35,7 +35,38 @@ test('vues de démo : commune, haie n° 1, pilote, puis 1947 avec message conser
   await expect(page.getByRole('combobox', { name: 'Trier les résultats' })).toHaveValue('longueur-croissante');
 
   await vue('1947 contre 2016').click();
-  await expect(page.locator('.contexte')).toContainText('1947');
-  await expect(message).toContainText('Vue : clichés de 1947');
-  await expect(message).toContainText('annule la fiche, le secteur et les filtres');
+  await expect(message).toContainText('Vue : 1947 à gauche, 2016 à droite');
+  await expect(page.locator('.contexte')).toContainText('2016'); // l’état courant ne change pas
+  await expect(page.getByRole('combobox', { name: 'Trier les résultats' })).toHaveValue('longueur-croissante');
+  await expect(page.locator('.partage-annee--gauche')).toHaveText('1947');
+  const poignee = page.getByRole('slider', { name: 'Position du partage entre les deux années' });
+  if (await poignee.isVisible()) {
+    await poignee.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(poignee).toHaveAttribute('aria-valuenow', '55');
+    await page.keyboard.press('Home');
+    await expect(poignee).toHaveAttribute('aria-valuenow', '0');
+  } else {
+    // Mobile : pas de partage d’écran, bascule d’année.
+    await page.getByRole('button', { name: 'Voir 2016' }).click();
+    await expect(page.getByRole('button', { name: 'Voir 2016' })).toHaveAttribute('aria-pressed', 'true');
+  }
+  await page.getByRole('button', { name: 'Masquer : Comparaison 1947 | 2016' }).click();
+  await expect(page.locator('.partage')).toBeHidden();
+});
+
+test('Historique : comparer 2010 avec 2016, tableau réel par année, arrêt', async ({ page }) => {
+  await page.goto('/');
+  await ouvrirPanneau(page, 'historique');
+  const bloc = page.locator('.comparer-annees');
+  await expect(bloc).toContainText('18 195');
+  await expect(bloc).toContainText('15 057');
+  await bloc.getByRole('combobox', { name: 'Année à comparer avec 2016' }).selectOption('2010');
+  await bloc.getByRole('button', { name: 'Comparer avec 2016' }).click();
+  await expect(bloc.getByRole('status')).toContainText('2010 à gauche, 2016 à droite');
+  await expect(page.locator('.partage-annee--gauche')).toHaveText('2010');
+  await expect(page.locator('.contexte')).toContainText('2016');
+  await bloc.getByRole('button', { name: 'Arrêter la comparaison' }).click();
+  await expect(page.locator('.partage-annee--gauche')).toBeHidden();
+  await expect(page.getByRole('button', { name: /Masquer : Comparaison/ })).toHaveCount(0);
 });

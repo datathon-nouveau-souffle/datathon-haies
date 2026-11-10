@@ -179,7 +179,8 @@
 
 @media (max-width: 760px) {
   .outils-carte { left: 56px; right: var(--space-3); }
-  .pied-carte { bottom: auto; top: 64px; left: 56px; right: var(--space-3); max-width: none; }
+  .pied-carte { top: auto; bottom: 34px; left: var(--space-3); right: auto; max-width: calc(100% - 24px); }
+  .zone-carte .legende-bloc { bottom: 112px; }
   .zone-carte .legende { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--space-2); font-size: var(--text-xs); }
 }
 
@@ -291,3 +292,34 @@
 .legende-coloration li { display: flex; align-items: center; gap: var(--space-2); }
 .echantillon-trait { display: inline-block; width: 28px; height: 0; }
 .puce-trait--rampe { border-top: 4px solid; border-image: linear-gradient(90deg, var(--map-rampe-1), var(--map-rampe-5)) 1; }
+
+/* Écran C : carte partagée. Trait central 2 px, poignée ronde 40 px, années en pilules sombres. */
+.partage { position: absolute; top: 0; bottom: 0; width: 0; z-index: 560; pointer-events: none; }
+.partage-trait { position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-text); }
+.partage-poignee {
+  position: absolute; top: 50%; left: -20px; width: 40px; height: 40px; margin-top: -20px; pointer-events: auto; touch-action: none;
+  border-radius: var(--radius-pill); background: var(--color-surface); border: 2px solid var(--color-text); box-shadow: var(--shadow-float); cursor: ew-resize;
+}
+.partage-poignee::before, .partage-poignee::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; }
+.partage-poignee::before { left: 5px; border-right-color: var(--color-text); }
+.partage-poignee::after { right: 5px; border-left-color: var(--color-text); }
+.partage-poignee:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.partage-annee {
+  position: absolute; top: 60px; z-index: 560; padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--color-text); color: var(--color-surface); font-size: var(--text-xs); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.partage-annee:empty { display: none; }
+.partage-annee--gauche { left: 56px; }
+.partage-annee--droite { right: var(--space-3); }
+.zone-carte[data-fiche] .partage-annee--droite { right: calc(var(--fiche-width) + 24px); }
+.partage-bascule { display: none; }
+.puce-trait--partage { width: 20px; height: 14px; border: 0; border-left: 10px solid var(--map-haie); border-right: 10px solid var(--color-text); border-radius: 2px; }
+.comparer-annees { display: grid; gap: var(--space-2); }
+.comparer-annees h3 { font-size: var(--text-md); }
+@media (max-width: 760px) {
+  .partage { display: none; }
+  .partage-bascule:not([hidden]) { display: flex; gap: var(--space-2); }
+  .partage-annee { display: none; }
+  .partage-bascule .bouton { background: var(--color-surface); min-height: 32px; }
+  .partage-bascule .bouton[aria-pressed="true"] { background: var(--color-text); color: var(--color-surface); }
+}

@@ -41,6 +41,12 @@ export interface CarteInteractive extends MapPort {
    * `null` retire la coloration.
    */
   colorerSelon?(valeurs: ReadonlyMap<string, number | null> | null, max: number, epaisseur: boolean): void;
+  /**
+   * Écran C : carte partagée. `gauche` (ancien millésime) est dessiné à gauche du partage, le paquet courant à droite.
+   * `null` arrête la comparaison. `positionComparaison` : 0 (tout à droite visible) à 1 (tout à gauche visible).
+   */
+  comparer?(gauche: import('./modele').PaquetDonnees | null): void;
+  positionComparaison?(position: number): void;
   /** F12 : dessine les liaisons candidates (tracés historiques) ; `null` les retire. */
   afficherCandidats?(candidats: readonly { readonly id: string; readonly statut: string; readonly geometry: import('./v0_2').LigneGeo }[] | null, legende?: string): void;
   /** F12 : cadre la carte sur une liaison candidate entière (jamais tronquée). */

@@ -74,6 +74,24 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   carte.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Zoom avant', zoomOutTitle: 'Zoom arrière' }).addTo(carte);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(carte);
+  // Écran C : volet de l’ancien millésime, rendu dans son propre canevas et découpé (clip) à gauche du partage.
+  const voletGauche = carte.createPane('comparaison');
+  voletGauche.style.zIndex = '450';
+  voletGauche.style.pointerEvents = 'none';
+  const rendGauche = L.canvas({ pane: 'comparaison' });
+  const coucheGauche = L.layerGroup();
+  let partage: number | null = null;
+  const decouper = (): void => {
+    const overlay = carte.getPane('overlayPane')!;
+    if (partage === null) { voletGauche.style.clip = ''; overlay.style.clip = ''; return; }
+    const taille = carte.getSize();
+    const no = carte.containerPointToLayerPoint([0, 0]);
+    const se = carte.containerPointToLayerPoint(taille);
+    const x = carte.containerPointToLayerPoint([taille.x * partage, 0]).x;
+    voletGauche.style.clip = `rect(${no.y}px, ${x}px, ${se.y}px, ${no.x}px)`;
+    overlay.style.clip = `rect(${no.y}px, ${se.x}px, ${se.y}px, ${x}px)`;
+  };
+  carte.on('move zoom zoomend moveend resize viewreset', decouper);
   carte.setView([48.67, 0.46], 12);
   /**
    * Leaflet 1.9 ignore silencieusement un nouveau cadrage avec changement de zoom pendant une
@@ -333,6 +351,21 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     },
     redimensionner() {
       carte.invalidateSize({ pan: false });
+    },
+    comparer(gauche) {
+      coucheGauche.clearLayers();
+      if (!gauche) { coucheGauche.remove(); partage = null; decouper(); return; }
+      const st = lireStyles();
+      coucheGauche.addLayer(L.geoJSON({ type: 'FeatureCollection', features: gauche.boisements } as unknown as GeoJSON.FeatureCollection, { pane: 'comparaison', renderer: rendGauche, interactive: false, style: () => st.boisement } as L.GeoJSONOptions));
+      coucheGauche.addLayer(L.geoJSON({ type: 'FeatureCollection', features: gauche.troncons } as unknown as GeoJSON.FeatureCollection, { pane: 'comparaison', renderer: rendGauche, interactive: false, style: f => st.troncon(f as unknown as Troncon) } as L.GeoJSONOptions));
+      coucheGauche.addTo(carte);
+      partage = partage ?? 0.5;
+      decouper();
+    },
+    positionComparaison(position) {
+      if (partage === null) return;
+      partage = Math.min(1, Math.max(0, position));
+      decouper();
     },
     liberer() {
       carte.remove();
