@@ -35,7 +35,8 @@ import { ancre, sourceDeCouche, vueSources } from '../features/f21';
 const catalogueSource = (p: PaquetDonnees, genre: 'troncon' | 'boisement'): string | null =>
   sourceDeCouche(p, genre === 'boisement' ? 'boisements' : 'troncons')?.source_id ?? null;
 import { compte, longueur, nombre } from '../shared/format/nombres';
-import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, onglets, tableau, type Colonne } from '../shared/ui';
+import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, tableau, type Colonne } from '../shared/ui';
+import { creerNavigation, type IdPanneau } from './navigation';
 
 /** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
@@ -99,30 +100,35 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const app = el('div', { class: 'app', 'data-vue': 'liste' });
   const banniere = el('div');
   const contexte = el('p', { class: 'contexte' }, 'Chargement…');
-  const boutonDonnees = bouton({ libelle: 'Données et sources', variante: 'discret' });
-  const entete = el('header', { class: 'entete' }, el('h1', {}, 'Haies du bocage'), contexte, el('div', { class: 'actions' }, boutonDonnees));
+  const entete = el('header', { class: 'entete' }, el('h1', {}, 'Haies du bocage'), contexte);
 
-  const boutonListe = bouton({ libelle: 'Liste', presse: true });
-  const boutonCarte = bouton({ libelle: 'Carte', presse: false });
-  const bascule = el('nav', { class: 'bascule-vue', 'aria-label': 'Affichage' }, boutonListe, boutonCarte);
-
-  const defilement = el('div', { class: 'defilement' }, etatChargement());
-  const pied = el('div', { class: 'pied' });
-  const lateral = el('aside', { class: 'lateral', id: 'contenu', 'aria-label': 'Recherche, liste et fiche', tabindex: '-1' }, defilement, pied);
+  /** Panneau unique (navigation option B) ; le ResizeObserver de la carte suit les changements de largeur. */
+  const nav = creerNavigation(id => { app.dataset['panneau'] = id ?? ''; if (id) app.dataset['premier'] = 'panneau'; });
+  const defilement = el('div', { class: 'etat-global' }, etatChargement());
+  nav.corps.prepend(defilement);
+  nav.panneau.id = 'panneau';
+  const lateral = nav.panneau;
+  lateral.setAttribute('data-contenu', '');
+  const pied = el('div', { class: 'pied barre-etat' });
 
   const conteneurCarte = el('div', { class: 'carte-leaflet', role: 'region', 'aria-label': 'Carte des haies et boisements (flèches pour déplacer, + et − pour zoomer)' });
   const etatFond = el('p', { class: 'etat-fond', role: 'status' }, MESSAGES_FOND.inactif);
   const boutonRecentrer = bouton({ libelle: 'Recentrer sur le pilote' });
   const boutonFond = bouton({ libelle: 'Fond IGN', presse: false });
-  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, boutonFond);
+  const puces = el('div', { class: 'puces-carte', 'aria-label': 'Mises en évidence actives', role: 'group' });
+  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, puces);
   const messageCarte = el('div', { class: 'message-carte' });
-  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, etatFond));
+  const zoneFiche = el('div', { class: 'zone-fiche' });
+  // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
+  const retourFiche = el('button', { type: 'button', class: 'fiche-retour' }, '← Retour');
+  const ficheFlottante = el('div', { class: 'fiche-flottante', hidden: true }, retourFiche, zoneFiche);
+  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
 
-  app.append(el('a', { class: 'lien-evitement', href: '#contenu' }, 'Aller à la liste'), banniere, entete, bascule, el('div', { class: 'espace' }, lateral, zoneCarte));
+  app.append(el('a', { class: 'lien-evitement', href: '#panneau' }, 'Aller au panneau'), banniere, entete, el('div', { class: 'espace' }, nav.rail, lateral, zoneCarte));
   root.replaceChildren(app);
+  nav.ouvrir('explorer');
 
   let carte: CarteInteractive | null = null;
-  let carteMontree = false;
   /** Scénario choisi avant la fin du chargement différé de la carte : tracé et cadrage réappliqués à sa création. */
   const appliquerScenarioCarte = (c: CarteInteractive): void => {
     const etat = m.lire();
@@ -135,24 +141,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     if (emprise) c.cadrer(emprise);
     if (s.candidat) c.afficherRestauration?.(s.candidat.geometry, etat.scenario.vue, true);
   };
-  const vue = (v: 'liste' | 'carte'): void => {
-    app.dataset['vue'] = v;
-    boutonListe.setAttribute('aria-pressed', String(v === 'liste'));
-    boutonCarte.setAttribute('aria-pressed', String(v === 'carte'));
-    if (v === 'carte' && carte) {
-      carte.redimensionner();
-      if (!carteMontree) carte.cadrerInitial();
-      carteMontree = true;
-      const etat = m.lire();
-      if (etat.chargement.etat === 'pret' && etat.scenario.id) {
-        const s = etat.chargement.paquet.index.scenarios.get(etat.scenario.id);
-        if (s?.candidat) carte.afficherRestauration?.(s.candidat.geometry, etat.scenario.vue, true);
-      }
-    }
-  };
-  boutonListe.addEventListener('click', () => vue('liste'));
-  boutonCarte.addEventListener('click', () => vue('carte'));
-  const petitEcran = (): boolean => getComputedStyle(bascule).display !== 'none';
+  const petitEcran = (): boolean => matchMedia('(max-width: 760px)').matches;
+  /** Mobile : la carte reste visible derrière la feuille ; montrer la carte = replier la feuille à mi-hauteur. */
+  const montrerCarte = (): void => { if (petitEcran()) nav.agrandir(false); carte?.redimensionner(); };
+  /** Focus sur le titre de la fiche une fois rendue. */
+  const focusFiche = (): void => { requestAnimationFrame(() => zoneFiche.querySelector<HTMLElement>('.fiche-titre')?.focus()); };
 
   if (!source) {
     defilement.replaceChildren(etatErreur({ titre: 'Adresse refusée', message: 'Seuls les dossiers de ce site peuvent être ouverts. Indiquez une adresse relative, par exemple ?paquet=data/.' }));
@@ -161,8 +154,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   }
 
   const m: Magasin = creerMagasin();
-  let ongletActif = 'haies';
-  let recherche: HTMLInputElement | null = null;
+    let recherche: HTMLInputElement | null = null;
   let zoneHaies: HTMLElement | null = null;
   let filtresListe: HTMLElement | null = null;
   let chiffres: HTMLElement | null = null;
@@ -223,13 +215,33 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const id = m.lire().objetId;
     m.envoyer({ type: 'objet/selectionne', id: null });
     if (declencheur === 'carte') {
-      if (petitEcran()) vue('carte');
+      montrerCarte();
       conteneurCarte.focus();
       return;
     }
     const b = id ? zoneHaies?.querySelector<HTMLButtonElement>(`button.lien-objet[data-id="${CSS.escape(id)}"]`) : null;
     (b ?? recherche)?.focus();
   };
+
+  /** Puces de rappel en haut de carte : une par mise en évidence active, visibles même panneau fermé. */
+  const rendrePuces = (): void => {
+    const puce = (libelle: string, motif: string, couper: () => void): HTMLElement => {
+      const b = el('button', { type: 'button', class: 'puce puce-carte', 'aria-label': `Masquer : ${libelle}` },
+        el('span', { class: `puce-trait puce-trait--${motif}`, 'aria-hidden': 'true' }), libelle, el('span', { class: 'puce-x', 'aria-hidden': 'true' }, '✕'));
+      b.addEventListener('click', () => {
+        couper();
+        const etat = m.lire();
+        if (etat.chargement.etat === 'pret') rendreHaies(etat, etat.chargement.paquet);
+      });
+      return b;
+    };
+    puces.replaceChildren(
+      ...(evidenceActive ? [puce('Haies clés affichées', 'cle', () => { evidenceActive = false; carte?.mettreEnEvidence?.(null, ''); })] : []),
+      ...(evidenceCandidats ? [puce('Liaisons candidates affichées', 'candidat', () => { evidenceCandidats = false; carte?.afficherCandidats?.(null, ''); })] : []),
+    );
+  };
+
+  retourFiche.addEventListener('click', () => fermerFiche());
 
   const rendreHaies = (e: EtatApplication, p: PaquetDonnees): void => {
     actualiserExport?.();
@@ -245,10 +257,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         ouvrir: id => {
           declencheur = 'liste';
           m.envoyer({ type: 'objet/selectionne', id });
-          zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+          focusFiche();
         },
         mettreEnEvidence: active => {
           evidenceActive = active;
+          rendrePuces();
           const prio = indexPriorites(p);
           carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
             `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
@@ -261,11 +274,12 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       zoneCandidats.replaceChildren(panneauCandidats(p, { ouvert, evidence: evidenceCandidats }, {
         mettreEnEvidence: actif => {
           evidenceCandidats = actif;
+          rendrePuces();
           const cands = ext.etat === 'disponible' ? ext.donnees.candidats.map(c => ({ id: c.id, statut: c.statut, geometry: c.geometry })) : null;
           carte?.afficherCandidats?.(actif && cands ? cands : null,
             `Tirets : tracés d’anciens clichés peu couverts aujourd’hui (${p.version.millesime}). Indices à examiner, pas des disparitions prouvées.`);
         },
-        montrer: id => { if (petitEcran()) vue('carte'); carte?.montrerCandidat?.(id); },
+        montrer: id => { montrerCarte(); carte?.montrerCandidat?.(id); },
       }));
     }
     if (zoneScenarios) {
@@ -286,7 +300,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         ouvrir: id => {
           declencheur = 'liste';
           m.envoyer({ type: 'objet/selectionne', id });
-          zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+          focusFiche();
         },
         ajouterSelection: id => m.envoyer({ type: 'selection/scenario-ajoute', id }),
       }));
@@ -302,6 +316,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         fermer: fermerFiche,
         afficherReseau: composanteId => {
           m.envoyer({ type: 'filtres/modifies', filtres: { composanteId } });
+          nav.ouvrir('explorer');
           fermerFiche();
         },
         voirSource: () => {
@@ -313,18 +328,26 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           m.envoyer({ type: e.selectionPersonnelle.includes(id) ? 'selection/retiree' : 'selection/ajoutee', id });
         },
       }, objet.genre === 'troncon' ? [sectionExplication(p, objet.objet)] : []);
-      filtresListe.hidden = true;
-      zoneHaies.replaceChildren(fiche);
+      // Fiche flottante : la liste garde son contexte dans le panneau. Mobile : une nouvelle fiche passe au premier plan.
+      if (ficheFlottante.hidden || zoneFiche.dataset['id'] !== objet.objet.properties.id) app.dataset['premier'] = 'fiche';
+      zoneFiche.dataset['id'] = objet.objet.properties.id;
+      zoneFiche.replaceChildren(fiche);
+      ficheFlottante.hidden = false;
+      zoneCarte.dataset['fiche'] = '';
     } else {
-      filtresListe.hidden = false;
-      zoneHaies.replaceChildren(...(e.filtres.composanteId ? [panneauReseau(p, e.filtres.composanteId, () => m.envoyer({ type:'filtres/modifies', filtres:{composanteId:null} }))] : []), listeHaies(e, p));
+      zoneFiche.replaceChildren();
+      ficheFlottante.hidden = true;
+      delete zoneCarte.dataset['fiche'];
     }
+    zoneHaies.replaceChildren(...(e.filtres.composanteId ? [panneauReseau(p, e.filtres.composanteId, () => m.envoyer({ type:'filtres/modifies', filtres:{composanteId:null} }))] : []), listeHaies(e, p));
     carte?.surligner(e.filtres.composanteId ? reseauAssocie(p,e.filtres.composanteId).ids : []);
     const n = selectTronconsFiltres(e).length;
     pied.replaceChildren(
       el('span', { class: 'compte', role: 'status' }, `${compte(n, 'tronçon')} sur ${nombre(p.troncons.length, 0) ?? ''}`),
       el('span', { class: 'compte' }, `Ma sélection : ${e.selectionPersonnelle.length+e.selectionScenarios.length}`),
     );
+    nav.compte(e.selectionPersonnelle.length + e.selectionScenarios.length);
+    rendrePuces();
   };
 
   const chargerCarte = (p: PaquetDonnees): void => {
@@ -333,7 +356,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         let branchement: ReturnType<typeof brancherCarte> | null = null;
         carte = creerCarte(conteneurCarte, {
           surClicObjet: id => branchement?.clic(id),
-          surClicMaille: id=>{choisirMaille?.(id); if(petitEcran())vue('liste');},
+          surClicMaille: id=>{choisirMaille?.(id); nav.ouvrir('historique');},
           surEtatFond: etat => {
             etatFond.textContent = MESSAGES_FOND[etat];
             boutonFond.setAttribute('aria-pressed', String(etat !== 'inactif'));
@@ -342,20 +365,19 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         branchement = brancherCarte(carte, m, {
           apresClic: () => {
             declencheur = 'carte';
-            if (petitEcran()) vue('liste');
-            requestAnimationFrame(() => zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus());
+            focusFiche();
           },
         });
-        defilement.querySelectorAll<HTMLInputElement>('.contexte-couches input[data-couche]').forEach(i=>{if(i.checked && ['routes','hydrographie'].includes(i.dataset['couche']!))i.dispatchEvent(new Event('change'));else carte?.activerCouche(i.dataset['couche']!,i.checked);});
+        lateral.querySelectorAll<HTMLInputElement>('.contexte-couches input[data-couche]').forEach(i=>{if(i.checked && ['routes','hydrographie'].includes(i.dataset['couche']!))i.dispatchEvent(new Event('change'));else carte?.activerCouche(i.dataset['couche']!,i.checked);});
         new ResizeObserver(() => carte?.redimensionner()).observe(conteneurCarte);
-        if (!petitEcran()) { carteMontree = true; appliquerScenarioCarte(carte); }
+        appliquerScenarioCarte(carte);
         zoneCarte.querySelector('.legende-bloc')?.remove();
         zoneCarte.append(
           el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
         );
       })
       .catch(() => {
-        messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => vue('liste') }) }));
+        messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => nav.ouvrir('explorer', true) }) }));
       });
   };
   boutonRecentrer.addEventListener('click', () => carte?.cadrerInitial());
@@ -373,7 +395,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       anneeHistorique=annee;
       m.envoyer({type:'chargement/demarre',source:dossier});
       m.envoyer({type:'chargement/termine',source:dossier,resultat});
-      defilement.querySelector<HTMLSelectElement>('select[aria-label="Millésime historique"]')?.focus();
+      lateral.querySelector<HTMLSelectElement>('select[aria-label="Millésime historique"]')?.focus();
       return true;
     }) : null;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
@@ -385,7 +407,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const lieu = rechercheSecteur(p, resultat => {
       if (resultat.genre === 'haie') {
         declencheur = 'liste'; m.envoyer({ type: 'objet/selectionne', id: resultat.id });
-        zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+        focusFiche();
       } else {
         m.envoyer({ type: 'objet/selectionne', id: null });
         m.envoyer({ type: 'secteur/choisi', code: resultat.id });
@@ -401,7 +423,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const sensibilite = panneauSensibilite(p, id => {
       declencheur = 'liste';
       m.envoyer({ type: 'objet/selectionne', id });
-      zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+      focusFiche();
     });
     const exports = panneauExport(p, () => m.lire());
     actualiserExport = exports.actualiser;
@@ -422,32 +444,43 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       if (!b?.dataset['id']) return;
       declencheur = 'liste';
       m.envoyer({ type: 'objet/selectionne', id: b.dataset['id'] });
-      zoneHaies?.querySelector<HTMLElement>('.fiche-titre')?.focus();
+      focusFiche();
     });
-    defilement.replaceChildren(
-      onglets('Panneau latéral', [
-        { id: 'haies', libelle: 'Haies', contenu: el('div', { class: 'defilement-interne' }, lieu, chiffres, zonePriorites, zoneCandidats, zoneScenarios, sensibilite, zoneSelection, exports.element, panneauHorsLigne(), historique, mailles?.element, controlesContexte(p, () => carte), filtresListe, zoneHaies) },
-        { id: 'donnees', libelle: 'Données', contenu: vueDonnees(p) },
-      ], ongletActif, id => (ongletActif = id)),
-    );
+    defilement.replaceChildren();
+    // Un panneau par intention ; les sections gardent leurs classes (tests, impression, export).
+    const remplir = (id: IdPanneau, ...enfants: (HTMLElement | null | undefined)[]): void => { nav.section(id).replaceChildren(...enfants.filter((x): x is HTMLElement => Boolean(x))); };
+    remplir('explorer', lieu, chiffres, filtresListe, zoneHaies);
+    remplir('cles', zonePriorites, sensibilite);
+    remplir('restaurer', zoneCandidats, zoneScenarios);
+    remplir('historique', historique, mailles?.element);
+    remplir('selection', zoneSelection, exports.element);
+    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, el('h3', {}, 'Fond de carte'), boutonFond, el('p', { class: 'aide' }, 'Le Plan IGN est chargé depuis un service externe ; sans lui, aucune requête ne sort du site.')));
+    remplir('sources', vueDonnees(p));
+    remplir('offline', panneauHorsLigne());
+    // Rechargement voulu après préparation hors connexion : le module rouvre sa section, on rouvre son panneau.
+    if (nav.section('offline').querySelector('details.hors-ligne[open]')) nav.ouvrir('offline');
     rendreHaies(e, p);
     if (!carte) chargerCarte(p);
     else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
   };
 
-  /** Ouvre l’onglet Données, éventuellement sur une ancre (source, définition), et y place le focus. */
+  /** Ouvre le panneau Sources, éventuellement sur une ancre (source, définition), et y place le focus. */
   const ouvrirDonnees = (cible?: string): void => {
-    vue('liste');
-    const onglet = defilement.querySelector<HTMLButtonElement>('[role="tab"][aria-controls$="donnees-panneau"]');
-    onglet?.click();
+    nav.ouvrir('sources');
     const el2 = cible ? document.getElementById(cible) : null;
     if (el2) {
       if (!el2.hasAttribute('tabindex')) el2.setAttribute('tabindex', '-1');
       el2.scrollIntoView({ block: 'start' });
       el2.focus();
-    } else onglet?.focus();
+    } else lateral.querySelector<HTMLElement>('#titre-panneau')?.focus();
   };
-  boutonDonnees.addEventListener('click', () => ouvrirDonnees());
+
+  /** Échap ferme, dans l’ordre : fiche, puis panneau (le focus revient à l’entrée du rail). */
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || ev.defaultPrevented || (ev.target as Element | null)?.closest?.('dialog')) return;
+    if (m.lire().objetId) { ev.preventDefault(); fermerFiche(); return; }
+    if (nav.actif() && (lateral.contains(document.activeElement) || nav.rail.contains(document.activeElement))) { ev.preventDefault(); nav.fermer(); }
+  });
 
   m.abonner((e, avant) => {
     const c = e.chargement;

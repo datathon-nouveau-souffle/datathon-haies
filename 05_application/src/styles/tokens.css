@@ -1,37 +1,66 @@
 /*
  * Tokens de design (DESIGN.md) — seule source des couleurs, tailles et espacements.
+ * Refonte option B (handoff du 10 nov. 2026) : ajouts marqués « NOUVEAU », palette carte à valider par l’équipe.
  * Contrastes mesurés par tests/unit/design/contrastes.test.ts (formule WCAG 2.x).
  */
 :root {
-  /* Couleurs — palette sobre, peu saturée */
+  /* Couleurs interface — inchangées */
   --color-background: #f7f8f6;
   --color-surface: #ffffff;
   --color-text: #24312e;
   --color-text-secondary: #5b6761;
   --color-accent: #486557;
-  --color-accent-strong: #3a5246; /* survol / appui de l’accent */
+  --color-accent-strong: #3a5246;
   --color-accent-soft: #e7ede8;
-  --color-border: #d9dfda; /* séparateur décoratif uniquement */
-  --color-control-border: #7b8981; /* bord fonctionnel d’un contrôle */
+  --color-border: #d9dfda;
+  --color-control-border: #7b8981;
   --color-water: #5d7584;
   --color-warning: #7b4e3d;
   --color-warning-soft: #f6efeb;
   --color-on-accent: #ffffff;
+  --color-skeleton: #eef1ec; /* NOUVEAU : état chargement */
 
-  /* Couches cartographiques : tons proches, différenciés par trait et densité */
-  --map-haie: #3f5a4d;
-  --map-bois: #8fa596;
-  --map-candidat: #486557;
-  --map-chemin: #7b8981;
-  --map-priorite: #a5532b; /* F09 : haie qui relie des bois (épaisseur + teinte distincte) */
+  /* Couches cartographiques — MODIFIÉ : rôles distincts (teinte + trait) */
+  --map-haie: #6b7770;            /* 1,5 px plein ; 2,25 px au zoom proche */
+  --map-haie-width: 1.5px;
+  --map-cle-faible: #b87a4b;      /* NOUVEAU : 3 px */
+  --map-priorite: #a5532b;        /* médiane du dégradé : 4,5 px */
+  --map-cle-forte: #8a3f1c;       /* NOUVEAU : 6 px */
+  --map-bois: #9db596;            /* MODIFIÉ : remplissage (décoratif) */
+  --map-bois-contour: #4f6b4a;    /* NOUVEAU : contour 1 px */
+  --map-candidat: #5e5a8c;        /* MODIFIÉ : ardoise violacée, 3 px, tirets 6/4 */
+  --map-candidat-dash: 6 4;
+  --map-selection: #24312e;       /* NOUVEAU : 6 px + halo blanc 2 px */
+  --map-selection-halo: #ffffff;
+  --map-chemin: #7b8981;          /* limites communales : 1,5 px, tirets 8/5 */
+  --map-limite-dash: 8 5;
 
-  /* Typographie système locale, échelle courte (rapport ≈ 1,125) */
+  /* NOUVEAU : densité par maille (vue d’ensemble, zoom < 13), km de haies / km² */
+  --map-densite-1: #eef1ec; /* < 4 */
+  --map-densite-2: #d3ddd3; /* 4–8 */
+  --map-densite-3: #b2c4b4; /* 8–12 */
+  --map-densite-4: #8ea893; /* 12–16 */
+  --map-densite-5: #6a8a74; /* > 16 */
+  --map-maille-partielle: #5b6761; /* contour tirets 3/2 */
+
+  /* NOUVEAU : différences historiques, divergente peu saturée (pertes hachurées) */
+  --map-diff-perte-forte: #c49a86;
+  --map-diff-perte: #e3d0c6;
+  --map-diff-stable: #eceee9;
+  --map-diff-gain: #c2d2c4;
+  --map-diff-gain-fort: #8ea893;
+  --map-diff-hachure: rgba(123, 78, 61, 0.6);
+  --map-diff-non-calcule: #5b6761; /* points sur fond blanc */
+
+  /* Typographie système locale */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --text-xs: 0.8125rem; /* 13 px : mentions de provenance */
-  --text-sm: 0.875rem; /* 14 px : libellés */
-  --text-md: 1rem; /* 16 px : texte courant */
-  --text-lg: 1.125rem; /* 18 px : titres de panneau */
-  --text-xl: 1.375rem; /* 22 px : titre de page */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* NOUVEAU : identifiant complet */
+  --text-2xs: 0.6875rem; /* NOUVEAU 11 px : libellés du rail et des onglets */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
   --leading-body: 1.55;
   --leading-tight: 1.25;
   --weight-regular: 400;
@@ -48,11 +77,22 @@
   /* Formes */
   --radius-control: 6px;
   --radius-panel: 8px;
+  --radius-pill: 999px;   /* NOUVEAU : puces */
+  --radius-sheet: 12px;   /* NOUVEAU : feuille mobile */
   --border-width: 1px;
   --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
-  --control-height: 40px; /* zone d’action confortable (≥ 24 px WCAG 2.5.8) */
+  --shadow-float: 0 2px 8px rgba(36, 49, 46, 0.12); /* NOUVEAU : fiche, menu Plus */
+  --control-height: 40px;
+  --chip-height: 32px;    /* NOUVEAU */
 
-  /* Disposition */
+  /* Disposition — MODIFIÉ */
   --header-height: 56px;
-  --sidebar-width: 400px;
+  --header-height-mobile: 48px;   /* NOUVEAU */
+  --rail-width: 72px;             /* NOUVEAU (56 px trop étroit pour « Hors connexion » à 11 px) */
+  --panel-width: 360px;           /* remplace --sidebar-width à l’étape coquille */
+  --sidebar-width: 400px;         /* TRANSITOIRE : disposition actuelle, retiré avec la coquille rail + panneau */
+  --fiche-width: 360px;           /* NOUVEAU */
+  --legend-width: 272px;          /* NOUVEAU */
+  --tabbar-height: 64px;          /* NOUVEAU : mobile */
+  --sheet-mid: 54%;               /* NOUVEAU : feuille à mi-hauteur */
 }

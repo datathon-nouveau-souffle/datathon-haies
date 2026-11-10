@@ -37,3 +37,25 @@ export function positionApresCadrage(emprise: readonly [number, number, number, 
   const [px, py] = merc(point[0], point[1]);
   return { x: taille.width / 2 + (px - (x0 + x1) / 2) * k, y: taille.height / 2 + (py - (y0 + y1) / 2) * k };
 }
+
+/** Navigation option B : ouvre un panneau du rail (sur mobile, Sources et Hors connexion passent par « Plus »). */
+export type Panneau = 'explorer' | 'cles' | 'restaurer' | 'historique' | 'selection' | 'couches' | 'sources' | 'offline';
+export async function ouvrirPanneau(page: Page, id: Panneau): Promise<void> {
+  const b = page.locator(`nav.rail button.rail-entree[data-panneau="${id}"]`);
+  await page.locator('nav.rail').waitFor();
+  const plus = page.locator('nav.rail .rail-plus');
+  if (!(await b.isVisible()) && (await plus.isVisible())) await plus.click();
+  if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click();
+}
+
+/** Mobile : montrer la carte entière (ferme la feuille). Bureau : la carte est toujours visible. */
+export async function voirCarte(page: Page): Promise<void> {
+  const fermer = page.getByRole('button', { name: 'Fermer le panneau' });
+  if (await fermer.isVisible()) await fermer.click();
+}
+
+/** Mobile : après voirCarte, rouvre le panneau qui était ouvert (ancien bouton « Liste »). */
+export async function revenirAuPanneau(page: Page): Promise<void> {
+  const id = await page.locator('#panneau').getAttribute('data-dernier');
+  if (id && !(await page.locator('#panneau').isVisible())) await ouvrirPanneau(page, id as Panneau);
+}

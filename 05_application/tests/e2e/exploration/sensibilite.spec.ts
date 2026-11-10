@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { servirFixtures } from '../../aide-navigateur';
+import { servirFixtures, ouvrirPanneau, voirCarte } from '../../aide-navigateur';
 
 test('sensibilité fictive : groupe avec égalités, changements, retour 0 m et fiche', async ({ page }, info) => {
   const erreurs: string[] = [];
   page.on('pageerror', e => erreurs.push(String(e)));
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/sensibilite/');
-  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   const pan = page.locator('details.sensibilite');
   await expect(pan.locator('.etat-sensibilite')).toHaveText('Stabilité non évaluée sur le pilote : démonstration fictive.');
   const resume = pan.getByRole('table', { name: 'Résultats par tolérance de raccord' });
@@ -48,25 +48,25 @@ test('sensibilité fictive : groupe avec égalités, changements, retour 0 m et 
 test('sensibilité : calcul incomplet et fichier invalide restent distincts', async ({ page }) => {
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/sensibilite-incomplete/');
-  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   const pan = page.locator('details.sensibilite');
   await pan.getByRole('combobox', { name: 'Tolérance à examiner' }).selectOption('raccord_2');
   await expect(pan.locator('.evaluation-variante')).toContainText('stabilité non évaluée');
   await expect(pan).toContainText('non calculé');
   await page.goto('/?paquet=essai/invalid/sensibilite-statistique/');
-  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   await expect(page.locator('details.sensibilite')).toContainText('fichier refusé ou non chargé');
   await expect(page.locator('.leaflet-container')).toHaveCount(1);
 });
 
 test('sensibilité réelle C1 : classement sensible, tailles et carte conservée', async ({ page, isMobile }) => {
   await page.goto('/');
-  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   const pan = page.locator('details.sensibilite');
   await expect(pan).toContainText('Classement sensible aux raccords');
   await expect(pan).toContainText('56 haies en tête');
   await expect(pan).toContainText('76 haies en tête');
   await expect(pan.getByRole('combobox')).toHaveCount(2);
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await expect(page.locator('.leaflet-container')).toBeVisible();
 });

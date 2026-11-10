@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { servirFixtures } from '../../aide-navigateur';
+import { servirFixtures, ouvrirPanneau } from '../../aide-navigateur';
 
 test('export : sélection masquée, JSON exact, fiche locale, impression et retour clavier', async ({page,browser,isMobile},info)=>{
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/priorites/');
   await page.getByRole('button',{name:'Ajouter fixture_haies:0',exact:true}).click();
-  await page.getByRole('searchbox',{name:'Filtrer les identifiants de haie'}).fill('introuvable');
-  await page.getByText('Exporter / imprimer',{exact:true}).click();
+  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox',{name:'Filtrer les identifiants de haie'}).fill('introuvable');
+  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
   const pan=page.locator('details.exports');
   await expect(pan.locator('.compte-export')).toContainText('1 objet(s)');
   const [download]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger le JSON'}).click()]);
@@ -34,7 +34,7 @@ test('export : sélection masquée, JSON exact, fiche locale, impression et reto
 test('fiche HTML autonome : longue liste et PDF paginé sans ressource distante', async ({page,browser,isMobile},info)=>{
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/sensibilite/');
-  await page.getByText('Exporter / imprimer',{exact:true}).click();
+  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
   const pan=page.locator('details.exports');
   await pan.getByRole('combobox',{name:'Portée de l’export'}).selectOption('filtered');
   const [download]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger la fiche HTML'}).click()]);

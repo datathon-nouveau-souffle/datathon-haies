@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { servirFixtures } from '../../aide-navigateur';
+import { servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
 // Étape 13 — F12 sur fixtures : panneau candidats, statut, réserves D02, surlignage, chaîne multi-tronçons.
 const sansNbsp = (s: string) => s.replace(/\s/gu, ' ');
 
@@ -9,7 +9,7 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/candidats/');
   await page.waitForSelector('.tableau');
-  await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
   const panneau = page.locator('details.candidats');
   await expect(panneau).toContainText('pas des disparitions prouvées');
   expect(sansNbsp(await panneau.locator('.chiffres-candidats').innerText())).toContain('2 liaisons à examiner');
@@ -24,10 +24,10 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
   await expect(panneau.locator('.methode-candidats')).toContainText('socle EPSG:2154');
 
   await page.getByRole('checkbox', { name: /Mettre en évidence les liaisons candidates/ }).check();
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await expect(page.locator('.legende-candidats')).toBeVisible();
   await page.screenshot({ path: info.outputPath('candidats-carte.png') });
-  if (isMobile) await page.getByRole('button', { name: 'Liste', exact: true }).click();
+  if (isMobile) await revenirAuPanneau(page);
 
   // candidat multi-tronçons : gain non calculé, traçabilité source, montrer sur la carte
   const multi = panneau.locator('.liste-candidats details.candidat').nth(1);
@@ -40,7 +40,7 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
 
 test('candidats réels C1 : bilan complet et lecture progressive par année', async ({ page }) => {
   await page.goto('/');
-  await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
   const pan = page.locator('details.candidats');
   expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('6 224 liaisons');
   expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('28 525 tracés maintenus');
