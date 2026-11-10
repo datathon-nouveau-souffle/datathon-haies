@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the planned feature coverage, step order, folder structure and local links."""
 import json
+import os
 from pathlib import Path
 import re
 
@@ -28,7 +29,11 @@ def verify(root):
     for path in structure['feature_entrypoints'].values():
         assert (app / path).is_file(), path
     ignores = {'node_modules', 'dist', 'test-results', 'playwright-report'}  # dépendances et sorties générées
-    files = list(docs.rglob('*.md')) + [f for f in app.rglob('README.md') if not ignores & set(f.relative_to(app).parts)]
+    files = list(docs.rglob('*.md'))
+    for dossier, sous_dossiers, noms in os.walk(app):
+        sous_dossiers[:] = [n for n in sous_dossiers if n not in ignores]
+        if 'README.md' in noms:
+            files.append(Path(dossier) / 'README.md')
     files += [root / 'DEMARRER_ICI.md']
     errors = []
     for file in files:

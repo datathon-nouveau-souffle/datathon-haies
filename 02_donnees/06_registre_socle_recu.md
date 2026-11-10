@@ -72,3 +72,7 @@ Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, E
 Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.
 
 Routes/hydrographie : préparées mais non livrées dans PR40 ; fonctionnalité isolée à la demande de Rayan après revue de Marius, en attente de décision distincte.
+
+## PR41 : repères finalisés à la demande
+
+Rayan autorise la finalisation et la fusion après contrôles. Routes20617/hydro3160 : mêmes entrées et archive que le brouillon, dates du registre, observation non datée. Seuls geometry/source_uid sont lus pour le dessin ; lecture différée à l’activation, copie complète explicite pour le hors ligne. Aucun calcul de graphe ou faisabilité. Les indications de retrait PR40 décrivent la séparation précédente.

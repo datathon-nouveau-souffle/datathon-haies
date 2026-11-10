@@ -18,12 +18,3 @@ test('historique : provenance du cliché sans phrase contradictoire de 2016',asy
  await expect(page.locator('#source-H11')).not.toContainText('ne sont pas dans ce paquet');
  await expect(page.locator('#source-pilote_fr2502014')).toContainText('découper ce cliché');
 });
-
-test('PR40 : aucune couche routes/hydro chargée au démarrage',async({page})=>{
- const requetes:string[]=[];page.on('request',r=>requetes.push(r.url()));
- await page.goto('/');await expect(page.locator('.zone-haies button.lien-objet').first()).toBeVisible();
- await page.getByText('Couches de contexte',{exact:true}).click();
- await expect(page.getByRole('checkbox',{name:'Routes — contexte IGN'})).toHaveCount(0);
- await expect(page.getByRole('checkbox',{name:'Hydrographie — contexte IGN'})).toHaveCount(0);
- expect(requetes.filter(u=>u.includes('/contexte.json'))).toEqual([]);
-});

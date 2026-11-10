@@ -318,13 +318,23 @@
     "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
   },
   "corrections_audit": {
-    "status": "reprise_apres_revue_marius",
+    "status": "fusionne_pr40",
     "branch": "codex/corrections-audit-final",
     "base": "9b696db",
     "commit": "f31d9c0c90e7ac557bce976f074c3a216dfe3f99",
     "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40",
     "scope": "A1–A6, durcissement sous python -O ; polygones ; F03 routes/hydro retiré et isolé sur codex/contexte-f03-separe",
     "proof": "Tableau de clôture audit/CORRECTIONS_2026-11-09.md ;214+1ignoré,215réels,Chromium111+5ignorés ; données scientifiques inchangées, archives historiques comparées, contexte reproduit, paquet final contrôlé avant remise.",
-    "limits": "Revalidation Linux et paquet du nouveau commit à constater avant fusion ; pas de validation écologique."
+    "limits": "Revalidation Linux et paquet du nouveau commit à constater avant fusion ; pas de validation écologique.",
+    "merge_commit": "a1669147d54c7f9730fb9d9afc964cb5b13a78bd"
+  },
+  "proposition_f03": {
+    "status": "verification_pr41",
+    "branch": "codex/contexte-f03-separe",
+    "pr": 41,
+    "authorization": "Rayan autorise finalisation et fusion après contrôles",
+    "scope": "Chargement réellement différé, provenance du registre ; aucune modification scientifique",
+    "next_action": "Contrôles complets et CI puis fusion ; paquet du commit propre",
+    "proof": "npm ci/build ;218+1ignoré puis219réels ; Chromium113+5ignorés ; Python51+3sous -O ; préparation112docs/diff OK ; CI du commit avant fusion"
   }
 }

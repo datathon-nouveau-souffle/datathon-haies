@@ -108,6 +108,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
   await Promise.all(
     EXTENSIONS.map(async nom => {
       const fichier = manifeste?.fichiers[nom];
+      if(nom==='contexte'){ definir(nom,{etat:'absente',raison:'Chargement à la demande.'});return; }
       if (!fichier) {
         definir(nom, { etat: 'absente', raison: manifeste ? `Extension « ${nom} » non fournie par ce paquet.` : 'Paquet v0.2 sans paquet.json : extension non disponible.' });
         return;
@@ -154,6 +155,24 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
     if (!refsOk || !codesOk) extensions.secteurs = { etat: 'invalide', problemes: [{ code: 'reference_orpheline', gravite: 'erreur', fichier: 'secteurs.json', chemin: '', message: 'Sources ou communes des statistiques absentes ou invalides.' }] };
   }
 
+  let lectureContexte: Promise<Disponibilite<FichiersExtensions['contexte']>> | undefined;
+  const chargerContexte = (): Promise<Disponibilite<FichiersExtensions['contexte']>> => {
+    if(lectureContexte)return lectureContexte;
+    lectureContexte=(async()=>{
+      const fichier=manifeste?.fichiers.contexte;
+      if(!fichier)return {etat:'absente' as const,raison:'Contexte non fourni.'};
+      const l=await lireJson(lecteur,baseAbs,fichier);
+      if(!l.ok)return {etat:'erreur' as const,message:messageEchec(l.echec)};
+      const v=validerExtension('contexte',fichier,l.json,index.troncons,coeur.metadata.millesime);
+      if(!v.ok || !v.valeur)return {etat:'invalide' as const,problemes:v.problemes};
+      const f=v.valeur,sources=extensions.sources;
+      if(f.fictif!==coeur.metadata.fictif || sources.etat!=='disponible' || f.couches.some(c=>!sources.donnees.sources.some(s=>s.source_id===c.source_id && s.statut==='controlee' && s.millesime===c.millesime && s.date_recuperation===c.date_recuperation && s.empreinte_sha256===c.entree_sha256)))
+        return {etat:'invalide' as const,problemes:[{code:'reference_orpheline' as const,gravite:'erreur' as const,fichier,chemin:'couches',message:'Provenance du contexte incompatible.'}]};
+      return gelerProfond({etat:'disponible' as const,donnees:f});
+    })().then(r=>{if(r.etat!=='disponible')lectureContexte=undefined;return r;});
+    return lectureContexte;
+  };
+
   // Sensibilité D03 : même paquet et, en réel, même référence D01 contrôlée.
   const sensibilite = extensions.sensibilite;
   if (sensibilite.etat === 'disponible') {
@@ -199,6 +218,7 @@ export async function chargerPaquet(base: string, options: OptionsChargement = {
   gelerProfond(coeur);
   for (const e of Object.values(extensions)) gelerProfond(e);
   const paquet: PaquetDonnees = gelerProfond({
+    chargerContexte,
     version: {
       coeur: '0.2',
       manifeste: manifeste ? '0.3' : null,

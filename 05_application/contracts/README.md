@@ -178,3 +178,7 @@ Les géométries du cœur, candidats, communes et mailles passent désormais une
 
 
 Les sources historiques sont spécifiques à chaque année et à leur limite de découpe. Les exports décrivent séparément le réseau d’étude H11 entier et les statistiques/historiques découpés au périmètre officiel. Les paramètres et valeurs de D01/D03, candidats et restaurations sont inchangés.
+
+## PR41 : lecture différée du contexte
+
+Le paquet validé reste immuable : `extensions.contexte` signale la lecture différée, `chargerContexte()` renvoie une disponibilité indépendante gelée après validation de structure, IDs, provenance/source/date/empreinte et fictif. Aucun graphe navigateur. La méthode optionnelle préserve les consommateurs construisant un paquet sans contexte. Deux appels concurrents partagent la même lecture ; un échec n’est pas mis en cache définitivement. La carte reçoit seulement le produit validé via son port ; une ancienne vue détruite n’active aucune couche. L’absence d’extension reste compatible. La préparation hors connexion est une demande explicite de copie complète, distincte du démarrage ordinaire sans lecture de contexte.

@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "IGN_troncon_de_route.gpkg": {
+      "sha256": "21da974ecb8964268e80f098a991b7b5c912a7628327d65b80b2f6407de7b971",
+      "objets": 20617,
+      "epsg": 2154,
+      "champs_lus": [
+        "geometry",
+        "source_uid"
+      ],
+      "transformation": "simplification5m,2D,EPSG4326,6decimales ; aucune mesure ou contrainte de franchissement"
+    },
+    "IGN_troncon_hydrographique.gpkg": {
+      "sha256": "436355ffffe905bca0ad1f8e4d1f88782f58e927bb8a620c11c5c51b7345f8a6",
+      "objets": 3160,
+      "epsg": 2154,
+      "champs_lus": [
+        "geometry",
+        "source_uid"
+      ],
+      "transformation": "simplification5m,2D,EPSG4326,6decimales ; aucune mesure ou contrainte de franchissement"
+    }
+  },
+  "archive_octets": 595747,
+  "archive_sha256": "d67b370f87adb5bb0795976f5fefd47269c05b9d248b5144a467706a0235dba0"
+}

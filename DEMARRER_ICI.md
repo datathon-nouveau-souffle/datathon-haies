@@ -13,3 +13,5 @@ Une nouvelle IA peut reprendre le travail depuis cette page, sans historique de 
 **État courant : étapes1–18 fusionnées dans main (PR39,9b696db). Corrections de l’audit final en cours sur une branche dédiée ; lire REPRISE avant toute action.** Le diagnostic est structurel ; décisions D01–D03 et limites dans docs/mvp/. Les données fictives restent isolées des produits réels.
 
 Le tableau de reprise et la réalité Git priment sur cette indication initiale lorsqu’un lot ultérieur est livré. Aucun jeton, fichier local personnel ou chat précédent n’est nécessaire pour comprendre les documents. L’accès GitHub et aux données doit naturellement exister dans l’environnement de l’IA.
+
+**Reprise PR41 : main intègre PR40 (a166914). Rayan autorise la finalisation/fusion des repères après contrôles ; lecture différée implémentée. Lire REPRISE et la PR41 pour les contrôles propres à cette version.**

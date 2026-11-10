@@ -86,6 +86,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
 
   const styles = lireStyles();
   const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
+  let contexteFourni: import('../core/contracts/contexte').FichierContexte | null = null;
+  const contextes=new Map<string,L.LayerGroup>();
   const grille=L.layerGroup();
   let legendeGrille: L.Control|null=null;
   const restaurationLayer=L.layerGroup();
@@ -130,6 +132,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
 
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
+      contexteFourni=null;
+      for(const groupe of contextes.values()) {groupe.remove();groupe.clearLayers();}contextes.clear();
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
@@ -268,7 +272,19 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       visibles = ids;
       for (const id of index.keys()) restyler(id);
     },
+    fournirContexte(c) {contexteFourni=c;},
     activerCouche(couche, active) {
+      if(couche==='routes'||couche==='hydrographie') {
+        const donnees=contexteFourni?.couches.find(c=>c.id===couche);
+        if(!donnees)return;
+        let groupe=contextes.get(couche);
+        if(active&&!groupe) {
+          const geo=L.geoJSON({type:'FeatureCollection',features:donnees.features} as unknown as GeoJSON.FeatureCollection,
+            {interactive:false,style:{className:'contexte-'+couche,color:couleur(couche==='routes'?'--map-chemin':'--color-water'),weight:couche==='routes'?1.5:2,opacity:0.7}});
+          groupe=L.layerGroup([geo]);contextes.set(couche,groupe);groupe.addTo(carte);geo.bringToBack();
+        } else if(groupe) {if(active){groupe.addTo(carte);groupe.eachLayer(l=>(l as L.GeoJSON).bringToBack());}else groupe.remove();}
+        return;
+      }
       if (couche === 'fond') {
         if (active && !fond) {
           signalerFond('chargement');

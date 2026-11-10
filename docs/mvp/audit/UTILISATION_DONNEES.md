@@ -12,8 +12,8 @@
 | H11 CR/ZB | Même source | Nature, geometry | Catégories historiques et ambiguïtés D02 ; exclus du graphe classé | Pas d’assimilation à une haie du graphe |
 | Périmètre FR2502014 | DREAL, LO2, millésime d’observation non fixé | SITECODE, geometry | Sélection du site, découpe statistiques/historique/grille ; provenance historique désormais incluse | Calcul de délimitation conservé ; ne découpe pas le réseau H11 |
 | ADMIN EXPRESS2026 | IGN, LO2 documentée ; réception8/11 | code_insee, nom_officiel, geometry | 29 communes, recherche et statistiques : secteurs/preparer.py ; F02/F03/F06 | Calcul/affichage, limites2026 distinctes des haies2016 |
-| IGN routes,20 617objets | LO2 relue sur fiche IGN BD TOPO et texte Etalab le9/11 ; extrait WFS reçu7/11, observation non datée | geometry/source_uid seulement | Préparées ; proposition de repères visuels isolée après revue, aucune lecture par PR40 | Hors livraison PR40 ; décision distincte requise, aucune coupure, trafic ou faisabilité déduits |
-| IGN hydrographie,3 160objets | Même licence/réception ; observation non datée | geometry/source_uid seulement | Préparée ; proposition isolée après revue, aucune lecture par PR40 | Hors livraison PR40 ; aucun effet hydrologique ou écologique déduit |
+| IGN routes,20 617objets | LO2 relue sur fiche IGN BD TOPO et texte Etalab le9/11 ; extrait WFS reçu7/11, observation non datée | geometry/source_uid seulement | PR41 : geometry/source_uid, contexte/preparer.py, affichage à la demande après validation | PR41 autorisée par Rayan ; contexte visuel seulement, aucune coupure, trafic ou faisabilité déduits |
+| IGN hydrographie,3 160objets | Même licence/réception ; observation non datée | geometry/source_uid seulement | PR41 : geometry/source_uid, affichage à la demande après validation | PR41 : aucun effet hydrologique ou écologique déduit |
 | Fond IGN facultatif | Attribution/conditions documentées dans F21, pas de tuile embarquée | Images demandées si activées | Adaptateur uniquement, nécessiteInternet ; aucune donnée du graphe | Contexte distant explicite |
 
 Après revue de Marius, Rayan demande de sortir les routes et l’hydrographie de PR40. Ces données sont préparées mais ne sont plus consommées par cette version. Aucun calcul scientifique n'en dépend. Le socle comprend 19 copies, dont sept alimentent cette livraison : six H11 et la limite officielle. Douze restent hors du MVP ; ADMIN EXPRESS est reçu séparément.
@@ -46,3 +46,7 @@ Pour les jeux non intégrés, le CSV conserve la licence et le statut tels que r
 - Géométries/mesures des archives historiques comparées avant/après : seuls sources.json et les empreintes d’archive changent.
 - D01, candidats, restaurations et sensibilité : fichiers producteurs non modifiés ; mêmes paramètres, rangs et dénominateurs.
 - La livraison distingue SHA/tailles des archives versionnées et des fichiers réellement servis, et refuse les builds d’un autre commit ou d’un arbre modifié.
+
+## Finalisation séparée PR41
+
+Après retrait de PR40, Rayan autorise la finalisation des repères en PR41 : neuf des19copies alimentent cette version (sixH11, site, routes, hydro), dix restent hors périmètre ; ADMIN EXPRESS séparé. Lecture de contexte uniquement à l’activation, ou lors de la préparation complète hors connexion explicitement demandée. Les passages ci-dessus relatifs à PR40 restent historiques. Aucun calcul scientifique ajouté.
