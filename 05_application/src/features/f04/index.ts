@@ -2,6 +2,7 @@
 // `contenuFiche` est pur (testable sans navigateur) ; `construireFiche` le rend en DOM.
 // Règles : null → « non calculé » ; 0 calculé → « 0 (calculé) » ; attributs source séparés des résultats ;
 // état de référence daté ; aucune hauteur/largeur inventée ; aucune note de biodiversité.
+import { nomCourt } from '../../shared/format/noms';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { Boisement, Troncon } from '../../core/contracts/v0_2';
 import { longueur, nombre, surface } from '../../shared/format/nombres';
@@ -44,7 +45,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   const ind = p.metadata.indicateur;
   const provenance: Ligne[] = [
     { libelle: 'Source', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.producteur ?? p.metadata.source },
-    { libelle: 'Licence', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.licence ?? null, absent: 'non documentée dans ce paquet' },
+    { libelle: 'Licence', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.licence ?? null, absent: 'non documentée dans ces données' },
     { libelle: 'Millésime de référence', valeur: String(millesime) },
     { libelle: 'Paramètres de calcul', valeur: `${p.version.parametres_hash.slice(0, 12)}…`, exacte: p.version.parametres_hash },
     { libelle: 'Nature des données', valeur: p.fictif ? 'Fictives (démonstration)' : 'Réelles' },
@@ -52,7 +53,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   if (o.genre === 'boisement') {
     const b = o.objet.properties;
     return {
-      titre: `Boisement ${b.id}`,
+      titre: nomCourt(b.id, 'Boisement'),
       sousTitre: 'Boisement',
       reference: `Présent dans la référence ${millesime}. Aucune affirmation sur son état actuel.`,
       source: [
@@ -67,7 +68,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   const t = o.objet.properties;
   const candidat = t.etat === 'candidat_restauration';
   return {
-    titre: `${NATURES[t.nature] ?? t.nature} ${t.id}`,
+    titre: nomCourt(t.id, candidat ? 'Candidat' : NATURES[t.nature] ?? t.nature),
     sousTitre: ETATS[t.etat] ?? t.etat,
     reference: candidat
       ? 'Tronçon candidat : liaison envisagée, absente de la référence. Ce n’est pas une haie existante.'
@@ -82,7 +83,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
       {
         libelle: ind ? `${ind.libelle ?? ind.id}` : 'Indicateur de connectivité',
         valeur: valeurCalculee(t.dpc, ind?.unite ?? null),
-        absent: ind ? 'non calculé' : p.extensions.priorites.etat === 'disponible' ? 'non calculé (D01 a retenu l’influence structurelle, expliquée ci-dessous)' : 'non calculé (aucun indicateur livré dans ce paquet ; voir D01)',
+        absent: ind ? 'non calculé' : p.extensions.priorites.etat === 'disponible' ? 'non calculé (l’influence sur les liaisons entre bois est expliquée ci-dessous)' : 'non calculé (aucun indicateur livré pour ces données)',
         ...(t.dpc !== null ? { exacte: String(t.dpc) } : {}),
       },
     ],
@@ -138,6 +139,7 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),
     el('details', { class: 'fiche-definitions' }, el('summary', {}, 'Définitions des champs'), blocDefinitions(CLES_FICHE[o.genre])),
     el('div', { class: 'rangee fiche-actions' }, selection, reseau, fermer),
+    el('p', { class: 'fiche-identifiant' }, 'Identifiant complet : ', el('code', {}, o.objet.properties.id)),
   );
   const idTitre = `fiche-${o.objet.properties.id}`.replace(/[^\w-]/g, '_');
   titre.id = idTitre;

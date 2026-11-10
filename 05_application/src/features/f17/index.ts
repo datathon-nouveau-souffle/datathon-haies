@@ -1,3 +1,4 @@
+import { nomCourt } from '../../shared/format/noms';
 import { perimetres } from '../../core/data/perimetres';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { VarianteSensibilite } from '../../core/contracts/sensibilite';
@@ -18,7 +19,7 @@ export function panneauSensibilite(p: PaquetDonnees, ouvrir: (id: string) => voi
     panneau.append(el('p', { class: 'aide' }, entreesFonction(p, 'F17').etat === 'en_erreur'
       ? 'Sensibilité indisponible : fichier refusé ou non chargé. La carte reste consultable.'
       : 'Stabilité non évaluée : les variantes réelles attendent la règle de raccord exacte et les calculs de C1.'),
-    el('p', { class: 'aide' }, 'D03 fixe les tolérances et les critères. La distance de dispersion et le poids des bois ne sont pas testés.'));
+    el('p', { class: 'aide' }, 'Les tolérances et les critères ont été fixés par l’équipe. La distance de dispersion et le poids des bois ne sont pas testés.'));
     return panneau;
   }
   const f = ext.donnees;
@@ -39,7 +40,7 @@ export function panneauSensibilite(p: PaquetDonnees, ouvrir: (id: string) => voi
       { titre: 'Comparaison à 0 m', valeur: v => `Jaccard ${n(v.comparaison.jaccard, 4)} ; Spearman ${n(v.comparaison.spearman, 4)}`,
         rendu: v => el('div', { class: 'mesures-variante' }, el('span', {}, `Jaccard ${n(v.comparaison.jaccard, 4)}`), el('span', {}, `Spearman ${n(v.comparaison.spearman, 4)}`)) },
     ], ordre),
-    el('p', { class: 'aide' }, 'Critères D03 : Jaccard ≥ 0,80 et Spearman ≥ 0,90 pour chacune des tolérances 1, 2 et 5 m. Le test à 10 m est rapporté séparément. Spearman : rangs moyens sur les haies à effet positif dans au moins une des deux variantes. Une série constante ne permet pas de le calculer. Les décisions utilisent les valeurs non arrondies.'));
+    el('p', { class: 'aide' }, 'Critères : Jaccard ≥ 0,80 et Spearman ≥ 0,90 pour chacune des tolérances 1, 2 et 5 m. Le test à 10 m est rapporté séparément. Spearman : rangs moyens sur les haies à effet positif dans au moins une des deux variantes. Une série constante ne permet pas de le calculer. Les décisions utilisent les valeurs non arrondies.'));
 
   const choix = el('select', { 'aria-label': 'Tolérance à examiner' }, ...ordre.map(v => el('option', { value: v.variante_id }, `${v.tolerance_m} m${v.tolerance_m === 10 ? ' — test séparé' : v === ref ? ' — référence' : ''}`)));
   choix.value = ref.variante_id;
@@ -69,13 +70,13 @@ export function panneauSensibilite(p: PaquetDonnees, ouvrir: (id: string) => voi
       return filtre.value === 'groupe' ? tete.has(id) || teteRef.has(id) : filtre.value !== 'changements' || a.paires_perdues !== b.paires_perdues || a.rang !== b.rang;
     });
     const listeIds = (titre: string, ids: string[]): HTMLElement => el('details', {}, el('summary', {}, `${titre} : ${ids.length}${complets ? '' : ' (partiel)'}`),
-      el('ul', {}, ...ids.map(id => el('li', {}, bouton({ libelle: id, variante: 'discret', surClic: () => ouvrir(id) })))));
+      el('ul', {}, ...ids.map(id => el('li', {}, bouton({ libelle: nomCourt(id), variante: 'discret', surClic: () => ouvrir(id) })))));
     resultat.replaceChildren(
       el('p', { class: 'evaluation-variante', role: 'status' }, `${v.tolerance_m} m${v.tolerance_m === 10 ? ' — test séparé' : ''} : ${evaluation(v)}${p.fictif ? ' sur cet exemple fictif' : ''}.`),
       listeIds('Entrées dans le groupe', entrees), listeIds('Sorties du groupe', sorties),
       el('p', { class: 'aide' }, 'Détail : faites défiler le tableau horizontalement pour lire toutes les colonnes (flèches au clavier).'),
       tableau(`Haies examinées : ${ids.length} (${Math.min(limite, ids.length)} affichées)`, [
-        { titre: 'Haie', valeur: (id: string) => id, entete: true, rendu: id => bouton({ libelle: id, variante: 'discret', surClic: () => ouvrir(id) }) },
+        { titre: 'Haie', valeur: (id: string) => nomCourt(id), entete: true, rendu: id => bouton({ libelle: nomCourt(id), variante: 'discret', surClic: () => ouvrir(id) }) },
         { titre: 'Paires perdues (réf. → variante)', valeur: id => `${n(base.get(id)!.paires_perdues)} → ${n(courant.get(id)!.paires_perdues)}` },
         { titre: 'Influence % (réf. → variante)', valeur: id => `${n(base.get(id)!.valeur, 3)} → ${n(courant.get(id)!.valeur, 3)}` },
         { titre: 'Rang dense (réf. → variante)', valeur: id => `${n(base.get(id)!.rang)} → ${n(courant.get(id)!.rang)}` },
@@ -92,7 +93,7 @@ export function panneauSensibilite(p: PaquetDonnees, ouvrir: (id: string) => voi
     el('label', {}, 'Haies à examiner', filtre), resultat,
     el('details', { class: 'methode-sensibilite' }, el('summary', {}, 'Méthode et provenance'),
       el('p', {}, `Cliché ${f.millesime}. ${f.provenance.producteur}. Règle de raccord : ${f.provenance.regle_raccord}`),
-      el('p', { class: 'aide empreinte-sensibilite' }, `Empreinte de l’entrée C1 : ${f.provenance.entree_sha256}. Paramètres du paquet : ${f.paquet_parametres_hash}.`),
+      el('p', { class: 'aide empreinte-sensibilite' }, `Empreinte des données d’entrée : ${f.provenance.entree_sha256}. Paramètres des données : ${f.paquet_parametres_hash}.`),
       el('p', {}, 'Chaque influence utilise le nombre de paires reliées de sa variante comme dénominateur. Les rangs denses affichés diffèrent des rangs moyens utilisés pour Spearman. Les groupes vides et les calculs incomplets ne permettent aucune qualification de stabilité. Aucun scénario de restauration comparé dans ce rapport.'),
       el('p', {}, 'Distance de dispersion et poids des bois : non testés. La stabilité ne démontre ni utilisation par une espèce ni pertinence actuelle de travaux.')));
   rendre();

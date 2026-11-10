@@ -1,3 +1,5 @@
+import type { Troncon } from '../../core/contracts/v0_2';
+import { nomCourt, numeroCourt } from '../../shared/format/noms';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { Emprise } from '../../core/contracts/ports';
 import { empriseDe } from '../../core/data/geometrie';
@@ -9,18 +11,31 @@ export function creerIndex(p: PaquetDonnees): (texte: string) => readonly Result
     genre: 'commune' as const, id: c.properties.code, nom: c.properties.nom,
     couverture: c.properties.couverture, emprise: empriseDe([c.geometry.coordinates]),
   })) : [];
+  let numeros: Map<string, Troncon> | null = null;
+  /** Index paresseux numéro final → tronçon ; un numéro présent dans plusieurs couches n’est pas résolu (ambigu). */
+  const parNumero = (): Map<string, Troncon> => {
+    if (numeros) return numeros;
+    const m = new Map<string, Troncon>(); const doublons = new Set<string>();
+    for (const t of p.troncons) { const k = numeroCourt(t.properties.id); if (k === null) continue; if (m.has(k)) doublons.add(k); m.set(k, t); }
+    for (const k of doublons) m.delete(k);
+    return (numeros = m);
+  };
   return texte => {
     const q = normaliser(texte); if (!q) return [];
-    const exact = p.index.troncons.get(texte.trim());
+    // Identifiant complet, ou nom court « Haie 6271 » / « 6271 » (numéro final unique sur le pilote).
+    const n = /^(?:haie\s*)?(\d+)$/i.exec(texte.trim())?.[1];
+    const exact = p.index.troncons.get(texte.trim()) ?? (n !== undefined ? parNumero().get(n) : undefined);
     const resultats = communes.filter(c => normaliser(c.nom).startsWith(q) || c.id.startsWith(q));
     resultats.sort((a,b) => Number(normaliser(b.nom) === q || b.id === q) - Number(normaliser(a.nom) === q || a.id === q) || a.nom.localeCompare(b.nom, 'fr') || a.id.localeCompare(b.id));
-    return [...(exact ? [{ genre: 'haie' as const, id: exact.properties.id, nom: exact.properties.id, couverture: '', emprise: empriseDe([exact.geometry.coordinates]) }] : []), ...resultats];
+    const haie = exact ? [{ genre: 'haie' as const, id: exact.properties.id, nom: nomCourt(exact.properties.id), couverture: '', emprise: empriseDe([exact.geometry.coordinates]) }] : [];
+    // Identifiant complet ou « Haie N » : la haie d’abord ; simple nombre : les communes (code INSEE) d’abord.
+    return /^haie/i.test(texte.trim()) || p.index.troncons.has(texte.trim()) ? [...haie, ...resultats] : [...resultats, ...haie];
   };
 }
 export function rechercheSecteur(p: PaquetDonnees, choisir: (r: ResultatRecherche) => void): HTMLElement {
   const chercher = creerIndex(p);
   const champRecherche = champ({ libelle: 'Rechercher une commune ou un identifiant exact', nom: 'lieu', type: 'search',
-    indication: 'Nom, code INSEE ou identifiant complet…', aide: 'Communes du pilote uniquement. Un lieu absent n’est pas un territoire sans haie.' });
+    indication: 'Ex. Almenêches, 61002 ou Haie 6271', aide: 'Communes du pilote uniquement. Un lieu absent n’est pas un territoire sans haie.' });
   const liste = el('div', { id: `${champRecherche.input.id}-resultats`, role: 'listbox', 'aria-label': 'Résultats de recherche' });
   const message = el('p', { class: 'aide', role: 'status' });
   const input = champRecherche.input;
@@ -40,7 +55,7 @@ export function rechercheSecteur(p: PaquetDonnees, choisir: (r: ResultatRecherch
       b.addEventListener('click', () => valider(r)); return b;
     }));
     input.setAttribute('aria-expanded',String(resultats.length > 0)); input.removeAttribute('aria-activedescendant');
-    message.textContent = !input.value.trim() ? '' : resultats.length ? 'Choisissez un résultat (flèches puis Entrée).' : 'Aucune correspondance dans le paquet ; le lieu peut être hors couverture. La carte est conservée.';
+    message.textContent = !input.value.trim() ? '' : resultats.length ? 'Choisissez un résultat (flèches puis Entrée).' : 'Aucune correspondance dans les données. Le lieu peut être hors couverture ; la carte est conservée.';
   });
   input.addEventListener('keydown', e => {
     // Échap ferme d’abord les suggestions ; il ne remonte pas jusqu’à la fermeture du panneau.

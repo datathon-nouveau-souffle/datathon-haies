@@ -45,7 +45,8 @@ export async function ouvrirPanneau(page: Page, id: Panneau): Promise<void> {
   await page.locator('nav.rail').waitFor();
   const plus = page.locator('nav.rail .rail-plus');
   if (!(await b.isVisible()) && (await plus.isVisible())) await plus.click();
-  if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click();
+  const devantFiche = await page.locator('.app[data-premier="fiche"] .fiche-flottante:not([hidden])').count() > 0 && await plus.isVisible();
+  if ((await b.getAttribute('aria-expanded')) !== 'true' || devantFiche) await b.click();
 }
 
 /** Mobile : montrer la carte entière (ferme la feuille). Bureau : la carte est toujours visible. */
@@ -58,4 +59,11 @@ export async function voirCarte(page: Page): Promise<void> {
 export async function revenirAuPanneau(page: Page): Promise<void> {
   const id = await page.locator('#panneau').getAttribute('data-dernier');
   if (id && !(await page.locator('#panneau').isVisible())) await ouvrirPanneau(page, id as Panneau);
+}
+
+/** Ouvre un panneau puis s’assure que sa section (summary) est dépliée, sans la replier si elle l’est déjà. */
+export async function ouvrirSection(page: Page, id: Panneau, titre: string, options?: { exact?: boolean }): Promise<void> {
+  await ouvrirPanneau(page, id);
+  const resume = page.getByText(titre, options).locator('xpath=ancestor-or-self::summary').first();
+  if (!(await resume.evaluate(e => (e.parentElement as HTMLDetailsElement).open))) await resume.click();
 }
