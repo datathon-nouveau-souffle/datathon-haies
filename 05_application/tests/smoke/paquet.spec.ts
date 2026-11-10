@@ -45,7 +45,9 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
     await voirCarte(page);
     await expect(page.locator('.lateral')).toBeHidden();
   }
-  await expect(page.getByRole('list', { name: 'Légende de la carte' })).toContainText('Hydrographie (contexte) (indisponible)');
+  // Légende limitée aux couches actives : l’hydrographie non cochée n’y figure pas.
+  await expect(page.getByRole('list', { name: 'Légende de la carte' })).toContainText('Haie existante');
+  await expect(page.getByRole('list', { name: 'Légende de la carte' })).not.toContainText('Hydrographie');
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('app-carte.png') });
   expect(erreurs).toEqual([]);

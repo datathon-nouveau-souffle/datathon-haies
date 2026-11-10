@@ -323,3 +323,9 @@
   .partage-bascule .bouton { background: var(--color-surface); min-height: 32px; }
   .partage-bascule .bouton[aria-pressed="true"] { background: var(--color-text); color: var(--color-surface); }
 }
+
+/* Écran E : une case par couche, 44 px, échantillon du trait exact avant le libellé. */
+.contexte-couches { display: grid; gap: var(--space-1); }
+.case-couche { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); font-size: var(--text-sm); cursor: pointer; }
+.case-couche:has(input:checked) { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.case-couche input { flex: none; width: 18px; height: 18px; }

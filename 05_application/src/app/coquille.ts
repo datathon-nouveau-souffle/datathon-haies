@@ -89,16 +89,19 @@ function vueDonnees(p: PaquetDonnees): HTMLElement {
   );
 }
 
-function legendeCarte(p: PaquetDonnees): HTMLElement {
+/** Légende limitée aux couches présentes et actives ; une couche absente est expliquée dans Sources, pas ici. */
+function legendeCarte(p: PaquetDonnees, actives: ReadonlySet<string> = new Set(['boisements'])): HTMLElement {
   const a = (pred: (t: Troncon) => boolean): boolean => p.troncons.some(pred);
-  return legende('Légende de la carte', [
-    { motif: 'haie', libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
-    { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
-    { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
-    { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
-    { motif: 'route', libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
-    { motif: 'eau', libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
-  ]);
+  const entrees = [
+    { motif: 'haie' as const, libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
+    { motif: 'candidat' as const, libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
+    { motif: 'chemin' as const, libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
+    { motif: 'bois' as const, libelle: 'Boisement', disponible: p.boisements.length > 0 && actives.has('boisements') },
+    { motif: 'limite' as const, libelle: 'Limite communale', disponible: actives.has('communes') },
+    { motif: 'route' as const, libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) && actives.has('routes') },
+    { motif: 'eau' as const, libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) && actives.has('hydrographie') },
+  ];
+  return legende('Légende de la carte', entrees.filter(e => e.disponible));
 }
 
 export function mountCoquille(root: HTMLElement, valeur: string, base = location.href): void {
@@ -265,6 +268,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     const b = id ? zoneHaies?.querySelector<HTMLButtonElement>(`button.lien-objet[data-id="${CSS.escape(id)}"]`) : null;
     (b ?? recherche)?.focus();
   };
+
+  /** Couches cochées dans Couches : la légende ne montre qu’elles. */
+  const couchesActives = (): Set<string> => new Set([...lateral.querySelectorAll<HTMLInputElement>('.contexte-couches input[data-couche]')].filter(i => i.checked).map(i => i.dataset['couche']!));
+  lateral.addEventListener('couche-maj', () => {
+    const etat = m.lire();
+    if (etat.chargement.etat !== 'pret') return;
+    zoneCarte.querySelector('.legende-bloc > ul.legende')?.replaceWith(legendeCarte(etat.chargement.paquet, couchesActives()));
+  });
 
   /** Applique la coloration A1 à la carte et met à jour sa légende (bornes 1 / √max / max, échelle logarithmique). */
   const appliquerColoration = (p: PaquetDonnees): void => {
@@ -504,7 +515,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         appliquerScenarioCarte(carte);
         zoneCarte.querySelector('.legende-bloc')?.remove();
         zoneCarte.append(
-          el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
+          el('div', { class: 'legende-bloc' }, legendeCarte(p, couchesActives()), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
         );
         appliquerColoration(p);
       })
@@ -552,7 +563,13 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       pilote: () => { m.envoyer({ type: 'secteur/choisi', code: null }); carte?.cadrerInitial(); },
       commune: code => { m.envoyer({ type: 'secteur/choisi', code }); const s = secteurDe(p, code); if (s) carte?.cadrer(s.emprise); },
       haie: id => { declencheur = 'liste'; m.envoyer({ type: 'secteur/choisi', code: null }); m.envoyer({ type: 'objet/selectionne', id }); const em = selectEmprise(p, [id]); if (em) carte?.cadrer(em); focusFiche(); },
-      comparer: async a => { if (comparaison?.annee === a) return true; if (comparaison) arreterComparaison(); return demarrerComparaison(a); },
+      comparer: async a => {
+        // Mobile : la fiche plein écran cacherait la carte comparée ; on la referme (filtres et sélection intacts).
+        if (petitEcran() && m.lire().objetId) { m.envoyer({ type: 'objet/selectionne', id: null }); nav.agrandir(false); }
+        if (comparaison?.annee === a) return true;
+        if (comparaison) arreterComparaison();
+        return demarrerComparaison(a);
+      },
       // Filtres seulement (le secteur choisi par une vue n’en est pas un).
       filtresActifs: () => JSON.stringify(m.lire().filtres) !== JSON.stringify(FILTRES_VIDES),
       // Le message survit à la reconstruction des panneaux (changement d’année).
@@ -645,7 +662,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     rendreHaies(e, p);
     deplierSections();
     if (!carte) chargerCarte(p);
-    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); appliquerColoration(p); rendrePuces(); }
+    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p, couchesActives()),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); appliquerColoration(p); rendrePuces(); }
   };
 
   /**
