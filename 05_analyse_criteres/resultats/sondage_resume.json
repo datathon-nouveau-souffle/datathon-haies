@@ -1,0 +1,49 @@
+{
+  "n": 15520,
+  "zero": 15123,
+  "positifs": 397,
+  "reference_paires": 2719,
+  "max": 280,
+  "normalisation_part_reference_max": 0.10297903641044502,
+  "log_reference_max": 0.7129588569409285,
+  "quantiles_positifs": {
+    "0": 1.0,
+    "0.25": 2.0,
+    "0.5": 9.0,
+    "0.75": 20.0,
+    "0.95": 64.0,
+    "1": 280.0
+  },
+  "sondage": {
+    "haies": 121,
+    "lignes": 363,
+    "selection": "60 zéros et60positifs, plus première haie du classement, ordre SHA256 des IDs ; non représentatif des proportions du pilote",
+    "rayons_tests_m": [
+      50,
+      100,
+      250
+    ],
+    "choix_ecologique_valide": false
+  },
+  "geometries": "GeoPackage H11 préparé EPSG:2154, sans passage par arrondis de la carte ; bijection sur numéro source contrôlée pour15520haies",
+  "classes_mos": {
+    "CS1.1.1": [
+      "Zones imperméables"
+    ],
+    "CS1.1.2": [
+      "Zones perméables"
+    ],
+    "CS1.2.2": [
+      "Surfaces d'eau"
+    ],
+    "CS2.1.1": [
+      "Formations arborées"
+    ],
+    "CS2.1.2": [
+      "Formations arbustives et sous-arbrisseaux"
+    ],
+    "CS2.2.1": [
+      "Formations herbacées"
+    ]
+  }
+}

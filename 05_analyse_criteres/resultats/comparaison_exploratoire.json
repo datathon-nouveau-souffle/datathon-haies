@@ -1,0 +1,206 @@
+{
+  "statut": "SIMULATION DE SENSIBILITE, ni poids adoptés ni indice final",
+  "univers": 121,
+  "avertissement": "échantillon stratifié ; P=prairies/pelouses seulement ; H non calculé ; D descriptif dont le sens est à valider ; rayons expérimentaux ; aucun effet biologique démontré",
+  "plan": "18variantes=3rayons×2normalisations×3poids familiaux ; groupe20avec égalités ; aucune qualification de robustesse",
+  "resultats": [
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": 0.012056809142318773,
+      "jaccard_groupes20_avec_egalites": 0.08108108108108109,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 7
+    },
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.04470494139692402,
+      "jaccard_groupes20_avec_egalites": 0.1111111111111111,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 6
+    },
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.08938818487697524,
+      "jaccard_groupes20_avec_egalites": 0.14285714285714285,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 5
+    },
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": 0.5199363330644516,
+      "jaccard_groupes20_avec_egalites": 0.42857142857142855,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.7989896256460438,
+      "jaccard_groupes20_avec_egalites": 0.7391304347826086,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 50,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.8979285102665294,
+      "jaccard_groupes20_avec_egalites": 0.9047619047619048,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": -0.0410713741210417,
+      "jaccard_groupes20_avec_egalites": 0.05263157894736842,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 10
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.026740870894973002,
+      "jaccard_groupes20_avec_egalites": 0.14285714285714285,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 8
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.08643864474285795,
+      "jaccard_groupes20_avec_egalites": 0.21212121212121213,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 6
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": 0.5662266409682544,
+      "jaccard_groupes20_avec_egalites": 0.42857142857142855,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.8000854107477938,
+      "jaccard_groupes20_avec_egalites": 0.8181818181818182,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 100,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.9114098801693814,
+      "jaccard_groupes20_avec_egalites": 0.9047619047619048,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": -0.034916815329527964,
+      "jaccard_groupes20_avec_egalites": 0.08108108108108109,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 11
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.02171814342058253,
+      "jaccard_groupes20_avec_egalites": 0.1111111111111111,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 10
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "part",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.08919047743401068,
+      "jaccard_groupes20_avec_egalites": 0.21212121212121213,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 7
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.3,
+      "poids_paysage": 0.7,
+      "spearman_vs_d01_sur121": 0.5886390706919925,
+      "jaccard_groupes20_avec_egalites": 0.3793103448275862,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.5,
+      "poids_paysage": 0.5,
+      "spearman_vs_d01_sur121": 0.8475933974710063,
+      "jaccard_groupes20_avec_egalites": 0.6666666666666666,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    },
+    {
+      "rayon_test_m": 250,
+      "normalisation_connexion": "log_reference",
+      "poids_reseau": 0.7,
+      "poids_paysage": 0.30000000000000004,
+      "spearman_vs_d01_sur121": 0.9305967714430429,
+      "jaccard_groupes20_avec_egalites": 0.9047619047619048,
+      "taille_groupe_d01": 20,
+      "taille_groupe_prototype": 20,
+      "haies_d01_nulles_dans_groupe_prototype": 0
+    }
+  ]
+}
