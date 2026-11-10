@@ -43,7 +43,7 @@ export const DEFINITIONS = {
   dpc: {
     terme: 'Indicateur de connectivité (dPC)',
     definition: 'Contribution d’un objet à la connectivité du réseau selon un indicateur probabiliste (PC).',
-    interpretation: 'Non retenu en D01 : reste « non calculé » sur le pilote ; l’influence structurelle est publiée dans un champ séparé. « 0 (calculé) » signifie un résultat calculé nul, pas une absence.',
+    interpretation: 'Non retenu par la méthode : reste « non calculé » sur le pilote ; l’influence structurelle est publiée dans un champ séparé. « 0 (calculé) » signifie un résultat calculé nul, pas une absence.',
   },
   millesime: {
     terme: 'Millésime',
@@ -91,7 +91,7 @@ export function catalogue(p: PaquetDonnees): Catalogue {
     ext.etat === 'disponible'
       ? null
       : ext.etat === 'absente'
-        ? `Catalogue des sources non fourni par ce paquet. Provenance déclarée : « ${p.metadata.source} ».`
+        ? `Catalogue des sources non fourni avec ces données. Provenance déclarée : « ${p.metadata.source} ».`
         : `Catalogue des sources illisible ou refusé ; provenance déclarée : « ${p.metadata.source} ».`;
   return { sources, couchesSansSource: presentes.filter(c => !couvertes.has(c)), alerte };
 }

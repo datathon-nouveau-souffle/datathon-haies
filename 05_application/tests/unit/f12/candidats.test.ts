@@ -52,6 +52,6 @@ describe('F12 — liaisons candidates', () => {
     }
     const e = entreesFonction(await charger('valid/sans-indicateur'), 'F12');
     expect(e.etat).toBe('indisponibles');
-    expect(e.etat === 'indisponibles' && e.raison).toContain('socle');
+    expect(e.etat === 'indisponibles' && e.raison).toContain('indisponibles pour le moment');
   });
 });

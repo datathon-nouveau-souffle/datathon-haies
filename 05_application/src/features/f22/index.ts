@@ -32,7 +32,7 @@ function depuisExtension(d: Disponibilite<unknown>, libelle: string): EtatEntree
     case 'disponible':
       return ok;
     case 'absente':
-      return indispo(`${libelle} : non fourni par ce paquet.`);
+      return indispo(`${libelle} : non fourni dans ces données.`);
     case 'erreur':
       return { etat: 'en_erreur', raison: `${libelle} : ${d.message}` };
     case 'invalide':
@@ -67,15 +67,15 @@ export function entreesFonction(p: PaquetDonnees, f: IdFonction): EtatEntrees {
     case 'F09':
     case 'F10':
       // Étape 12 : priorités D01 dans l’extension séparée `priorites` ; le champ dpc v0.2 n’est pas réutilisé.
-      if (p.extensions.priorites.etat !== 'absente') return depuisExtension(p.extensions.priorites, 'Priorités structurelles (D01)');
-      return indispo('Aucune priorité livrée pour ce paquet : l’influence structurelle D01 n’est calculée que sur la référence L2 2016.');
+      if (p.extensions.priorites.etat !== 'absente') return depuisExtension(p.extensions.priorites, 'Priorités structurelles');
+      return indispo('Aucune priorité livrée pour ces données : l’influence structurelle n’est calculée que sur la référence 2016.');
     case 'F12':
-      if (p.extensions.candidats.etat !== 'absente') return depuisExtension(p.extensions.candidats, 'Liaisons candidates (D02)');
-      return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Aucune liaison candidate livrée pour ce paquet : producteur D02 en attente du socle EPSG:2154.');
+      if (p.extensions.candidats.etat !== 'absente') return depuisExtension(p.extensions.candidats, 'Liaisons candidates');
+      return p.troncons.some(t => t.properties.etat === 'candidat_restauration') ? ok : indispo('Liaisons candidates indisponibles pour le moment.');
     case 'F13':
-      return p.scenarios.length > 0 ? ok : p.extensions.restaurations.etat !== 'absente' ? depuisExtension(p.extensions.restaurations, 'Restaurations C1') : indispo('Aucun scénario précalculé dans ce paquet (liste vide, pas une erreur).');
+      return p.scenarios.length > 0 ? ok : p.extensions.restaurations.etat !== 'absente' ? depuisExtension(p.extensions.restaurations, 'Restaurations C1') : indispo('Aucun scénario précalculé pour ces données (liste vide, pas une erreur).');
     case 'F17':
-      return depuisExtension(p.extensions.sensibilite, 'Sensibilité D03 (règle de raccord et variantes attendues de C1)');
+      return depuisExtension(p.extensions.sensibilite, 'Sensibilité aux raccords');
     case 'F21':
       return depuisExtension(p.extensions.sources, 'Sources et provenance');
   }
@@ -94,13 +94,13 @@ export function resumerChargement(r: ResultatChargement): ResumeStatut {
       return { titre: 'Données non chargées', detail: r.message, banniereFictive: null };
     case 'invalide': {
       const n = erreurs(r.problemes).length;
-      return { titre: 'Paquet refusé', detail: `${n} erreur(s) de contrat : le paquet n’est pas affiché pour éviter des chiffres faux.`, banniereFictive: null };
+      return { titre: 'Données refusées', detail: `${n} erreur(s) de contrat : les données ne sont pas affichées pour éviter des chiffres faux.`, banniereFictive: null };
     }
     case 'pret': {
       const p = r.paquet;
       const v = `contrat ${p.version.coeur}${p.version.manifeste ? ` + extensions ${p.version.manifeste}` : ''}, millésime ${p.version.millesime}`;
       return {
-        titre: p.fictif ? 'Paquet fictif chargé' : 'Paquet chargé',
+        titre: p.fictif ? 'Données fictives chargées' : 'Données chargées',
         detail: `${p.troncons.length} tronçon(s), ${p.boisements.length} boisement(s), ${p.scenarios.length} scénario(s) — ${v}.`,
         banniereFictive: p.fictif ? BANNIERE_FICTIVE : null,
       };

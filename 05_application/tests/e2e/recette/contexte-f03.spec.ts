@@ -1,11 +1,11 @@
 import {test,expect} from '@playwright/test';
-import { ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
+import { ouvrirPanneau, voirCarte, revenirAuPanneau, ouvrirSection } from '../../aide-navigateur';
 test('contexte routes/eau : repères facultatifs, sélection conservée et sources lisibles',async({page,isMobile},info)=>{
  let lectures=0;page.on('request',r=>{if(r.url().endsWith('/contexte.json'))lectures++;});
  const erreurs:string[]=[];page.on('pageerror',e=>erreurs.push(e.message));
  await page.goto('/');await page.locator('.zone-haies button.lien-objet').first().click();
  const titre=await page.locator('.fiche-titre').innerText();
- await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();
+ await ouvrirSection(page,'couches','Couches de contexte',{exact:true});
  const pan=page.locator('.contexte-couches');
  const routes=pan.getByRole('checkbox',{name:'Routes — contexte IGN'}),eau=pan.getByRole('checkbox',{name:'Hydrographie — contexte IGN'});
  await expect(routes).not.toBeChecked();await expect(eau).not.toBeChecked();
@@ -31,6 +31,6 @@ test('contexte routes/eau : repères facultatifs, sélection conservée et sourc
 test('contexte corrompu : refus à l’activation, carte et sélection conservées',async({page})=>{
  await page.route('**/contexte.json',r=>r.fulfill({json:{schema_version:'inconnue'}}));
  await page.goto('/');await page.locator('.zone-haies button.lien-objet').first().click();const titre=await page.locator('.fiche-titre').innerText();
- await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();const pan=page.locator('.contexte-couches');// Fichier refusé : l’application décoche la case ; un clic simple (et non check()) évite d’exiger l’état coché.
+ await ouvrirSection(page,'couches','Couches de contexte',{exact:true});const pan=page.locator('.contexte-couches');// Fichier refusé : l’application décoche la case ; un clic simple (et non check()) évite d’exiger l’état coché.
  await pan.getByRole('checkbox',{name:'Routes — contexte IGN'}).click();await expect(pan).toContainText('fichier refusé');await expect(pan.getByRole('checkbox',{name:'Routes — contexte IGN'})).not.toBeChecked();await expect(page.locator('.fiche-titre')).toHaveText(titre);
 });

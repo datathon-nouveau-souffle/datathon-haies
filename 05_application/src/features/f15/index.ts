@@ -16,6 +16,6 @@ export function controlesFiltres(f:Filtres,changer:(f:Partial<Filtres>)=>void,re
   effet.value=f.effet;effet.addEventListener('change',()=>changer({effet:effet.value as Filtres['effet']}));
   contenu.append(effet);
  }
- contenu.append(el('p',{class:'aide'},`Bornes inclusives, combinées aux autres filtres. Ex æquo départagés par identifiant. ${priorites?'Influence : paires de bois séparées décroissantes, non calculés en dernier ; zéro ≠ sans intérêt écologique.':'Aucune priorité livrée pour ce paquet : aucun filtre de priorité disponible.'} Les filtres ne modifient pas votre sélection personnelle.`),bouton({libelle:'Réinitialiser les filtres et le secteur',surClic:reinitialiser}));
+ contenu.append(el('p',{class:'aide'},`Bornes inclusives, combinées aux autres filtres. Ex æquo départagés par identifiant. ${priorites?'Influence : paires de bois séparées décroissantes, non calculés en dernier ; zéro ≠ sans intérêt écologique.':'Aucune priorité livrée pour ces données : aucun filtre de priorité disponible.'} Les filtres ne modifient pas votre sélection personnelle.`),bouton({libelle:'Réinitialiser les filtres et le secteur',surClic:reinitialiser}));
  return contenu;
 }

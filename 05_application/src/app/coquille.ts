@@ -35,6 +35,7 @@ import { ancre, sourceDeCouche, vueSources } from '../features/f21';
 const catalogueSource = (p: PaquetDonnees, genre: 'troncon' | 'boisement'): string | null =>
   sourceDeCouche(p, genre === 'boisement' ? 'boisements' : 'troncons')?.source_id ?? null;
 import { compte, longueur, nombre } from '../shared/format/nombres';
+import { nomCourt } from '../shared/format/noms';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, tableau, type Colonne } from '../shared/ui';
 import { creerNavigation, type IdPanneau } from './navigation';
 
@@ -42,6 +43,10 @@ import { creerNavigation, type IdPanneau } from './navigation';
 export const LIGNES_MAX = 200;
 
 const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Croissillons', ZB: 'Haies devenues friches' };
+/** Préfixe des noms courts (« Haie 6271 »). */
+const LIBELLES_NATURE_COURT: Record<Nature, string> = { haie: 'Haie', CR: 'Croissillon', ZB: 'Friche' };
+/** Nom court d’un tronçon : « Candidat N » pour une liaison envisagée, sinon selon la nature. */
+const nomTroncon = (t: Troncon): string => nomCourt(t.properties.id, t.properties.etat === 'candidat_restauration' ? 'Candidat' : LIBELLES_NATURE_COURT[t.properties.nature]);
 const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants', candidat_restauration: 'Candidats à restaurer' };
 const MESSAGES_FOND: Record<EtatFond, string> = {
   inactif: 'Sans fond de carte : aucune requête externe.',
@@ -115,8 +120,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const etatFond = el('p', { class: 'etat-fond', role: 'status' }, MESSAGES_FOND.inactif);
   const boutonRecentrer = bouton({ libelle: 'Recentrer sur le pilote' });
   const boutonFond = bouton({ libelle: 'Fond IGN', presse: false });
+  boutonFond.classList.add('bouton-fond');
+  // Choix du fond aussi proposé dans Couches (radios synchronisés avec le bouton posé sur la carte).
+  const choixFond = el('fieldset', { class: 'choix-fond' }, el('legend', {}, 'Fond de carte'),
+    ...([['aucun', 'Aucun (aucune requête externe)'], ['ign', 'Plan IGN (service externe)']] as const).map(([v, l]) =>
+      el('label', { class: 'case' }, el('input', { type: 'radio', name: 'fond', value: v, checked: v === 'aucun' ? true : undefined }), l)));
+  choixFond.addEventListener('change', ev => carte?.activerCouche('fond', (ev.target as HTMLInputElement).value === 'ign'));
   const puces = el('div', { class: 'puces-carte', 'aria-label': 'Mises en évidence actives', role: 'group' });
-  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, puces);
+  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, boutonFond, puces);
   const messageCarte = el('div', { class: 'message-carte' });
   const zoneFiche = el('div', { class: 'zone-fiche' });
   // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
@@ -181,29 +192,35 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const colonnes = (e: EtatApplication, p: PaquetDonnees): readonly Colonne<Troncon>[] => {
    const prio = indexPriorites(p);
    // D01 : l’influence structurelle a sa propre colonne ; dpc reste lisible s’il est livré, jamais réutilisé.
-   const influence: Colonne<Troncon>[] = prio ? [{ titre: 'Paires de bois séparées', valeur: t => celluleInfluence(prio, t.properties.id), numerique: true }] : [];
+   const influence: Colonne<Troncon>[] = prio ? [{ titre: 'Paires séparées', valeur: t => celluleInfluence(prio, t.properties.id), numerique: true }] : [];
    const dpc: Colonne<Troncon>[] = !prio || p.troncons.some(t => t.properties.dpc !== null) ? [{ titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true }] : [];
+   const plusieursNatures = new Set(p.troncons.map(t => t.properties.nature)).size > 1;
    return [
     {
-      titre: 'Identifiant',
-      valeur: t => t.properties.id,
+      titre: 'Haie',
+      valeur: t => nomTroncon(t),
       entete: true,
       rendu: t =>
-        el('button', { type: 'button', class: 'lien-objet', 'data-id': t.properties.id, 'aria-current': t.properties.id === e.objetId ? 'true' : undefined }, t.properties.id),
+        el('button', { type: 'button', class: 'lien-objet', 'data-id': t.properties.id, title: t.properties.id, 'aria-current': t.properties.id === e.objetId ? 'true' : undefined }, nomTroncon(t)),
     },
-    { titre: 'Nature', valeur: t => t.properties.nature },
+    ...(plusieursNatures ? [{ titre: 'Nature', valeur: (t: Troncon) => LIBELLES_NATURE_COURT[t.properties.nature] }] : []),
     { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
     ...influence,
     ...dpc,
-    {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>bouton({libelle:`${e.selectionPersonnelle.includes(t.properties.id)?'Retirer':'Ajouter'} ${t.properties.id}`,surClic:()=>m.envoyer({type:e.selectionPersonnelle.includes(t.properties.id)?'selection/retiree':'selection/ajoutee',id:t.properties.id})})},
+    {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>{
+      const dedans=e.selectionPersonnelle.includes(t.properties.id); const nom=nomTroncon(t);
+      const b=el('button',{type:'button',class:'bouton bouton-selection','aria-pressed':String(dedans),'aria-label':dedans?`Retirer ${nom} de ma sélection`:`Ajouter ${nom} à ma sélection`,title:dedans?'Retirer de ma sélection':'Ajouter à ma sélection'},dedans?'✓':'＋');
+      b.addEventListener('click',()=>m.envoyer({type:dedans?'selection/retiree':'selection/ajoutee',id:t.properties.id}));
+      return b;
+    }},
   ];
   };
 
   const listeHaies = (e: EtatApplication, p: PaquetDonnees): HTMLElement => {
     const filtres = selectTronconsFiltres(e);
     const vide = etatVide({
-      titre: p.troncons.length === 0 ? 'Aucun tronçon dans ce paquet' : 'Aucun tronçon ne correspond',
-      message: p.troncons.length === 0 ? 'Le paquet est valide mais ne contient aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
+      titre: p.troncons.length === 0 ? 'Aucun tronçon dans ces données' : 'Aucun tronçon ne correspond',
+      message: p.troncons.length === 0 ? 'Les données sont valides mais ne contiennent aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
       action: p.troncons.length > 0 && selectFiltresActifs(e) ? bouton({ libelle: 'Retirer les filtres', surClic: () => m.envoyer({ type: 'filtres/reinitialises' }) }) : undefined,
     });
     const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnes(e, p), filtres.slice(0, LIGNES_MAX), vide);
@@ -264,7 +281,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           rendrePuces();
           const prio = indexPriorites(p);
           carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
-            `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
+            `Trait épais brun : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
         },
       }));
     }
@@ -360,6 +377,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           surEtatFond: etat => {
             etatFond.textContent = MESSAGES_FOND[etat];
             boutonFond.setAttribute('aria-pressed', String(etat !== 'inactif'));
+            choixFond.querySelector<HTMLInputElement>(`input[value="${etat === 'inactif' ? 'aucun' : 'ign'}"]`)!.checked = true;
           },
         });
         branchement = brancherCarte(carte, m, {
@@ -402,7 +420,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
     const mailles = p.extensions.mailles.etat === 'disponible' ? panneauMailles(p.extensions.mailles.donnees,()=>carte) : null;
     choisirMaille=mailles?.afficher??null;
-    const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
+    const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Ex. 6271 ou Haie 6271', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
     recherche = r.input;
     const lieu = rechercheSecteur(p, resultat => {
       if (resultat.genre === 'haie') {
@@ -454,14 +472,29 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     remplir('restaurer', zoneCandidats, zoneScenarios);
     remplir('historique', historique, mailles?.element);
     remplir('selection', zoneSelection, exports.element);
-    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, el('h3', {}, 'Fond de carte'), boutonFond, el('p', { class: 'aide' }, 'Le Plan IGN est chargé depuis un service externe ; sans lui, aucune requête ne sort du site.')));
+    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, choixFond, el('p', { class: 'aide' }, 'Raccourci : bouton « Fond IGN » en haut de la carte. Sans fond, aucune requête ne sort du site.')));
     remplir('sources', vueDonnees(p));
     remplir('offline', panneauHorsLigne());
     // Rechargement voulu après préparation hors connexion : le module rouvre sa section, on rouvre son panneau.
     if (nav.section('offline').querySelector('details.hors-ligne[open]')) nav.ouvrir('offline');
     rendreHaies(e, p);
+    deplierSections();
     if (!carte) chargerCarte(p);
     else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
+  };
+
+  /**
+   * Options visibles sans clic : dans chaque panneau, les sections principales sont dépliées à la construction.
+   * Restent repliés les blocs de détail (définitions, méthode, provenance, sous-listes). Un repli manuel est conservé
+   * aux rendus suivants, car chaque module recopie l’état ouvert de sa section précédente.
+   */
+  const DETAILS_REPLIES = new Set(['Définitions et périmètre', 'Périmètres des calculs et des statistiques']);
+  const deplierSections = (): void => {
+    for (const d of lateral.querySelectorAll<HTMLDetailsElement>('.panneau-section details')) {
+      if (d.parentElement?.closest('details')) continue;
+      const titre = d.querySelector(':scope > summary')?.textContent?.trim() ?? '';
+      if (!DETAILS_REPLIES.has(titre)) d.open = true;
+    }
   };
 
   /** Ouvre le panneau Sources, éventuellement sur une ancre (source, définition), et y place le focus. */
@@ -504,7 +537,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     }
     const r = resumerChargement(c);
     contexte.textContent = '';
-    messageCarte.replaceChildren(etatVide({ titre: 'Aucune donnée à afficher', message: 'La carte s’affichera quand le paquet sera chargé.' }));
+    messageCarte.replaceChildren(etatVide({ titre: 'Aucune donnée à afficher', message: 'La carte s’affichera quand les données seront chargées.' }));
     const reessayer = bouton({ libelle: 'Réessayer', variante: 'principal', surClic: () => void chargerDans(m, source) });
     const details = c.etat === 'invalide' ? el('ul', { class: 'liste-problemes' }, ...c.problemes.map(p => el('li', {}, `${p.fichier}${p.chemin ? ` (${p.chemin})` : ''} : ${p.message}`))) : null;
     defilement.replaceChildren(etatErreur({ titre: r.titre, message: r.detail, action: c.etat === 'echec' ? reessayer : undefined }), ...(details ? [details] : []));

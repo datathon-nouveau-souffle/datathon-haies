@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
+import { ouvrirPanneau, voirCarte, revenirAuPanneau, ouvrirSection } from '../../aide-navigateur';
 // Étape 12 — F09/F10 sur le pilote réel : valeurs d’écran = produit priorites.json, explications et réserves.
 const TOP = 'drealnorm_haies_n2000_fr2502014_2016_l_061:6271';
 const ZERO = 'drealnorm_haies_n2000_fr2502014_2016_l_061:100';
@@ -9,7 +9,7 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   const erreurs: string[] = [];
   page.on('pageerror', e => erreurs.push(String(e)));
   await page.goto('/');
-  await ouvrirPanneau(page,'cles');await page.getByText('Haies qui relient des bois', { exact: true }).click();
+  await ouvrirSection(page,'cles','Haies qui relient des bois', { exact: true });
   const panneau = page.locator('details.priorites');
   await expect(panneau).toContainText('2 719 paires');
   expect(sansNbsp(await panneau.innerText())).toContain('397 haies en séparent au moins une, 15 123 haies aucune');
@@ -57,10 +57,10 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
 
 test('priorités : indisponibles sur un millésime historique, retour à la référence', async ({ page }) => {
   await page.goto('/');
-  await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années', { exact: true }).click();
+  await ouvrirSection(page,'historique','Explorer les années', { exact: true });
   await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('2010');
   await expect(page.locator('.contexte')).toContainText('état 2010');
-  await ouvrirPanneau(page,'cles');await page.getByText('Haies qui relient des bois', { exact: true }).click();
+  await ouvrirSection(page,'cles','Haies qui relient des bois', { exact: true });
   await expect(page.locator('details.priorites')).toContainText('référence L2 2016');
   await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('reference');
   await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
+import { servirFixtures, voirCarte, revenirAuPanneau, ouvrirSection } from '../../aide-navigateur';
 // Étape 13 — F12 sur fixtures : panneau candidats, statut, réserves D02, surlignage, chaîne multi-tronçons.
 const sansNbsp = (s: string) => s.replace(/\s/gu, ' ');
 
@@ -9,7 +9,7 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/candidats/');
   await page.waitForSelector('.tableau');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirSection(page,'restaurer','Liaisons candidates à restaurer', { exact: true });
   const panneau = page.locator('details.candidats');
   await expect(panneau).toContainText('pas des disparitions prouvées');
   expect(sansNbsp(await panneau.locator('.chiffres-candidats').innerText())).toContain('2 liaisons à examiner');
@@ -40,7 +40,7 @@ test('candidats : panneau, statuts, réserves, mise en évidence et liaison enti
 
 test('candidats réels C1 : bilan complet et lecture progressive par année', async ({ page }) => {
   await page.goto('/');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirSection(page,'restaurer','Liaisons candidates à restaurer', { exact: true });
   const pan = page.locator('details.candidats');
   expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('6 224 liaisons');
   expect(sansNbsp(await pan.locator('.chiffres-candidats').innerText())).toContain('28 525 tracés maintenus');

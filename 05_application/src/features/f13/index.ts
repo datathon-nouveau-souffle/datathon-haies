@@ -1,3 +1,4 @@
+import { nomCourt } from '../../shared/format/noms';
 import { perimetres } from '../../core/data/perimetres';
 // F13 — Scénario précalculé de restauration (docs/mvp/features/F13.md).
 // Lit `scenarios.json` v0.2 validé : l'interface n'invente aucun gain à partir du dessin.
@@ -44,7 +45,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
   if (!liste.length) {
     const e = entreesFonction(p, 'F13');
     details.append(
-      el('p', { class: 'aide' }, e.etat === 'disponibles' ? 'Aucun scénario de restauration dans ce paquet.' : e.raison),
+      el('p', { class: 'aide' }, e.etat === 'disponibles' ? 'Aucun scénario de restauration pour ces données.' : e.raison),
       el('p', { class: 'aide' }, 'Les scénarios sont calculés hors de l’application (copie du réseau, ajout de la liaison, même indicateur avant/après). Sur le pilote, ils attendent les liaisons candidates réelles (socle historique EPSG:2154).'),
     );
     return details;
@@ -75,7 +76,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
     ];
     for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
     const ajoutes = el('ul', { class: 'liste-ajouts' }, ...s.troncons_ids.map(id =>
-      el('li', {}, el('button', { type: 'button', class: 'lien-objet', 'data-id': id }, id))));
+      el('li', {}, el('button', { type: 'button', class: 'lien-objet', 'data-id': id, title: id }, nomCourt(id)))));
     ajoutes.addEventListener('click', ev => {
       const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
       if (b?.dataset['id']) actions.ouvrir(b.dataset['id']);

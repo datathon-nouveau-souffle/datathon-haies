@@ -20,7 +20,7 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('note')).toContainText('Données fictives de démonstration');
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
   await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 tronçons sur 8');
-  await expect(liste(page).locator('tbody tr').filter({ hasText: 'fixture_haies:5' }).locator('td').nth(2)).toHaveText('non calculé');
+  await expect(liste(page).locator('tbody tr').filter({ hasText: 'Haie 5' }).locator('td').nth(2)).toHaveText('non calculé');
 
   await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('candidats');
   await expect(liste(page).locator('tbody tr')).toHaveCount(2);
@@ -90,8 +90,9 @@ test('clavier : lien d’évitement, rail aux flèches, Échap rend le focus, fo
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Haies qui relient des bois', {exact:true})).toBeFocused();
+  // Section dépliée d’office : la tabulation suivante entre dans ses commandes.
   await page.keyboard.press('Tab');
-  await expect(page.getByText('Sensibilité aux raccords', {exact:true})).toBeFocused();
+  await expect(page.locator('details.priorites :focus')).toHaveCount(1);
 });
 
 test('forme L2 sans indicateur : dPC « non calculé », priorités indisponibles (D01)', async ({ page }) => {

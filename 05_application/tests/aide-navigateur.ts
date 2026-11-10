@@ -59,3 +59,10 @@ export async function revenirAuPanneau(page: Page): Promise<void> {
   const id = await page.locator('#panneau').getAttribute('data-dernier');
   if (id && !(await page.locator('#panneau').isVisible())) await ouvrirPanneau(page, id as Panneau);
 }
+
+/** Ouvre un panneau puis s’assure que sa section (summary) est dépliée, sans la replier si elle l’est déjà. */
+export async function ouvrirSection(page: Page, id: Panneau, titre: string, options?: { exact?: boolean }): Promise<void> {
+  await ouvrirPanneau(page, id);
+  const resume = page.getByText(titre, options).locator('xpath=ancestor-or-self::summary').first();
+  if (!(await resume.evaluate(e => (e.parentElement as HTMLDetailsElement).open))) await resume.click();
+}

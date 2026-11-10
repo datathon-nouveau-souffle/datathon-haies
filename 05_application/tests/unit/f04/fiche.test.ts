@@ -29,7 +29,7 @@ describe('F04 — contenu de la fiche', () => {
 
   it('haie existante : identité, longueur, référence datée, attributs séparés des résultats', () => {
     const c = contenuFiche(complet, troncon(complet, 'fixture_haies:1'));
-    expect(c.titre).toBe('Haie fixture_haies:1');
+    expect(c.titre).toBe('Haie 1'); // nom court ; identifiant complet en bas de fiche
     expect(c.reference).toContain('référence 2016');
     expect(c.reference).toContain('Aucune affirmation sur son état actuel');
     expect(valeur(c.source, /Longueur/)?.valeur).toMatch(/^\d+\s?m$/);
@@ -48,7 +48,7 @@ describe('F04 — contenu de la fiche', () => {
   it('sans indicateur : la raison D01 est donnée', () => {
     const l = valeur(contenuFiche(sansIndicateur, troncon(sansIndicateur, 'fixture_haies:0')).calcules, /Indicateur/);
     expect(l?.valeur).toBeNull();
-    expect(l?.absent).toContain('D01');
+    expect(l?.absent).toContain('aucun indicateur livré');
   });
 
   it('candidat : jamais présenté comme haie existante', () => {
@@ -59,7 +59,7 @@ describe('F04 — contenu de la fiche', () => {
 
   it('boisement : surface et composante', () => {
     const c = contenuFiche(complet, { genre: 'boisement', objet: complet.index.boisements.get('fixture_bois:0')! });
-    expect(c.titre).toBe('Boisement fixture_bois:0');
+    expect(c.titre).toBe('Boisement 0');
     expect(valeur(c.source, /Surface/)?.valeur).toMatch(/m²|ha/);
     expect(c.composanteId).toBe('c1');
   });

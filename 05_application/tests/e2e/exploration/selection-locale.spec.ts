@@ -1,14 +1,14 @@
 import {test,expect} from '@playwright/test';
-import {servirFixtures, ouvrirPanneau } from '../../aide-navigateur';
+import {servirFixtures, ouvrirPanneau, ouvrirSection } from '../../aide-navigateur';
 test('favoris conservés après filtre et rechargement, suppression confirmée',async({page,isMobile},info)=>{
  await servirFixtures(page);await page.goto('/?paquet=essai/valid/complet/');
- await page.getByRole('button',{name:'Ajouter fixture_haies:2',exact:true}).click();
- await ouvrirPanneau(page,'selection');await page.getByText('Ma sélection (1)',{exact:true}).click();
- await expect(page.getByText('objet : fixture_haies:2',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'Ajouter Haie 2 à ma sélection',exact:true}).click();
+ await ouvrirSection(page,'selection','Ma sélection (1)',{exact:true});
+ await expect(page.getByText('Haie 2',{exact:false})).toBeVisible();
  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox',{name:'Filtrer les identifiants de haie'}).fill('inconnu');
  await expect(page.getByText('Aucun tronçon ne correspond',{exact:true})).toBeVisible();
  await expect(page.getByText('Ma sélection : 1',{exact:true})).toBeVisible();
- await page.reload();await ouvrirPanneau(page,'selection');await page.getByText('Ma sélection (1)',{exact:true}).click();
+ await page.reload();await ouvrirSection(page,'selection','Ma sélection (1)',{exact:true});
  await expect(page.getByText('Sélection restaurée pour ce jeu et cette version.')).toBeVisible();
  if(!isMobile)await expect(page.locator('.leaflet-container canvas').first()).toBeVisible();
  await expect(page.locator('.leaflet-zoom-anim')).toHaveCount(0);
@@ -23,13 +23,13 @@ test('favoris conservés après filtre et rechargement, suppression confirmée',
 test('stockage refusé : sélection temporaire expliquée',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get:()=>{throw Error('stockage refusé');}}));
  await servirFixtures(page);await page.goto('/?paquet=essai/valid/complet/');
- await page.getByRole('button',{name:'Ajouter fixture_haies:2',exact:true}).click();
- await ouvrirPanneau(page,'selection');await page.getByText('Ma sélection (1)',{exact:true}).click();
+ await page.getByRole('button',{name:'Ajouter Haie 2 à ma sélection',exact:true}).click();
+ await ouvrirSection(page,'selection','Ma sélection (1)',{exact:true});
  await expect(page.getByText(/Stockage indisponible ou plein/)).toBeVisible();
 });
 test('plage de longueur et remise à zéro donnent des résultats cohérents',async({page})=>{
  await servirFixtures(page);await page.goto('/?paquet=essai/valid/complet/');
- await page.getByText('Longueur et ordre des résultats',{exact:true}).click();
+ await ouvrirSection(page,'explorer','Longueur et ordre des résultats',{exact:true});
  await page.getByRole('spinbutton',{name:'Longueur minimum (m)',exact:true}).fill('999999');
  await page.getByRole('spinbutton',{name:'Longueur minimum (m)',exact:true}).press('Tab');
  await expect(page.getByText('Aucun tronçon ne correspond',{exact:true})).toBeVisible();
