@@ -7,6 +7,11 @@
   .lateral .defilement { overflow: visible; }
   .lien-evitement, .bascule-vue, .entete .actions, .lateral .pied, .champ, .cases, .bouton, [role="tablist"] { display: none !important; }
   .zone-carte { display: none; }
+  /* Navigation option B : tout le contenu des panneaux est imprimé, rail et commandes masqués. */
+  .rail, .poignee, .panneau-fermer, .barre-etat { display: none !important; }
+  .lateral[hidden] { display: block !important; }
+  .lateral { width: auto; border: 0; }
+  .lateral .panneau-section[hidden] { display: grid !important; }
   .banniere-fictive { border: 1pt solid #000; color: #000; background: #fff; }
   .tableau tbody tr { content-visibility: visible; }
   .tableau th, .tableau td { border-bottom-color: #999; }

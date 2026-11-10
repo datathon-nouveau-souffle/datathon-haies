@@ -5,6 +5,7 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { voirCarte } from '../../aide-navigateur';
 
 const COPIE = fileURLToPath(new URL('../../../public/data/troncons.geojson', import.meta.url));
 test.skip(!existsSync(COPIE), 'public/data absent : lancer npm run donnees');
@@ -48,7 +49,7 @@ test('fiche réelle → source et licence ; définitions identiques à l’ongle
 
 test('légende → sources des couches', async ({ page, isMobile }) => {
   await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await page.getByRole('button', { name: 'Sources des couches' }).click();
   await expect(page.getByRole('heading', { name: 'Sources des couches' })).toBeFocused();
   await expect(page.locator('#source-fond-ign')).toContainText('désactivé par défaut');

@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { RACINE_FIXTURES, positionApresCadrage, servirFixtures } from '../../aide-navigateur';
+import { RACINE_FIXTURES, positionApresCadrage, servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
 
 type Pos = [number, number];
 const lire = (f: string) => JSON.parse(readFileSync(`${RACINE_FIXTURES}valid/complet/${f}`, 'utf8')) as { features: { properties: { id: string }; geometry: { coordinates: unknown } }[] };
@@ -28,7 +28,7 @@ async function ouvrir(page: Page): Promise<void> {
 }
 
 async function montrerCarte(page: Page, isMobile: boolean): Promise<void> {
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   await page.waitForTimeout(400); // fin de l’animation de cadrage
 }
@@ -73,7 +73,8 @@ test('clic sur la carte → fiche du même ID ; clic à 4 px de la haie accepté
   await cliquerSurHaie(page, 'fixture_haies:1', 4);
   await expect(titreFiche(page)).toHaveText('Haie fixture_haies:1');
   if (isMobile) {
-    await expect(carte(page)).toBeHidden();
+    // Mobile : la fiche s’ouvre en plein écran par-dessus la carte.
+    await expect(page.locator('.fiche-flottante')).toBeInViewport({ ratio: 0.9 });
     await page.getByRole('button', { name: 'Fermer la fiche' }).click();
     await expect(carte(page)).toBeVisible();
   } else {
@@ -122,9 +123,10 @@ test('fond distant : aucune requête par défaut ; bloqué → message, couches 
   await montrerCarte(page, isMobile);
   expect(externes).toEqual([]);
   await expect(page.getByText('Sans fond de carte : aucune requête externe.')).toBeVisible();
-  await page.getByRole('button', { name: 'Fond IGN' }).click();
+  await ouvrirPanneau(page,'couches');await page.getByRole('button', { name: 'Fond IGN' }).click();
   await expect(page.getByText('Fond IGN indisponible : les haies et boisements restent affichés.')).toBeVisible();
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
+  if (isMobile) await voirCarte(page);
   await cliquerSurHaie(page, 'fixture_haies:2');
   await expect(titreFiche(page)).toHaveText('Haie fixture_haies:2');
 });
@@ -144,7 +146,7 @@ test('captures du parcours (bureau et mobile)', async ({ page, isMobile }, info)
   await ouvrir(page);
   await montrerCarte(page, isMobile);
   await page.screenshot({ path: info.outputPath('carte.png') });
-  if (isMobile) await page.getByRole('button', { name: 'Liste', exact: true }).click();
+  if (isMobile) await revenirAuPanneau(page);
   await liste(page).getByRole('button', { name: 'fixture_haies:1', exact:true }).click();
   await page.screenshot({ path: info.outputPath('fiche.png') });
 });

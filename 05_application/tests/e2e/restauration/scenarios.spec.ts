@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { servirFixtures } from '../../aide-navigateur';
+import { servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
 // Étape 14 — F13 sur fixture : sélection, bascule réversible, tronçon ajouté, remise à zéro.
 
 test('scénario : bascule référence/résultat réversible, valeurs, ajout et remise à zéro', async ({ page, isMobile }, info) => {
@@ -8,7 +8,7 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/complet/');
   await page.waitForSelector('.tableau');
-  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
   const pan = page.locator('details.scenarios');
   const choix = page.getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(2); // invite + 1 restauration, le retrait n'est pas proposé
@@ -24,9 +24,9 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
   await expect(apres).toHaveAttribute('aria-pressed', 'true');
   await expect(apres).toBeFocused();
   await expect(pan.locator('.etat-scenario')).toContainText('pas un état observé');
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await page.screenshot({ path: info.outputPath('scenario-apres.png') });
-  if (isMobile) await page.getByRole('button', { name: 'Liste', exact: true }).click();
+  if (isMobile) await revenirAuPanneau(page);
   await avant.click();
   await expect(avant).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Ajouter le scénario à ma sélection' }).click();
@@ -42,7 +42,7 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
 
 test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le cliché', async ({ page, isMobile }, info) => {
   await page.goto('/');
-  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
   const pan=page.locator('details.scenarios');
   const choix=pan.getByRole('combobox', {name:'Choisir un scénario de restauration'});
   await expect(choix.locator('option')).toHaveCount(14);
@@ -56,17 +56,17 @@ test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le 
   await pan.getByRole('button', {name:'Ajouter le scénario à ma sélection',exact:true}).click();
   await expect(pan.getByRole('button', {name:'Scénario dans ma sélection'})).toBeVisible();
   await page.screenshot({path:info.outputPath('c1-scenario-reel.png')});
-  if(isMobile)await page.getByRole('button',{name:'Carte',exact:true}).click();
+  if(isMobile)await voirCarte(page);
   await expect(page.locator('.legende-restauration')).toBeVisible();
   await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
   await page.screenshot({path:info.outputPath('c1-scenario-carte.png')});
-  if(isMobile)await page.getByRole('button',{name:'Liste',exact:true}).click();
-  await pan.getByRole('button', {name:'Référence',exact:true}).click();
+  if (isMobile) await revenirAuPanneau(page);
+  await ouvrirPanneau(page,'restaurer');await pan.getByRole('button', {name:'Référence',exact:true}).click();
   await expect(pan.locator('.etat-scenario')).toContainText('la liaison n’est pas dessinée');
   await expect(page.locator('.legende-restauration')).toHaveCount(0);
   await pan.getByRole('button', {name:'Remettre à zéro'}).click();
   await expect(choix).toHaveValue('');
-  if (isMobile) await page.getByRole('button', { name: 'Carte', exact: true }).click();
+  if (isMobile) await voirCarte(page);
   await expect(page.locator('.leaflet-container')).toBeVisible();
 });
 
@@ -76,7 +76,7 @@ test('scénario choisi avant le chargement de la carte : tracé et cadrage appli
   const attente = new Promise<void>(r => { liberer = r; });
   await page.route('**/assets/adaptateur-leaflet-*.js', async route => { await attente; await route.continue(); });
   await page.goto('/');
-  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
   const pan = page.locator('details.scenarios');
   const choix = pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(14);
@@ -92,7 +92,7 @@ test('scénario choisi pendant une animation de zoom : cadrage appliqué, pas ig
   test.skip(isMobile, 'liste et carte alternées sur mobile ; couvert par le parcours réel');
   await page.goto('/');
   await expect(page.locator('.leaflet-control-scale-line').first()).toContainText('km');
-  await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
   const choix = page.locator('details.scenarios').getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(14);
   const id = (await choix.locator('option').nth(2).getAttribute('value'))!;

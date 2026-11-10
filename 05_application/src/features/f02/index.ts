@@ -43,7 +43,8 @@ export function rechercheSecteur(p: PaquetDonnees, choisir: (r: ResultatRecherch
     message.textContent = !input.value.trim() ? '' : resultats.length ? 'Choisissez un résultat (flèches puis Entrée).' : 'Aucune correspondance dans le paquet ; le lieu peut être hors couverture. La carte est conservée.';
   });
   input.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { fermer(); message.textContent = ''; }
+    // Échap ferme d’abord les suggestions ; il ne remonte pas jusqu’à la fermeture du panneau.
+    if (e.key === 'Escape') { if (input.getAttribute('aria-expanded') === 'true' || input.value) e.preventDefault(); fermer(); message.textContent = ''; }
     if (['ArrowDown','ArrowUp'].includes(e.key) && resultats.length && liste.children.length) {
       e.preventDefault(); actif = (actif + (e.key === 'ArrowDown' ? 1 : -1) + resultats.length) % resultats.length; activer();
     }
