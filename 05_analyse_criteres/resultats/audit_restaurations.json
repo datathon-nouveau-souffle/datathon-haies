@@ -1,0 +1,29 @@
+{
+  "gains_par_statut": {
+    "candidat": {
+      "0": 6211,
+      "20": 2,
+      "2": 2,
+      "1": 1,
+      "6": 2,
+      "27": 1,
+      "18": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "10": 1
+    },
+    "indetermine": {
+      "null": 165
+    }
+  },
+  "scenarios_proposes": 13,
+  "geometries_scenarios_distinctes_exactes_affichage": 12,
+  "groupes_geometries_identiques_affichage": [
+    [
+      "c1:1947:H11_haies_1947:11982",
+      "c1:2010:H11_haies_2010:10564"
+    ]
+  ],
+  "paire_11982_10564_identique_geometries_originales": true
+}

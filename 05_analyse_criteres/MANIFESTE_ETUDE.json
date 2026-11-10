@@ -1,0 +1,387 @@
+{
+  "date_utc": "2026-11-10T13:44:23.012978+00:00",
+  "statut": "étude préparatoire, pas indice final",
+  "entrees": [
+    {
+      "fichier": "02_donnees/preparees/H11_bois_1947.gpkg",
+      "sha256": "bfd2446174a7d727874ffb9c5760cad75b22f10e432e2f77439c1b28db3afc8e",
+      "octets": 614400
+    },
+    {
+      "fichier": "02_donnees/preparees/H11_bois_2010.gpkg",
+      "sha256": "f444b33fec07c3fdf28772340b7a1a2e533e59041d583b84393f0da9c763313f",
+      "octets": 745472
+    },
+    {
+      "fichier": "02_donnees/preparees/H11_bois_2016.gpkg",
+      "sha256": "f222dd226333fca6eb85ef55e5f40b2b22e2c5cb306e82b6a6df543c47732876",
+      "octets": 749568
+    },
+    {
+      "fichier": "02_donnees/preparees/H11_haies_1947.gpkg",
+      "sha256": "9254311388c75058062a8b32bbb73cf864d262ba52153f5ce1b78fe34f6ed508",
+      "octets": 6897664
+    },
+    {
+      "fichier": "02_donnees/preparees/H11_haies_2010.gpkg",
+      "sha256": "40db2d52996ee517c75740585fe55365809b1c7e9f0ac066e5d652aeeba9653c",
+      "octets": 6029312
+    },
+    {
+      "fichier": "02_donnees/preparees/H11_haies_2016.gpkg",
+      "sha256": "11ec94932e814dbe72dc40778ed2f93c9e169573fe546f61f3f93411972a6fbe",
+      "octets": 5828608
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_batiment.gpkg",
+      "sha256": "c09c3c6bb7c7eee14bd4c8527a82d3bcd2d68704bfb913ac639d4191fcf978b2",
+      "octets": 28110848
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_formation_vegetale.gpkg",
+      "sha256": "4a3472a08ccb056030d92d96d485d0a7775bb80998bec791b03f1f1dd005653f",
+      "octets": 7241728
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_haie.gpkg",
+      "sha256": "3673ec4824e0eb1e2df6d9be095758bf6805165af2dd88c27276e8b9a7e75f51",
+      "octets": 31436800
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_troncon_de_route.gpkg",
+      "sha256": "21da974ecb8964268e80f098a991b7b5c912a7628327d65b80b2f6407de7b971",
+      "octets": 19808256
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_troncon_de_voie_ferree.gpkg",
+      "sha256": "24138a400cd0a452e4bdc2d7d37e9df9d0892664a573b0888e2e7d04c8565436",
+      "octets": 184320
+    },
+    {
+      "fichier": "02_donnees/preparees/IGN_troncon_hydrographique.gpkg",
+      "sha256": "436355ffffe905bca0ad1f8e4d1f88782f58e927bb8a620c11c5c51b7345f8a6",
+      "octets": 4034560
+    },
+    {
+      "fichier": "02_donnees/preparees/MOS61.gpkg",
+      "sha256": "003d033a80e2c0943966c8fd01b6d17c4ed1517ddcedbfe6c18be140f5b4b52e",
+      "octets": 54714368
+    },
+    {
+      "fichier": "02_donnees/preparees/MOS61_vergers_hautes_tiges.gpkg",
+      "sha256": "463f55bde82d4cf3b8aa07b5815387f602ab99107ee920e99b1cfe8fe915cb7c",
+      "octets": 1175552
+    },
+    {
+      "fichier": "02_donnees/preparees/grain_emprise.gpkg",
+      "sha256": "d0f39a3669ff7dd2d7a8e892585a605cb484c58e292fe49f5115fd19fb3c510b",
+      "octets": 72675328
+    },
+    {
+      "fichier": "02_donnees/preparees/habitats_emprise.gpkg",
+      "sha256": "92eaff3e59d1fb2136925f353c73f95b22143173b40d3b110ab8c6c9196f1b38",
+      "octets": 7012352
+    },
+    {
+      "fichier": "02_donnees/preparees/humides_emprise.gpkg",
+      "sha256": "4c68fe132b697bce176373e57e01b9c4e3ea91f7a1c9c258867d59ec64bbbd99",
+      "octets": 15933440
+    },
+    {
+      "fichier": "02_donnees/preparees/site_FR2502014.gpkg",
+      "sha256": "686711025d9cd38e1ceb7ae16d6f2e4dcd7eb2563b871de1a7d7c3011b07c8dc",
+      "octets": 126976
+    },
+    {
+      "fichier": "02_donnees/preparees/tvb2_emprise.gpkg",
+      "sha256": "5aa5bb28cb88e11d6570d65f5f72cea57873556725e4fabfece17c4b8f15320c",
+      "octets": 2502656
+    },
+    {
+      "fichier": "20261012_Données Datathon Normandie 2026_VF.docx",
+      "sha256": "d5670dba770256a050cbda69f442055b3f2625ce22c979cb8ca9f54fb82b675f",
+      "octets": 26163
+    },
+    {
+      "fichier": "/Users/rayanramdani/Desktop/haies-livraison-90f28488793d/haies-local-859c735c214d/site/data/priorites.json",
+      "sha256": "6c959154813dd5e993c091e98bfb2b2bc9dd838927a4b0b623bcf0456013081e",
+      "octets": 1643193
+    },
+    {
+      "fichier": "/Users/rayanramdani/Desktop/haies-livraison-90f28488793d/haies-local-859c735c214d/site/data/candidats.json",
+      "sha256": "b1c0e51e9fc66d6f4ea9fedea4f0c073efde2a5f8861f8120e1c797631008297",
+      "octets": 2270460
+    },
+    {
+      "fichier": "/Users/rayanramdani/Desktop/haies-livraison-90f28488793d/haies-local-859c735c214d/site/data/restaurations.json",
+      "sha256": "6ea2ef8ac08334255f73835e6f8adf1adaf5b1ce7f3db02ac290960aa0d2ee27",
+      "octets": 2982
+    }
+  ],
+  "sorties": [
+    {
+      "fichier": "AGREGATION_ET_VALIDATION.md",
+      "sha256": "75a1818b48f7be50114058e01825ea163ce6fa655d63e2f62a1c5b308503d372",
+      "octets": 7769
+    },
+    {
+      "fichier": "AUDIT_DONNEES.md",
+      "sha256": "8076f3cd65a2e01c333eef183cbc096cd3019e23559cda8189a6b05df634d540",
+      "octets": 12035
+    },
+    {
+      "fichier": "CRITERES_ET_FORMULES.md",
+      "sha256": "64c461eb3a0dd8f2f36300e83a84acd30092ab9f0a8cc1060c4b0a41008bef5b",
+      "octets": 15085
+    },
+    {
+      "fichier": "EXEMPLES_IHM.md",
+      "sha256": "e0130e29ef506c0505f340436f047ddc50884bce7cc6647bfd29b01432bb5fda",
+      "octets": 1848
+    },
+    {
+      "fichier": "README.md",
+      "sha256": "b59c7812e9c8329059ff283b0449e3cdcfe044cce7e4800bf08051860c32f719",
+      "octets": 2976
+    },
+    {
+      "fichier": "REPRISE.md",
+      "sha256": "4ed669a37c2214f937636a673bfee3fe3ccfbb7715e013b62004ce0105a9a11b",
+      "octets": 8119
+    },
+    {
+      "fichier": "SOURCES_ET_JUSTIFICATIONS.md",
+      "sha256": "f668f413d854fbeba0193422411a59fddf9f6f7925b52c04b5e191889a243e07",
+      "octets": 5899
+    },
+    {
+      "fichier": "preuves/audit_odin.log",
+      "sha256": "39e9cc560b9c03f16011b97df0236bd21b4fbbfbceb5dc7c5c3332e163645d19",
+      "octets": 1923
+    },
+    {
+      "fichier": "preuves/audit_restaurations.log",
+      "sha256": "40dcc63ea93618b8912d43d7414c75e26b14e7ed046fd9959ea7cd33969911a8",
+      "octets": 415
+    },
+    {
+      "fichier": "preuves/audit_socle.log",
+      "sha256": "326accfdc2f1da2ececfa96b3ca3c258c6b4e34a8a0ca21f20cf5015865851d1",
+      "octets": 407
+    },
+    {
+      "fichier": "preuves/cadrage_google_doc_consulte.md",
+      "sha256": "0d5f591f32c8c78f7038a3d49e1a766ad5e77451914158922d26c4307260492c",
+      "octets": 50672
+    },
+    {
+      "fichier": "preuves/catalogue_organisateurs_texte.txt",
+      "sha256": "88285cd9175943c82d3f0ead06fcfe334b912c5c9b846ad7f47dc90f11beeb52",
+      "octets": 8119
+    },
+    {
+      "fichier": "preuves/charte_odin_v2.2.pdf",
+      "sha256": "0e1d95c9d682a2d7a5414f68b2aac0b14f59f0356187bf443fb79b348968cbcc",
+      "octets": 1010148
+    },
+    {
+      "fichier": "preuves/documents_methodologiques.json",
+      "sha256": "90490939109ff7957e81b04d9783729c229404beabbb54f4698dc660c8bf6cd2",
+      "octets": 533
+    },
+    {
+      "fichier": "preuves/fiche_live_61489083dc4223219e50cc35.json",
+      "sha256": "35852db2f34c4dfb87e7473ba5b49645028e0dbc429a773f31d7722087f0e500",
+      "octets": 436016
+    },
+    {
+      "fichier": "preuves/fiche_live_61489da4b77d1697d00d2feb.json",
+      "sha256": "b56c7511a956779b5830f64e80480cb288fb534e05c15a03d5defeed9491f403",
+      "octets": 31493
+    },
+    {
+      "fichier": "preuves/fiche_live_67373d148cf405ef3cc25368.json",
+      "sha256": "b611cc79aa1c20a58ba4b89b04d1e28bbeadf53a980c2f3273479f48e7b6e9e1",
+      "octets": 15666
+    },
+    {
+      "fichier": "preuves/fiche_live_67373d198cf405ef3cc25379.json",
+      "sha256": "d940b43a9e21bb098710fb673334446d4c47bce849f0f2b663d884c505fa7e6f",
+      "octets": 14766
+    },
+    {
+      "fichier": "preuves/fiche_live_67373dae8cf405ef3cc253eb.json",
+      "sha256": "8da14841e53572ae5a7e2dea457b582c38c0fc569dd1533aa58f95ee7f116f16",
+      "octets": 12173
+    },
+    {
+      "fichier": "preuves/fiche_live_67373df08cf405ef3cc25424.json",
+      "sha256": "737290898d856e9f5336a4cc980cd28ab9e10801a22731857a967b45747799f6",
+      "octets": 13278
+    },
+    {
+      "fichier": "preuves/fiche_live_675871b56e60265b46ab3564.json",
+      "sha256": "4744e401800988bae5c1a9ca5c541310c20cced2cca6effddb956ba8bb3ae4bf",
+      "octets": 18294
+    },
+    {
+      "fichier": "preuves/fiche_live_68b91c06a974f8b7867243f0.json",
+      "sha256": "c8986b6ff24a924756f05d00b6c46c1d035483ed05e72997d2fa4dc51914d8bb",
+      "octets": 13038
+    },
+    {
+      "fichier": "preuves/fiche_live_69c4bc6d8820b72611414ff2.json",
+      "sha256": "3b325b4f415673f5d75a982f7d6846ad14ea9a1a18a42c85bd9e47030fb0eef5",
+      "octets": 13938
+    },
+    {
+      "fichier": "preuves/licence_ouverte.pdf",
+      "sha256": "df600a2fd08b887716612ac57fffbbe10c9e678961064c72214cebb89c90cbb6",
+      "octets": 237693
+    },
+    {
+      "fichier": "preuves/methode_ocde_2008.pdf",
+      "sha256": "8b82c5b5563122960170f3dff0607ba47eaeab5e7c4b85c9edaf28d58cf5eca7",
+      "octets": 3105577
+    },
+    {
+      "fichier": "preuves/mos.html",
+      "sha256": "e6d249b9447e79a81a038b63b3182bd5fc02ce2e0cc017ed780f2dfb71b0a65c",
+      "octets": 89397
+    },
+    {
+      "fichier": "preuves/odin-export-controle.png",
+      "sha256": "588b153e8b74da50a52e0ec0d9e462d03150254630b5577544c5c105c94259f5",
+      "octets": 56345
+    },
+    {
+      "fichier": "preuves/odin_tutoriels.html",
+      "sha256": "b3baac2ad108406db9aa62716d65190f8a3a53f966ad4850548c2d8656e4fc9e",
+      "octets": 54534
+    },
+    {
+      "fichier": "preuves/sondage.log",
+      "sha256": "55ac9570d288d695a4e39f42c6c88579147e1dd8ffe7ede9b134c1fec35abf9d",
+      "octets": 933
+    },
+    {
+      "fichier": "preuves/sources.log",
+      "sha256": "d39fb66d920e07e9200d33f1f58dcf975b4e06b389f74f228dc96393f3e31a32",
+      "octets": 1445
+    },
+    {
+      "fichier": "preuves/sources_live.json",
+      "sha256": "4e6793be0bbe1825c66ac141fff99f311e7cf81874efdaea7b926dc1f9d32f54",
+      "octets": 63837
+    },
+    {
+      "fichier": "preuves/tests_normalisation.log",
+      "sha256": "3e5e13e45c5679793abc28956a6df70007e21db734fe0b654ea32d652c337f49",
+      "octets": 110
+    },
+    {
+      "fichier": "preuves/verification_finale.log",
+      "sha256": "df7796aaac1a9558253f2616db4fd503ba19d142ed83c72cecabe4a93217d4be",
+      "octets": 264
+    },
+    {
+      "fichier": "resultats/audit_odin.json",
+      "sha256": "0319139d4363731beba33e9c638839f9bf3b7290fe17fe0e3bd476995e291835",
+      "octets": 4252
+    },
+    {
+      "fichier": "resultats/audit_restaurations.json",
+      "sha256": "6b53be93e925569835fa963ac544b95482c5b49d863180e2a931f85cad07ace3",
+      "octets": 548
+    },
+    {
+      "fichier": "resultats/audit_socle.json",
+      "sha256": "13266b9ef5b368c3a922e7b82957647891f44a71773c1cb9b5a14aa5b09d8ffd",
+      "octets": 38790
+    },
+    {
+      "fichier": "resultats/comparaison_exploratoire.json",
+      "sha256": "1488d614acb6aa2e498156f99efd78ade7ff129ea8fc6587bb5a15a1be66b5f3",
+      "octets": 7248
+    },
+    {
+      "fichier": "resultats/exemples_explications.json",
+      "sha256": "c30e7f95bc8c12c6adb1f38932cedb125fe8f820620dbd0ec4d2bd1597a82add",
+      "octets": 1764
+    },
+    {
+      "fichier": "resultats/odin_gace_attributs_sans_noms_sans_geometrie.json.gz",
+      "sha256": "4b216d9e3be46658975cdb832fcade9ef1d80ccad1267cf80a0e1a4338313edb",
+      "octets": 164727
+    },
+    {
+      "fichier": "resultats/sondage_descripteurs.csv",
+      "sha256": "a11bec92c0aca2abd2d35b5c4d0b933649db26d10bae102ffc9c833c9876a045",
+      "octets": 67493
+    },
+    {
+      "fichier": "resultats/sondage_resume.json",
+      "sha256": "71f17f2cd4e05f00b9ee2d1ea77842603628d60fcbbe49eb9411bd870fa1f7d4",
+      "octets": 1132
+    },
+    {
+      "fichier": "scripts/auditer_odin.py",
+      "sha256": "0c565ccb78f6ceeabdca370f2c27575f71b797651d084ef6faa8efe8e61355c7",
+      "octets": 4030
+    },
+    {
+      "fichier": "scripts/auditer_restaurations.py",
+      "sha256": "0734ce3fc643008acf40f5806c66097de3a6481fc998e84ec7d3ae5c88768cd8",
+      "octets": 1499
+    },
+    {
+      "fichier": "scripts/auditer_socle.py",
+      "sha256": "97ca2083da9fd45f440f03dd6799a5e784b300a0e74188e1b0b2eb3818f0b2c5",
+      "octets": 2915
+    },
+    {
+      "fichier": "scripts/comparer_prototypes.py",
+      "sha256": "1d4586fdea255ba2db7a91721e278757c78763dd9a972963287ebf82b39b7edf",
+      "octets": 1875
+    },
+    {
+      "fichier": "scripts/formater_markdown.py",
+      "sha256": "82d401ededddbe46755e4bd47017ab88b42a17c00dc860854955f96927f82eae",
+      "octets": 496
+    },
+    {
+      "fichier": "scripts/generer_exemples.py",
+      "sha256": "1b282fe2dfdad72ca3fd100a50012b1398b6840e297cd85999e6fe87c8c3480b",
+      "octets": 2776
+    },
+    {
+      "fichier": "scripts/normalisation.py",
+      "sha256": "64ad413a1d0cc7108073503047546088bf5ac1d3587d19b3957240d8c4d745ce",
+      "octets": 2504
+    },
+    {
+      "fichier": "scripts/rediger_audit.py",
+      "sha256": "dbe5113c693c0673ddf05931ce43fd1627762110eed2fe3c9db4e7b296432c2c",
+      "octets": 11460
+    },
+    {
+      "fichier": "scripts/sonder_criteres.py",
+      "sha256": "22456f81de679dee45e9ef3d6dd7769f5457a4127878c5c08a1bd373ce7ec7db",
+      "octets": 5042
+    },
+    {
+      "fichier": "scripts/test_normalisation.py",
+      "sha256": "350a696de23041591018309ac0ee760969efcf6390cf3734c01095e6deb6eac3",
+      "octets": 1920
+    },
+    {
+      "fichier": "scripts/verifier_sources.py",
+      "sha256": "9d0ba123e8e87b22c644dc5fa1055243c681069c2c5780d233f2744b78594317",
+      "octets": 2575
+    }
+  ],
+  "exclusions_archive": [
+    "preuves/methode_ocde_2008.pdf",
+    "preuves/cadrage_google_doc_consulte.md"
+  ]
+}

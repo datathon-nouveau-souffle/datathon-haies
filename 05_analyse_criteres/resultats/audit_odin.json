@@ -1,0 +1,161 @@
+{
+  "source": "ODIN Synthèse via Chrome, compte personnel déjà connecté",
+  "filtre": "commune Gacé (61), aucun filtre de date/taxon ; présences ; validations par défaut : non réalisable, probable, certain/très probable, en attente",
+  "portee": "Export de contrôle, pas inventaire du pilote ni export des29communes",
+  "fichiers": [
+    {
+      "nom": "synthese_observations_2026-11-10T13_24_57.840Z.csv",
+      "sha256": "3417914f989c0ea9cdada7b57570cd9a337c44fa9228405ce24ff450dd68f603",
+      "octets": 26224093
+    },
+    {
+      "nom": "synthese_metadata_2026-11-10T13_25_12.683Z.csv",
+      "sha256": "11e05e42943dc8b90ff3c9dfc5f7e117c316d1b108047cb1e842fc1a2f878731",
+      "octets": 23156
+    }
+  ],
+  "observations": 3875,
+  "taxons_cd_ref_distincts": 569,
+  "jeux_observations": 72,
+  "lignes_metadonnees": 68,
+  "jeux_sans_ligne_metadonnees": 4,
+  "observations_sans_ligne_metadonnees": 11,
+  "champs": [
+    "id_synthese",
+    "date_debut",
+    "date_fin",
+    "heure_debut",
+    "heure_fin",
+    "cd_nom",
+    "cd_ref",
+    "nom_valide",
+    "nom_vernaculaire",
+    "nom_cite",
+    "regne",
+    "group1_inpn",
+    "group2_inpn",
+    "group3_inpn",
+    "classe",
+    "ordre",
+    "famille",
+    "rang_taxo",
+    "nombre_min",
+    "nombre_max",
+    "alti_min",
+    "alti_max",
+    "prof_min",
+    "prof_max",
+    "observateurs",
+    "determinateur",
+    "communes",
+    "geometrie_wkt_4326",
+    "x_centroid_4326",
+    "y_centroid_4326",
+    "nom_lieu",
+    "comment_releve",
+    "comment_occurrence",
+    "validateur",
+    "niveau_validation",
+    "date_validation",
+    "comment_validation",
+    "preuve_numerique_url",
+    "preuve_non_numerique",
+    "jdd_nom",
+    "jdd_uuid",
+    "jdd_id",
+    "ca_nom",
+    "ca_uuid",
+    "ca_id",
+    "cd_habref",
+    "cd_habitat",
+    "nom_habitat",
+    "precision_geographique",
+    "nature_objet_geo",
+    "type_regroupement",
+    "methode_regroupement",
+    "technique_observation",
+    "biologique_statut",
+    "etat_biologique",
+    "biogeographique_statut",
+    "naturalite",
+    "preuve_existante",
+    "niveau_precision_diffusion",
+    "stade_vie",
+    "sexe",
+    "objet_denombrement",
+    "type_denombrement",
+    "niveau_sensibilite",
+    "statut_observation",
+    "floutage_dee",
+    "statut_source",
+    "type_info_geo",
+    "methode_determination",
+    "comportement",
+    "reference_biblio",
+    "id_origine",
+    "uuid_perm_sinp",
+    "uuid_perm_grp_sinp",
+    "date_creation",
+    "date_modification",
+    "champs_additionnels"
+  ],
+  "precision_absente": 3832,
+  "geometry_types": {
+    "Point": 934,
+    "MultiPolygon": 1340,
+    "Polygon": 1600,
+    "MultiPoint": 1
+  },
+  "geometries_invalides": 0,
+  "geometries_vides": 0,
+  "geometries_intersectant_pilote": 2845,
+  "intersection_signification": "Intersection géométrique uniquement : les polygones peuvent être des communes/mailles, jamais attribution à une haie",
+  "distributions": {
+    "niveau_sensibilite": {
+      "Non sensible - Diffusion précise": 3813,
+      "Sensible - Diffusion à la maille 10km": 43,
+      "Sensible - Diffusion au département": 19
+    },
+    "niveau_validation": {
+      "Certain - très probable": 88,
+      "En attente de validation": 85,
+      "Probable": 1422,
+      "Non réalisable": 2280
+    },
+    "floutage_dee": {
+      "Non": 2624,
+      "": 97,
+      "Oui": 1154
+    },
+    "niveau_precision_diffusion": {
+      "": 3714,
+      "Précise": 110,
+      "Commune": 50,
+      "Standard": 1
+    },
+    "rang_taxo": {
+      "ES": 3709,
+      "GN": 63,
+      "SSES": 100,
+      "SBFM": 3
+    },
+    "statut_observation": {
+      "Présent": 3875
+    }
+  },
+  "dates": {
+    "min": "1700-01-01",
+    "max": "2026-08-17"
+  },
+  "export_partageable": {
+    "lignes_non_sensibles": 3813,
+    "noms_geometries_commentaires_exclus": true,
+    "usage": "Audit de champs uniquement, aucune note espèces calculée"
+  },
+  "licence": {
+    "document": "https://www.anbdd.fr/charte_odin_v2-2-2/",
+    "version": "2.2, octobre2023",
+    "sections": "II.2.4 p8; III.1–III.2 p10–11",
+    "statut": "conditions lues ; données non sensibles sous Etalab selon charte ; données sensibles exclues de la copie dérivée ; métadonnées manquantes à compléter avant intégration"
+  }
+}
