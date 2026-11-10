@@ -9,7 +9,7 @@ import { expliquer } from '../f10';
 /** Instantané de la portée : aucune limite de 200 lignes, aucune agrégation des gains. */
 export function creerRapport(p: PaquetDonnees, e: EtatApplication, mode: ExportScope['mode'], date = new Date().toISOString()) {
   const portee = selectExportScope(e, mode);
-  if (!portee) throw new Error('Aucun paquet chargé.');
+  if (!portee) throw new Error('Aucune donnée chargée.');
   const pr = indexPriorites(p);
   const objets = portee.ids.map(id => {
     const t = p.index.troncons.get(id), b = p.index.boisements.get(id);

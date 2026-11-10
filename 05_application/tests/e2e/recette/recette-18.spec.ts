@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { ouvrirPanneau, voirCarte } from '../../aide-navigateur';
+import { ouvrirPanneau, voirCarte, ouvrirSection } from '../../aide-navigateur';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 // Étape 18 — recette transversale sur le paquet réel distribué (pas de fixture) :
@@ -25,7 +25,7 @@ function lireCsv(texte: string): string[][] {
 async function ouvrirParId(page: Page, id: string): Promise<void> {
   const q = page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact' });
   await ouvrirPanneau(page,'explorer');await q.fill(id); await q.press('Enter');
-  await expect(page.locator('.fiche-titre')).toContainText(id);
+  await expect(page.locator('.fiche-identifiant')).toContainText(id);
 }
 
 test('recette réelle : sélection + scénario → JSON, CSV et impression identiques aux sources', async ({ page, isMobile }, info) => {
@@ -50,7 +50,7 @@ test('recette réelle : sélection + scénario → JSON, CSV et impression ident
   await ouvrirParId(page, zero);
   await expect(page.locator('.zone-fiche')).toContainText('(0, calculé)'); // zéro calculé ≠ non calculé
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirSection(page,'restaurer','Scénarios de restauration', { exact: true });
   const pan = page.locator('details.scenarios');
   await pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' }).selectOption(S);
   await expect(pan).toContainText('2 719 paires de bois');
@@ -58,7 +58,7 @@ test('recette réelle : sélection + scénario → JSON, CSV et impression ident
   await pan.getByRole('button', { name: 'Ajouter le scénario à ma sélection', exact: true }).click();
   await expect(page.locator('.pied')).toContainText('Ma sélection : 3');
 
-  await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer', { exact: true }).click();
+  await ouvrirSection(page,'selection','Exporter / imprimer', { exact: true });
   const ex = page.locator('details.exports');
   const tel = async (nom: string) => { const [d] = await Promise.all([page.waitForEvent('download'), ex.getByRole('button', { name: nom }).click()]); return readFile((await d.path())!, 'utf8'); };
   const json = JSON.parse(await tel('Télécharger le JSON'));
@@ -121,9 +121,9 @@ test('recette réelle : changement de millésime avec fiche, sélection et scén
   await page.goto('/');
   await ouvrirParId(page, TETE);
   await page.getByRole('button', { name: 'Ajouter à ma sélection' }).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirSection(page,'restaurer','Scénarios de restauration', { exact: true });
   await page.getByRole('combobox', { name: 'Choisir un scénario de restauration' }).selectOption(S);
-  await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années', { exact: true }).click();
+  await ouvrirSection(page,'historique','Explorer les années', { exact: true });
   const an = page.getByRole('combobox', { name: 'Millésime historique', exact: true });
   await an.selectOption('1947');
   await expect(page.locator('.contexte')).toContainText('état 1947');
@@ -148,16 +148,15 @@ test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et 
   };
   await atteindre(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact' }));
   await page.keyboard.type(TETE); await page.keyboard.press('Enter');
-  await expect(page.locator('.fiche-titre')).toContainText(TETE);
+  await expect(page.locator('.fiche-identifiant')).toContainText(TETE);
   await atteindre(page.getByRole('button', { name: 'Fermer la fiche' }));
   await page.keyboard.press('Enter');
   await expect(page.locator('.fiche-titre')).toHaveCount(0);
   // Le rail précède le panneau dans l’ordre du document : retour arrière jusqu’à « Restaurer », puis le panneau.
   await atteindre(page.locator('nav.rail button[data-panneau="restaurer"]'), 'Shift+Tab');
   await page.keyboard.press('Enter');
-  await atteindre(page.locator('details.scenarios > summary'));
-  await page.keyboard.press('Enter');
-  await atteindre(page.locator('details.scenarios select'));
+  // Sections dépliées d’office : on traverse les liaisons candidates jusqu’au choix du scénario.
+  await atteindre(page.locator('details.scenarios select'), 'Tab', 600);
   await page.keyboard.type('r'); // frappe : première option « restauration:… » (flèches : menu natif sur macOS)
   await expect(page.getByRole('combobox', { name: 'Choisir un scénario de restauration' })).not.toHaveValue('');
   await atteindre(page.getByRole('button', { name: 'Avec la liaison', exact: true }));
@@ -171,12 +170,12 @@ test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et 
 
 test('recette réelle : bilans C1 affichés exactement (candidats D02, sensibilité D03)', async ({ page }) => {
   await page.goto('/');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirSection(page,'restaurer','Liaisons candidates à restaurer', { exact: true });
   const c = page.locator('details.candidats').first();
   await expect(c).toContainText(/6\s224\sliaisons à examiner \(5\s610\sliaisons depuis 1947, 614\sliaisons depuis 2010\)/u);
   await expect(c).toContainText(/165\scas indéterminés, 28\s525\stracés maintenus écartés/u);
   await expect(c).toContainText('les effectifs ne comptent pas des projets de travaux distincts');
-  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirSection(page,'cles','Sensibilité aux raccords', { exact: true });
   const s = page.locator('details.sensibilite');
   await expect(s.locator('.etat-sensibilite')).toHaveText('Classement sensible aux raccords dans la plage testée.');
   for (const t of [/2\s719 paires reliées/u, /56 haies en tête/u, /6\s149 paires reliées/u, /76 haies en tête/u, /Jaccard 0,359(?!\d)/u, /Spearman -0,1382|Spearman −0,1382/u]) await expect(s).toContainText(t);
@@ -192,11 +191,11 @@ test('recette réelle : fichiers C1 refusés ou absents → messages par panneau
   await expect(page.locator('.pied')).toContainText('15 520 tronçons');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
   await ouvrirPanneau(page, 'restaurer');
-  for (const t of ['Liaisons candidates à restaurer', 'Scénarios de restauration']) await page.getByText(t, { exact: true }).click();
+  for (const t of ['Liaisons candidates à restaurer', 'Scénarios de restauration']) await ouvrirSection(page, 'restaurer', t, { exact: true });
   await expect(page.locator('details.candidats').first()).toContainText('candidats.json n’a pas pu être téléchargé');
   await expect(page.locator('details.scenarios')).toContainText('restaurations.json n’est pas un JSON lisible');
   await ouvrirPanneau(page, 'cles');
-  await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirSection(page, 'cles', 'Sensibilité aux raccords', { exact: true });
   await expect(page.locator('details.sensibilite')).toContainText('Sensibilité indisponible');
   await ouvrirParId(page, TETE);
   await expect(page.locator('.zone-fiche')).toContainText('280 paires de bois sur 2 719');

@@ -5,6 +5,7 @@
  *   Le fond IGN est facultatif ; son échec n’empêche jamais l’affichage des couches.
  * - Aucun texte issu des données n’est injecté dans le HTML de Leaflet (attribution statique).
  */
+import { couleurRampe, normaliserLog } from './rampe';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { PaquetDonnees } from '../core/contracts/modele';
@@ -26,7 +27,9 @@ export interface OptionsCarte {
   readonly fond?: { readonly url: string; readonly attribution: string };
 }
 
+export { couleurRampe, normaliserLog };
 const couleur = (nom: string): string => getComputedStyle(document.documentElement).getPropertyValue(nom).trim() || '#3f5a4d';
+
 
 interface Styles {
   troncon(t: Troncon): L.PathOptions;
@@ -71,6 +74,24 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   carte.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Zoom avant', zoomOutTitle: 'Zoom arrière' }).addTo(carte);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(carte);
+  // Écran C : volet de l’ancien millésime, rendu dans son propre canevas et découpé (clip) à gauche du partage.
+  const voletGauche = carte.createPane('comparaison');
+  voletGauche.style.zIndex = '450';
+  voletGauche.style.pointerEvents = 'none';
+  const rendGauche = L.canvas({ pane: 'comparaison' });
+  const coucheGauche = L.layerGroup();
+  let partage: number | null = null;
+  const decouper = (): void => {
+    const overlay = carte.getPane('overlayPane')!;
+    if (partage === null) { voletGauche.style.clip = ''; overlay.style.clip = ''; return; }
+    const taille = carte.getSize();
+    const no = carte.containerPointToLayerPoint([0, 0]);
+    const se = carte.containerPointToLayerPoint(taille);
+    const x = carte.containerPointToLayerPoint([taille.x * partage, 0]).x;
+    voletGauche.style.clip = `rect(${no.y}px, ${x}px, ${se.y}px, ${no.x}px)`;
+    overlay.style.clip = `rect(${no.y}px, ${se.x}px, ${se.y}px, ${x}px)`;
+  };
+  carte.on('move zoom zoomend moveend resize viewreset', decouper);
   carte.setView([48.67, 0.46], 12);
   /**
    * Leaflet 1.9 ignore silencieusement un nouveau cadrage avec changement de zoom pendant une
@@ -100,6 +121,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let visibles: ReadonlySet<string> | null = null;
   let surlignes = new Set<string>();
   let evidence: ReadonlySet<string> | null = null;
+  let coloration: { readonly valeurs: ReadonlyMap<string, number | null>; readonly max: number; readonly epaisseur: boolean } | null = null;
+  const paliers = (): string[] => [1, 2, 3, 4, 5].map(k => couleur(`--map-rampe-${k}`));
   let scenarioIds: ReadonlySet<string> | null = null;
   let scenarioVue: 'avant' | 'apres' = 'avant';
   let legendeEvidence: L.Control | null = null;
@@ -122,7 +145,14 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
     const enEvidence = evidence?.has(id) ?? false;
-    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), opacity: visible ? 1 : styles.attenue };
+    let colore: L.PathOptions = {};
+    if (coloration && !o.style.fillColor) {
+      const v = coloration.valeurs.get(id) ?? null;
+      if (v === null) colore = { color: couleur('--map-non-calcule'), weight: 1.5, dashArray: '2 4' };
+      else if (v === 0) colore = { color: couleur('--map-haie'), weight: 1.2, dashArray: '' };
+      else { const t = normaliserLog(v, coloration.max); colore = { color: couleurRampe(t, paliers()), weight: coloration.epaisseur ? 1.5 + 4.5 * t : 3, dashArray: '' }; }
+    }
+    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), ...colore, opacity: visible ? 1 : styles.attenue };
     return o.style.fillColor ? { ...base, fillOpacity: visible ? 0.55 : 0.12 } : base;
   };
   const restyler = (id: string): void => {
@@ -137,6 +167,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       evidence = null;legendeEvidence?.remove();legendeEvidence=null;
+      coloration = null;
       restaurationLayer.clearLayers();restaurationLayer.remove();legendeRestauration?.remove();legendeRestauration=null;
       scenarioIds = null;scenarioVue = 'avant';
       paquet = p;
@@ -226,6 +257,13 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       }
       if(b) ajuster(b,{padding:[48,48],maxZoom:Math.max(carte.getZoom(),16)});
     },
+    colorerSelon(valeurs, max, epaisseur) {
+      coloration = valeurs ? { valeurs, max, epaisseur } : null;
+      for (const id of index.keys()) restyler(id);
+      // Les valeurs fortes passent devant les faibles ; la haie ouverte reste au-dessus.
+      if (valeurs) [...valeurs].filter(([, v]) => v !== null && v > 0).sort((a, b) => a[1]! - b[1]!).forEach(([id]) => index.get(id)?.couche.bringToFront());
+      if (selectionId) index.get(selectionId)?.couche.bringToFront();
+    },
     mettreEnEvidence(ids, texte) {
       const avant = evidence;
       evidence = ids;
@@ -313,6 +351,48 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     },
     redimensionner() {
       carte.invalidateSize({ pan: false });
+    },
+    capturer() {
+      const taille = carte.getSize();
+      if (!taille.x || !taille.y) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const sortie = document.createElement('canvas');
+      sortie.width = Math.round(taille.x * dpr); sortie.height = Math.round(taille.y * dpr);
+      const ctx = sortie.getContext('2d');
+      if (!ctx) return null;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sortie.width, sortie.height);
+      const boite = conteneur.getBoundingClientRect();
+      // Chaque canevas Leaflet est recopié à sa position affichée (transformations comprises), découpé au partage.
+      const dessiner = (volet: HTMLElement, x0: number, x1: number): void => {
+        for (const c of volet.querySelectorAll('canvas')) {
+          const r = c.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(x0 * dpr, 0, (x1 - x0) * dpr, sortie.height); ctx.clip();
+          ctx.drawImage(c, (r.left - boite.left) * dpr, (r.top - boite.top) * dpr, r.width * dpr, r.height * dpr);
+          ctx.restore();
+        }
+      };
+      const x = partage === null ? 0 : taille.x * partage;
+      dessiner(carte.getPane('overlayPane')!, x, taille.x);
+      if (partage !== null) dessiner(voletGauche, 0, x);
+      return sortie;
+    },
+    comparer(gauche) {
+      coucheGauche.clearLayers();
+      if (!gauche) { coucheGauche.remove(); partage = null; decouper(); return; }
+      const st = lireStyles();
+      coucheGauche.addLayer(L.geoJSON({ type: 'FeatureCollection', features: gauche.boisements } as unknown as GeoJSON.FeatureCollection, { pane: 'comparaison', renderer: rendGauche, interactive: false, style: () => st.boisement } as L.GeoJSONOptions));
+      coucheGauche.addLayer(L.geoJSON({ type: 'FeatureCollection', features: gauche.troncons } as unknown as GeoJSON.FeatureCollection, { pane: 'comparaison', renderer: rendGauche, interactive: false, style: f => st.troncon(f as unknown as Troncon) } as L.GeoJSONOptions));
+      coucheGauche.addTo(carte);
+      partage = partage ?? 0.5;
+      decouper();
+    },
+    positionComparaison(position) {
+      if (partage === null) return;
+      partage = Math.min(1, Math.max(0, position));
+      decouper();
     },
     liberer() {
       carte.remove();

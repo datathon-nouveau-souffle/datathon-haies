@@ -21,7 +21,7 @@ describe('F10 — explications déterministes', () => {
     expect(x.faits[1]!.texte).toContain('Aucun autre chemin');
     expect(x.faits[2]!.texte.replace(/\s/gu, ' ')).toContain('1 autre haie au même niveau');
     for (const ph of [...x.faits, ...x.reserves]) expect(ph.refs.length, ph.texte).toBeGreaterThan(0);
-    expect(x.reserves.map(r => r.texte).join(' ')).toContain('D03');
+    expect(x.reserves.map(r => r.texte).join(' ')).toContain('sensibilité aux hypothèses');
     expect(texteExplication(x).join(' ')).not.toMatch(/espèces? (sauv|protég)/);
   });
 
@@ -48,6 +48,6 @@ describe('F10 — explications déterministes', () => {
     const p = await charger('valid/sans-indicateur');
     const x = expliquer(p, p.troncons[0]!);
     expect(x.etat).toBe('indisponible');
-    expect(x.faits[0]!.texte).toContain('référence L2 2016');
+    expect(x.faits[0]!.texte).toContain('référence 2016');
   });
 });

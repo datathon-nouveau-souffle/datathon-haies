@@ -44,7 +44,7 @@ export function panneauHorsLigne(): HTMLElement {
         if (complet) { statut.textContent = `Copie prête hors connexion : version ${m.version.slice(0, 12)}, ${mo(m.octets)}. Réseau ${navigator.onLine ? 'disponible' : 'coupé'}.`; return; }
       }
       statut.textContent = 'Copie hors ligne incomplète ou effacée. Préparez-la à nouveau avec une connexion.';
-    } catch { statut.textContent = 'Stockage hors ligne indisponible. Utilisez le paquet local ou autorisez le stockage puis réessayez.'; }
+    } catch { statut.textContent = 'Stockage hors ligne indisponible. Utilisez l’archive locale ou autorisez le stockage, puis réessayez.'; }
   };
   const preparer = bouton({ libelle: 'Préparer ou mettre à jour la copie', surClic: async () => {
     preparer.disabled = true;
@@ -52,7 +52,7 @@ export function panneauHorsLigne(): HTMLElement {
     statut.textContent = 'Préparation et vérification des fichiers… L’application sera rechargée.';
     try {
       // Détecte un stockage refusé avant d’enregistrer un service worker.
-      try { await caches.keys(); } catch { marquer(false); statut.textContent = 'Stockage hors ligne indisponible. Autorisez le stockage ou utilisez le paquet local.'; return; }
+      try { await caches.keys(); } catch { marquer(false); statut.textContent = 'Stockage hors ligne indisponible. Autorisez le stockage ou utilisez l’archive locale.'; return; }
       const reg = await navigator.serviceWorker.register(new URL('haies-sw.js', base()), { scope: base().href, updateViaCache: 'none' });
       await reg.update();
       const worker = reg.installing ?? reg.waiting ?? reg.active;
@@ -83,9 +83,9 @@ export function panneauHorsLigne(): HTMLElement {
   } });
   effacer.disabled = !possible;
   panneau.append(el('div', { class: 'actions-export' }, preparer, effacer), retour);
-  if (!possible) info.textContent = 'Préparation web indisponible ici. Le paquet local se lance avec Python sur localhost ; aucune installation de bibliothèque n’est nécessaire.';
+  if (!possible) info.textContent = 'Préparation web indisponible ici. L’archive locale se lance avec Python sur localhost ; aucune installation de bibliothèque n’est nécessaire.';
   else void fetch(new URL('offline-manifest.json', base())).then(r => r.ok ? r.json() as Promise<ManifesteOffline> : null).then(m => {
-    if (m) info.textContent = `${m.fichiers.length} fichiers embarqués, ${mo(m.octets)} à stocker. Paquet local également disponible à la livraison.`;
+    if (m) info.textContent = `${m.fichiers.length} fichiers embarqués, ${mo(m.octets)} à stocker. Archive locale également disponible à la livraison.`;
   }).catch(() => { info.textContent = 'Poids de la copie indisponible ; utilisez un build de production pour préparer le hors ligne.'; });
   void actualiser();
   if (marque()) {
