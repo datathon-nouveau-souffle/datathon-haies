@@ -25,7 +25,7 @@ export function echantillon(motif: MotifLegende): SVGElement {
   };
   const forme =
     motif === 'bois'
-      ? svg('rect', { x: '3', y: '2', width: '22', height: '12', rx: '2', fill: 'var(--map-bois)', stroke: 'var(--map-haie)', 'stroke-width': '1' })
+      ? svg('rect', { x: '3', y: '2', width: '22', height: '12', rx: '2', fill: 'var(--map-bois)', stroke: 'var(--map-bois-contour)', 'stroke-width': '1' })
       : motif === 'eau'
         ? svg('path', { d: 'M2 9 q4 -5 8 0 t8 0 t8 0', fill: 'none', stroke: 'var(--color-water)', 'stroke-width': '2' })
         : svg('line', { x1: '2', y1: '8', x2: '26', y2: '8', ...traits[motif] });

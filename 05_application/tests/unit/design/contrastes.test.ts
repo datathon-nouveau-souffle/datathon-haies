@@ -46,6 +46,16 @@ const PAIRES: [string, string, number, string][] = [
   ['map-priorite', 'color-background', 3, 'haie mise en évidence (F09)'],
   ['map-priorite', 'map-bois', 1.5, 'haie mise en évidence au contact d’un bois'],
   ['color-water', 'color-background', 3, 'cours d’eau'],
+  // Refonte option B : éléments graphiques de carte (1.4.11) sur le fond et sur le blanc de l’export
+  ['map-haie', 'color-surface', 3, 'trait de haie sur fond blanc (export)'],
+  ['map-cle-faible', 'color-background', 3, 'haie clé, classe faible (3 px)'],
+  ['map-cle-forte', 'color-background', 3, 'haie clé, classe forte (6 px)'],
+  ['map-bois-contour', 'color-background', 3, 'contour de boisement'],
+  ['map-candidat', 'color-surface', 3, 'tirets de candidat sur fond blanc'],
+  ['map-selection', 'color-background', 3, 'haie ouverte dans la fiche'],
+  ['map-maille-partielle', 'color-background', 3, 'contour de maille de bord'],
+  ['map-diff-non-calcule', 'color-surface', 3, 'points « non calculé » des différences'],
+  ['map-densite-5', 'color-background', 3, 'classe de densité la plus forte'],
 ];
 
 describe('contrastes des tokens', () => {

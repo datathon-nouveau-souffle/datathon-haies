@@ -47,7 +47,7 @@ function lireStyles(): Styles {
         : t.properties.nature === 'CR'
           ? { color: chemin, weight: 2.5, dashArray: '1 5', lineCap: 'round' }
           : { color: haie, weight: t.properties.nature === 'ZB' ? 4 : 2.5, dashArray: '', lineCap: 'round' },
-    boisement: { color: haie, weight: 1, fillColor: couleur('--map-bois'), fillOpacity: 0.55 },
+    boisement: { color: couleur('--map-bois-contour'), weight: 1, fillColor: couleur('--map-bois'), fillOpacity: 0.55 },
     selection: { color: couleur('--color-text'), weight: 6, opacity: 1 },
     evidence: { color: couleur('--map-priorite'), weight: 5, dashArray: '' },
     attenue: 0.18,
