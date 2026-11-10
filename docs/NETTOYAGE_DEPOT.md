@@ -2,13 +2,13 @@
 
 ## Périmètre et conservation
 
-Branche `codex/nettoyage-documentation` depuis main `90f28488793d2bf99ec24bbd373deecd618e214a`. Mandat : documentation et navigation uniquement ; PR à relire, aucune fusion autorisée. Aucun code, paramètre scientifique, donnée, contrat, chemin technique, branche, tag ou release supprimé ou déplacé.
+Branche `codex/nettoyage-documentation` depuis main `90f28488793d2bf99ec24bbd373deecd618e214a`. Mandat : documentation et navigation uniquement ; PR à relire, aucune fusion autorisée. Aucun code applicatif, paramètre scientifique, donnée, contrat, branche, tag ou release supprimé ou déplacé. Après autorisation complémentaire de Rayan,37Markdown sont regroupés dans GUIDE_PROJET.md et retirés de la version courante ; la table en fin de rapport fournit chaque original et sa section de synthèse. Le seul utilitaire adapté est le vérificateur de documentation, pour suivre ce nouveau point d’entrée.
 
 ## Inventaire constaté avant modification
 
 - Main et tag `mvp-final-2026-11-10` pointent vers90f2848 ; PR40/41 fusionnées. 35branches distantes avant publication du nettoyage ; elles restent conservées.
 - Trois PR ouvertes : [#2](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/2), [#3](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/3), [#5](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/5). Aucune fermeture ni fusion effectuée.
-- Trois releases publiées : finale, socle brut, données régionales ; liens dans [HISTORIQUE](HISTORIQUE.md). Le socle brut contient une archive de242274808octets ; les données régionales sont distribuées en plusieurs archives distinctes, sans prétendre qu’elles sont toutes utilisées par le MVP.
+- Trois releases publiées : finale, socle brut, données régionales ; liens dans [HISTORIQUE](../GUIDE_PROJET.md#historique). Le socle brut contient une archive de242274808octets ; les données régionales sont distribuées en plusieurs archives distinctes, sans prétendre qu’elles sont toutes utilisées par le MVP.
 - ZIP final publié :20142807octets ; SHA-256 fourni par GitHub `6fd1c513b2bd0b1fee3a7ce9b195be99be9417676c3e34962ce681570daeac20`, identique à la remise locale. Asset et release non modifiés par le nettoyage.
 - 20copies Git locales inventoriées en lecture seule, incluant la nouvelle copie de nettoyage alors propre. Quatre copies préexistantes ont un état non vide (1,32,177et1entrées dans git status). Aucun de leurs fichiers n’a été modifié, déplacé, ajouté au commit ou réinitialisé.
 - À la base publiée :606fichiers suivis,38017390octets dans la copie. Répartition :391fichiers applicatifs,73pipeline,67docs,19registres/outils de données,13contrôles, autres fichiers de cadrage/scripts/configuration.
@@ -38,9 +38,9 @@ Les règles `.gitignore` existantes excluent dépendances, sorties de compilatio
 
 ## Organisation retenue
 
-Les dossiers techniques restent identiques. Le README racine mène à trois parcours : utiliser la release, [développer](DEVELOPPER.md), [reproduire](REPRODUIRE.md). [REPRISE](mvp/REPRISE.md) est le seul état courant ; [HISTORIQUE](HISTORIQUE.md) est un index de navigation, pas un deuxième journal. Les documents anciens restent à leurs adresses pour préserver liens et scripts.
+Les dossiers techniques restent identiques. Le README racine mène à trois parcours : utiliser la release, [développer](../GUIDE_PROJET.md#developper), [reproduire](../GUIDE_PROJET.md#reproduire). [REPRISE](../GUIDE_PROJET.md#etat) est le seul état courant ; [HISTORIQUE](../GUIDE_PROJET.md#historique) est un index de navigation, pas un deuxième journal. Les documents anciens restent à leurs adresses pour préserver liens et scripts.
 
-## Vérifications de cette PR
+## Vérifications de la première phase
 
 Contrôles propres à ce nettoyage exécutés le10novembre2026 :
 
@@ -58,4 +58,56 @@ Les parcours navigateur et recettes de90f2848 restent des preuves historiques : 
 - Fusion de cette PR : attendre l’autorisation de Rayan.
 - Fermeture de PR2/3/5 ou suppression de branches : hors mandat et non effectuées ; examiner leurs commits avec leurs auteurs avant une décision.
 - Compression ou retrait des copies de données et références L2 : aucun bénéfice démontré suffisant pour changer ici les consommateurs ; éventuelle PR technique séparée.
-- Aucun élément à supprimer nécessitant une demande d’accord n’a été retenu. Aucun déploiement ni remplacement de release.
+- La première phase ne supprimait aucun fichier. Rayan a ensuite explicitement autorisé la consolidation ; les37retraits sont listés ci-dessous avec leur preuve de conservation. Aucun déploiement ni remplacement de release.
+
+## Consolidation autorisée par Rayan
+
+Rayan demande une synthèse unique puis accepte explicitement le retrait des doublons. Guide courant : [GUIDE_PROJET](../GUIDE_PROJET.md). Les fichiers ci-dessous sont retirés de la version courante après synthèse de leurs informations utiles ; les anciennes annonces non implémentées et attentes de fusion ne sont pas reprises comme état actuel. Aucun code ni donnée supprimé. Les README scientifiques des pipelines, contrats, spécifications référencées par le suivi, décisions, audits/recettes et licences conservent un rôle distinct et restent en place.
+
+| Fichier retiré | Synthèse | Original intégral conservé |
+|---|---|---|
+| `05_application/README.md` | [Guide#developper](../GUIDE_PROJET.md#developper) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/README.md) |
+| `05_application/src/app/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/app/README.md) |
+| `05_application/src/core/contracts/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/core/contracts/README.md) |
+| `05_application/src/core/data/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/core/data/README.md) |
+| `05_application/src/core/errors/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/core/errors/README.md) |
+| `05_application/src/core/state/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/core/state/README.md) |
+| `05_application/src/core/storage/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/core/storage/README.md) |
+| `05_application/src/features/f01/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f01/README.md) |
+| `05_application/src/features/f02/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f02/README.md) |
+| `05_application/src/features/f03/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f03/README.md) |
+| `05_application/src/features/f04/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f04/README.md) |
+| `05_application/src/features/f05/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f05/README.md) |
+| `05_application/src/features/f06/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f06/README.md) |
+| `05_application/src/features/f07/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f07/README.md) |
+| `05_application/src/features/f08/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f08/README.md) |
+| `05_application/src/features/f09/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f09/README.md) |
+| `05_application/src/features/f10/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f10/README.md) |
+| `05_application/src/features/f12/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f12/README.md) |
+| `05_application/src/features/f13/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f13/README.md) |
+| `05_application/src/features/f15/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f15/README.md) |
+| `05_application/src/features/f17/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f17/README.md) |
+| `05_application/src/features/f18/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f18/README.md) |
+| `05_application/src/features/f19/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f19/README.md) |
+| `05_application/src/features/f21/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f21/README.md) |
+| `05_application/src/features/f22/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f22/README.md) |
+| `05_application/src/features/f24/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/features/f24/README.md) |
+| `05_application/src/map/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/map/README.md) |
+| `05_application/src/map/layers/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/map/layers/README.md) |
+| `05_application/src/offline/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/offline/README.md) |
+| `05_application/src/shared/format/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/shared/format/README.md) |
+| `05_application/src/shared/ui/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/shared/ui/README.md) |
+| `05_application/src/styles/README.md` | [Guide#architecture](../GUIDE_PROJET.md#architecture) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/05_application/src/styles/README.md) |
+| `DEMARRER_ICI.md` | [Guide#orientation](../GUIDE_PROJET.md#orientation) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/DEMARRER_ICI.md) |
+| `docs/DEVELOPPER.md` | [Guide#developper](../GUIDE_PROJET.md#developper) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/docs/DEVELOPPER.md) |
+| `docs/HISTORIQUE.md` | [Guide#historique](../GUIDE_PROJET.md#historique) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/docs/HISTORIQUE.md) |
+| `docs/REPRODUIRE.md` | [Guide#reproduire](../GUIDE_PROJET.md#reproduire) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/docs/REPRODUIRE.md) |
+| `docs/mvp/REPRISE.md` | [Guide#etat](../GUIDE_PROJET.md#etat) | [Commit4256975](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/4256975eea39c86ca10e25bdc7f8d544a649fd3b/docs/mvp/REPRISE.md) |
+
+Les dossiers dont le README était le seul fichier suivi reçoivent un .gitkeep pour préserver l’arborescence requise. Le vérificateur documentaire lit désormais GUIDE_PROJET.md au lieu de DEMARRER_ICI.md. Les originaux restent dans Git ; la release finale est inchangée.
+
+## Vérifications de la consolidation
+
+119Markdown restants (155avant,37retirés,1guide ajouté), zéro cible locale manquante. Vérificateur :19fonctions,18étapes,70répertoires,79documents MVP/guide valides. Le journal antérieur est conservé exactement, seule une entrée est ajoutée. Les mentions historiques de README dans les preuves JSON renvoient à la version archivée, pas à une nouvelle preuve. Reconstruction et tests de la consolidation sont consignés dans la PR. Aucun remplacement de la release.
+
+Contrôles après consolidation : `npm run build` réussi ; `npm test`218réussis+1ignoré (27fichiers). `python3 docs/mvp/verifier_preparation.py` et `git diff --check` réussis ; les70répertoires requis sont conservés. La réduction de155à119Markdown est mesurée par rapport à la première proposition de PR42 ; les trois nouveaux guides de cette première proposition sont également absorbés, donc pas ajoutés puis laissés à côté du guide unique.

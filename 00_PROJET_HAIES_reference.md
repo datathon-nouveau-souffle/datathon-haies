@@ -1,6 +1,6 @@
 # Projet Haies — Fiche de référence
 
-> **Statut de lecture — 10 novembre 2026.** Cadrage initial daté des 7–8 novembre 2026, conservé intégralement. Les questions ouvertes ci-dessous décrivent ce moment ; état actuel et décisions ultérieures dans [REPRISE](docs/mvp/REPRISE.md) et D01–D03. Ne pas interpréter les anciennes mentions « aucun graphe » comme l’état du MVP publié.
+> **Statut de lecture — 10 novembre 2026.** Cadrage initial daté des 7–8 novembre 2026, conservé intégralement. Les questions ouvertes ci-dessous décrivent ce moment ; état actuel et décisions ultérieures dans [REPRISE](GUIDE_PROJET.md#etat) et D01–D03. Ne pas interpréter les anciennes mentions « aucun graphe » comme l’état du MVP publié.
 
 À jour au 08/11/2026 (intégration du socle de données de Rayan). **C'est le document de base du projet.** Le sujet est arrêté par l'équipe ; les documents de recherche de sujet (audits de problématiques, observatoire « Bocage et prairies 2030 », friches…) ne sont pas dans ce dépôt (archivés en local chez Marius).
 Tags : **Fait** = lu dans une source ou un document de l'équipe ; **Inférence** = analyse ; **Reco** = conseil ; **Non vérifié** = pas encore contrôlé.

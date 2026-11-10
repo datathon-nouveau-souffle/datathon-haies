@@ -1,6 +1,6 @@
 # Repères de contexte F03
 
-> **Statut de lecture — 10 novembre 2026.** État actuel : PR41 fusionnée dans main90f2848 ; lecture du contexte à l’activation, réessai après erreur, préparation complète hors ligne explicite. Les mentions de brouillon ou de blocage ci-dessous décrivent l’état antérieur ; voir [REPRISE](../../docs/mvp/REPRISE.md).
+> **Statut de lecture — 10 novembre 2026.** État actuel : PR41 fusionnée dans main90f2848 ; lecture du contexte à l’activation, réessai après erreur, préparation complète hors ligne explicite. Les mentions de brouillon ou de blocage ci-dessous décrivent l’état antérieur ; voir [REPRISE](../../GUIDE_PROJET.md#etat).
 
 Routes et hydrographie du socle reçu le7 novembre2026, issues du WFS IGN BD TOPO. Licence Ouverte2.0 relue le9 novembre2026 sur la [fiche publiée par IGN](https://www.data.gouv.fr/datasets/bd-topo-r) et le [texte LO2](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0). Aucun téléchargement supplémentaire : copies existantes préservées.
 

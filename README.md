@@ -20,11 +20,11 @@ La release du **10 novembre 2026** est figée au [commit `90f2848`](https://gith
 | Besoin | Point d’entrée |
 |---|---|
 | Utiliser le livrable | [Instructions et contenu du paquet](06_livrables/LIRE_MOI.md) |
-| Développer ou vérifier l’application | [Guide développeur](docs/DEVELOPPER.md) |
-| Reproduire les données et les calculs | [Guide de reproduction](docs/REPRODUIRE.md) |
-| Reprendre les travaux et connaître l’état courant | [Reprise unique](docs/mvp/REPRISE.md) |
+| Développer ou vérifier l’application | [Guide développeur](GUIDE_PROJET.md#developper) |
+| Reproduire les données et les calculs | [Guide de reproduction](GUIDE_PROJET.md#reproduire) |
+| Reprendre les travaux et connaître l’état courant | [Reprise unique](GUIDE_PROJET.md#etat) |
 | Comprendre les choix et les limites | [Décisions D01](docs/mvp/DECISION_D01.md), [D02](docs/mvp/DECISION_D02.md), [D03](docs/mvp/DECISION_D03.md) |
-| Retrouver les documents anciens | [Index historique et preuves](docs/HISTORIQUE.md) |
+| Retrouver les documents anciens | [Index historique et preuves](GUIDE_PROJET.md#historique) |
 
 ## Organisation du dépôt
 

@@ -342,7 +342,9 @@
     "status": "en_revue",
     "branch": "codex/nettoyage-documentation",
     "base": "90f28488793d2bf99ec24bbd373deecd618e214a",
-    "scope": "Documentation uniquement ; release et chemins techniques préservés",
-    "next_action": "PR à relire ; fusion uniquement après autorisation de Rayan"
+    "scope": "Guide unique,37Markdown redondants retirés après autorisation de Rayan ; liens et vérificateur réorientés, données/code applicatif/release préservés",
+    "next_action": "PR à relire ; fusion uniquement après autorisation de Rayan",
+    "guide": "GUIDE_PROJET.md",
+    "archives_documentaires": "https://github.com/datathon-nouveau-souffle/datathon-haies/tree/4256975eea39c86ca10e25bdc7f8d544a649fd3b"
   }
 }
