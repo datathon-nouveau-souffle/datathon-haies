@@ -1,21 +1,26 @@
 # État courant et reprise autonome
 
-9 novembre2026 — Codex pour Rayan. Étapes1–18 et corrections d’audit intégrées dans main : PR40, a166914. Licence du code MIT validée ; données LO2 et bibliothèques distinctes. Aucun déploiement.
+Mise à jour : 10 novembre 2026. Ce fichier est le **point courant unique** ; le journal reste l’historique daté. Avant toute intervention, vérifier Git, les PR et les modifications locales : les liens ci-dessous ne dispensent pas de cette vérification.
 
-## Lot actif : PR41, contexte à la demande
+## Version publiée
 
-Rayan autorise explicitement la finalisation et la fusion après contrôles. Branche codex/contexte-f03-separe, initialement depuis main9b696db puis synchronisée avec maina166914. Anciennes PR2/3/5 et travaux locaux préservés. Routes/hydro restent des repères visuels ; aucun score, croisement de faisabilité ou paramètre scientifique ajouté.
+- Étapes1–18 fusionnées par PR39 ; corrections PR40 et contexte à la demande PR41 fusionnés.
+- Main constatée avant nettoyage : `90f28488793d2bf99ec24bbd373deecd618e214a` ; [PR41 clôturée](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/41).
+- [Release finale `mvp-final-2026-11-10`](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/mvp-final-2026-11-10), ZIP `haies-livraison-90f28488793d.zip`, 20142807 octets ; SHA-256 `6fd1c513b2bd0b1fee3a7ce9b195be99be9417676c3e34962ce681570daeac20`.
+- [Lancement sans compilation](../../README.md#télécharger-et-ouvrir-lapplication), [développement](../DEVELOPPER.md), [reproduction](../REPRODUIRE.md), [documents historiques](../HISTORIQUE.md).
 
-La remarque de Marius est traitée : contexte.json (4833675octets servis,595747gzip) n’est plus lu au démarrage. Première activation : lecture/validation de structure et provenance ; activations simultanées partagent une seule promesse, résultat valide réutilisé. Échec : message local et possibilité de réessayer ; sélection/carte préservées, réponse tardive d’une ancienne vue ignorée. La préparation hors connexion, explicitement demandée, télécharge le corpus complet avant de couper le réseau ; ensuite la couche s’active depuis la copie locale. Date de fin d’acquisition UTC lue au registre ; millésime d’observation null.
+## Vérifications de la version publiée
 
-## Science et limites
+Sur d70779a, arbre source identique au commit de fusion90f2848 : npm ci/build,218tests+1ignoré puis219sur paquet réel ;113parcoursChromium+5ignorés existants. [CI Linux réussie](https://github.com/datathon-nouveau-souffle/datathon-haies/actions/runs/42773343855) :49testsPython+3sous -O ;51testsPython locaux, incluant les2tests de date. ZIP du commit de fusion reconstruit et extrait :0lecture de contexte initiale puis1à l’activation après préparation hors ligne ; scénario2719→2739 et exportsJSON/CSV/HTML contrôlés. Ces preuves concernent cette révision, pas un futur changement.
 
-D01 : influence_paires_bois_v1,2719paires de référence,15520haies/610bois ; dpc et metadata.indicateur null. D02 : couverture10m/seuilstrict50%,6224candidats/165indéterminés, objets distincts entre années. D03 : proximité haie–haie et haie–bois, classement sensible aux raccords ; pas de robustesse écologique ni dispersion/poids de bois validés. Scénarios réels isolés :13gains positifs,6211nuls, jamais sommés.
+## Science et limites maintenues
 
-Réseau H11 entier ; statistiques/historique découpés au site officiel. Aucun terrain actuel, effet biologique, foncier ou coût validé. Firefox/WebKit/lecteurs d’écran/Windows non testés. Linux et macOS vérifiés pour PR40 ; PR41 requiert ses propres contrôles avant fusion.
+D01 : influence_paires_bois_v1,2719paires de référence,15520haies/610bois ; dpc et metadata.indicateur null. D02 : couverture10m/seuilstrict50%,6224candidats/165indéterminés ; pas regroupement de sites entre années. D03 : classement sensible aux raccords, pas de robustesse écologique ni dispersion/poids des bois validés. Treize scénarios isolés positifs et6211gains nuls ; ne pas sommer les gains.
 
-## Contrôles et prochaine action
+Réseau H11 entier ; statistiques/historique découpés au site officiel. Routes/hydro : contexte visuel seulement, lecture à la demande ; la préparation hors connexion explicitement demandée copie tout le corpus. Référence2016 ne décrit pas le terrain actuel. Ni foncier, coût, faisabilité ni effets biologiques validés. Firefox/WebKit/lecteurs d’écran/Windows non testés pour cette remise. Code MIT ; licences des données et composants distinctes. Aucun déploiement.
 
-Lire le dernier journal et la PR41, vérifier Git, les checks et le commit. Contrôles de développement : compilation et première recette113réussis+5ignorés existants ; tests Python51réussis (dont2date). Nouvelle recette complète après durcissement des tests de dessin/retry en cours ; ne pas reprendre un résultat ancien comme preuve du nouveau commit. Mettre à jour la PR avec le résultat final et fusionner uniquement après contrôles requis. Puis reconstruire le paquet sur commit propre, vérifier les manifestes/SHA/MIT, les données scientifiques et l’activation du contexte dans le ZIP extrait. Aucun déploiement automatique.
+## Contribution courante : nettoyage documentaire
 
-10 novembre2026 — Contrôles de finalisation PR41 : npm ci/build ; npm test218réussis+1ignoré, HAIES_PAQUET_REEL=$PWD/data npm test219réussis ; npm run test:smoke113réussis+5ignorés existants. Les quatre parcours F03 bureau/mobile vérifient0lecture initiale,1lecture après activation, rendu différent avec/sans couches, sélection et sources conservées, fichier corrompu refusé. Hors ligne préparé : activation routes/hydro et scénario réel/export réussis. Python51tests (livraison3,contexte2,historique1,C1 6,L2 22,priorité5,sensibilité6,secteurs3,mailles2,téléchargement1) réussis ; livraison3sous -O. Vérificateur112documents et diff OK. Deux échecs préliminaires provenaient d’un test cherchant SVG alors que le rendu est Canvas ; remplacé par comparaison des images de carte, sans retirer le contrôle de rendu. Vérificateur documentaire : parcours des dépendances réellement exclu avant descente, mêmes112documents contrôlés ; évite une exploration inutile de node_modules. Données scientifiques inchangées ; CI Linux et paquet du commit propre à vérifier avant fusion autorisée.
+Branche `codex/nettoyage-documentation` depuis90f2848. Mandat : clarifier les entrées, indexer les documents historiques et corriger les indications périmées, sans changement de code, données, paramètres, release ou chemins de calcul. [Inventaire et contrôles](../NETTOYAGE_DEPOT.md). La PR doit être relue ; **attendre l’autorisation de Rayan avant fusion**. Aucune nouvelle étape19.
+
+Les anciennes PR2/3/5, branches, tags et copies locales sont préservés. Quatre copies locales préexistantes avaient des modifications lors de l’inventaire : ne pas les nettoyer, réinitialiser ou déplacer. Reprise suivante : lire le rapport de nettoyage, vérifier le diff de sa PR et ses contrôles, puis attendre la décision de fusion. Les questions de conservation de branches et de clôture des anciens lots restent séparées.

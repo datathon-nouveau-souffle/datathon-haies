@@ -1,5 +1,7 @@
 # Vérifications de la préparation documentaire
 
+> **Statut de lecture — 10 novembre 2026.** Document historique de préparation du 8 novembre. Les vérifications applicatives ultérieures sont indexées dans [HISTORIQUE](../HISTORIQUE.md) et [REPRISE](REPRISE.md).
+
 8 novembre 2026 — Codex.
 
 - 19 IDs retenus correspondent exactement aux 19 fichiers de spécification ; toutes les fiches dépassent 300 mots et précisent méthode, travail et contrôles attendus.

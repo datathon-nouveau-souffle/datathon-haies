@@ -1,50 +1,51 @@
-# Datathon Normandie 2026 — Haies et biodiversité
+# Haies du bocage — Datathon Normandie 2026
 
-> **Développement du MVP et reprise par une autre IA : [DEMARRER_ICI.md](DEMARRER_ICI.md).** **[Ordre des 18 étapes](docs/mvp/ORDRE_DEVELOPPEMENT.md)** · [Design](docs/mvp/DESIGN.md) · [Arborescence](docs/mvp/ARBORESCENCE.md). 19 spécifications, missions de code et skills requis : [dossier de conception](docs/mvp/README.md).
+Une application locale pour explorer le réseau de haies du sud Pays d’Auge, son historique et des scénarios de restauration précalculés. Le diagnostic décrit des connexions physiques potentielles ; il ne prouve pas un effet biologique ni la faisabilité de travaux.
 
-> **Quelles haies ont le plus d'impact sur la biodiversité normande, et où les préserver ou les restaurer en priorité ?**
+## Télécharger et ouvrir l’application
 
-Équipe de 4, Datathon Normandie 2026 (thème : biodiversité et environnement × impact des activités humaines).
-Livrables : jeudi 12/11/2026 à 12h (date retenue, à confirmer : règlement et slides se contredisent). Jury : lundi 23/11/2026, Hôtel de Région, Rouen (pitch 5 min + 5 min de questions).
+**[Télécharger le livrable final prêt à utiliser (ZIP)](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/mvp-final-2026-11-10/haies-livraison-90f28488793d.zip)** · [Page de la release](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/mvp-final-2026-11-10)
 
-## État au 08/11/2026
-- Sujet choisi par l'équipe (Google Doc « Datathon », propriétaire Rayan) : 9 critères posés, objectif de travail = établir les critères d'une haie « bien placée ».
-- Territoire pilote : candidat = Natura 2000 sud Pays d'Auge FR2502014 (jeu H11), **non confirmé par l'équipe**.
-- **Socle de données préparé par Rayan** (intégré le 08/11) : 19 couches en Lambert-93 sur le pilote + ≈ 2 km de marge (H11 1947/2010/2016, haies, forêt, routes, rail, bâti, hydrographie IGN, MOS Orne, zones humides, grain bocager, habitats, SRCE), licences Ouverte 2.0 lues, contrôles et reproduction documentés. Les fichiers (≈ 1 Go) sont chez Rayan ; ils se reconstituent avec `03_scripts/` (voir **`GUIDE_SOCLE.md`**).
-- Aucun graphe, profil écologique ni indicateur calculé.
+1. Décompresser `haies-livraison-90f28488793d.zip`.
+2. Dans le dossier obtenu, décompresser **`haies-local-859c735c214d.zip`**.
+3. Dans ce second dossier, ouvrir un terminal et lancer `python3 demarrer.py` (Python 3 requis).
+4. Ouvrir **http://127.0.0.1:8000** et laisser le terminal ouvert pendant la consultation.
 
-![Carte de contrôle du socle](04_controles/carte_controle.png)
+Les routes et l’hydrographie s’activent dans **Couches de contexte**. Pour consulter après coupure du réseau, préparer explicitement la copie complète depuis **Consulter hors connexion**. Le fond IGN distant reste facultatif. L’application n’est pas hébergée sur GitHub Pages.
 
-## Où lire quoi
-| Dossier / fichier | Contenu |
+La release du **10 novembre 2026** est figée au [commit `90f2848`](https://github.com/datathon-nouveau-souffle/datathon-haies/tree/90f28488793d2bf99ec24bbd373deecd618e214a). Le ZIP de release contient l’application, le code source, les données utilisées, les licences et les preuves de contrôle. Le bouton GitHub « Download ZIP » télécharge seulement le dépôt source.
+
+## Choisir son parcours
+
+| Besoin | Point d’entrée |
 |---|---|
-| `00_PROJET_HAIES_reference.md` | **À lire en premier** : problématique, 9 critères, périmètre, méthode, décisions ouvertes, calendrier |
-| `DATATHON_2026_journal_decisions.md` | Journal daté de chaque décision, contrainte ou information (seule mémoire du projet) |
-| `GUIDE_SOCLE.md` | Mode d'emploi du socle de données : quel fichier pour quel besoin, commandes pour tout reconstituer |
-| `01_reglement_et_cadrage/` | Règlement, slides de lancement, descriptif, catalogue officiel des données, audit des règles |
-| `02_donnees/` | Registres (`05_registre_haies.md` = candidats, `06_registre_socle_recu.md` = reçus), `registre_telechargements.json` (URL, dates, SHA-256), dictionnaire des champs, liste D01–D49, outils d'exploration ; arborescence dans `LISEZMOI_arborescence_donnees.md` |
-| `03_methode_et_veille/` | Critères d'une haie bien placée, contrôle H11, contexte biodiversité, outils et types de MVP |
-| `03_scripts/` | Chaîne du socle : `telecharger.py`, `preparer_socle.py`, `harmoniser.py`, `documenter.py`, `controler_couverture.py` |
-| `04_controles/` | Résultats des contrôles du socle (rapports, audits JSON, cartes) |
-| `05_application/`, `06_livrables/` | Site statique de démonstration ; pièces à remettre (code, **données utilisées**, présentation) |
+| Utiliser le livrable | [Instructions et contenu du paquet](06_livrables/LIRE_MOI.md) |
+| Développer ou vérifier l’application | [Guide développeur](docs/DEVELOPPER.md) |
+| Reproduire les données et les calculs | [Guide de reproduction](docs/REPRODUIRE.md) |
+| Reprendre les travaux et connaître l’état courant | [Reprise unique](docs/mvp/REPRISE.md) |
+| Comprendre les choix et les limites | [Décisions D01](docs/mvp/DECISION_D01.md), [D02](docs/mvp/DECISION_D02.md), [D03](docs/mvp/DECISION_D03.md) |
+| Retrouver les documents anciens | [Index historique et preuves](docs/HISTORIQUE.md) |
 
-### Installer et reconstituer le socle
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements.txt
-python 03_scripts/telecharger.py --actualiser
-python 03_scripts/preparer_socle.py && python 03_scripts/harmoniser.py
-python 03_scripts/documenter.py && python 03_scripts/controler_couverture.py
-```
-Prévoir ≈ 1 Go de stockage local. Détails et limites : `GUIDE_SOCLE.md`.
+## Organisation du dépôt
 
-## Règles du projet
-1. **Open data uniquement, aucune donnée personnelle.** Licence lue pour chaque jeu avant usage, et si possible redistribuable (le règlement §4 demande de remettre les données utilisées avec le code).
-2. **Un registre des sources à jour** : producteur, URL, licence, date, champs conservés (`02_donnees/05_registre_haies.md`, `02_donnees/06_registre_socle_recu.md`, `02_donnees/registre_telechargements.json`).
-3. **Fait / Inférence / Reco / Non vérifié** : toujours distinguer. Ne jamais dire qu'un fichier a été lu ou testé s'il ne l'a pas été.
-4. **Sobriété numérique = critère noté** : solution légère (site statique, formats compacts), poids mesuré avant d'être annoncé.
-5. **MVP qui marche en démo (90 secondes)** avant toute ambition.
-6. **Une ligne datée dans le journal** pour chaque décision ou information nouvelle.
+| Emplacement | Rôle |
+|---|---|
+| `01_reglement_et_cadrage/` | Sources officielles et cadrage initial, datés |
+| `02_donnees/` | Registres, provenance, licences et catalogue des sources ; bruts volumineux reconstitués localement |
+| `03_scripts/`, `04_controles/` | Préparation et contrôles du socle reçu |
+| `03_methode_et_veille/` | Recherches et premiers essais méthodologiques, conservés comme historiques |
+| `04_pipeline/` | Calculs hors navigateur, produits de référence et instructions par module |
+| `05_application/` | Application, contrats, tests et données compactes utilisées |
+| `06_livrables/` | Instructions et assemblage des paquets ; ZIP distribués dans les releases |
+| `docs/` | Guides de lecture ; `docs/mvp/` conserve les spécifications, décisions, recette et audit |
+| `DATATHON_2026_journal_decisions.md` | Journal chronologique unique, sans réécriture des décisions passées |
 
-## Travailler avec son IA
-Chaque membre utilise l'IA de son choix. `AGENTS.md` (Codex et autres) et `CLAUDE.md` (Claude) donnent les mêmes consignes : lire `00_PROJET_HAIES_reference.md`, respecter les règles ci-dessus, committer par petits changements avec un message clair, **mettre à jour le journal dans le même commit** que le changement concerné, ne jamais committer de secret. Une IA sans accès au dépôt : lui donner `00_PROJET_HAIES_reference.md`, la fin du journal et les fichiers utiles, puis reporter ses résultats dans le dépôt.
+## Périmètre et licences
+
+Référence H11 **2016**, consultation historique 1947/2010/2016, priorités structurelles, candidats à examiner et 13 scénarios isolés à gain positif. Ne pas sommer leurs gains. Le classement est sensible aux raccords selon D03. Les champs `dpc` et `metadata.indicateur` restent nuls ; les métriques structurelles sont déclarées séparément. Les repères routes/eau ne participent pas aux calculs.
+
+Le réseau H11 entier et les statistiques découpées au périmètre officiel sont deux univers distincts. Toutes les bases recensées ne sont pas des entrées du calcul : [traçabilité et exclusions](docs/mvp/audit/UTILISATION_DONNEES.md).
+
+Code du projet : [MIT](LICENSE). Données et composants : [licences distinctes](06_livrables/LICENCES.md). La réussite des tests ne constitue pas une validation écologique ou de terrain.
+
+Les anciens textes du README restent accessibles dans [la version publiée](https://github.com/datathon-nouveau-souffle/datathon-haies/blob/90f28488793d2bf99ec24bbd373deecd618e214a/README.md). Le désaccord de dates entre règlement et slides est conservé dans [l’audit du cadrage](01_reglement_et_cadrage/01_contexte_regles_audit.md), sans arbitrage ajouté ici.

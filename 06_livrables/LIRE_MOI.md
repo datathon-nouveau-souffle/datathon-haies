@@ -1,5 +1,9 @@
 # Haies du bocage — paquet de livraison
 
+**Version finale disponible : [release du 10 novembre 2026](https://github.com/datathon-nouveau-souffle/datathon-haies/releases/tag/mvp-final-2026-11-10).** Décompresser le ZIP de livraison, puis le ZIP `haies-local-859c735c214d.zip` intérieur : `demarrer.py` est dans ce second dossier. La release est figée au commit90f2848 ; `{COMMIT}` ci-dessous est un champ rempli par l’assembleur pour les futures livraisons. Aucun remplacement de la release par ce nettoyage.
+
+PR40/41 fusionnées, code MIT. Routes/hydrographie sont livrées comme repères visuels à la demande depuis PR41 ; les paragraphes d’audit relatifs à leur retrait de PR40 sont historiques.
+
 Commit livré : `{COMMIT}`. Pilote Natura 2000 FR2502014 (H11, sud Pays d’Auge), état de référence 2016.
 
 ## Contenu

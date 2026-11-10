@@ -325,16 +325,24 @@
     "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40",
     "scope": "A1–A6, durcissement sous python -O ; polygones ; F03 routes/hydro retiré et isolé sur codex/contexte-f03-separe",
     "proof": "Tableau de clôture audit/CORRECTIONS_2026-11-09.md ;214+1ignoré,215réels,Chromium111+5ignorés ; données scientifiques inchangées, archives historiques comparées, contexte reproduit, paquet final contrôlé avant remise.",
-    "limits": "Revalidation Linux et paquet du nouveau commit à constater avant fusion ; pas de validation écologique.",
+    "limits": "Corrections intégrées par PR40 ; Linux et paquet vérifiés, voir REPRISE. Pas de validation écologique.",
     "merge_commit": "a1669147d54c7f9730fb9d9afc964cb5b13a78bd"
   },
   "proposition_f03": {
-    "status": "verification_pr41",
+    "status": "fusionne_pr41",
     "branch": "codex/contexte-f03-separe",
     "pr": 41,
     "authorization": "Rayan autorise finalisation et fusion après contrôles",
     "scope": "Chargement réellement différé, provenance du registre ; aucune modification scientifique",
-    "next_action": "Contrôles complets et CI puis fusion ; paquet du commit propre",
-    "proof": "npm ci/build ;218+1ignoré puis219réels ; Chromium113+5ignorés ; Python51+3sous -O ; préparation112docs/diff OK ; CI du commit avant fusion"
+    "next_action": "Livrée dans la release mvp-final-2026-11-10 ; aucun développement F03 en attente",
+    "proof": "CI42773343855 réussie :218+1ignoré puis219réels ;113parcours+5ignorés ;49Python+3sous -O,2tests de date locaux. ZIP de fusion extrait et contrôlé.",
+    "merge_commit": "90f28488793d2bf99ec24bbd373deecd618e214a"
+  },
+  "nettoyage_documentaire": {
+    "status": "en_revue",
+    "branch": "codex/nettoyage-documentation",
+    "base": "90f28488793d2bf99ec24bbd373deecd618e214a",
+    "scope": "Documentation uniquement ; release et chemins techniques préservés",
+    "next_action": "PR à relire ; fusion uniquement après autorisation de Rayan"
   }
 }

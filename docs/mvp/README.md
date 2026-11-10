@@ -1,6 +1,6 @@
 # Conception et développement du MVP Haies
 
-**Point d’entrée : [DEMARRER_ICI.md](../../DEMARRER_ICI.md).** Version du 8 novembre 2026. Ce dossier est une spécification et un processus de travail ; il ne prétend pas que l’application est développée.
+**Point courant : [REPRISE.md](REPRISE.md).** Les spécifications et le processus du 8 novembre sont conservés ; les étapes1–18 et PR40/41 sont désormais fusionnées. Pour utiliser la version publiée, lire le [README principal](../../README.md). Les missions et fiches ne constituent pas de nouveaux mandats.
 
 ## Périmètre décidé par Rayan
 

@@ -1,5 +1,7 @@
 # Application Haies — base technique
 
+> **Statut de lecture — 10 novembre 2026.** Lecture actuelle : [guide développeur](../docs/DEVELOPPER.md) et [REPRISE](../docs/mvp/REPRISE.md). Les sections datées ci-dessous sont conservées comme comptes rendus successifs : leurs attentes de fusion ou de licence peuvent être désormais résolues. Release finale publiée au commit90f2848 ; PR40/41 fusionnées, code MIT.
+
 Étapes 1 à 4 intégrées dans `main` (PR #21) ; étape 5 (pilote réel et sources) réalisée le 8 novembre 2026. Écran de démarrage ; application (`?paquet=<dossier>`) avec disposition finale, liste et filtres ; galerie des composants (`?composants`). Étape 4 : carte Leaflet, liste cliquable et fiche, même identifiant partout. Aucun calcul scientifique.
 
 ## Environnement reproductible

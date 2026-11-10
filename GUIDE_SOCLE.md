@@ -1,5 +1,7 @@
 # Socle de données Haies — 7 novembre 2026
 
+> Ce guide décrit le **socle reçu**, distinct du pipeline qui calcule le diagnostic. Pour reconstruire les produits du MVP publié, suivre le [guide de reproduction](docs/REPRODUIRE.md). Les consignes de remise initiales ci-dessous sont complétées par la [livraison finale](06_livrables/LIRE_MOI.md).
+
 > Préparé par Rayan (PR n°1 sur `Yann-ensi/Datathon-2026`), intégré au dépôt de l'organisation le 08/11/2026. Base commune du projet : `00_PROJET_HAIES_reference.md` ; décisions : `DATATHON_2026_journal_decisions.md`.
 
 Le socle permet d'ouvrir les couches du pilote FR2502014, de réaliser des croisements et de préparer un réseau de connectivité potentielle. **Il ne contient aucun classement écologique, profil d'espèce ou graphe validé.**
