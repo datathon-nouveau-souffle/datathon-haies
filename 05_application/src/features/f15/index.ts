@@ -2,7 +2,7 @@ import type { Filtres } from '../../core/state/etat';
 import {el,bouton} from '../../shared/ui';
 /** `priorites` : filtre et tri par influence structurelle (D01) proposés seulement si l’extension est disponible. */
 export function controlesFiltres(f:Filtres,changer:(f:Partial<Filtres>)=>void,reinitialiser:()=>void,priorites=false):HTMLElement {
- const contenu=el('details',{},el('summary',{},'Longueur et ordre des résultats'));
+ const contenu=el('details',{class:'filtres-avances'},el('summary',{},'Longueur et ordre des résultats'));
  for(const [cle,texte] of [['longueurMin','Longueur minimum (m)'],['longueurMax','Longueur maximum (m)']] as const){
   const input=el('input',{type:'number',min:'0',step:'any','aria-label':texte});input.value=f[cle]===null?'':String(f[cle]);
   input.addEventListener('change',()=>{if(input.validity.valid)changer({[cle]:input.value===''?null:Number(input.value)});});
@@ -16,6 +16,6 @@ export function controlesFiltres(f:Filtres,changer:(f:Partial<Filtres>)=>void,re
   effet.value=f.effet;effet.addEventListener('change',()=>changer({effet:effet.value as Filtres['effet']}));
   contenu.append(effet);
  }
- contenu.append(el('p',{class:'aide'},`Bornes inclusives, combinées aux autres filtres. Ex æquo départagés par identifiant. ${priorites?'Influence : paires de bois séparées décroissantes, non calculés en dernier ; zéro ≠ sans intérêt écologique.':'Aucune priorité livrée pour ce paquet : aucun filtre de priorité disponible.'} Les filtres ne modifient pas votre sélection personnelle.`),bouton({libelle:'Réinitialiser les filtres et le secteur',surClic:reinitialiser}));
+ contenu.append(el('p',{class:'aide'},`Bornes inclusives, combinées aux autres filtres. Ex æquo départagés par identifiant. ${priorites?'Influence : paires de bois séparées décroissantes, non calculés en dernier ; zéro ≠ sans intérêt écologique.':'Aucune priorité livrée pour ces données : aucun filtre de priorité disponible.'} Les filtres ne modifient pas votre sélection personnelle.`),bouton({libelle:'Réinitialiser les filtres et le secteur',surClic:reinitialiser}));
  return contenu;
 }

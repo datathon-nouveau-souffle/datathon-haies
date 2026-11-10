@@ -238,3 +238,27 @@
 
 /* Les contrôles Leaflet (échelle, attribution, légendes) restent sous le panneau, la feuille et la fiche. */
 .zone-carte .leaflet-top, .zone-carte .leaflet-bottom { z-index: 550; }
+
+/* Fond IGN : bouton toujours visible sur la carte ; état actif marqué par le fond accent et une coche. */
+.outils-carte .bouton { background: var(--color-surface); box-shadow: var(--shadow-float); }
+.bouton-fond[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+.choix-fond { display: grid; gap: var(--space-1); border: 0; padding: 0; margin: 0; }
+.choix-fond legend { font-weight: var(--weight-strong); margin-bottom: var(--space-1); }
+
+/* Liste du panneau Explorer : nom court, colonnes resserrées, sélection en bouton compact. */
+.zone-haies table { font-size: var(--text-sm); }
+.zone-haies th, .zone-haies td { padding-inline: var(--space-2); }
+.bouton-selection { min-height: 32px; min-width: 32px; padding: 0 var(--space-2); font-size: var(--text-md); line-height: 1; }
+.bouton-selection[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); font-weight: var(--weight-strong); }
+.fiche-identifiant { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.fiche-identifiant code { font-family: var(--font-mono); font-size: 12px; }
+
+/* Filtres dépliés : une commande par ligne, libellé au-dessus, largeur du panneau. */
+.filtres-avances { display: grid; gap: var(--space-2); }
+.filtres-avances[open] { padding-bottom: var(--space-2); }
+.filtres-avances > label { display: grid; gap: var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.filtres-avances input, .filtres-avances select { width: 100%; min-height: var(--control-height); padding: 0 var(--space-2); font: inherit; font-size: var(--text-sm); border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.filtres-avances > summary { font-weight: var(--weight-strong); cursor: pointer; }
+.zone-haies .lien-objet { white-space: nowrap; }
+/* Titres des sections principales d’un panneau : lisibles comme des intertitres, repliables au besoin. */
+.panneau-section > details > summary, .panneau-section > div > details > summary { font-size: var(--text-md); font-weight: var(--weight-strong); cursor: pointer; padding-block: var(--space-1); }

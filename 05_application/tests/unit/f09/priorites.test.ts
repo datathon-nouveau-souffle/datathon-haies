@@ -60,7 +60,7 @@ describe('F09 — priorités structurelles', () => {
     expect(celluleInfluence(i, 'fixture_haies:1')).toBe('0 (calculé)');
     expect(celluleInfluence(i, 'fixture_haies:5')).toBeNull();
     expect(resumer(i!, r.paquet.troncons.map(t => t.properties.id))).toMatchObject({ total: 6, positifs: 2, nuls: 3, nonCalcules: 1 });
-    expect(libelleCourt('drealnorm_haies_n2000_fr2502014_2016_l_061:6271')).toBe('Haie …:6271');
+    expect(libelleCourt('drealnorm_haies_n2000_fr2502014_2016_l_061:6271')).toBe('Haie 6271');
   });
 
   it('tri par influence stable (ex æquo par ID, non calculés en dernier) et filtre d’effet', async () => {
