@@ -9,7 +9,7 @@ import { panneauSensibilite } from '../features/f17';
 import type { PaquetDonnees } from '../core/contracts/modele';
 import type { CarteInteractive, EtatFond } from '../core/contracts/ports';
 import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } from '../core/contracts/v0_2';
-import type { EtatApplication } from '../core/state/etat';
+import { FILTRES_VIDES, type EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectEmprise, selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
 import { creerPersistance } from '../core/storage/selection';
@@ -38,6 +38,7 @@ import { compte, longueur, nombre } from '../shared/format/nombres';
 import { nomCourt } from '../shared/format/noms';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, tableau, type Colonne } from '../shared/ui';
 import { creerNavigation, type IdPanneau } from './navigation';
+import { vuesDemo } from './vues-demo';
 
 /** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
@@ -138,6 +139,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   app.append(el('a', { class: 'lien-evitement', href: '#panneau' }, 'Aller au panneau'), banniere, entete, el('div', { class: 'espace' }, nav.rail, lateral, zoneCarte));
   root.replaceChildren(app);
   nav.ouvrir('explorer');
+  // Mobile : la fiche plein écran couvre le panneau ; toucher l’onglet actif le ramène devant au lieu de le fermer.
+  nav.rail.addEventListener('click', ev => {
+    const b = (ev.target as Element).closest<HTMLButtonElement>('button.rail-entree[data-panneau]');
+    if (b && app.dataset['premier'] === 'fiche' && !ficheFlottante.hidden && b.dataset['panneau'] === nav.actif() && matchMedia('(max-width: 760px)').matches) {
+      ev.stopPropagation();
+      app.dataset['premier'] = 'panneau';
+    }
+  }, true);
 
   let carte: CarteInteractive | null = null;
   /** Scénario choisi avant la fin du chargement différé de la carte : tracé et cadrage réappliqués à sa création. */
@@ -185,6 +194,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let zoneCandidats: HTMLElement | null = null;
   let evidenceCandidats = false;
   let zoneScenarios: HTMLElement | null = null;
+  let messageVue = '';
   let actualiserExport: (() => void) | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
@@ -404,7 +414,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const rendrePaquet = (e: EtatApplication, p: PaquetDonnees): void => {
     paquetRendu = p;
     if(p.extensions.chronologie.etat === 'disponible') chronologie=p.extensions.chronologie.donnees;
-    const historique = chronologie ? explorationHistorique(chronologie,anneeHistorique,async annee=>{
+    const changerAnnee = async (annee: number): Promise<boolean> => {
       const ticket=++changement;
       const entree=chronologie?.etats.find(e=>e.annee===annee);
       const dossier=annee===0?source:new URL(entree!.dossier,new URL(source,base)).href;
@@ -415,7 +425,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       m.envoyer({type:'chargement/termine',source:dossier,resultat});
       lateral.querySelector<HTMLSelectElement>('select[aria-label="Millésime historique"]')?.focus();
       return true;
-    }) : null;
+    };
+    const historique = chronologie ? explorationHistorique(chronologie, anneeHistorique, changerAnnee) : null;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
     const mailles = p.extensions.mailles.etat === 'disponible' ? panneauMailles(p.extensions.mailles.donnees,()=>carte) : null;
@@ -432,6 +443,17 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         if (resultat.emprise) carte?.cadrer(resultat.emprise);
       }
     });
+    const vues = vuesDemo(p, {
+      pilote: () => { m.envoyer({ type: 'secteur/choisi', code: null }); carte?.cadrerInitial(); },
+      commune: code => { m.envoyer({ type: 'secteur/choisi', code }); const s = secteurDe(p, code); if (s) carte?.cadrer(s.emprise); },
+      haie: id => { declencheur = 'liste'; m.envoyer({ type: 'secteur/choisi', code: null }); m.envoyer({ type: 'objet/selectionne', id }); const em = selectEmprise(p, [id]); if (em) carte?.cadrer(em); focusFiche(); },
+      // Le message est posé avant le rechargement : la reconstruction des panneaux l’affiche aussitôt.
+      annee: async (a, msg) => { const avant = messageVue; messageVue = msg; const ok = await changerAnnee(a); if (!ok) messageVue = avant; return ok; },
+      // Filtres seulement (le secteur choisi par une vue n’en est pas un).
+      filtresActifs: () => JSON.stringify(m.lire().filtres) !== JSON.stringify(FILTRES_VIDES),
+      // Le message survit à la reconstruction des panneaux (changement d’année).
+      memoriser: texte => { messageVue = texte; },
+    }, messageVue);
     chiffres = el('div');
     zonePriorites = el('div');
     evidenceActive = false;
@@ -467,7 +489,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     defilement.replaceChildren();
     // Un panneau par intention ; les sections gardent leurs classes (tests, impression, export).
     const remplir = (id: IdPanneau, ...enfants: (HTMLElement | null | undefined)[]): void => { nav.section(id).replaceChildren(...enfants.filter((x): x is HTMLElement => Boolean(x))); };
-    remplir('explorer', lieu, chiffres, filtresListe, zoneHaies);
+    remplir('explorer', vues, lieu, chiffres, filtresListe, zoneHaies);
     remplir('cles', zonePriorites, sensibilite);
     remplir('restaurer', zoneCandidats, zoneScenarios);
     remplir('historique', historique, mailles?.element);

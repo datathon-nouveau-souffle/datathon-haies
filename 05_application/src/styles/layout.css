@@ -262,3 +262,20 @@
 .zone-haies .lien-objet { white-space: nowrap; }
 /* Titres des sections principales d’un panneau : lisibles comme des intertitres, repliables au besoin. */
 .panneau-section > details > summary, .panneau-section > div > details > summary { font-size: var(--text-md); font-weight: var(--weight-strong); cursor: pointer; padding-block: var(--space-1); }
+
+/* Vues de démo (écran F) : grille 2 × 2 en tête d’Explorer, message d’état sous la grille. */
+.vues-demo { display: grid; gap: var(--space-2); }
+.vues-demo h3 { font-size: var(--text-md); }
+.vues-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.vue-demo {
+  display: grid; gap: 2px; align-content: start; min-height: 56px; padding: var(--space-2) var(--space-3); text-align: left;
+  font: inherit; color: var(--color-text); background: var(--color-surface); cursor: pointer;
+  border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-panel);
+}
+.vue-demo:hover:not(:disabled) { background: var(--color-accent-soft); border-color: var(--color-accent); }
+.vue-demo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.vue-demo:disabled { cursor: not-allowed; color: var(--color-text-secondary); border-style: dashed; }
+.vue-titre { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.vue-detail { font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.vues-message:empty { display: none; }
+.vues-message { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-sm); background: var(--color-accent-soft); border-radius: var(--radius-control); }

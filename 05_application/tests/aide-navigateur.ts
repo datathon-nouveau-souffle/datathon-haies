@@ -45,7 +45,8 @@ export async function ouvrirPanneau(page: Page, id: Panneau): Promise<void> {
   await page.locator('nav.rail').waitFor();
   const plus = page.locator('nav.rail .rail-plus');
   if (!(await b.isVisible()) && (await plus.isVisible())) await plus.click();
-  if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click();
+  const devantFiche = await page.locator('.app[data-premier="fiche"] .fiche-flottante:not([hidden])').count() > 0 && await plus.isVisible();
+  if ((await b.getAttribute('aria-expanded')) !== 'true' || devantFiche) await b.click();
 }
 
 /** Mobile : montrer la carte entière (ferme la feuille). Bureau : la carte est toujours visible. */
