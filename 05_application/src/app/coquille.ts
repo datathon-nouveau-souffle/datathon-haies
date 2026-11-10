@@ -195,6 +195,10 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let evidenceCandidats = false;
   let zoneScenarios: HTMLElement | null = null;
   let messageVue = '';
+  /** A1 « Colorer selon » : conservé entre millésimes, désactivé si le classement manque. */
+  let colorationActive = false;
+  let epaisseurActive = true;
+  const legendeColoration = el('div', { class: 'legende legende-coloration', hidden: true });
   let actualiserExport: (() => void) | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
@@ -250,6 +254,32 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     (b ?? recherche)?.focus();
   };
 
+  /** Applique la coloration A1 à la carte et met à jour sa légende (bornes 1 / √max / max, échelle logarithmique). */
+  const appliquerColoration = (p: PaquetDonnees): void => {
+    const prio = indexPriorites(p);
+    if (!colorationActive || !prio) {
+      carte?.colorerSelon?.(null, 0, false);
+      legendeColoration.hidden = true;
+      return;
+    }
+    const valeurs = new Map(p.troncons.map(t => [t.properties.id, prio.parId.get(t.properties.id)?.paires_perdues ?? null] as const));
+    const max = Math.max(1, ...[...valeurs.values()].map(v => v ?? 0));
+    carte?.colorerSelon?.(valeurs, max, epaisseurActive);
+    const milieu = Math.round(Math.sqrt(max));
+    const trait = (style: string, libelle: string): HTMLElement => el('li', {}, el('span', { class: 'echantillon-trait', style, 'aria-hidden': 'true' }), libelle);
+    legendeColoration.replaceChildren(
+      el('p', { class: 'legende-titre' }, 'Coloré selon : paires de bois séparées'),
+      el('div', { class: 'rampe', 'aria-hidden': 'true' }),
+      el('div', { class: 'rampe-bornes' }, el('span', {}, '1'), el('span', {}, String(milieu)), el('span', {}, `${max} paires`)),
+      el('p', { class: 'aide' }, 'Échelle logarithmique' + (epaisseurActive ? ' ; trait plus épais = valeur plus forte.' : '.')),
+      el('ul', {},
+        trait('border-top: 1.2px solid var(--map-haie)', '0 paire (calculé)'),
+        trait('border-top: 1.5px dashed var(--map-non-calcule)', 'Non calculé (≠ 0)')),
+    );
+    legendeColoration.hidden = false;
+    zoneCarte.querySelector('.legende-bloc')?.prepend(legendeColoration);
+  };
+
   /** Puces de rappel en haut de carte : une par mise en évidence active, visibles même panneau fermé. */
   const rendrePuces = (): void => {
     const puce = (libelle: string, motif: string, couper: () => void): HTMLElement => {
@@ -265,6 +295,10 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     puces.replaceChildren(
       ...(evidenceActive ? [puce('Haies clés affichées', 'cle', () => { evidenceActive = false; carte?.mettreEnEvidence?.(null, ''); })] : []),
       ...(evidenceCandidats ? [puce('Liaisons candidates affichées', 'candidat', () => { evidenceCandidats = false; carte?.afficherCandidats?.(null, ''); })] : []),
+      ...(colorationActive ? [puce('Coloré selon : influence', 'rampe', () => {
+        colorationActive = false;
+        lateral.querySelector<HTMLInputElement>('.colorer-selon input[value="rien"]')?.click();
+      })] : []),
     );
   };
 
@@ -403,6 +437,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         zoneCarte.append(
           el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
         );
+        appliquerColoration(p);
       })
       .catch(() => {
         messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => nav.ouvrir('explorer', true) }) }));
@@ -490,7 +525,21 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     // Un panneau par intention ; les sections gardent leurs classes (tests, impression, export).
     const remplir = (id: IdPanneau, ...enfants: (HTMLElement | null | undefined)[]): void => { nav.section(id).replaceChildren(...enfants.filter((x): x is HTMLElement => Boolean(x))); };
     remplir('explorer', vues, lieu, chiffres, filtresListe, zoneHaies);
-    remplir('cles', zonePriorites, sensibilite);
+    if (!indexPriorites(p)) colorationActive = false;
+    const colorer = el('fieldset', { class: 'colorer-selon', disabled: indexPriorites(p) ? undefined : true },
+      el('legend', {}, 'Colorer la carte selon'),
+      ...([['influence', 'Influence sur les liaisons entre bois'], ['rien', 'Rien (trait uniforme)']] as const).map(([v, l]) =>
+        el('label', { class: 'case' }, el('input', { type: 'radio', name: 'colorer', value: v, checked: (v === 'influence') === colorationActive ? true : undefined }), l)),
+      el('label', { class: 'case' }, el('input', { type: 'checkbox', name: 'epaisseur', checked: epaisseurActive ? true : undefined }), 'Épaisseur selon la valeur'),
+      el('p', { class: 'aide' }, indexPriorites(p) ? 'Une haie à 0 n’est pas « sans intérêt » ; « non calculé » n’est pas 0.' : 'Classement indisponible pour ces données.'));
+    colorer.addEventListener('change', ev => {
+      const cible = ev.target as HTMLInputElement;
+      if (cible.name === 'colorer') colorationActive = cible.value === 'influence';
+      if (cible.name === 'epaisseur') epaisseurActive = cible.checked;
+      appliquerColoration(p);
+      rendrePuces();
+    });
+    remplir('cles', colorer, zonePriorites, sensibilite);
     remplir('restaurer', zoneCandidats, zoneScenarios);
     remplir('historique', historique, mailles?.element);
     remplir('selection', zoneSelection, exports.element);
@@ -502,7 +551,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     rendreHaies(e, p);
     deplierSections();
     if (!carte) chargerCarte(p);
-    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
+    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); appliquerColoration(p); rendrePuces(); }
   };
 
   /**
