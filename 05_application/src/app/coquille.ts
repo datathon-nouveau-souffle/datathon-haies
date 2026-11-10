@@ -207,7 +207,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
     ...influence,
     ...dpc,
-    {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>{
+    {titre:'Ajout',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>{
       const dedans=e.selectionPersonnelle.includes(t.properties.id); const nom=nomTroncon(t);
       const b=el('button',{type:'button',class:'bouton bouton-selection','aria-pressed':String(dedans),'aria-label':dedans?`Retirer ${nom} de ma sélection`:`Ajouter ${nom} à ma sélection`,title:dedans?'Retirer de ma sélection':'Ajouter à ma sélection'},dedans?'✓':'＋');
       b.addEventListener('click',()=>m.envoyer({type:dedans?'selection/retiree':'selection/ajoutee',id:t.properties.id}));

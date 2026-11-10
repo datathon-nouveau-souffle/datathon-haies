@@ -51,7 +51,7 @@ test('liste → fiche → fermeture : même ID, focus rendu au déclencheur, nul
   await expect(page.getByRole('note')).toContainText('Données fictives');
   await page.keyboard.press('Escape');
   await expect(titreFiche(page)).toHaveCount(0);
-  await expect(liste(page).getByRole('button', { name: 'Haie 5', exact: true })).toBeFocused();
+  await expect(liste(page).getByRole('button', { name: 'Croissillon 5', exact: true })).toBeFocused();
 });
 
 test('« 0 (calculé) » distinct de « non calculé » ; sélection rapide sans fiche périmée', async ({ page }) => {

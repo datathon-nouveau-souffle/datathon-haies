@@ -252,3 +252,13 @@
 .bouton-selection[aria-pressed="true"] { background: var(--color-accent-soft); border-color: var(--color-accent); font-weight: var(--weight-strong); }
 .fiche-identifiant { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .fiche-identifiant code { font-family: var(--font-mono); font-size: 12px; }
+
+/* Filtres dépliés : une commande par ligne, libellé au-dessus, largeur du panneau. */
+.filtres-avances { display: grid; gap: var(--space-2); }
+.filtres-avances[open] { padding-bottom: var(--space-2); }
+.filtres-avances > label { display: grid; gap: var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.filtres-avances input, .filtres-avances select { width: 100%; min-height: var(--control-height); padding: 0 var(--space-2); font: inherit; font-size: var(--text-sm); border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.filtres-avances > summary { font-weight: var(--weight-strong); cursor: pointer; }
+.zone-haies .lien-objet { white-space: nowrap; }
+/* Titres des sections principales d’un panneau : lisibles comme des intertitres, repliables au besoin. */
+.panneau-section > details > summary, .panneau-section > div > details > summary { font-size: var(--text-md); font-weight: var(--weight-strong); cursor: pointer; padding-block: var(--space-1); }

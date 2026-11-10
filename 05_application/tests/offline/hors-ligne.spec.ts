@@ -189,7 +189,7 @@ test('stockage refusé : message explicite, carte conservée et préparation ré
 test('effacement confirmé : annulation possible et sélection personnelle conservée',async({page})=>{
   test.setTimeout(60_000);
   await page.goto(origine);await preparer(page);
-  await ouvrirPanneau(page,'explorer');await page.locator('.zone-haies button').filter({hasText:'Ajouter'}).first().click();
+  await ouvrirPanneau(page,'explorer');await page.locator('.zone-haies button.bouton-selection[aria-pressed="false"]').first().click();
   const stockage=await page.evaluate(()=>JSON.stringify(localStorage));
   const pan=page.locator('details.hors-ligne');
   await ouvrirPanneau(page,'offline');if(!(await pan.evaluate(e=>(e as HTMLDetailsElement).open)))await page.getByText('Consulter hors connexion',{exact:true}).click();

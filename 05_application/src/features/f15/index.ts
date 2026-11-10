@@ -2,7 +2,7 @@ import type { Filtres } from '../../core/state/etat';
 import {el,bouton} from '../../shared/ui';
 /** `priorites` : filtre et tri par influence structurelle (D01) proposés seulement si l’extension est disponible. */
 export function controlesFiltres(f:Filtres,changer:(f:Partial<Filtres>)=>void,reinitialiser:()=>void,priorites=false):HTMLElement {
- const contenu=el('details',{},el('summary',{},'Longueur et ordre des résultats'));
+ const contenu=el('details',{class:'filtres-avances'},el('summary',{},'Longueur et ordre des résultats'));
  for(const [cle,texte] of [['longueurMin','Longueur minimum (m)'],['longueurMax','Longueur maximum (m)']] as const){
   const input=el('input',{type:'number',min:'0',step:'any','aria-label':texte});input.value=f[cle]===null?'':String(f[cle]);
   input.addEventListener('change',()=>{if(input.validity.valid)changer({[cle]:input.value===''?null:Number(input.value)});});

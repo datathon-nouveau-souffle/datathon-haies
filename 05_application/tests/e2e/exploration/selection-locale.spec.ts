@@ -4,7 +4,7 @@ test('favoris conservés après filtre et rechargement, suppression confirmée',
  await servirFixtures(page);await page.goto('/?paquet=essai/valid/complet/');
  await page.getByRole('button',{name:'Ajouter Haie 2 à ma sélection',exact:true}).click();
  await ouvrirSection(page,'selection','Ma sélection (1)',{exact:true});
- await expect(page.getByText('Haie 2',{exact:false})).toBeVisible();
+ await expect(page.locator('.panneau-section[data-panneau="selection"] li',{hasText:'Haie 2'})).toBeVisible();
  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox',{name:'Filtrer les identifiants de haie'}).fill('inconnu');
  await expect(page.getByText('Aucun tronçon ne correspond',{exact:true})).toBeVisible();
  await expect(page.getByText('Ma sélection : 1',{exact:true})).toBeVisible();
