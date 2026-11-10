@@ -1,3 +1,4 @@
+import { nomCourt } from '../../shared/format/noms';
 import { perimetres } from '../../core/data/perimetres';
 // F09 — Priorités de préservation (docs/mvp/features/F09.md, DECISION_D01).
 // Affiche le produit `priorites` 1.0 validé : aucune valeur recalculée dans le navigateur, aucun
@@ -21,10 +22,8 @@ export function celluleInfluence(index: IndexPriorites | null, id: string): stri
 }
 
 /** Libellé court lisible : numéro de ligne source après le dernier « : » ; l’ID complet reste en infobulle et dans la fiche. */
-export const libelleCourt = (id: string): string => {
-  const i = id.lastIndexOf(':');
-  return i >= 0 && i < id.length - 1 ? `Haie …:${id.slice(i + 1)}` : id;
-};
+/** Nom court affiché (« Haie 6271 ») ; l’identifiant complet reste en `title` et en bas de fiche. */
+export const libelleCourt = (id: string): string => nomCourt(id);
 
 export interface Resume {
   readonly total: number;
@@ -53,19 +52,19 @@ export function resumer(index: IndexPriorites, ids: readonly string[], n = 5): R
 }
 
 export const RESERVE_ZERO = 'Un résultat nul ne signifie pas qu’une haie est sans intérêt écologique : abri, alimentation ou chemin plus court ne sont pas mesurés ici.';
-export const RESERVE_ROBUSTESSE = 'Classement non qualifié de robuste : la sensibilité aux hypothèses (D03) n’est pas encore évaluée.';
-export const RESERVE_SENSIBLE = 'Classement sensible aux raccords (D03 : critères non satisfaits à 1, 2 ou 5 m) : ne pas le présenter comme robuste.';
-export const RESERVE_INDISPONIBLE = 'Classement non qualifié de robuste : le résultat de sensibilité (D03) n’a pas pu être chargé.';
-export const RESERVE_STABLE = 'Classement stable selon D03 dans la plage testée (1, 2 et 5 m) : pas une robustesse écologique.';
+export const RESERVE_ROBUSTESSE = 'Classement non qualifié de robuste : sa sensibilité aux hypothèses n’est pas encore évaluée.';
+export const RESERVE_SENSIBLE = 'Classement sensible aux raccords : ne pas le présenter comme robuste.';
+export const RESERVE_INDISPONIBLE = 'Classement non qualifié de robuste : le test de sensibilité n’a pas pu être chargé.';
+export const RESERVE_STABLE = 'Classement stable dans la plage testée (1, 2 et 5 m). Ce n’est pas une robustesse écologique.';
 
 /** Réserve de robustesse fondée sur le fichier de sensibilité chargé, jamais sur un état figé du projet. */
 export function reserveRobustesse(p: PaquetDonnees): { texte: string; refs: { champ: string; valeur: string }[] } {
   const ext = p.extensions.sensibilite;
-  if (ext.etat === 'erreur') return { texte: RESERVE_INDISPONIBLE, refs: [{ champ: 'sensibilite.json (D03)', valeur: 'non chargé' }] };
-  if (ext.etat !== 'disponible' || p.fictif) return { texte: RESERVE_ROBUSTESSE, refs: [{ champ: 'sensibilite.json (D03)', valeur: p.fictif && ext.etat === 'disponible' ? 'fictif' : 'absent du paquet' }] };
+  if (ext.etat === 'erreur') return { texte: RESERVE_INDISPONIBLE, refs: [{ champ: 'sensibilite.json', valeur: 'non chargé' }] };
+  if (ext.etat !== 'disponible' || p.fictif) return { texte: RESERVE_ROBUSTESSE, refs: [{ champ: 'sensibilite.json', valeur: p.fictif && ext.etat === 'disponible' ? 'fictif' : 'absent des données' }] };
   const etat = etatStabilite(ext.donnees);
   const texte = etat === 'sensible' ? RESERVE_SENSIBLE : etat === 'stable' ? RESERVE_STABLE : RESERVE_ROBUSTESSE;
-  return { texte, refs: [{ champ: 'sensibilite.json › comparaison à 0 m, tolérances 1/2/5 m (critères D03)', valeur: etat }] };
+  return { texte, refs: [{ champ: 'sensibilite.json › comparaison à 0 m, tolérances 1/2/5 m', valeur: etat }] };
 }
 export const RESERVE_PORTEE = 'Mesure structurelle du réseau cartographié en 2016 (contacts exacts) : ni déplacement d’espèces, ni état actuel du terrain.';
 

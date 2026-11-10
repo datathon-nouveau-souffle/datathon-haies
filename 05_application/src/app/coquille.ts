@@ -9,7 +9,7 @@ import { panneauSensibilite } from '../features/f17';
 import type { PaquetDonnees } from '../core/contracts/modele';
 import type { CarteInteractive, EtatFond } from '../core/contracts/ports';
 import { ETATS_TRONCON, NATURES, type EtatTroncon, type Nature, type Troncon } from '../core/contracts/v0_2';
-import type { EtatApplication } from '../core/state/etat';
+import { FILTRES_VIDES, type EtatApplication } from '../core/state/etat';
 import { creerMagasin, chargerDans, type Magasin } from '../core/state/magasin';
 import { selectEmprise, selectFiltresActifs, selectObjetSelectionne, selectTronconsFiltres } from '../core/state/selecteurs';
 import { creerPersistance } from '../core/storage/selection';
@@ -35,13 +35,19 @@ import { ancre, sourceDeCouche, vueSources } from '../features/f21';
 const catalogueSource = (p: PaquetDonnees, genre: 'troncon' | 'boisement'): string | null =>
   sourceDeCouche(p, genre === 'boisement' ? 'boisements' : 'troncons')?.source_id ?? null;
 import { compte, longueur, nombre } from '../shared/format/nombres';
+import { nomCourt } from '../shared/format/noms';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, tableau, type Colonne } from '../shared/ui';
 import { creerNavigation, type IdPanneau } from './navigation';
+import { vuesDemo } from './vues-demo';
 
 /** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
 
 const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Croissillons', ZB: 'Haies devenues friches' };
+/** Préfixe des noms courts (« Haie 6271 »). */
+const LIBELLES_NATURE_COURT: Record<Nature, string> = { haie: 'Haie', CR: 'Croissillon', ZB: 'Friche' };
+/** Nom court d’un tronçon : « Candidat N » pour une liaison envisagée, sinon selon la nature. */
+const nomTroncon = (t: Troncon): string => nomCourt(t.properties.id, t.properties.etat === 'candidat_restauration' ? 'Candidat' : LIBELLES_NATURE_COURT[t.properties.nature]);
 const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants', candidat_restauration: 'Candidats à restaurer' };
 const MESSAGES_FOND: Record<EtatFond, string> = {
   inactif: 'Sans fond de carte : aucune requête externe.',
@@ -83,16 +89,19 @@ function vueDonnees(p: PaquetDonnees): HTMLElement {
   );
 }
 
-function legendeCarte(p: PaquetDonnees): HTMLElement {
+/** Légende limitée aux couches présentes et actives ; une couche absente est expliquée dans Sources, pas ici. */
+function legendeCarte(p: PaquetDonnees, actives: ReadonlySet<string> = new Set(['boisements'])): HTMLElement {
   const a = (pred: (t: Troncon) => boolean): boolean => p.troncons.some(pred);
-  return legende('Légende de la carte', [
-    { motif: 'haie', libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
-    { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
-    { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
-    { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
-    { motif: 'route', libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
-    { motif: 'eau', libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
-  ]);
+  const entrees = [
+    { motif: 'haie' as const, libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
+    { motif: 'candidat' as const, libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
+    { motif: 'chemin' as const, libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
+    { motif: 'bois' as const, libelle: 'Boisement', disponible: p.boisements.length > 0 && actives.has('boisements') },
+    { motif: 'limite' as const, libelle: 'Limite communale', disponible: actives.has('communes') },
+    { motif: 'route' as const, libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) && actives.has('routes') },
+    { motif: 'eau' as const, libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) && actives.has('hydrographie') },
+  ];
+  return legende('Légende de la carte', entrees.filter(e => e.disponible));
 }
 
 export function mountCoquille(root: HTMLElement, valeur: string, base = location.href): void {
@@ -115,18 +124,41 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const etatFond = el('p', { class: 'etat-fond', role: 'status' }, MESSAGES_FOND.inactif);
   const boutonRecentrer = bouton({ libelle: 'Recentrer sur le pilote' });
   const boutonFond = bouton({ libelle: 'Fond IGN', presse: false });
+  boutonFond.classList.add('bouton-fond');
+  // Choix du fond aussi proposé dans Couches (radios synchronisés avec le bouton posé sur la carte).
+  const choixFond = el('fieldset', { class: 'choix-fond' }, el('legend', {}, 'Fond de carte'),
+    ...([['aucun', 'Aucun (aucune requête externe)'], ['ign', 'Plan IGN (service externe)']] as const).map(([v, l]) =>
+      el('label', { class: 'case' }, el('input', { type: 'radio', name: 'fond', value: v, checked: v === 'aucun' ? true : undefined }), l)));
+  choixFond.addEventListener('change', ev => carte?.activerCouche('fond', (ev.target as HTMLInputElement).value === 'ign'));
   const puces = el('div', { class: 'puces-carte', 'aria-label': 'Mises en évidence actives', role: 'group' });
-  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, puces);
+  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, boutonFond, puces);
   const messageCarte = el('div', { class: 'message-carte' });
   const zoneFiche = el('div', { class: 'zone-fiche' });
   // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
   const retourFiche = el('button', { type: 'button', class: 'fiche-retour' }, '← Retour');
   const ficheFlottante = el('div', { class: 'fiche-flottante', hidden: true }, retourFiche, zoneFiche);
-  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
+  // Écran C : partage de carte (curseur central au clavier et à la souris ; bascule d’année sur mobile).
+  const poigneePartage = el('div', { class: 'partage-poignee', role: 'slider', tabindex: '0', 'aria-label': 'Position du partage entre les deux années', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '50', 'aria-valuetext': 'moitié gauche ancienne année' });
+  const etiquetteGauche = el('span', { class: 'partage-annee partage-annee--gauche' });
+  const etiquetteDroite = el('span', { class: 'partage-annee partage-annee--droite' });
+  const basculeGauche = el('button', { type: 'button', class: 'bouton', 'aria-pressed': 'false' });
+  const basculeDroite = el('button', { type: 'button', class: 'bouton', 'aria-pressed': 'true' });
+  const partage = el('div', { class: 'partage', hidden: true }, el('span', { class: 'partage-trait', 'aria-hidden': 'true' }), poigneePartage);
+  const basculeAnnee = el('div', { class: 'partage-bascule', role: 'group', 'aria-label': 'Année affichée sur la carte', hidden: true }, basculeGauche, basculeDroite);
+  outils.append(basculeAnnee);
+  const zoneCarte = el('section', { class: 'zone-carte', 'aria-label': 'Carte' }, conteneurCarte, partage, etiquetteGauche, etiquetteDroite, outils, messageCarte, el('div', { class: 'pied-carte' }, pied, etatFond), ficheFlottante);
 
   app.append(el('a', { class: 'lien-evitement', href: '#panneau' }, 'Aller au panneau'), banniere, entete, el('div', { class: 'espace' }, nav.rail, lateral, zoneCarte));
   root.replaceChildren(app);
   nav.ouvrir('explorer');
+  // Mobile : la fiche plein écran couvre le panneau ; toucher l’onglet actif le ramène devant au lieu de le fermer.
+  nav.rail.addEventListener('click', ev => {
+    const b = (ev.target as Element).closest<HTMLButtonElement>('button.rail-entree[data-panneau]');
+    if (b && app.dataset['premier'] === 'fiche' && !ficheFlottante.hidden && b.dataset['panneau'] === nav.actif() && matchMedia('(max-width: 760px)').matches) {
+      ev.stopPropagation();
+      app.dataset['premier'] = 'panneau';
+    }
+  }, true);
 
   let carte: CarteInteractive | null = null;
   /** Scénario choisi avant la fin du chargement différé de la carte : tracé et cadrage réappliqués à sa création. */
@@ -174,6 +206,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let zoneCandidats: HTMLElement | null = null;
   let evidenceCandidats = false;
   let zoneScenarios: HTMLElement | null = null;
+  let messageVue = '';
+  /** A1 « Colorer selon » : conservé entre millésimes, désactivé si le classement manque. */
+  let colorationActive = false;
+  /** Écran C : millésime ancien affiché à gauche du partage (paquet chargé à part, sans changer l’état courant). */
+  let comparaison: { readonly annee: number; readonly paquet: PaquetDonnees } | null = null;
+  let positionPartage = 0.5;
+  let epaisseurActive = true;
+  const legendeColoration = el('div', { class: 'legende legende-coloration', hidden: true });
   let actualiserExport: (() => void) | null = null;
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
@@ -181,29 +221,35 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const colonnes = (e: EtatApplication, p: PaquetDonnees): readonly Colonne<Troncon>[] => {
    const prio = indexPriorites(p);
    // D01 : l’influence structurelle a sa propre colonne ; dpc reste lisible s’il est livré, jamais réutilisé.
-   const influence: Colonne<Troncon>[] = prio ? [{ titre: 'Paires de bois séparées', valeur: t => celluleInfluence(prio, t.properties.id), numerique: true }] : [];
+   const influence: Colonne<Troncon>[] = prio ? [{ titre: 'Paires séparées', valeur: t => celluleInfluence(prio, t.properties.id), numerique: true }] : [];
    const dpc: Colonne<Troncon>[] = !prio || p.troncons.some(t => t.properties.dpc !== null) ? [{ titre: 'dPC', valeur: t => nombre(t.properties.dpc, 3), numerique: true }] : [];
+   const plusieursNatures = new Set(p.troncons.map(t => t.properties.nature)).size > 1;
    return [
     {
-      titre: 'Identifiant',
-      valeur: t => t.properties.id,
+      titre: 'Haie',
+      valeur: t => nomTroncon(t),
       entete: true,
       rendu: t =>
-        el('button', { type: 'button', class: 'lien-objet', 'data-id': t.properties.id, 'aria-current': t.properties.id === e.objetId ? 'true' : undefined }, t.properties.id),
+        el('button', { type: 'button', class: 'lien-objet', 'data-id': t.properties.id, title: t.properties.id, 'aria-current': t.properties.id === e.objetId ? 'true' : undefined }, nomTroncon(t)),
     },
-    { titre: 'Nature', valeur: t => t.properties.nature },
+    ...(plusieursNatures ? [{ titre: 'Nature', valeur: (t: Troncon) => LIBELLES_NATURE_COURT[t.properties.nature] }] : []),
     { titre: 'Longueur', valeur: t => longueur(t.properties.longueur_m), numerique: true },
     ...influence,
     ...dpc,
-    {titre:'Sélection',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>bouton({libelle:`${e.selectionPersonnelle.includes(t.properties.id)?'Retirer':'Ajouter'} ${t.properties.id}`,surClic:()=>m.envoyer({type:e.selectionPersonnelle.includes(t.properties.id)?'selection/retiree':'selection/ajoutee',id:t.properties.id})})},
+    {titre:'Ajout',valeur:t=>e.selectionPersonnelle.includes(t.properties.id)?'oui':'non',rendu:t=>{
+      const dedans=e.selectionPersonnelle.includes(t.properties.id); const nom=nomTroncon(t);
+      const b=el('button',{type:'button',class:'bouton bouton-selection','aria-pressed':String(dedans),'aria-label':dedans?`Retirer ${nom} de ma sélection`:`Ajouter ${nom} à ma sélection`,title:dedans?'Retirer de ma sélection':'Ajouter à ma sélection'},dedans?'✓':'＋');
+      b.addEventListener('click',()=>m.envoyer({type:dedans?'selection/retiree':'selection/ajoutee',id:t.properties.id}));
+      return b;
+    }},
   ];
   };
 
   const listeHaies = (e: EtatApplication, p: PaquetDonnees): HTMLElement => {
     const filtres = selectTronconsFiltres(e);
     const vide = etatVide({
-      titre: p.troncons.length === 0 ? 'Aucun tronçon dans ce paquet' : 'Aucun tronçon ne correspond',
-      message: p.troncons.length === 0 ? 'Le paquet est valide mais ne contient aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
+      titre: p.troncons.length === 0 ? 'Aucun tronçon dans ces données' : 'Aucun tronçon ne correspond',
+      message: p.troncons.length === 0 ? 'Les données sont valides mais ne contiennent aucun objet.' : 'Modifiez la recherche ou retirez des filtres.',
       action: p.troncons.length > 0 && selectFiltresActifs(e) ? bouton({ libelle: 'Retirer les filtres', surClic: () => m.envoyer({ type: 'filtres/reinitialises' }) }) : undefined,
     });
     const t = tableau(`Tronçons (${compte(filtres.length, 'résultat')})`, colonnes(e, p), filtres.slice(0, LIGNES_MAX), vide);
@@ -223,6 +269,96 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     (b ?? recherche)?.focus();
   };
 
+  /** Couches cochées dans Couches : la légende ne montre qu’elles. */
+  const couchesActives = (): Set<string> => new Set([...lateral.querySelectorAll<HTMLInputElement>('.contexte-couches input[data-couche]')].filter(i => i.checked).map(i => i.dataset['couche']!));
+  lateral.addEventListener('couche-maj', () => {
+    const etat = m.lire();
+    if (etat.chargement.etat !== 'pret') return;
+    zoneCarte.querySelector('.legende-bloc > ul.legende')?.replaceWith(legendeCarte(etat.chargement.paquet, couchesActives()));
+  });
+
+  /** Applique la coloration A1 à la carte et met à jour sa légende (bornes 1 / √max / max, échelle logarithmique). */
+  const appliquerColoration = (p: PaquetDonnees): void => {
+    const prio = indexPriorites(p);
+    if (!colorationActive || !prio) {
+      carte?.colorerSelon?.(null, 0, false);
+      legendeColoration.hidden = true;
+      return;
+    }
+    const valeurs = new Map(p.troncons.map(t => [t.properties.id, prio.parId.get(t.properties.id)?.paires_perdues ?? null] as const));
+    const max = Math.max(1, ...[...valeurs.values()].map(v => v ?? 0));
+    carte?.colorerSelon?.(valeurs, max, epaisseurActive);
+    const milieu = Math.round(Math.sqrt(max));
+    const trait = (style: string, libelle: string): HTMLElement => el('li', {}, el('span', { class: 'echantillon-trait', style, 'aria-hidden': 'true' }), libelle);
+    legendeColoration.replaceChildren(
+      el('p', { class: 'legende-titre' }, 'Coloré selon : paires de bois séparées'),
+      el('div', { class: 'rampe', 'aria-hidden': 'true' }),
+      el('div', { class: 'rampe-bornes' }, el('span', {}, '1'), el('span', {}, String(milieu)), el('span', {}, `${max} paires`)),
+      el('p', { class: 'aide' }, 'Échelle logarithmique' + (epaisseurActive ? ' ; trait plus épais = valeur plus forte.' : '.')),
+      el('ul', {},
+        trait('border-top: 1.2px solid var(--map-haie)', '0 paire (calculé)'),
+        trait('border-top: 1.5px dashed var(--map-non-calcule)', 'Non calculé (≠ 0)')),
+    );
+    legendeColoration.hidden = false;
+    zoneCarte.querySelector('.legende-bloc')?.prepend(legendeColoration);
+  };
+
+  const placerPartage = (position: number): void => {
+    positionPartage = Math.min(1, Math.max(0, position));
+    const pct = Math.round(positionPartage * 100);
+    partage.style.left = `${pct}%`;
+    poigneePartage.setAttribute('aria-valuenow', String(pct));
+    poigneePartage.setAttribute('aria-valuetext', `${pct} % de la largeur en ${comparaison?.annee ?? ''}`);
+    basculeGauche.setAttribute('aria-pressed', String(positionPartage === 1));
+    basculeDroite.setAttribute('aria-pressed', String(positionPartage === 0));
+    carte?.positionComparaison?.(positionPartage);
+  };
+  const arreterComparaison = (): void => {
+    comparaison = null;
+    carte?.comparer?.(null);
+    partage.hidden = true; etiquetteGauche.hidden = true; etiquetteDroite.hidden = true; basculeAnnee.hidden = true;
+    zoneCarte.removeAttribute('data-comparaison');
+    lateral.querySelectorAll<HTMLButtonElement>('.comparer-annees button[data-comparer]').forEach(b => { b.textContent = 'Comparer avec 2016'; b.setAttribute('aria-pressed', 'false'); });
+    rendrePuces();
+  };
+  /** Charge l’ancien millésime à part et l’affiche à gauche du partage ; fiche, secteur, filtres et sélection inchangés. */
+  const demarrerComparaison = async (annee: number): Promise<boolean> => {
+    const entree = chronologie?.etats.find(e => e.annee === annee);
+    if (!entree || anneeHistorique !== 0) return false;
+    const resultat = await chargerPaquet(new URL(entree.dossier, new URL(source, base)).href);
+    if (resultat.etat !== 'pret' || resultat.paquet.version.millesime !== annee) return false;
+    comparaison = { annee, paquet: resultat.paquet };
+    carte?.comparer?.(resultat.paquet);
+    etiquetteGauche.textContent = String(annee);
+    etiquetteDroite.textContent = '2016';
+    basculeGauche.textContent = `Voir ${annee}`;
+    basculeDroite.textContent = 'Voir 2016';
+    partage.hidden = false; etiquetteGauche.hidden = false; etiquetteDroite.hidden = false; basculeAnnee.hidden = false;
+    zoneCarte.dataset['comparaison'] = '';
+    placerPartage(matchMedia('(max-width: 760px)').matches ? 1 : 0.5);
+    lateral.querySelectorAll<HTMLButtonElement>('.comparer-annees button[data-comparer]').forEach(b => { b.textContent = 'Arrêter la comparaison'; b.setAttribute('aria-pressed', 'true'); });
+    rendrePuces();
+    return true;
+  };
+  poigneePartage.addEventListener('keydown', ev => {
+    const pas: Record<string, number> = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05 };
+    if (ev.key in pas) placerPartage(positionPartage + pas[ev.key]!);
+    else if (ev.key === 'Home') placerPartage(0);
+    else if (ev.key === 'End') placerPartage(1);
+    else return;
+    ev.preventDefault();
+  });
+  poigneePartage.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    poigneePartage.setPointerCapture(ev.pointerId);
+    const suivre = (e: PointerEvent): void => { const r = conteneurCarte.getBoundingClientRect(); placerPartage((e.clientX - r.left) / r.width); };
+    const fin = (): void => { poigneePartage.removeEventListener('pointermove', suivre); poigneePartage.removeEventListener('pointerup', fin); };
+    poigneePartage.addEventListener('pointermove', suivre);
+    poigneePartage.addEventListener('pointerup', fin);
+  });
+  basculeGauche.addEventListener('click', () => placerPartage(1));
+  basculeDroite.addEventListener('click', () => placerPartage(0));
+
   /** Puces de rappel en haut de carte : une par mise en évidence active, visibles même panneau fermé. */
   const rendrePuces = (): void => {
     const puce = (libelle: string, motif: string, couper: () => void): HTMLElement => {
@@ -238,6 +374,11 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     puces.replaceChildren(
       ...(evidenceActive ? [puce('Haies clés affichées', 'cle', () => { evidenceActive = false; carte?.mettreEnEvidence?.(null, ''); })] : []),
       ...(evidenceCandidats ? [puce('Liaisons candidates affichées', 'candidat', () => { evidenceCandidats = false; carte?.afficherCandidats?.(null, ''); })] : []),
+      ...(comparaison ? [puce(`Comparaison ${comparaison.annee} | 2016`, 'partage', () => arreterComparaison())] : []),
+      ...(colorationActive ? [puce('Coloré selon : influence', 'rampe', () => {
+        colorationActive = false;
+        lateral.querySelector<HTMLInputElement>('.colorer-selon input[value="rien"]')?.click();
+      })] : []),
     );
   };
 
@@ -264,7 +405,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           rendrePuces();
           const prio = indexPriorites(p);
           carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
-            `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
+            `Trait épais brun : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
         },
       }));
     }
@@ -360,6 +501,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           surEtatFond: etat => {
             etatFond.textContent = MESSAGES_FOND[etat];
             boutonFond.setAttribute('aria-pressed', String(etat !== 'inactif'));
+            choixFond.querySelector<HTMLInputElement>(`input[value="${etat === 'inactif' ? 'aucun' : 'ign'}"]`)!.checked = true;
           },
         });
         branchement = brancherCarte(carte, m, {
@@ -373,8 +515,9 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         appliquerScenarioCarte(carte);
         zoneCarte.querySelector('.legende-bloc')?.remove();
         zoneCarte.append(
-          el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
+          el('div', { class: 'legende-bloc' }, legendeCarte(p, couchesActives()), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
         );
+        appliquerColoration(p);
       })
       .catch(() => {
         messageCarte.replaceChildren(etatErreur({ titre: 'Carte indisponible', message: 'Le module de carte n’a pas pu être chargé. La liste et les fiches restent utilisables.', action: bouton({ libelle: 'Afficher la liste', surClic: () => nav.ouvrir('explorer', true) }) }));
@@ -386,7 +529,8 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const rendrePaquet = (e: EtatApplication, p: PaquetDonnees): void => {
     paquetRendu = p;
     if(p.extensions.chronologie.etat === 'disponible') chronologie=p.extensions.chronologie.donnees;
-    const historique = chronologie ? explorationHistorique(chronologie,anneeHistorique,async annee=>{
+    const changerAnnee = async (annee: number): Promise<boolean> => {
+      if (comparaison) arreterComparaison();
       const ticket=++changement;
       const entree=chronologie?.etats.find(e=>e.annee===annee);
       const dossier=annee===0?source:new URL(entree!.dossier,new URL(source,base)).href;
@@ -397,12 +541,13 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       m.envoyer({type:'chargement/termine',source:dossier,resultat});
       lateral.querySelector<HTMLSelectElement>('select[aria-label="Millésime historique"]')?.focus();
       return true;
-    }) : null;
+    };
+    const historique = chronologie ? explorationHistorique(chronologie, anneeHistorique, changerAnnee) : null;
     banniere.replaceChildren(...(p.fictif ? [banniereFictive(resumerChargement({ etat: 'pret', paquet: p }).banniereFictive ?? '')] : []));
     contexte.textContent = `${p.metadata.source}, état ${p.version.millesime}`;
     const mailles = p.extensions.mailles.etat === 'disponible' ? panneauMailles(p.extensions.mailles.donnees,()=>carte) : null;
     choisirMaille=mailles?.afficher??null;
-    const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Identifiant, par ex. haies_061:12…', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
+    const r = champ({ libelle: 'Filtrer les identifiants de haie', nom: 'recherche', type: 'search', aide: 'Filtre par fragment d’identifiant technique ; ce champ ne recherche pas les noms de communes.', indication: 'Ex. 6271 ou Haie 6271', valeur: e.filtres.texte, surSaisie: v => m.envoyer({ type: 'filtres/modifies', filtres: { texte: v } }) });
     recherche = r.input;
     const lieu = rechercheSecteur(p, resultat => {
       if (resultat.genre === 'haie') {
@@ -414,6 +559,22 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         if (resultat.emprise) carte?.cadrer(resultat.emprise);
       }
     });
+    const vues = vuesDemo(p, {
+      pilote: () => { m.envoyer({ type: 'secteur/choisi', code: null }); carte?.cadrerInitial(); },
+      commune: code => { m.envoyer({ type: 'secteur/choisi', code }); const s = secteurDe(p, code); if (s) carte?.cadrer(s.emprise); },
+      haie: id => { declencheur = 'liste'; m.envoyer({ type: 'secteur/choisi', code: null }); m.envoyer({ type: 'objet/selectionne', id }); const em = selectEmprise(p, [id]); if (em) carte?.cadrer(em); focusFiche(); },
+      comparer: async a => {
+        // Mobile : la fiche plein écran cacherait la carte comparée ; on la referme (filtres et sélection intacts).
+        if (petitEcran() && m.lire().objetId) { m.envoyer({ type: 'objet/selectionne', id: null }); nav.agrandir(false); }
+        if (comparaison?.annee === a) return true;
+        if (comparaison) arreterComparaison();
+        return demarrerComparaison(a);
+      },
+      // Filtres seulement (le secteur choisi par une vue n’en est pas un).
+      filtresActifs: () => JSON.stringify(m.lire().filtres) !== JSON.stringify(FILTRES_VIDES),
+      // Le message survit à la reconstruction des panneaux (changement d’année).
+      memoriser: texte => { messageVue = texte; },
+    }, messageVue);
     chiffres = el('div');
     zonePriorites = el('div');
     evidenceActive = false;
@@ -449,19 +610,73 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     defilement.replaceChildren();
     // Un panneau par intention ; les sections gardent leurs classes (tests, impression, export).
     const remplir = (id: IdPanneau, ...enfants: (HTMLElement | null | undefined)[]): void => { nav.section(id).replaceChildren(...enfants.filter((x): x is HTMLElement => Boolean(x))); };
-    remplir('explorer', lieu, chiffres, filtresListe, zoneHaies);
-    remplir('cles', zonePriorites, sensibilite);
+    remplir('explorer', vues, lieu, chiffres, filtresListe, zoneHaies);
+    if (!indexPriorites(p)) colorationActive = false;
+    const colorer = el('fieldset', { class: 'colorer-selon', disabled: indexPriorites(p) ? undefined : true },
+      el('legend', {}, 'Colorer la carte selon'),
+      ...([['influence', 'Influence sur les liaisons entre bois'], ['rien', 'Rien (trait uniforme)']] as const).map(([v, l]) =>
+        el('label', { class: 'case' }, el('input', { type: 'radio', name: 'colorer', value: v, checked: (v === 'influence') === colorationActive ? true : undefined }), l)),
+      el('label', { class: 'case' }, el('input', { type: 'checkbox', name: 'epaisseur', checked: epaisseurActive ? true : undefined }), 'Épaisseur selon la valeur'),
+      el('p', { class: 'aide' }, indexPriorites(p) ? 'Une haie à 0 n’est pas « sans intérêt » ; « non calculé » n’est pas 0.' : 'Classement indisponible pour ces données.'));
+    colorer.addEventListener('change', ev => {
+      const cible = ev.target as HTMLInputElement;
+      if (cible.name === 'colorer') colorationActive = cible.value === 'influence';
+      if (cible.name === 'epaisseur') epaisseurActive = cible.checked;
+      appliquerColoration(p);
+      rendrePuces();
+    });
+    remplir('cles', colorer, zonePriorites, sensibilite);
     remplir('restaurer', zoneCandidats, zoneScenarios);
-    remplir('historique', historique, mailles?.element);
+    const anciens = chronologie ? chronologie.etats.filter(x => x.annee < 2016) : [];
+    const choixAnnee = el('select', { 'aria-label': 'Année à comparer avec 2016' }, ...anciens.map(x => el('option', { value: String(x.annee) }, String(x.annee))));
+    const boutonComparer = el('button', { type: 'button', class: 'bouton bouton--principal', 'data-comparer': '', 'aria-pressed': String(Boolean(comparaison)), disabled: anciens.length && anneeHistorique === 0 ? undefined : true },
+      comparaison ? 'Arrêter la comparaison' : 'Comparer avec 2016');
+    const messageComparer = el('p', { class: 'aide', role: 'status' });
+    boutonComparer.addEventListener('click', async () => {
+      if (comparaison) { arreterComparaison(); messageComparer.textContent = 'Comparaison arrêtée.'; return; }
+      boutonComparer.disabled = true; messageComparer.textContent = 'Chargement de l’année…';
+      const ok = await demarrerComparaison(Number(choixAnnee.value));
+      boutonComparer.disabled = false;
+      messageComparer.textContent = ok ? `${choixAnnee.value} à gauche, 2016 à droite. Faites glisser le partage ou utilisez les flèches. Tracés différents ne veut pas dire disparition.` : 'Année indisponible : carte inchangée.';
+    });
+    const chrono = chronologie;
+    const comparer = chrono ? el('section', { class: 'comparer-annees', 'aria-labelledby': 'titre-comparer' },
+      el('h3', { id: 'titre-comparer' }, 'Comparer sur la carte'),
+      el('div', { class: 'rangee' }, el('label', {}, 'Année ', choixAnnee), boutonComparer),
+      anneeHistorique === 0 ? null : el('p', { class: 'aide' }, 'Revenez à « Référence — 2016 » pour comparer.'),
+      messageComparer,
+      tableau('Haies et linéaire par année (clichés découpés au même périmètre)', [
+        { titre: 'Année', valeur: (x: (typeof chrono.etats)[number]) => String(x.annee), entete: true },
+        { titre: 'Haies', valeur: x => nombre(x.haies, 0) ?? '—', numerique: true },
+        { titre: 'Linéaire', valeur: x => longueur(x.longueur_haies_m) ?? '—', numerique: true },
+      ], chrono.etats),
+      el('p', { class: 'aide' }, 'Écrire « tracés différents », jamais « disparition » : les clichés n’ont pas la même précision.'),
+    ) : null;
+    remplir('historique', comparer, historique, mailles?.element);
     remplir('selection', zoneSelection, exports.element);
-    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, el('h3', {}, 'Fond de carte'), boutonFond, el('p', { class: 'aide' }, 'Le Plan IGN est chargé depuis un service externe ; sans lui, aucune requête ne sort du site.')));
+    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, choixFond, el('p', { class: 'aide' }, 'Raccourci : bouton « Fond IGN » en haut de la carte. Sans fond, aucune requête ne sort du site.')));
     remplir('sources', vueDonnees(p));
     remplir('offline', panneauHorsLigne());
     // Rechargement voulu après préparation hors connexion : le module rouvre sa section, on rouvre son panneau.
     if (nav.section('offline').querySelector('details.hors-ligne[open]')) nav.ouvrir('offline');
     rendreHaies(e, p);
+    deplierSections();
     if (!carte) chargerCarte(p);
-    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
+    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p, couchesActives()),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); appliquerColoration(p); rendrePuces(); }
+  };
+
+  /**
+   * Options visibles sans clic : dans chaque panneau, les sections principales sont dépliées à la construction.
+   * Restent repliés les blocs de détail (définitions, méthode, provenance, sous-listes). Un repli manuel est conservé
+   * aux rendus suivants, car chaque module recopie l’état ouvert de sa section précédente.
+   */
+  const DETAILS_REPLIES = new Set(['Définitions et périmètre', 'Périmètres des calculs et des statistiques']);
+  const deplierSections = (): void => {
+    for (const d of lateral.querySelectorAll<HTMLDetailsElement>('.panneau-section details')) {
+      if (d.parentElement?.closest('details')) continue;
+      const titre = d.querySelector(':scope > summary')?.textContent?.trim() ?? '';
+      if (!DETAILS_REPLIES.has(titre)) d.open = true;
+    }
   };
 
   /** Ouvre le panneau Sources, éventuellement sur une ancre (source, définition), et y place le focus. */
@@ -504,7 +719,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     }
     const r = resumerChargement(c);
     contexte.textContent = '';
-    messageCarte.replaceChildren(etatVide({ titre: 'Aucune donnée à afficher', message: 'La carte s’affichera quand le paquet sera chargé.' }));
+    messageCarte.replaceChildren(etatVide({ titre: 'Aucune donnée à afficher', message: 'La carte s’affichera quand les données seront chargées.' }));
     const reessayer = bouton({ libelle: 'Réessayer', variante: 'principal', surClic: () => void chargerDans(m, source) });
     const details = c.etat === 'invalide' ? el('ul', { class: 'liste-problemes' }, ...c.problemes.map(p => el('li', {}, `${p.fichier}${p.chemin ? ` (${p.chemin})` : ''} : ${p.message}`))) : null;
     defilement.replaceChildren(etatErreur({ titre: r.titre, message: r.detail, action: c.etat === 'echec' ? reessayer : undefined }), ...(details ? [details] : []));

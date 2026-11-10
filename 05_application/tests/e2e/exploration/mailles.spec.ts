@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
-import { ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
+import { voirCarte, revenirAuPanneau, ouvrirSection } from '../../aide-navigateur';
 test('grille descriptive : valeurs, bord, période et retrait sans perdre la fiche',async({page,isMobile},info)=>{
  await page.goto('/');
- await ouvrirPanneau(page,'historique');await page.getByText('Différences cartographiques par maille',{exact:true}).click();
+ await ouvrirSection(page,'historique','Différences cartographiques par maille',{exact:true});
  const choix=page.getByRole('combobox',{name:'Consulter une maille',exact:true});
  await choix.selectOption({index:1});
  const details=page.locator('details').filter({has:page.getByText('Différences cartographiques par maille',{exact:true})});

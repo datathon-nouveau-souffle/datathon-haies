@@ -23,7 +23,7 @@ describe('F22', () => {
     expect(entreesFonction(r.paquet, 'F01').etat).toBe('disponibles');
     const f09 = entreesFonction(r.paquet, 'F09');
     expect(f09).toMatchObject({ etat: 'indisponibles' });
-    expect(f09.etat === 'indisponibles' && f09.raison).toContain('D01');
+    expect(f09.etat === 'indisponibles' && f09.raison).toContain('influence structurelle');
     expect(entreesFonction(r.paquet, 'F13')).toMatchObject({ etat: 'indisponibles' });
     expect(entreesFonction(r.paquet, 'F12')).toMatchObject({ etat: 'indisponibles' });
     expect(entreesFonction(r.paquet, 'F21')).toMatchObject({ etat: 'indisponibles' });
@@ -61,7 +61,7 @@ describe('F22', () => {
     expect(ok.banniereFictive).toBe(BANNIERE_FICTIVE);
     expect(ok.detail).toContain('8 tronçon(s)');
     const ko = resumerChargement(await charger('invalid/id-duplique'));
-    expect(ko.titre).toBe('Paquet refusé');
+    expect(ko.titre).toBe('Données refusées');
     expect(ko.banniereFictive).toBeNull();
   });
 });
