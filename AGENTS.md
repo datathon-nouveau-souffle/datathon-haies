@@ -18,3 +18,9 @@ Langue : français, direct, concis, structuré, avec exemples concrets.
 ## Git
 - Petits commits, message clair en français. Mettre à jour le journal dans le même commit que le changement concerné. Un seul journal : pas de second fichier de suivi. Ne jamais committer de secret, de jeton ni de donnée personnelle.
 - Fichiers de données volumineux : demander avant de les committer. Les bruts et GeoPackages se reconstituent avec `03_scripts/` ; ne jamais écraser un brut existant (`telecharger.py` refuse de le faire).
+
+## Application MVP — entrée de reprise
+
+Pour concevoir, coder ou reprendre l’application, lire le [guide unique](GUIDE_PROJET.md), en particulier son [état courant](GUIDE_PROJET.md#etat), puis la mission utile. Les 19 fiches retenues et la matrice des skills sont dans [docs/mvp/README.md](docs/mvp/README.md). F11/F14/F16/F20 et F25–F32 exclues ; F23 reportée. Respecter le journal unique ; L’état courant est dans le guide ; le journal reste le seul historique des décisions. Les contrats/sciences restent à vérifier selon les décisions ouvertes.
+
+Le plan [ORDRE_DEVELOPPEMENT](docs/mvp/ORDRE_DEVELOPPEMENT.md) fixe 18 étapes. Exécuter uniquement l’étape demandée par Rayan ; vérifier, mettre à jour journal/reprise/état puis attendre sa demande suivante. Le design sobre et les frontières d’architecture sont documentés dans docs/mvp/.

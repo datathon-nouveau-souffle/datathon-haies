@@ -1,0 +1,20 @@
+{
+ "schema_version": "0.2",
+ "fictif": true,
+ "millesime": 2016,
+ "source": "Fixture fictive (étape 2, C0)",
+ "projection_calcul": "EPSG:2154",
+ "unite_troncon": "objet linéaire fictif entier",
+ "attribution": "Données inventées pour les tests ; ne pas citer comme résultat.",
+ "parametres": {
+  "tolerance_raccord_m": 5,
+  "dmax_m": null,
+  "statut": "valeurs fictives pour tester l’interface",
+  "parametres_hash": "c0890bf7acf02ff4583742e8e64edd38b2b327f8c494520b5437dbf338d73871"
+ },
+ "indicateur": null,
+ "limites": [
+  "Données entièrement fictives",
+  "Longueurs approchées (haversine) et non calculées en EPSG:2154"
+ ]
+}

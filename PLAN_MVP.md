@@ -1,5 +1,7 @@
 # MVP — décisions et contrats entre lots
 
+> **Statut de lecture — 10 novembre 2026.** Plan initial du 8 novembre 2026, conservé pour traçabilité. Pour la version publiée et les décisions ultérieures, lire [REPRISE](GUIDE_PROJET.md#etat).
+
 8 novembre 2026. Document opérationnel initial ; décisions non prises indiquées explicitement.
 
 ## L0 — décisions communes

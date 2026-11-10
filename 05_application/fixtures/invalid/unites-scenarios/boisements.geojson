@@ -1,0 +1,77 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_bois:0",
+    "source_uid": "fixture_bois:0",
+    "surface_m2": 16004.13,
+    "composante_id": "c1"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4593,
+       48.6693
+      ],
+      [
+       0.4607,
+       48.6693
+      ],
+      [
+       0.4607,
+       48.6707
+      ],
+      [
+       0.4593,
+       48.6707
+      ],
+      [
+       0.4593,
+       48.6693
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_bois:1",
+    "source_uid": "fixture_bois:1",
+    "surface_m2": 16004.13,
+    "composante_id": "c1"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.4693,
+       48.6693
+      ],
+      [
+       0.4707,
+       48.6693
+      ],
+      [
+       0.4707,
+       48.6707
+      ],
+      [
+       0.4693,
+       48.6707
+      ],
+      [
+       0.4693,
+       48.6693
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

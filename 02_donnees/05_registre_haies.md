@@ -89,3 +89,20 @@ Dépôt : `02_donnees/brut/<id>/` (un dossier par jeu, fichier d'origine intact)
 
 ## 7. Sobriété
 Léger : H1/H2, H5 (Shapefile ZIP), CSV communal H13. Lourd : H3 (géométries 1/5000), H5 en JSON/GeoJSON. Poids réels des autres jeux : non mesurés (les fiches indiquent « 0 Mo »).
+
+## C1 : produits réels du 9 novembre 2026
+
+Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
+
+34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.
+
+## Corrections de l’audit final (9 novembre 2026)
+
+
+Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.
+
+Routes/hydrographie : préparées mais non livrées dans PR40 ; fonctionnalité isolée à la demande de Rayan après revue de Marius, en attente de décision distincte.
+
+## PR41 : repères finalisés à la demande
+
+Rayan autorise la finalisation et la fusion après contrôles. Routes20617/hydro3160 : mêmes entrées et archive que le brouillon, dates du registre, observation non datée. Seuls geometry/source_uid sont lus pour le dessin ; lecture différée à l’activation, copie complète explicite pour le hors ligne. Aucun calcul de graphe ou faisabilité. Les indications de retrait PR40 décrivent la séparation précédente.

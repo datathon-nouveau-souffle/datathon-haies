@@ -1,0 +1,66 @@
+{
+  "mode": "descriptif",
+  "appariement": "non exécuté : seuils non validés",
+  "emprise_sha256": "686711025d9cd38e1ceb7ae16d6f2e4dcd7eb2563b871de1a7d7c3011b07c8dc",
+  "etats": [
+    {
+      "annee": 1947,
+      "fichiers": {
+        "haies": "9254311388c75058062a8b32bbb73cf864d262ba52153f5ce1b78fe34f6ed508",
+        "bois": "bfd2446174a7d727874ffb9c5760cad75b22f10e432e2f77439c1b28db3afc8e"
+      },
+      "categories": {
+        "haie": 18195,
+        "ZB": 944,
+        "CR": 1414
+      },
+      "anomalies_2000": [],
+      "longueur_haies_m": 1923533.2152279776,
+      "nombre_haies": 20553,
+      "surface_boisee_m2": 8964061.690319933,
+      "nombre_bois": 319,
+      "archive_sha256": "4e30b452e23527408751177a759690fa916618c2a92515ae1f530f71cc187b39",
+      "octets_gzip": 1266890
+    },
+    {
+      "annee": 2010,
+      "fichiers": {
+        "haies": "40db2d52996ee517c75740585fe55365809b1c7e9f0ac066e5d652aeeba9653c",
+        "bois": "f444b33fec07c3fdf28772340b7a1a2e533e59041d583b84393f0da9c763313f"
+      },
+      "categories": {
+        "CR": 1429,
+        "haie": 15651,
+        "ZB": 956
+      },
+      "anomalies_2000": [
+        "H11_haies_2010:17107"
+      ],
+      "longueur_haies_m": 1688286.661662372,
+      "nombre_haies": 18036,
+      "surface_boisee_m2": 14418878.604583362,
+      "nombre_bois": 571,
+      "archive_sha256": "ec22e32ec596e69add7966786a794b88671a242aa81d021bdc0ad7a6cc1abce4",
+      "octets_gzip": 1209988
+    },
+    {
+      "annee": 2016,
+      "fichiers": {
+        "haies": "11ec94932e814dbe72dc40778ed2f93c9e169573fe546f61f3f93411972a6fbe",
+        "bois": "f222dd226333fca6eb85ef55e5f40b2b22e2c5cb306e82b6a6df543c47732876"
+      },
+      "categories": {
+        "CR": 1391,
+        "haie": 15057,
+        "ZB": 962
+      },
+      "anomalies_2000": [],
+      "longueur_haies_m": 1622158.8913393095,
+      "nombre_haies": 17410,
+      "surface_boisee_m2": 14496408.076398082,
+      "nombre_bois": 577,
+      "archive_sha256": "87770d64da5f4c657a890958a5cca84f3f62fab1a3479ee9a3f4792bc95a5250",
+      "octets_gzip": 1178179
+    }
+  ]
+}

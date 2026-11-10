@@ -1,0 +1,13 @@
+{
+  "regle": "union-geometrique-frontiere-code-croissant-v1",
+  "communes": 29,
+  "haies_sources": 15520,
+  "boisements_sources": 610,
+  "ecart_longueur_m": -2.3283064365386963e-10,
+  "ecart_surface_m2": -1.4901161193847656e-08,
+  "sources_sha256": {
+    "communes": "cb4ba4dda47f85f0d7e5d8dd754049aab0179f84f165a2534cb251b9e8094502",
+    "pilote": "686711025d9cd38e1ceb7ae16d6f2e4dcd7eb2563b871de1a7d7c3011b07c8dc",
+    "reseau": "c890e56ce7a9cb33fbe9a5b45c6e2c7bc256944efa5accfdb3a14beedddd2ead"
+  }
+}

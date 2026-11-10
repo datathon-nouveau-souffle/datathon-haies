@@ -1,0 +1,350 @@
+{
+  "schema_version": "1",
+  "next_step": null,
+  "mode": "Étapes1–18 fusionnées (PR39,9b696db). Corrections de l’audit final sur branche dédiée, revue/fusion distincte ; MIT validée par équipe, aucun déploiement.",
+  "steps": [
+    {
+      "number": 1,
+      "title": "Établir la base technique reproductible",
+      "status": "termine",
+      "features": [],
+      "lot": "C0",
+      "owner": "Codex",
+      "branch": "codex/etape-01-base-technique",
+      "commit": "b1b0a04f847f6c71d8d64f706f1ebf3d90ccc9e9",
+      "proof": "npm ci, typecheck, build ; 2 tests Vitest et 2 tests Chromium production réussis ; développement ouvert dans Chromium ; captures inspectées. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Terminée ; fusion de #16 puis #17 dans main par un humain.",
+      "spec": "etapes/01.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/17"
+    },
+    {
+      "number": 2,
+      "title": "Stabiliser contrats, chargement et état commun",
+      "status": "termine",
+      "features": [
+        "F22"
+      ],
+      "lot": "C0/C1",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-02-contrats",
+      "commit": "da7c3891d1bd7e8974093a6d581c2162ea1271d6",
+      "proof": "typecheck, build ; 63 tests Vitest (unitaires + intégration sur 16 fixtures) ; paquet réel L2 accepté (HAIES_PAQUET_REEL, 15 520 tronçons, 0 avertissement) ; 10 tests Playwright bureau/mobile (Chromium headless 1243). Voir 05_application/README.md et contracts/README.md. Plage Node assouplie : npm ci strict vérifié sur Node 24.22.1.",
+      "blocker": null,
+      "next_action": "Terminée ; fusion de #18 dans main après #16 et #17 (par un humain).",
+      "spec": "etapes/02.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/18"
+    },
+    {
+      "number": 3,
+      "title": "Fixer le design et les composants de base",
+      "status": "termine",
+      "features": [],
+      "lot": "C0/C2",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-03-design",
+      "commit": "3e8f28d",
+      "proof": "86 tests Vitest dont 22 contrastes WCAG mesurés ; 16 tests Playwright bureau/mobile (clavier, impression, erreurs, galerie) ; captures inspectées ; paquet réel affiché en 591 ms. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Intégrée dans main (PR #21).",
+      "spec": "etapes/03.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/19"
+    },
+    {
+      "number": 4,
+      "title": "Livrer carte, liste et fiche sur un jeu d’essai",
+      "status": "termine",
+      "features": [
+        "F01",
+        "F04"
+      ],
+      "lot": "C2/C3",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-04-carte-fiche",
+      "commit": "50fc045",
+      "proof": "98 tests Vitest ; 31 tests Playwright (16 du parcours e2e/exploration) ; paquet réel : carte 882 ms, sélection→fiche 59 ms ; captures inspectées. Voir 05_application/README.md.",
+      "blocker": null,
+      "next_action": "Intégrée dans main (PR #21).",
+      "spec": "etapes/04.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/20"
+    },
+    {
+      "number": 5,
+      "title": "Brancher le socle réel et les sources",
+      "status": "termine",
+      "features": [
+        "F21"
+      ],
+      "lot": "C1/C5",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-05-socle-sources",
+      "commit": "a336739",
+      "proof": "104 tests Vitest (copie réelle au contrat complet : 15 520/610/0, hash cb423ff2…, mesures identiques à data/) ; 24 tests d’intégration avec HAIES_PAQUET_REEL ; 37 tests Playwright (pilote réel par défaut, fiche → source, définitions identiques) ; captures inspectées.",
+      "blocker": null,
+      "next_action": "Intégrée dans main (PR #22).",
+      "spec": "etapes/05.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/22"
+    },
+    {
+      "number": 6,
+      "title": "Ajouter recherche et indicateurs de secteur",
+      "status": "termine",
+      "features": [
+        "F02",
+        "F06"
+      ],
+      "lot": "C1/C2",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-06-recherche-secteurs",
+      "commit": "0856b62143b5e4aea2841be3d8012b00fff9c01f",
+      "proof": "Node 24.16.0 : npm ci/build ; 116 tests + 1 ignoré, 117 avec paquet réel ; Chromium 41 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 et secteurs 3 réussis ; préparation et diff --check OK.",
+      "blocker": null,
+      "next_action": "Fusionnée via #24 (b80ed5c).",
+      "spec": "etapes/06.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/24"
+    },
+    {
+      "number": 7,
+      "title": "Relier les couches de contexte et le réseau associé",
+      "status": "termine",
+      "features": [
+        "F03",
+        "F05"
+      ],
+      "lot": "C1/C2",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-07-contexte-reseau",
+      "commit": "36e064a0e1ded5ad32a7e043ac7259490c6a374c",
+      "proof": "npm ci/build ; 117 tests + 1 ignoré, 118 avec paquet réel ; Chromium 45 réussis + 3 ignorés existants, captures bureau/mobile relues ; Python L2 22 réussis (isolé/chaîne/boucle/haie-bois), préparation et diff --check OK.",
+      "blocker": null,
+      "next_action": "Fusionnée via #25 (d34ee0b).",
+      "spec": "etapes/07.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/25"
+    },
+    {
+      "number": 8,
+      "title": "Construire l’exploration historique contrôlée",
+      "status": "termine",
+      "features": [
+        "F07"
+      ],
+      "lot": "C1/C2",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-08-historique",
+      "commit": "06b418b33e55782596c17a917eb232746230ca36",
+      "proof": "npm ci/build ; 121 + 1 ignoré puis 122 avec réel ; Chromium 49 réussis + 3 ignorés existants, captures relues ; 3 états historiques au contrat ; Python L2 22 ; préparation/diff OK.",
+      "blocker": null,
+      "next_action": "Fusionnée via #26 (123a3fe).",
+      "spec": "etapes/08.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/26"
+    },
+    {
+      "number": 9,
+      "title": "Calculer et afficher l’évolution par maille",
+      "status": "termine",
+      "features": [
+        "F08"
+      ],
+      "lot": "C1/C2",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-09-mailles",
+      "commit": "ab4c3a37c2d156c4de345f834d22de596befa85a",
+      "proof": "npm ci/build ; 123 +1 ignoré puis124 avec réel ; Chromium51 +3 ignorés existants, captures relues ; 2 tests Python grille et conservation réelle <0,000001m ; préparation/diff OK.",
+      "blocker": null,
+      "next_action": "Fusionnée via #27 (f0e3186).",
+      "spec": "etapes/09.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/27"
+    },
+    {
+      "number": 10,
+      "title": "Stabiliser filtres et sélection personnelle",
+      "status": "termine",
+      "features": [
+        "F15",
+        "F18"
+      ],
+      "lot": "C3/C5",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-10-filtres-selection",
+      "commit": "abcf7a21ee986940735a1991af578eccd6d042a0",
+      "proof": "npm ci/build ;126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; stockage bloqué/restauration/version/types/tri/bornes vérifiés ; préparation/diff OK.",
+      "blocker": null,
+      "next_action": "Fusionnée via #28 (e85f375).",
+      "spec": "etapes/10.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/28"
+    },
+    {
+      "number": 11,
+      "title": "Valider la méthode de priorité avant les classements",
+      "status": "termine",
+      "features": [],
+      "lot": "C1",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-11-methode-priorite",
+      "commit": "6707afad641c69f9eafc61add9a9a6c4b7090573",
+      "proof": "D01 déléguée puis choisie,5 tests Python méthode/PC,32 recalculs structurels réels identiques,24 PC, reproduction à l’octet ; L2 22 ; npm ci/build,126+1 ignoré puis127 réels ; Chromium57+3 ignorés existants, captures relues ; préparation/diff OK.",
+      "blocker": null,
+      "next_action": "Livrée via #29 ; arrêter C0 après fusion. Marius reprendra étape12 sur demande de Rayan.",
+      "spec": "etapes/11.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/29"
+    },
+    {
+      "number": 12,
+      "title": "Afficher priorités et explications vérifiables",
+      "status": "termine",
+      "features": [
+        "F09",
+        "F10"
+      ],
+      "lot": "C1/C3",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-12-priorites",
+      "commit": "4a67a2c",
+      "proof": "Contrat priorites 1.0 validé (copie octet du produit D01, 15 520/2 719/397) ; npm ci/build ; 144+1 ignoré puis 145 réels ; Chromium 61+3 ignorés existants, captures bureau/mobile relues ; Python priorité 5, L2 22, produit reproduit à l’octet ; préparation/diff OK. Linux x64, Node 24.22.1.",
+      "blocker": null,
+      "next_action": "Livrée via #30 ; fusion après contrôles.",
+      "spec": "etapes/12.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/30"
+    },
+    {
+      "number": 13,
+      "title": "Préparer les liaisons candidates à restaurer",
+      "status": "termine",
+      "features": [
+        "F12"
+      ],
+      "lot": "C1/C3",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-13-candidats",
+      "commit": "8a183df",
+      "proof": "Contrat candidats 1.0 (couverture par objet, T=10 m/<50 %, raison obligatoire indéterminé/exclu, couverture<seuil pour candidat, traçabilité source, gain nullable) + UI F12 sur fixtures ; npm ci/build ; 152+1 ignoré puis 153 réels ; Chromium 65+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
+      "blocker": null,
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
+      "spec": "etapes/13.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/32"
+    },
+    {
+      "number": 14,
+      "title": "Afficher les scénarios de restauration précalculés",
+      "status": "termine",
+      "features": [
+        "F13"
+      ],
+      "lot": "C1/C4",
+      "owner": "Claude (pour Marius)",
+      "branch": "claude/etape-14-scenarios",
+      "commit": "97e83b4",
+      "proof": "F13 sur scenarios.json v0.2 (restauration seule, bascule réversible par style, valeurs nulle/zéro distinctes, remise à zéro) ; npm ci/build ; 155+1 ignoré puis 156 réels ; Chromium 69+3 ignorés existants, captures relues ; Python inchangé (priorité 5, L2 22) ; préparation/diff OK. Linux x64, Node 24.22.1.",
+      "blocker": null,
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
+      "spec": "etapes/14.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/33"
+    },
+    {
+      "number": 15,
+      "title": "Rendre la sensibilité aux hypothèses consultable",
+      "status": "termine",
+      "features": [
+        "F17"
+      ],
+      "lot": "C1/C3",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-15-sensibilite",
+      "commit": "9bd13e06bcab5a7d4b0275e55a44e906f28ae8ed",
+      "proof": "Contrat sensibilite 1.0 et F17 sur fixtures ; 6 tests Python rapport ; npm ci/build,181+1 ignoré puis182 réels ; Chromium75+3 ignorés existants, captures relues ; préparation108 documents et diff OK. macOS arm64, Node24.16.0.",
+      "blocker": null,
+      "next_action": "Fonction livrée, désormais alimentée par C1 réel ; voir la livraison C1 et préparer la recette18.",
+      "spec": "etapes/15.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/35"
+    },
+    {
+      "number": 16,
+      "title": "Livrer exports et impression fiables",
+      "status": "termine",
+      "features": [
+        "F19"
+      ],
+      "lot": "C5",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-16-exports",
+      "commit": "fcb8e06d2fc0e9ddfc9d9e0c49851612de23ff06",
+      "proof": "npm ci/build ;187+1ignoré puis188 réels ; Chromium79+3ignorés existants ; PDF1objet/60objets (4/5pages) rendus et relus ; préparation108documents et diff OK. macOSarm64/Node24.16.0.",
+      "blocker": null,
+      "next_action": "Fusionnée dans main via #36 (766445b).",
+      "spec": "etapes/16.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/36"
+    },
+    {
+      "number": 17,
+      "title": "Finaliser consultation hors connexion et performances",
+      "status": "termine",
+      "features": [
+        "F24"
+      ],
+      "lot": "C6",
+      "owner": "Codex (Rayan)",
+      "branch": "codex/etape-17-hors-ligne",
+      "commit": "83f4e15e68b79ab9e14f0981f5c1fc0e3cb0a5ee",
+      "proof": "npm ci/build ; 190+1 ignoré puis191 réels ; Chromium89+3 ignorés existants dont10 hors ligne ; archive4683377 octets, CRC/38 SHA vérifiés, lanceur extrait essayé et recharge sous coupure réseau ; captures bureau/mobile relues ; préparation108 et diff OK. macOS arm64/Node24.16.0.",
+      "blocker": null,
+      "next_action": "Fusionnée via #37 (bd9baf8), complétée par les produits C1 réels. Recette18 distincte.",
+      "spec": "etapes/17.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/37"
+    },
+    {
+      "number": 18,
+      "title": "Faire la recette complète et préparer la livraison",
+      "status": "termine",
+      "features": [],
+      "lot": "C6",
+      "owner": "Claude (pour Marius)",
+      "branch": "etape-18-recette-livraison",
+      "commit": "aba7386493a8be9b5504399c43263f1f9368d43b",
+      "proof": "Recette des 19 fonctions sur paquet réel bureau/mobile/clavier : npm ci/build ; 200+1 ignoré puis 201 réels ; Chromium 105+5 ignorés (3 existants, 2 sans objet mobile) ; recette réelle 10/10 et hors ligne 14/14 ; Python C1 6, priorité 5, L2 22, sensibilité 6, secteurs 3, mailles 2, téléchargement 1 ; préparation et diff OK. Reconstruction depuis l’archive H11 publique : 42/43 fichiers identiques, deux productions C1 identiques à l’octet, valeurs égales aux produits livrés, application reconstruite 201 tests. ZIP local extrait lancé par python3 sans npm, coupure réseau, 0 requête externe. Cinq défauts corrigés. Voir RECETTE_ETAPE18.md et COUVERTURE_ETAPE18.md. macOS arm64/Node24.16.0.",
+      "blocker": null,
+      "next_action": "Fusionnée via PR39 (9b696db). Lire la clôture des corrections après audit ; licence MIT confirmée, paquet corrigé à relire.",
+      "spec": "etapes/18.md",
+      "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/39"
+    }
+  ],
+  "c1": {
+    "status": "realise_pr_38",
+    "owner": "Codex (Rayan)",
+    "branch": "codex/c1-resultats-reels",
+    "base": "bd9baf8",
+    "commit": "f4bb60dff6028416e7dfc85902d2b42b2cf3a16e",
+    "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/38",
+    "proof": "Deux productions identiques à l’octet ; 6 tests C1,5 priorité,22 L2 ;85 retraits et51 restaurations vérifiés par graphe complet ; npm ci/build,199+1 ignoré puis200 réels,Chromium89+3 ignorés existants ; contrôle des contrats, exports, scénario réel hors ligne et captures bureau/mobile. Archives517942 octets.",
+    "limits": "Classement sensible selon D03 ; conventions géométriques exploratoires, référence2016 ; pas terrain/foncier/effet biologique. Étape18 distincte."
+  },
+  "corrections_audit": {
+    "status": "fusionne_pr40",
+    "branch": "codex/corrections-audit-final",
+    "base": "9b696db",
+    "commit": "f31d9c0c90e7ac557bce976f074c3a216dfe3f99",
+    "pr": "https://github.com/datathon-nouveau-souffle/datathon-haies/pull/40",
+    "scope": "A1–A6, durcissement sous python -O ; polygones ; F03 routes/hydro retiré et isolé sur codex/contexte-f03-separe",
+    "proof": "Tableau de clôture audit/CORRECTIONS_2026-11-09.md ;214+1ignoré,215réels,Chromium111+5ignorés ; données scientifiques inchangées, archives historiques comparées, contexte reproduit, paquet final contrôlé avant remise.",
+    "limits": "Corrections intégrées par PR40 ; Linux et paquet vérifiés, voir REPRISE. Pas de validation écologique.",
+    "merge_commit": "a1669147d54c7f9730fb9d9afc964cb5b13a78bd"
+  },
+  "proposition_f03": {
+    "status": "fusionne_pr41",
+    "branch": "codex/contexte-f03-separe",
+    "pr": 41,
+    "authorization": "Rayan autorise finalisation et fusion après contrôles",
+    "scope": "Chargement réellement différé, provenance du registre ; aucune modification scientifique",
+    "next_action": "Livrée dans la release mvp-final-2026-11-10 ; aucun développement F03 en attente",
+    "proof": "CI42773343855 réussie :218+1ignoré puis219réels ;113parcours+5ignorés ;49Python+3sous -O,2tests de date locaux. ZIP de fusion extrait et contrôlé.",
+    "merge_commit": "90f28488793d2bf99ec24bbd373deecd618e214a"
+  },
+  "nettoyage_documentaire": {
+    "status": "en_revue",
+    "branch": "codex/nettoyage-documentation",
+    "base": "90f28488793d2bf99ec24bbd373deecd618e214a",
+    "scope": "Guide unique,37Markdown redondants retirés après autorisation de Rayan ; liens et vérificateur réorientés, données/code applicatif/release préservés",
+    "next_action": "PR à relire ; fusion uniquement après autorisation de Rayan",
+    "guide": "GUIDE_PROJET.md",
+    "archives_documentaires": "https://github.com/datathon-nouveau-souffle/datathon-haies/tree/4256975eea39c86ca10e25bdc7f8d544a649fd3b"
+  }
+}

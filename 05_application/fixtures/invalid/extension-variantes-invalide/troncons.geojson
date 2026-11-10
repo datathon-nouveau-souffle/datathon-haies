@@ -1,0 +1,209 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:0",
+    "source_uid": "fixture_haies:0",
+    "nature": "haie",
+    "etat": "existant",
+    "longueur_m": 168.9,
+    "composante_id": "c1",
+    "dpc": 0.12
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.4607,
+      48.67
+     ],
+     [
+      0.463,
+      48.67
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:1",
+    "source_uid": "fixture_haies:1",
+    "nature": "haie",
+    "etat": "existant",
+    "longueur_m": 220.3,
+    "composante_id": "c1",
+    "dpc": 0.31
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.463,
+      48.67
+     ],
+     [
+      0.466,
+      48.67
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:2",
+    "source_uid": "fixture_haies:2",
+    "nature": "haie",
+    "etat": "existant",
+    "longueur_m": 242.33,
+    "composante_id": "c1",
+    "dpc": 0.12
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.466,
+      48.67
+     ],
+     [
+      0.4693,
+      48.67
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:3",
+    "source_uid": "fixture_haies:3",
+    "nature": "haie",
+    "etat": "existant",
+    "longueur_m": 496.35,
+    "composante_id": "c1",
+    "dpc": 0.04
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.463,
+      48.67
+     ],
+     [
+      0.4645,
+      48.672
+     ],
+     [
+      0.466,
+      48.67
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:4",
+    "source_uid": "fixture_haies:4",
+    "nature": "haie",
+    "etat": "existant",
+    "longueur_m": 146.88,
+    "composante_id": "c2",
+    "dpc": 0
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.465,
+      48.665
+     ],
+     [
+      0.467,
+      48.665
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_haies:5",
+    "source_uid": "fixture_haies:5",
+    "nature": "CR",
+    "etat": "existant",
+    "longueur_m": 366.94,
+    "composante_id": null,
+    "dpc": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.46,
+      48.6693
+     ],
+     [
+      0.46,
+      48.666
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_candidats:0",
+    "source_uid": "fixture_candidats:0",
+    "nature": "haie",
+    "etat": "candidat_restauration",
+    "longueur_m": 528.12,
+    "composante_id": null,
+    "dpc": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.467,
+      48.665
+     ],
+     [
+      0.4693,
+      48.6695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fixture_candidats:1",
+    "source_uid": "fixture_candidats:1",
+    "nature": "haie",
+    "etat": "candidat_restauration",
+    "longueur_m": 575.05,
+    "composante_id": null,
+    "dpc": null
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0.465,
+      48.665
+     ],
+     [
+      0.463,
+      48.67
+     ]
+    ]
+   }
+  }
+ ]
+}

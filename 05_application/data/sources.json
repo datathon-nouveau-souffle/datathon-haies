@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.3",
+  "sources": [
+    {
+      "source_id": "H11",
+      "titre": "Haies et zones boisées du site Natura 2000 FR2502014 « Bocages et vergers du sud Pays d’Auge » (état 2016)",
+      "producteur": "DREAL Normandie",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+      "millesime": 2016,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
+      "transformations": [
+        "Couches haies et bois 2016 extraites de l’archive ATOM ; les états 1947/2010 sont distribués séparément et alimentent le produit C1.",
+        "Objets entiers, sans découpe aux jonctions ; id = source_uid (nom du SHP et numéro de ligne)",
+        "Longueurs et surfaces calculées en EPSG:2154, géométries publiées en EPSG:4326",
+        "Composantes : contacts exacts entre objets entiers (tolérance 0 m), sans validation écologique"
+      ],
+      "couches": [
+        "troncons",
+        "boisements"
+      ]
+    },
+    {
+      "source_id": "admin_express_2026",
+      "titre": "Communes ADMIN EXPRESS COG 2026 — extrait du pilote",
+      "producteur": "IGN",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe",
+      "millesime": 2026,
+      "date_recuperation": "2026-11-08",
+      "empreinte_sha256": "2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2",
+      "transformations": [
+        "Sélection des 29 communes intersectant le périmètre officiel ; statistiques sur leur intersection avec le pilote en EPSG:2154",
+        "Géométrie d’affichage simplifiée à 5 m, sans modifier les statistiques ; limites communales 2026, réseau 2016"
+      ],
+      "couches": [
+        "communes",
+        "secteurs"
+      ]
+    },
+    {
+      "source_id": "pilote_fr2502014",
+      "titre": "Périmètre officiel Natura 2000 FR2502014",
+      "producteur": "DREAL Normandie",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://inpn.mnhn.fr/site/natura2000/FR2502014",
+      "millesime": null,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "686711025d9cd38e1ceb7ae16d6f2e4dcd7eb2563b871de1a7d7c3011b07c8dc",
+      "transformations": [
+        "Périmètre du socle préparé en EPSG:2154 ; union sans tampon ; empreinte du GeoPackage préparé",
+        "Linéaire : union des haies (nature=haie) intersectées ; bois : union des surfaces intersectées ; frontière partagée attribuée au premier code communal"
+      ],
+      "couches": [
+        "secteurs"
+      ]
+    },
+    {
+      "source_id": "H11_C1",
+      "titre": "H11 : candidats D02, restaurations et sensibilité D03",
+      "producteur": "DREAL Normandie ; transformations C1 du projet Haies du bocage",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+      "millesime": 2016,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "3b9541a67c3f356b45a9ba71271938e077b02b0f066a39607c7ddf31b7af3691",
+      "couches": [
+        "candidats",
+        "restaurations",
+        "sensibilite"
+      ],
+      "transformations": [
+        "Calcul du 9 novembre 2026 sur les GeoPackages locaux EPSG:2154 ; empreintes dans 04_pipeline/c1/reference/controle.json. Licence relue dans les XML H11, aucune acquisition nouvelle.",
+        "D02 : couverture de chaque objet haie historique par les tampons 10 m des haies 2016, seuil strict de 50 %. 6 224 candidats, 165 indéterminés et 28 525 maintenus comptés hors liste. Aucun regroupement entre années : ce ne sont pas 6 224 projets distincts.",
+        "D03 : référence L2 exacte conservée à 0 m ; liens virtuels de proximité haie-haie et haie-bois, supprimés avec leurs parents, à 1/2/5 m et 10 m séparé. Classement sensible selon les critères fixés avant résultats.",
+        "13 restaurations isolées à gain positif, référence 2 719 paires ; 6 211 candidats à gain nul restent consultables. Ni dPC, ni coût, disponibilité foncière ou effet biologique déduits.",
+        "Tracé affiché simplifié à 1 m, EPSG:4326, 6 décimales ; mesures sur sources EPSG:2154 ; dates brutes conservées."
+      ]
+    },
+    {
+      "source_id": "IGN_routes",
+      "titre": "Routes — BD TOPO, repère de contexte",
+      "producteur": "IGN",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/bd-topo-r",
+      "millesime": null,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "21da974ecb8964268e80f098a991b7b5c912a7628327d65b80b2f6407de7b971",
+      "couches": [
+        "routes"
+      ],
+      "transformations": [
+        "Extrait WFS du 7 novembre 2026, objets entiers intersectant le rectangle du pilote et sa marge technique ; date de réception distincte de la date d’observation, non renseignée.",
+        "Affichage seulement : simplification 5 m en EPSG:2154, passage en 2D puis EPSG:4326 et arrondi à six décimales. Aucun graphe, obstacle, gain, trafic ou franchissabilité déduit.",
+        "Licence BD TOPO et texte LO2 relus le 9 novembre 2026 : https://www.data.gouv.fr/pages/legal/licences/etalab-2-0 ."
+      ]
+    },
+    {
+      "source_id": "IGN_hydrographie",
+      "titre": "Hydrographie — BD TOPO, repère de contexte",
+      "producteur": "IGN",
+      "licence": "Licence Ouverte 2.0",
+      "statut": "controlee",
+      "url": "https://www.data.gouv.fr/datasets/bd-topo-r",
+      "millesime": null,
+      "date_recuperation": "2026-11-07",
+      "empreinte_sha256": "436355ffffe905bca0ad1f8e4d1f88782f58e927bb8a620c11c5c51b7345f8a6",
+      "couches": [
+        "hydrographie"
+      ],
+      "transformations": [
+        "Extrait WFS du 7 novembre 2026, objets entiers intersectant le rectangle du pilote et sa marge technique ; date de réception distincte de la date d’observation, non renseignée.",
+        "Affichage seulement : simplification 5 m en EPSG:2154, passage en 2D puis EPSG:4326 et arrondi à six décimales. Aucun graphe, obstacle, gain, trafic ou franchissabilité déduit.",
+        "Licence BD TOPO et texte LO2 relus le 9 novembre 2026 : https://www.data.gouv.fr/pages/legal/licences/etalab-2-0 ."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+name: Vérification MVP sur Linux
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+          cache: npm
+          cache-dependency-path: 05_application/package-lock.json
+      - run: npm install --global npm@11.13.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            04_pipeline/l2/requirements.txt
+      - run: python -m pip install -r 04_pipeline/l2/requirements.txt
+      - run: npm ci
+        working-directory: 05_application
+      - run: npm run build
+        working-directory: 05_application
+      - run: npm test
+        working-directory: 05_application
+      - run: HAIES_PAQUET_REEL="$PWD/data" npm test
+        working-directory: 05_application
+      - run: npx playwright install --with-deps chromium
+        working-directory: 05_application
+      - run: npm run test:smoke
+        working-directory: 05_application
+      - name: Contrôles Python indépendants
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dossier in 06_livrables 04_pipeline/historique 04_pipeline/c1 04_pipeline/l2 04_pipeline/priorite 04_pipeline/sensibilite 04_pipeline/secteurs 04_pipeline/mailles 03_scripts; do
+            python -m unittest discover -s "$dossier" -p 'test_*.py'
+          done
+          python -O -m unittest discover -s 06_livrables -p 'test_*.py'
+          python docs/mvp/verifier_preparation.py
+          git diff --check

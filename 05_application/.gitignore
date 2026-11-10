@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+public/data/*
+!public/data/README.md
+
+# Fixtures D03 régénérées avant les tests (évite dix copies du même paquet).
+fixtures/valid/sensibilite*/
+fixtures/invalid/sensibilite-*/
+
+livraison/
+
+# Produits C1 extraits des archives déterministes versionnées.
+data/sensibilite.json
+data/candidats.json
+data/restaurations.json
+data/contexte.json

@@ -1,0 +1,200 @@
+{
+  "valid/complet": {
+    "etat": "pret"
+  },
+  "valid/sans-indicateur": {
+    "etat": "pret"
+  },
+  "empty/vide": {
+    "etat": "pret"
+  },
+  "invalid/id-duplique": {
+    "etat": "invalide",
+    "codes": [
+      "id_duplique"
+    ]
+  },
+  "invalid/scenario-orphelin": {
+    "etat": "invalide",
+    "codes": [
+      "reference_orpheline"
+    ]
+  },
+  "invalid/etat-incompatible": {
+    "etat": "invalide",
+    "codes": [
+      "etat_incompatible"
+    ]
+  },
+  "invalid/longueur-en-km": {
+    "etat": "invalide",
+    "codes": [
+      "unite_incoherente"
+    ]
+  },
+  "invalid/unites-scenarios": {
+    "etat": "invalide",
+    "codes": [
+      "unite_incoherente"
+    ]
+  },
+  "invalid/empreinte-incoherente": {
+    "etat": "invalide",
+    "codes": [
+      "empreinte_incoherente"
+    ]
+  },
+  "invalid/dpc-sans-indicateur": {
+    "etat": "invalide",
+    "codes": [
+      "valeur_sans_indicateur"
+    ]
+  },
+  "invalid/fictif-mal-signale": {
+    "etat": "invalide",
+    "codes": [
+      "fictif_mal_signale"
+    ]
+  },
+  "invalid/coordonnees-lambert93": {
+    "etat": "invalide",
+    "codes": [
+      "coordonnees_hors_lonlat"
+    ]
+  },
+  "invalid/champ-manquant": {
+    "etat": "invalide",
+    "codes": [
+      "champ_manquant"
+    ]
+  },
+  "invalid/manifeste-chemin-externe": {
+    "etat": "invalide",
+    "codes": [
+      "valeur_interdite"
+    ]
+  },
+  "invalid/extension-variantes-invalide": {
+    "etat": "pret",
+    "extensions": {
+      "variantes": "invalide"
+    }
+  },
+  "invalid/extension-sources-absente": {
+    "etat": "pret",
+    "extensions": {
+      "sources": "erreur"
+    }
+  },
+  "valid/secteurs": {
+    "etat": "pret"
+  },
+  "invalid/secteur-orphelin": {
+    "etat": "pret",
+    "extensions": {
+      "secteurs": "invalide"
+    }
+  },
+  "valid/priorites": {
+    "etat": "pret"
+  },
+  "invalid/priorites-rang-incoherent": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
+  },
+  "invalid/priorites-millesime": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
+  },
+  "invalid/priorites-reel-dans-fictif": {
+    "etat": "pret",
+    "extensions": {
+      "priorites": "invalide"
+    }
+  },
+  "valid/candidats": {
+    "etat": "pret"
+  },
+  "invalid/candidats-maintenu-en-candidat": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-indetermine-sans-raison": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-millesime": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "invalid/candidats-annee-hors-source": {
+    "etat": "pret",
+    "extensions": {
+      "candidats": "invalide"
+    }
+  },
+  "valid/sensibilite": {
+    "etat": "pret"
+  },
+  "valid/sensibilite-incomplete": {
+    "etat": "pret"
+  },
+  "invalid/sensibilite-univers": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-statistique": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-valeur": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-rang": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-fictif": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-regle": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-paquet": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  },
+  "invalid/sensibilite-doublon": {
+    "etat": "pret",
+    "extensions": {
+      "sensibilite": "invalide"
+    }
+  }
+}

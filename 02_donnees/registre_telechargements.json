@@ -376,5 +376,66 @@
       "sha256": "9f8ab6b025c09163f77ee567e83df946b68153c463ad26a0d39ddad84d994afb",
       "bytes": 19757409
     }
+  },
+  {
+    "manifest": "Release donnees-regionales-2026-11-08 / D46 / PROVENANCE.json",
+    "details": {
+      "title": "ADMIN EXPRESS COG 2026 — communes de Normandie",
+      "producer": "IGN",
+      "licence": "lov2",
+      "url": "https://github.com/datathon-nouveau-souffle/datathon-haies/releases/download/donnees-regionales-2026-11-08/D46_commune_normandie_20261108.zip",
+      "date_reception": "2026-11-08",
+      "sha256": "2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2",
+      "bytes": 15493460,
+      "features": 2644,
+      "selection_sha256": "cb4ba4dda47f85f0d7e5d8dd754049aab0179f84f165a2534cb251b9e8094502",
+      "derive": "05_application/data/communes.geojson — 29 communes du pilote, voir 04_pipeline/secteurs/controle.json"
+    }
+  },
+  {
+    "manifest": "04_pipeline/c1/reference/controle.json",
+    "details": {
+      "title": "Produits C1 du socle H11 existant, aucune acquisition nouvelle",
+      "date_transformation": "2026-11-09",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/haies-et-zones-boisees-du-site-natura-2000-fr2502014-bocages-et-vergers-du-sud-pays-dauge-normandie",
+      "sources_sha256": {
+        "04_pipeline/l2/export_minimal/reseau.gpkg": "c890e56ce7a9cb33fbe9a5b45c6e2c7bc256944efa5accfdb3a14beedddd2ead",
+        "04_pipeline/l2/segmentation_reference/contacts_bois.csv": "a1cf43c167d3bae360cdc3665a35f7877f57b76eb0d1e822fef44f4425a11184",
+        "04_pipeline/l2/segmentation_reference/reseau_segments.gpkg": "cb23e09368e5eed542bfaef84bc060d3ec05b3c11204afca13425315e8713c42",
+        "socle/H11_haies_1947.gpkg": "9254311388c75058062a8b32bbb73cf864d262ba52153f5ce1b78fe34f6ed508",
+        "socle/H11_haies_2010.gpkg": "40db2d52996ee517c75740585fe55365809b1c7e9f0ac066e5d652aeeba9653c",
+        "socle/H11_haies_2016.gpkg": "11ec94932e814dbe72dc40778ed2f93c9e169573fe546f61f3f93411972a6fbe"
+      },
+      "produits": [
+        {
+          "fichier": "05_application/data/c1-candidats.json.gz",
+          "bytes": 285347,
+          "sha256": "a47ad9078df6d3391be68fd71044c9aad127da8b62d3f9b83f5a8fe15caf1d3c"
+        },
+        {
+          "fichier": "05_application/data/c1-restaurations.json.gz",
+          "bytes": 818,
+          "sha256": "4f561199efc72adb53b3d92484d6e9537626fcb2b71caf9c4dbbc1bbe6fd50ae"
+        },
+        {
+          "fichier": "05_application/data/c1-sensibilite.json.gz",
+          "bytes": 231777,
+          "sha256": "f8c7caf9a00c1dc211cb9e64c479a5224e07689b04d7f283c656f348b894ce74"
+        }
+      ]
+    }
+  },
+  {
+    "manifest": "04_pipeline/contexte/controle.json",
+    "details": {
+      "title": "Repères F03 routes/hydrographie du socle existant, aucune nouvelle acquisition",
+      "date_transformation": "2026-11-09",
+      "licence": "Licence Ouverte 2.0",
+      "fiche": "https://www.data.gouv.fr/datasets/bd-topo-r",
+      "lecture_licence": "2026-11-09",
+      "usage": "contexte_visuel seulement",
+      "controle": "04_pipeline/contexte/controle.json"
+    }
   }
 ]

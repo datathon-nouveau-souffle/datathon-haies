@@ -51,3 +51,28 @@ Tous les fichiers de travail utilisent **EPSG:2154, mètres / m²**. Les bruts s
 La recherche complémentaire du 07/11 sur arbres/têtards a retrouvé le [DOCOB du site](https://www.donnees.normandie.developpement-durable.gouv.fr/pdf/N2000/FR2502014DOCOB.pdf) et une [présentation départementale de gestion des arbres](https://www.orne.gouv.fr/index.php/layout/set/print/Actions-de-l-Etat/Collectivites-territoriales/Reseau-departemental-des-Systemes-d-Information-Geographique-SIG/Liste-des-sujets-presentes/Liste-des-sujets-presentes), sans inventaire géographique ouvert directement utilisable identifié dans cette recherche. Cela ne démontre pas qu'un tel inventaire n'existe pas. Le MOS permet déjà une sélection reproductible des vergers hautes tiges.
 
 Les fichiers permettent l'ouverture cartographique, les croisements et la préparation d'un réseau potentiel. Il reste à définir le profil écologique, contrôler la topologie et les dates, tester la sensibilité à la marge et vérifier les candidats sur des informations actuelles. Les observations d'espèces et la qualité des haies ne sont pas couvertes. Le pilote ne représente pas toute la Normandie.
+
+## Réception complémentaire C0 — 8 novembre 2026, étape 6
+
+D46 ADMIN EXPRESS COG 2026 (IGN) reçu depuis la Release du lot L1, sans intégrer sa branche : archive de 15 493 460 octets, SHA-256 `2602386c6f973ca1ebf668a274617d12923f41046ca1ccee55b2669b89296ba2` contrôlé. 2 644 communes EPSG:2154, géométries valides/non vides ; 29 intersectent avec une surface positive le périmètre officiel FR2502014. Licence Ouverte 2.0 relue sur la [fiche IGN](https://www.data.gouv.fr/datasets/admin-express-admin-express-cog-admin-express-cog-carto-admin-express-cog-carto-pe-admin-express-cog-carto-plus-pe). Les limites 2026 ne changent pas le millésime 2016 des haies. Extrait compact et statistiques produits par `04_pipeline/secteurs/preparer.py`, conservation des longueurs/surfaces contrôlée ; commandes, règles et empreintes dans son README et `controle.json`. Bruts non versionnés, fichiers H11 et L2 préservés.
+
+## Produits historiques descriptifs — 9 novembre 2026
+
+Six clichés H11 du socle existant traités sur le même périmètre officiel ; aucune nouvelle acquisition. Trois archives de distribution gzip (3 654 844 octets au total), dates brutes et catégories conservées, métriques EPSG:2154 avant rendu. Empreintes de chaque entrée et archive, effectifs et anomalie `H11_haies_2010:17107` (annee_disp=2000) dans `04_pipeline/historique/controle.json`. Règles et reproduction dans son README, D02 validée dans docs/mvp/DECISION_D02.md. Aucun appariement ni candidat automatique.
+
+## C1 : produits réels du 9 novembre 2026
+
+Fait contrôlé : GeoPackages locaux 1947/2010 et réseau L2 2016 accessibles, EPSG:2154, géométries valides, non vides. Licence Ouverte 2.0 relue dans les XML H11 du socle reçu ; aucune acquisition nouvelle. Empreintes : `04_pipeline/c1/reference/controle.json`. Sources intactes.
+
+34 914 haies historiques examinées : 6 224 candidats, 165 indéterminés, 28 525 maintenus. Aucun regroupement entre années, donc pas un décompte de sites de travaux. 13 restaurations isolées à gain structurel positif ; 6 211 gains nuls. Règle et résultats : `04_pipeline/c1/README.md` et DECISION_D03. Classement sensible selon D03. Trois archives déterministes, 517 942 octets au total. Inférence géométrique exploratoire, aucune validation biologique ou foncière.
+
+## Corrections de l’audit final (9 novembre 2026)
+
+
+Provenance historique corrigée par année et source du périmètre ajoutée ; géométries et valeurs inchangées. Les autres jeux ne sont pas intégrés artificiellement : inventaire et raisons dans docs/mvp/audit/UTILISATION_DONNEES.md et TRACEABILITE_DONNEES.csv. MIT validée par l’équipe pour le code, indépendante des licences de données.
+
+Routes/hydrographie : préparées mais non livrées dans PR40 ; fonctionnalité isolée à la demande de Rayan après revue de Marius, en attente de décision distincte.
+
+## PR41 : repères finalisés à la demande
+
+Rayan autorise la finalisation et la fusion après contrôles. Routes20617/hydro3160 : mêmes entrées et archive que le brouillon, dates du registre, observation non datée. Seuls geometry/source_uid sont lus pour le dessin ; lecture différée à l’activation, copie complète explicite pour le hors ligne. Aucun calcul de graphe ou faisabilité. Les indications de retrait PR40 décrivent la séparation précédente.
