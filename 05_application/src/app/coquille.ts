@@ -83,15 +83,15 @@ function vueDonnees(p: PaquetDonnees): HTMLElement {
   );
 }
 
-function legendeCarte(p: PaquetDonnees): HTMLElement {
+function legendeCarte(p: PaquetDonnees, actifs: ReadonlySet<string>, basculer: (couche: string) => void): HTMLElement {
   const a = (pred: (t: Troncon) => boolean): boolean => p.troncons.some(pred);
   return legende('Légende de la carte', [
-    { motif: 'haie', libelle: 'Haie existante', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant') },
-    { motif: 'candidat', libelle: 'Liaison candidate', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0 },
-    { motif: 'chemin', libelle: 'Croissillon', disponible: a(t => t.properties.nature === 'CR') },
-    { motif: 'bois', libelle: 'Boisement', disponible: p.boisements.length > 0 },
-    { motif: 'route', libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
-    { motif: 'eau', libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte) },
+    { motif: 'haie', libelle: 'Haies', disponible: a(t => t.properties.nature === 'haie' && t.properties.etat === 'existant'), active: actifs.has('troncons'), surClic: () => basculer('troncons') },
+    { motif: 'candidat', libelle: 'Liaisons candidates', disponible: a(t => t.properties.etat === 'candidat_restauration') || p.extensions.candidats.etat === 'disponible' && p.extensions.candidats.donnees.candidats.length > 0, active: actifs.has('candidats'), surClic: () => basculer('candidats') },
+    { motif: 'chemin', libelle: 'Croissillons', disponible: a(t => t.properties.nature === 'CR') },
+    { motif: 'bois', libelle: 'Boisements', disponible: p.boisements.length > 0, active: actifs.has('boisements'), surClic: () => basculer('boisements') },
+    { motif: 'route', libelle: 'Routes (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte), active: actifs.has('routes'), surClic: () => basculer('routes') },
+    { motif: 'eau', libelle: 'Hydrographie (contexte)', disponible: Boolean(p.manifeste?.fichiers.contexte), active: actifs.has('hydrographie'), surClic: () => basculer('hydrographie') },
   ]);
 }
 
@@ -116,7 +116,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   const boutonRecentrer = bouton({ libelle: 'Recentrer sur le pilote' });
   const boutonFond = bouton({ libelle: 'Fond IGN', presse: false });
   const puces = el('div', { class: 'puces-carte', 'aria-label': 'Mises en évidence actives', role: 'group' });
-  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, puces);
+  const outils = el('div', { class: 'outils-carte' }, boutonRecentrer, boutonFond, puces);
   const messageCarte = el('div', { class: 'message-carte' });
   const zoneFiche = el('div', { class: 'zone-fiche' });
   // Mobile : la fiche plein écran garde un retour visible en haut (masqué sur bureau, où ✕ du pied suffit).
@@ -173,8 +173,32 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
   let evidenceActive = false;
   let zoneCandidats: HTMLElement | null = null;
   let evidenceCandidats = false;
+  let candidatsActifs = false;
   let zoneScenarios: HTMLElement | null = null;
   let actualiserExport: (() => void) | null = null;
+  const couchesActives = (): ReadonlySet<string> => {
+    const actifs = new Set([...lateral.querySelectorAll<HTMLInputElement>('input[data-couche]')].filter(i => i.checked).map(i => i.dataset['couche']!));
+    if (candidatsActifs) actifs.add('candidats');
+    return actifs;
+  };
+  const basculerCouche = (id: string): void => {
+    const input = lateral.querySelector<HTMLInputElement>(`input[data-couche="${CSS.escape(id)}"]`);
+    if (input) {
+      input.checked = !input.checked;
+      input.dispatchEvent(new Event('change'));
+    } else if (id === 'candidats' && paquetRendu) {
+      candidatsActifs = !candidatsActifs;
+      const ext = paquetRendu.extensions.candidats;
+      const cands = ext.etat === 'disponible' ? ext.donnees.candidats.map(c => ({ id: c.id, statut: c.statut, geometry: c.geometry })) : null;
+      carte?.afficherCandidats?.(candidatsActifs && cands ? cands : null, 'Liaisons candidates : anciens tracés à examiner, pas des disparitions prouvées.');
+    } else {
+      carte?.activerCouche(id, !couchesActives().has(id));
+    }
+    if (paquetRendu) {
+      zoneCarte.querySelector('.legende-bloc')?.remove();
+      zoneCarte.append(el('div', { class: 'legende-bloc' }, legendeCarte(paquetRendu, couchesActives(), basculerCouche), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })));
+    }
+  };
   /** D’où vient la fiche ouverte : y rendre le focus à la fermeture. */
   let declencheur: 'liste' | 'carte' = 'liste';
 
@@ -373,7 +397,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
         appliquerScenarioCarte(carte);
         zoneCarte.querySelector('.legende-bloc')?.remove();
         zoneCarte.append(
-          el('div', { class: 'legende-bloc' }, legendeCarte(p), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
+          el('div', { class: 'legende-bloc' }, legendeCarte(p, couchesActives(), basculerCouche), bouton({ libelle: 'Sources des couches', variante: 'discret', surClic: () => ouvrirDonnees('titre-sources') })),
         );
       })
       .catch(() => {
@@ -419,6 +443,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     evidenceActive = false;
     zoneCandidats = el('div');
     evidenceCandidats = false;
+    candidatsActifs = false;
     zoneScenarios = el('div');
     const sensibilite = panneauSensibilite(p, id => {
       declencheur = 'liste';
@@ -454,14 +479,14 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
     remplir('restaurer', zoneCandidats, zoneScenarios);
     remplir('historique', historique, mailles?.element);
     remplir('selection', zoneSelection, exports.element);
-    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, el('h3', {}, 'Fond de carte'), boutonFond, el('p', { class: 'aide' }, 'Le Plan IGN est chargé depuis un service externe ; sans lui, aucune requête ne sort du site.')));
+    remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, el('h3', {}, 'Fond de carte'), el('p', { class: 'aide' }, 'Le bouton Fond IGN reste disponible en haut de la carte.')));
     remplir('sources', vueDonnees(p));
     remplir('offline', panneauHorsLigne());
     // Rechargement voulu après préparation hors connexion : le module rouvre sa section, on rouvre son panneau.
     if (nav.section('offline').querySelector('details.hors-ligne[open]')) nav.ouvrir('offline');
     rendreHaies(e, p);
     if (!carte) chargerCarte(p);
-    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
+    else { zoneCarte.querySelector('.legende-bloc')?.remove(); zoneCarte.append(el('div',{class:'legende-bloc'},legendeCarte(p, couchesActives(), basculerCouche),bouton({libelle:'Sources des couches',variante:'discret',surClic:()=>ouvrirDonnees('titre-sources')}))); }
   };
 
   /** Ouvre le panneau Sources, éventuellement sur une ancre (source, définition), et y place le focus. */
