@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { EtatApplication } from '../../core/state/etat';
 import { selectExportScope, type ExportScope } from '../../core/state/selecteurs';
@@ -23,7 +24,7 @@ export function creerRapport(p: PaquetDonnees, e: EtatApplication, mode: ExportS
     metadata: p.metadata, sources: catalogue(p), definitions: DEFINITIONS,
     priorites_methode: pr ? { metric_id: pr.fichier.metric_id, unite: pr.fichier.unite, reference_paires: pr.fichier.reference_paires, parametres: pr.fichier.parametres } : null,
     sensibilite: p.extensions.sensibilite.etat === 'disponible' ? { fictif: p.fictif, reference_id: p.extensions.sensibilite.donnees.reference_id, provenance: p.extensions.sensibilite.donnees.provenance, variantes: p.extensions.sensibilite.donnees.variantes.map(v => ({ id: v.variante_id, tolerance_m: v.tolerance_m, reference_paires: v.reference_paires, comparaison: v.comparaison })) } : null,
-    objets, scenarios,
+    objets, scenarios, perimetres:perimetres(p),
     restaurations_methode: p.extensions.restaurations.etat === 'disponible' ? { ...p.extensions.restaurations.donnees, scenarios: undefined } : null,
     geometries_scenarios: [...[...new Set(scenarios.flatMap(s => s.troncons_ids))].map(id => p.index.troncons.get(id)!), ...scenarios.filter(s => s.candidat).map(s => ({ properties: { id: s.candidat!.id }, geometry: s.candidat!.geometry }))],
     limites_export: ['Carte schématique sans fond distant ; coordonnées du paquet d’affichage, mesures du producteur conservées.', '2016 ne décrit pas le terrain actuel. Aucun effet biologique ni travaux validés.', 'Les gains de scénarios isolés ne sont jamais additionnés.', 'Les explications détaillées par phrase sont incluses pour une fiche à un seul objet ; les définitions accompagnent aussi les listes.', 'CSV : null = non calculé ; cellules textuelles sensibles aux formules préfixées par une apostrophe ; id_json conserve chaque identifiant exact.'],
@@ -42,7 +43,7 @@ export function rapportCsv(r: Rapport): string {
   const colonnes = ['ligne_type', 'id', 'id_json', 'nature', 'etat', 'longueur_m', 'surface_m2', 'dpc', 'paires_perdues', 'influence_pourcent', 'rang_dense', 'indicateur_avant', 'indicateur_apres', 'unite', 'statut', 'details_json'] as const;
   const lignes: Record<string, unknown>[] = [{ ligne_type: 'contexte', details_json: {
     schema_version: r.schema_version, exporte_le: r.exporte_le, portee: r.portee, secteur: r.secteur, metadata: r.metadata,
-    priorites_methode: r.priorites_methode, sensibilite: r.sensibilite, limites: r.limites_export, sources_alerte: r.sources.alerte,
+    perimetres:r.perimetres, priorites_methode: r.priorites_methode, sensibilite: r.sensibilite, limites: r.limites_export, sources_alerte: r.sources.alerte,
   } }];
   for (const o of r.objets) lignes.push({ ...o.properties, ligne_type: o.genre, id_json: JSON.stringify(o.id),
     paires_perdues: o.priorite?.paires_perdues ?? null, influence_pourcent: o.priorite?.valeur ?? null, rang_dense: o.priorite?.rang ?? null,

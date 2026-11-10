@@ -23,6 +23,7 @@ export interface VersionPaquet {
 }
 
 export interface PaquetDonnees {
+  readonly chargerContexte?: () => Promise<Disponibilite<import('./contexte').FichierContexte>>;
   readonly version: VersionPaquet;
   /** Recopié de `metadata.fictif` : toute vue et tout export doivent le montrer. */
   readonly fictif: boolean;

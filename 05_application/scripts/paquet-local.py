@@ -35,7 +35,8 @@ Python 3.9+ suffit, sans installation de bibliothèque ni connexion internet.
 Le serveur écoute uniquement cet ordinateur (127.0.0.1). Arrêt : Ctrl+C.
 Ne pas ouvrir directement site/index.html en file://.
 
-Le pilote et ses sources sont embarqués. Le fond IGN facultatif requiert Internet.
+Le pilote et ses sources sont embarqués. Code : MIT (LICENCE_CODE.txt).
+Données et bibliothèques : LICENCES_DONNEES_ET_BIBLIOTHEQUES.md. Le fond IGN facultatif requiert Internet.
 Résultats réels C1 embarqués : 6 224 tracés anciens à examiner (D02), 13 scénarios
 isolés de restauration (gains à ne jamais additionner), variantes de raccord D03
 (classement sensible aux raccords : ne pas le présenter comme robuste).
@@ -63,6 +64,8 @@ with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslev
         z.write(site / nom, 'site/' + nom)
     z.writestr('demarrer.py', serveur)
     z.writestr('LIRE_MOI.txt', notice)
+    z.write(racine.parent / 'LICENSE', 'LICENCE_CODE.txt')
+    z.writestr('LICENCES_DONNEES_ET_BIBLIOTHEQUES.md', (racine.parent / '06_livrables/LICENCES.md').read_text().replace('{COMMIT}', str(json.loads((site / 'build.json').read_text()).get('code_commit') or 'copie source sans Git')))
     licence = racine / 'node_modules/leaflet/LICENSE'
     if licence.exists():
         z.write(licence, 'LICENCE_LEAFLET.txt')

@@ -11,6 +11,7 @@ export interface MapPort {
   /** `null` efface la sélection. Identifiants inconnus ignorés par l’adaptateur. */
   selectionner(id: string | null): void;
   surligner(ids: readonly string[]): void;
+  fournirContexte?(contexte: import('./contexte').FichierContexte): void;
   activerCouche(coucheId: string, active: boolean): void;
   liberer(): void;
 }

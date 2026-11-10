@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import { bouton, el } from '../../shared/ui';
 import { longueur, surface, nombre } from '../../shared/format/nombres';
@@ -19,6 +20,7 @@ export function tableauSecteur(p: PaquetDonnees, code: string | null, retour: ()
     el('p',{},'Longueur de l’union des haies (nature haie) découpées au secteur, en Lambert-93 ; boisements réunis avant mesure pour éviter les doubles comptes. Les lignes sur une limite communale sont attribuées au premier code INSEE.'),
     el('p',{},'Un objet traversant compte dans chaque commune intersectée : les nombres d’objets ne s’additionnent pas. Les longueurs et surfaces des secteurs disjoints se conservent.'),
     el('p',{},'Statistiques sur le périmètre officiel Natura 2000 uniquement, indépendantes du zoom et des filtres de liste. Fragmentation : non calculé (définition à valider).'));
+  details.append(el('p',{class:'aide perimetre-calcul'},perimetres(p).reseau));
   bloc.append(details);
   if (code) bloc.append(bouton({libelle:'Revenir aux chiffres du pilote',surClic:retour}));
   return bloc;

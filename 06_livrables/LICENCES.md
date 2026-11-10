@@ -22,4 +22,6 @@ Les autres dépendances (Vite, TypeScript, Vitest, Playwright, jsdom) servent à
 
 ## Code du projet
 
-**Aucune licence n’est déclarée dans le dépôt.** Le choix (par exemple MIT, EUPL ou Licence Ouverte pour la documentation) revient à l’équipe avant toute publication ; ce paquet ne l’ajoute pas.
+Le code original du projet et sa documentation sont distribués sous **MIT** (fichier LICENSE à la racine du dépôt et LICENCE_CODE.txt dans le paquet local). L’équipe a validé MIT, confirmé par Rayan le 9 novembre 2026. Attribution : les contributeurs du projet Haies du bocage. Texte de référence : https://opensource.org/license/mit .
+
+Ce choix ne remplace ni la Licence Ouverte 2.0 des données, ni les licences des bibliothèques et documents tiers : les attributions restent obligatoires. Les documents de tiers présents dans le dépôt conservent leurs droits propres.

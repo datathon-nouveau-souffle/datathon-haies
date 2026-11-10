@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 // F21 — Sources, définitions et limites (docs/mvp/features/F21.md).
 // Une seule définition par terme (DEFINITIONS), reprise telle quelle par la fiche, l’onglet Données
 // et le futur export. Tout est embarqué : lisible hors ligne, les liens externes ne font que compléter.
@@ -84,7 +85,7 @@ export interface Catalogue {
 export function catalogue(p: PaquetDonnees): Catalogue {
   const ext = p.extensions.sources;
   const sources = ext.etat === 'disponible' ? ext.donnees.sources : [];
-  const presentes = Object.keys(COUCHES).filter(c => c === 'troncons' ? p.troncons.length > 0 : c === 'boisements' ? p.boisements.length > 0 : p.extensions.contexte.etat === 'disponible' && p.extensions.contexte.donnees.couches.some(x=>x.id===c && x.features.length>0));
+  const presentes = Object.keys(COUCHES).filter(c => c === 'troncons' ? p.troncons.length > 0 : c === 'boisements' ? p.boisements.length > 0 : Boolean(p.manifeste?.fichiers.contexte));
   const couvertes = new Set(sources.flatMap(s => s.couches ?? []));
   const alerte =
     ext.etat === 'disponible'
@@ -145,6 +146,7 @@ export function vueSources(p: PaquetDonnees): HTMLElement {
     c.couchesSansSource.length
       ? el('p', { class: 'etat etat--erreur', role: 'note' }, `Source non documentée pour : ${c.couchesSansSource.map(x => COUCHES[x] ?? x).join(', ')}.`)
       : null,
+    el('details',{},el('summary',{},'Périmètres des calculs et des statistiques'),el('p',{},perimetres(p).reseau),el('p',{},perimetres(p).statistiques)),
     ...c.sources.map(blocSource),
     blocSource(SOURCE_FOND_IGN),
     el('h3', { id: 'titre-definitions' }, 'Définitions'),

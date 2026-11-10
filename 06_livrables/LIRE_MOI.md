@@ -6,11 +6,15 @@ Commit livré : `{COMMIT}`. Pilote Natura 2000 FR2502014 (H11, sud Pays d’Auge
 
 | Fichier | Rôle |
 |---|---|
-| `haies-local-*.zip` | Application consultable sans installation ni Internet : site statique, données utilisées, lanceur Python, licence Leaflet |
+| `haies-local-*.zip` | Application consultable sans installation ni Internet : site statique, données utilisées, lanceur Python, licence MIT du code et licence Leaflet |
 | `code-source-*.zip` | Dépôt complet au commit livré : application, pipeline de calcul, produits compacts C1, documentation, journal |
 | `DONNEES_UTILISEES.md` | Fichiers de données de la démonstration, tailles, empreintes, producteurs et licences |
-| `LICENCES.md` | Licences des données et des bibliothèques ; licence du code à décider par l’équipe |
+| `LICENCES.md` | Licences MIT du code, des données et des bibliothèques |
+| `CORRECTIONS_AUDIT.md` | Clôture de l’audit, corrections et contrôles actuels |
+| `UTILISATION_DONNEES.md`, `TRACEABILITE_DONNEES.csv` | Usage prouvé ou exclusion motivée des sources |
 | `RECETTE_ETAPE18.md`, `COUVERTURE_ETAPE18.md` | Rapport de recette et couverture des 19 fonctionnalités |
+| `MANIFESTES_DONNEES.json` | Empreintes distinctes des fichiers sources versionnés et des fichiers servis, commit et version du site |
+| `LICENSE` | Licence MIT du code original du projet |
 | `SHA256SUMS.txt` | Empreintes des fichiers ci-dessus |
 
 ## Lancer la démonstration (sans Internet)
@@ -55,3 +59,13 @@ python3 -m venv .venv && .venv/bin/pip install -r 04_pipeline/l2/requirements.tx
 - « non calculé » signifie absence de calcul ; « 0 (calculé) » est un résultat nul.
 
 Aucun déploiement n’est réalisé par ce paquet.
+
+## Contrôles de la livraison après audit
+
+Assembler uniquement après commit, arbre propre, et reconstruction (`npm run paquet:local`). Le ZIP doit contenir un build du commit courant, un manifeste identique et des fichiers conformes à chaque taille/SHA ; licence MIT présente. Sinon l’assembleur refuse avant de créer le dossier de livraison. `site/build.json` et `offline-manifest.json` identifient le build. La copie web reste utilisable depuis une archive de code sans Git ; elle ne se prétend pas un build officiel identifié par Git.
+
+Le tableau DONNEES_UTILISEES distingue archives versionnées et octets effectivement servis. La compaction JSON et l’arrondi d’affichage interdisent de promettre la même empreinte binaire. Routes/hydrographie ne sont pas livrées dans PR40 ; leur éventuel ajout fait l’objet d’une contribution séparée.
+
+Le réseau de calcul couvre l’étude H11 entière, avec objets au-delà du site officiel. Les statistiques et l’historique descriptif sont découpés au périmètre officiel ; leurs totaux ne sont pas interchangeables. Aucun redécoupage du graphe n’a été décidé.
+
+Les rapports de l’étape18 sont conservés comme preuves historiques de leur commit, pas comme unique attestation de la version corrigée. Lire CORRECTIONS_AUDIT.md pour les corrections actuelles et MANIFESTES_DONNEES.json pour les octets réellement livrés.

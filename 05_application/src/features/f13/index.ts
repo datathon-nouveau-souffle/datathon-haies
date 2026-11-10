@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 // F13 — Scénario précalculé de restauration (docs/mvp/features/F13.md).
 // Lit `scenarios.json` v0.2 validé : l'interface n'invente aucun gain à partir du dessin.
 // Bascule référence / avec la liaison sans muter le paquet ; seuls les scénarios de restauration
@@ -81,6 +82,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
     });
     const dejaSelection = dansSelection.includes(s.id);
     enfants.push(
+    el('p', {class:'aide perimetre-calcul'}, perimetres(p).reseau),
       el('div', { class: 'rangee bascule-scenario', role: 'group', 'aria-label': 'Afficher la référence ou le résultat' }, avant, apres),
       el('p', { class: 'etat-scenario', role: 'status' }, actif.vue === 'avant'
         ? `Référence ${p.version.millesime} : la liaison n’est pas dessinée.`
@@ -94,6 +96,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
     );
   }
   enfants.push(
+    el('p', {class:'aide perimetre-calcul'}, perimetres(p).reseau),
     p.fictif ? el('p', { class: 'aide' }, 'Scénarios fictifs de démonstration : aucun chiffre ne décrit le territoire réel.') : null,
     p.extensions.restaurations.etat === 'disponible' ? el('p', { class: 'aide' }, 'Scénarios réels : seules les liaisons à gain structurel positif sont proposées. Les gains nuls restent consultables parmi les candidats. Chaque scénario est isolé : ne pas additionner les gains. Tracé ancien à vérifier sur le terrain, référence 2016.') : null,
     el('p', { class: 'aide' }, 'Une seule référence et un seul jeu de paramètres pour avant et après. Une valeur calculée n’est pas un effet biologique validé.'),

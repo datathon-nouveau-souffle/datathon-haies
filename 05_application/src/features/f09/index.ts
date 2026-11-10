@@ -1,3 +1,4 @@
+import { perimetres } from '../../core/data/perimetres';
 // F09 — Priorités de préservation (docs/mvp/features/F09.md, DECISION_D01).
 // Affiche le produit `priorites` 1.0 validé : aucune valeur recalculée dans le navigateur, aucun
 // classement présenté comme robuste (D03 ouverte), aucun simulateur public de retrait (F11 exclue).
@@ -129,6 +130,7 @@ export function panneauPriorites(p: PaquetDonnees, ids: readonly string[], porte
     premiers,
     el('div', { class: 'rangee' }, bouton({ libelle: etat.classe ? 'Liste classée par influence' : 'Classer la liste par influence', presse: etat.classe, surClic: actions.classer })),
     el('label', {}, evidence, 'Mettre en évidence sur la carte'),
+    el('p', { class: 'aide perimetre-calcul' }, perimetres(p).reseau),
     el('p', { class: 'aide' }, RESERVE_ZERO),
     el('p', { class: 'aide' }, reserveRobustesse(p).texte),
     blocMethode(index),

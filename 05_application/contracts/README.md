@@ -171,3 +171,14 @@ La livraison réelle sélectionne les 13 scénarios à gain positif ; 6 211 cand
 Candidats 1.0 : `bilan` optionnel par année (haies examinées, effectifs par statut), contrôlé contre les objets chargés, permet d’omettre les géométries maintenues. Les 6 389 tracés candidats/indéterminés sont consultables progressivement et filtrables par année. La couverture/gain est calculée par le producteur ; simplification 1 m réservée au dessin.
 
 Sensibilité 1.0 : contrat de l’étape 15 inchangé, désormais alimenté par les cinq variantes réelles. Référence 0 m égale exactement D01, critères D03 non satisfaits ; message « classement sensible aux raccords ». Provenance et méthode dans `04_pipeline/c1/README.md`. Archives `data/c1-{candidats,restaurations,sensibilite}.json.gz` déterministes, décompressées automatiquement au build ; aucun graphe calculé dans le navigateur.
+
+## Corrections après audit final — géométrie (9 novembre 2026)
+
+Les géométries du cœur, candidats, communes et mailles passent désormais une validation structurelle partagée avant le parcours des positions : lignes à au moins deux positions, multi-lignes non vides, anneaux fermés à au moins quatre positions, bonne profondeur, positions numériques finies à2/3coordonnées puis plage longitude/latitude. Aucun tracé n’est réparé par le navigateur. Les contre-exemples de l’audit (ligne plate et point seul) sont refusés avant affichage.
+
+
+Les sources historiques sont spécifiques à chaque année et à leur limite de découpe. Les exports décrivent séparément le réseau d’étude H11 entier et les statistiques/historiques découpés au périmètre officiel. Les paramètres et valeurs de D01/D03, candidats et restaurations sont inchangés.
+
+## PR41 : lecture différée du contexte
+
+Le paquet validé reste immuable : `extensions.contexte` signale la lecture différée, `chargerContexte()` renvoie une disponibilité indépendante gelée après validation de structure, IDs, provenance/source/date/empreinte et fictif. Aucun graphe navigateur. La méthode optionnelle préserve les consommateurs construisant un paquet sans contexte. Deux appels concurrents partagent la même lecture ; un échec n’est pas mis en cache définitivement. La carte reçoit seulement le produit validé via son port ; une ancienne vue détruite n’active aucune couche. L’absence d’extension reste compatible. La préparation hors connexion est une demande explicite de copie complète, distincte du démarrage ordinaire sans lecture de contexte.

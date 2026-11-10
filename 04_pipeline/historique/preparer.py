@@ -1,4 +1,5 @@
 """Consultation descriptive D02 : mêmes emprise/catégories, sans appariement."""
+from provenance import sources_historique
 from pathlib import Path
 import argparse, gzip, hashlib, json, math
 import geopandas as gpd
@@ -50,7 +51,7 @@ def produire(socle,sortie):
         params['parametres_hash']=hashlib.sha256(json.dumps(params,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         meta={'schema_version':'0.2','fictif':False,'millesime':annee,'source':'H11 DREAL — consultation descriptive','projection_calcul':'EPSG:2154','attribution':f'DREAL Normandie, H11 état {annee}, Licence Ouverte 2.0, récupération 2026-11-07','parametres':params,'indicateur':None,'limites':['Consultation descriptive D02, aucun appariement automatique','Dates brutes conservées ; cas 2000 indéterminé','2016 ne représente pas le terrain actuel']}
         paquet={'schema_version':'0.3','contrat_coeur':'0.2','fictif':False,'fichiers':{'troncons':'troncons.geojson','boisements':'boisements.geojson','metadata':'metadata.json','scenarios':'scenarios.json','sources':'sources.json'}}
-        fichiers={**{k+'.geojson':v for k,v in donnees.items()},'metadata.json':meta,'scenarios.json':{'schema_version':'0.2','scenarios':[]},'sources.json':{**sources,'sources':[{**s,'millesime':annee,'transformations':s['transformations']+['Consultation historique D02 : intersection du périmètre officiel, mesures EPSG:2154, simplification de rendu 1 m (repli original si mesure modifiée >2 %)']} for s in sources['sources'] if s['source_id']=='H11']},'paquet.json':paquet}
+        fichiers={**{k+'.geojson':v for k,v in donnees.items()},'metadata.json':meta,'scenarios.json':{'schema_version':'0.2','scenarios':[]},'sources.json':sources_historique(sources, annee, bilan['fichiers'], rapport['emprise_sha256']),'paquet.json':paquet}
         # Archive compacte de livraison, déterministe, extraite par build en public/data/etats/.
         archive=gzip.compress(json.dumps(fichiers,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode(),mtime=0)
         (sortie/f'h11-{annee}.json.gz').write_bytes(archive)
