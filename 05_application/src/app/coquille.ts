@@ -39,6 +39,7 @@ import { nomCourt } from '../shared/format/noms';
 import { banniereFictive, bouton, cases, champ, el, etatChargement, etatErreur, etatVide, legende, tableau, type Colonne } from '../shared/ui';
 import { creerNavigation, type IdPanneau } from './navigation';
 import { vuesDemo } from './vues-demo';
+import { boutonExportImage, type EntreeImage } from './export-image';
 
 /** Au-delà, la liste invite à affiner la recherche (la virtualisation viendra avec F15). */
 export const LIGNES_MAX = 200;
@@ -653,7 +654,43 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
       el('p', { class: 'aide' }, 'Écrire « tracés différents », jamais « disparition » : les clichés n’ont pas la même précision.'),
     ) : null;
     remplir('historique', comparer, historique, mailles?.element);
-    remplir('selection', zoneSelection, exports.element);
+    const imageCarte = boutonExportImage(() => {
+      const capture = carte?.capturer?.();
+      if (!capture) return null;
+      const etat = m.lire();
+      const secteur = secteurDe(p, etat.secteur);
+      const legendeImage: EntreeImage[] = [...zoneCarte.querySelectorAll('.legende-bloc ul.legende li')].map(li => {
+        const forme = li.querySelector('svg > *') as SVGElement | null;
+        const st = forme ? getComputedStyle(forme) : null;
+        const libelle = li.textContent?.trim() ?? '';
+        if (forme?.tagName === 'rect') return { libelle, trait: { remplissage: st!.fill, contour: st!.stroke } };
+        const tirets = (st?.strokeDasharray && st.strokeDasharray !== 'none') ? st.strokeDasharray.split(/[ ,]+/).map(parseFloat).filter(n => !Number.isNaN(n)) : [];
+        return { libelle, trait: { couleur: st?.stroke ?? '#6b7770', largeur: parseFloat(st?.strokeWidth ?? '2'), tirets } };
+      });
+      const racine = getComputedStyle(document.documentElement);
+      if (colorationActive) legendeImage.push(
+        { libelle: '0 paire (calculé)', trait: { couleur: racine.getPropertyValue('--map-haie').trim(), largeur: 1.2, tirets: [] } },
+        { libelle: 'Non calculé (≠ 0)', trait: { couleur: racine.getPropertyValue('--map-non-calcule').trim(), largeur: 1.5, tirets: [2, 4] } });
+      const bornes = [...legendeColoration.querySelectorAll('.rampe-bornes span')].map(s => s.textContent ?? '');
+      const echelle = zoneCarte.querySelector<HTMLElement>('.leaflet-control-scale-line');
+      const src = sourceDeCouche(p, 'troncons');
+      return {
+        carte: capture,
+        titre: `Haies du bocage — ${secteur ? secteur.nom : 'pilote'} — ${p.version.millesime}`,
+        legende: legendeImage,
+        rampe: colorationActive ? { titre: 'Paires de bois séparées (échelle log)', paliers: [1, 2, 3, 4, 5].map(k => racine.getPropertyValue(`--map-rampe-${k}`).trim()), bornes } : undefined,
+        echelle: echelle ? { texte: echelle.textContent ?? '', largeurPx: echelle.offsetWidth, largeurCartePx: conteneurCarte.clientWidth } : undefined,
+        source: `${p.metadata.source}${src ? `, ${src.licence}` : ''}`,
+        annee: p.version.millesime,
+        mentions: [
+          `${p.version.millesime} ne décrit pas le terrain actuel.`,
+          'Fond de plan exclu ; couches vectorielles seulement.',
+          ...(comparaison ? [`Carte partagée : ${comparaison.annee} à gauche, ${p.version.millesime} à droite. Tracés différents ne veut pas dire disparition.`] : []),
+          ...(p.fictif ? ['Données fictives de démonstration.'] : []),
+        ],
+      };
+    });
+    remplir('selection', zoneSelection, exports.element, imageCarte);
     remplir('couches', controlesContexte(p, () => carte), el('div', { class: 'fond-carte' }, choixFond, el('p', { class: 'aide' }, 'Raccourci : bouton « Fond IGN » en haut de la carte. Sans fond, aucune requête ne sort du site.')));
     remplir('sources', vueDonnees(p));
     remplir('offline', panneauHorsLigne());

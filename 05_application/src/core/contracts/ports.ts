@@ -47,6 +47,8 @@ export interface CarteInteractive extends MapPort {
    */
   comparer?(gauche: import('./modele').PaquetDonnees | null): void;
   positionComparaison?(position: number): void;
+  /** Écran G : image de la zone visible (fond blanc, couches vectorielles seulement, fond IGN exclu). */
+  capturer?(): HTMLCanvasElement | null;
   /** F12 : dessine les liaisons candidates (tracés historiques) ; `null` les retire. */
   afficherCandidats?(candidats: readonly { readonly id: string; readonly statut: string; readonly geometry: import('./v0_2').LigneGeo }[] | null, legende?: string): void;
   /** F12 : cadre la carte sur une liaison candidate entière (jamais tronquée). */

@@ -352,6 +352,33 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     redimensionner() {
       carte.invalidateSize({ pan: false });
     },
+    capturer() {
+      const taille = carte.getSize();
+      if (!taille.x || !taille.y) return null;
+      const dpr = window.devicePixelRatio || 1;
+      const sortie = document.createElement('canvas');
+      sortie.width = Math.round(taille.x * dpr); sortie.height = Math.round(taille.y * dpr);
+      const ctx = sortie.getContext('2d');
+      if (!ctx) return null;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sortie.width, sortie.height);
+      const boite = conteneur.getBoundingClientRect();
+      // Chaque canevas Leaflet est recopié à sa position affichée (transformations comprises), découpé au partage.
+      const dessiner = (volet: HTMLElement, x0: number, x1: number): void => {
+        for (const c of volet.querySelectorAll('canvas')) {
+          const r = c.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(x0 * dpr, 0, (x1 - x0) * dpr, sortie.height); ctx.clip();
+          ctx.drawImage(c, (r.left - boite.left) * dpr, (r.top - boite.top) * dpr, r.width * dpr, r.height * dpr);
+          ctx.restore();
+        }
+      };
+      const x = partage === null ? 0 : taille.x * partage;
+      dessiner(carte.getPane('overlayPane')!, x, taille.x);
+      if (partage !== null) dessiner(voletGauche, 0, x);
+      return sortie;
+    },
     comparer(gauche) {
       coucheGauche.clearLayers();
       if (!gauche) { coucheGauche.remove(); partage = null; decouper(); return; }

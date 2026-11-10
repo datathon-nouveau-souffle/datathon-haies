@@ -329,3 +329,16 @@
 .case-couche { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); font-size: var(--text-sm); cursor: pointer; }
 .case-couche:has(input:checked) { background: var(--color-accent-soft); border-color: var(--color-accent); }
 .case-couche input { flex: none; width: 18px; height: 18px; }
+
+/* Écran G : fenêtre d’export image, aperçu à gauche, options à droite. */
+.dialogue-image { width: min(1040px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: var(--space-6); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-float); color: var(--color-text); }
+.dialogue-image::backdrop { background: rgb(36 49 46 / 0.35); }
+.dialogue-image h2 { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+.dialogue-corps { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: var(--space-6); align-items: start; }
+.apercu-image { width: 100%; height: auto; border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); background: #fff; }
+.dialogue-options { display: grid; gap: var(--space-3); }
+.dialogue-options > label { display: grid; gap: var(--space-1); font-weight: var(--weight-strong); font-size: var(--text-sm); }
+.dialogue-options input[type="text"] { min-height: var(--control-height); padding: 0 var(--space-2); font: inherit; border: var(--border-width) solid var(--color-control-border); border-radius: var(--radius-control); }
+.export-image { display: grid; gap: var(--space-2); justify-items: start; }
+.export-image h3 { font-size: var(--text-md); }
+@media (max-width: 760px) { .dialogue-corps { grid-template-columns: 1fr; } }
