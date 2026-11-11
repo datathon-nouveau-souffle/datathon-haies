@@ -11,6 +11,7 @@ import type { PaquetDonnees } from '../core/contracts/modele';
 import type { CarteInteractive, Emprise, EtatFond } from '../core/contracts/ports';
 import type { Troncon } from '../core/contracts/v0_2';
 import { selectEmprise } from '../core/state/selecteurs';
+import { chargerScores, couleurScore, CLASSES_SCORE, classeScore, classesActives, changementsScores, scoreVisible } from '../core/data/indices';
 
 /** Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0), activé seulement à la demande. */
 export const FOND_IGN = {
@@ -105,6 +106,34 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let legendeEvidence: L.Control | null = null;
   let cadrage: L.LatLngBounds | null = null;
   let paquet: PaquetDonnees | null = null;
+  let scores: Map<string, number | null> | null = null;
+  const legendeScores = new L.Control({position:'topright'});
+  legendeScores.onAdd = () => {
+    const d = L.DomUtil.create('div','legende-mailles');
+    d.style.background = 'white'; d.style.padding = '8px';
+    d.style.maxWidth = 'min(280px,65vw)'; d.style.maxHeight = '45vh'; d.style.overflowY = 'auto';
+    const details=document.createElement('details');
+    const summary=document.createElement('summary');summary.textContent='Scores des haies';details.append(summary);
+    const texte=document.createElement('p');texte.textContent='Score relatif normalisé sur le jeu 2016 complet, avec 20 % de contexte des haies connectées. Six intervalles égaux de 1/6 : rouge, orange, jaune, vert citron, vert et vert foncé. Les fractions définissent les seuils exacts. Une note de 1 ne signifie pas une qualité écologique parfaite.';details.append(texte);
+    CLASSES_SCORE.forEach((c,i)=>{
+      const label=document.createElement('label');label.style.display='block';label.style.padding='5px 0';
+      const input=document.createElement('input');input.type='checkbox';input.checked=classesActives.has(i);
+      const n=paquet?.troncons.filter(t=>classeScore(scores?.get(t.properties.id))===i).length ?? 0;
+      input.addEventListener('change',()=>{if(input.checked)classesActives.add(i);else classesActives.delete(i);changementsScores.dispatchEvent(new Event('change'));});
+      const swatch=document.createElement('span');swatch.textContent=' ● ';swatch.style.color=c.couleur;
+      label.append(input,swatch,document.createTextNode(`${c.nom} (${n}) — ${c.intervalle}`));details.append(label);
+    });
+    const reset=document.createElement('button');reset.type='button';reset.textContent='Afficher toutes les classes';reset.addEventListener('click',()=>{CLASSES_SCORE.forEach((_,i)=>classesActives.add(i));details.querySelectorAll('input').forEach(x=>x.checked=true);changementsScores.dispatchEvent(new Event('change'));});details.append(reset);
+    d.append(details);L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+    return d;
+  };
+  void chargerScores().then(s => {
+    scores = s;
+    if (paquet?.version.millesime === 2016 && !paquet.fictif) {
+      for (const t of paquet.troncons) { const o = index.get(t.properties.id); if(o && t.properties.nature === 'haie') {o.style = {...o.style,color:couleurScore(s.get(t.properties.id))}; restyler(t.properties.id);} }
+      legendeScores.addTo(carte);
+    }
+  }).catch(() => { /* Conserver les couleurs usuelles si le produit est absent. */ });
 
   const fondDef = options.fond ?? FOND_IGN;
   let fond: L.TileLayer | null = null;
@@ -113,6 +142,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const styleDe = (id: string): L.PathOptions => {
     const o = index.get(id);
     if (!o) return {};
+    if(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id))) return {...o.style,opacity:0,fillOpacity:0,interactive:false};
     if (scenarioIds?.has(id) && id !== selectionId) {
       // Référence : la liaison ajoutée n'existe pas, elle n'est pas dessinée. Résultat : trait plein.
       if (scenarioVue === 'avant') return { ...o.style, opacity: 0, fillOpacity: 0 };
@@ -127,8 +157,13 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   };
   const restyler = (id: string): void => {
     const o = index.get(id);
-    if (o) o.couche.setStyle(styleDe(id));
+    if (o) {
+      o.couche.setStyle(styleDe(id));
+      // Canvas doit ignorer les traits masqués lors du test de clic.
+      o.couche.options.interactive = !(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id)));
+    }
   };
+  changementsScores.addEventListener('change',()=>{for(const id of index.keys())restyler(id);});
 
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
@@ -153,10 +188,18 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       const indexer = (style: (f: GeoJSON.Feature) => L.PathOptions) => (f: GeoJSON.Feature, l: L.Layer): void => {
         const id = String((f.properties as { id: string }).id);
         index.set(id, { couche: l as L.Path, style: style(f) });
-        l.on('click', () => options.surClicObjet(id));
+        l.on('click', () => {
+          if(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id))) return;
+          options.surClicObjet(id);
+        });
       };
       const styleBois = (): L.PathOptions => styles.boisement;
-      const styleTroncon = (f?: GeoJSON.Feature): L.PathOptions => styles.troncon(f as unknown as Troncon);
+      const styleTroncon = (f?: GeoJSON.Feature): L.PathOptions => {
+        const t = f as unknown as Troncon;
+        return {...styles.troncon(t), ...(scores && p.version.millesime === 2016 && !p.fictif && t.properties.nature === 'haie' ? {color:couleurScore(scores.get(t.properties.id))} : {})};
+      };
+      carte.removeControl(legendeScores);
+      if(scores && p.version.millesime === 2016 && !p.fictif) legendeScores.addTo(carte);
       couches.boisements.addLayer(
         L.geoJSON({ type: 'FeatureCollection', features: p.boisements } as unknown as GeoJSON.FeatureCollection, { style: styleBois, onEachFeature: indexer(styleBois) }),
       );

@@ -67,6 +67,12 @@
 .zone-carte { position: relative; flex: 1; min-width: 0; min-height: 0; background: var(--color-background); }
 .zone-carte .legende-bloc { position: absolute; right: var(--space-3); bottom: var(--space-3); width: var(--legend-width); max-width: calc(100% - 24px); z-index: 500; display: grid; gap: var(--space-1); }
 .zone-carte .legende-bloc .bouton { background: var(--color-surface); justify-self: end; min-height: 32px; }
+.legende-retractable { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; max-height: 45vh; overflow-y: auto; }
+.legende-retractable > summary { cursor: pointer; padding: 12px; font-weight: 700; }
+.barre-fermeture-fiche { position: sticky; top: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 8px; background: var(--color-surface); }
+.legende-action { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-1) var(--space-2); color: inherit; background: transparent; border: 0; border-radius: var(--radius-control); font: inherit; text-align: left; cursor: pointer; }
+.legende-action:hover, .legende-action.actif { background: var(--color-accent-soft); }
+.legende-action:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .zone-carte[data-fiche] .legende-bloc { right: calc(var(--fiche-width) + 24px); }
 
 .puces-carte { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -90,6 +96,15 @@
 }
 .fiche-retour { display: none; }
 .zone-fiche { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4); }
+.niveaux-lecture, .lecture-rubriques, .lecture-encadre { min-width: 0; overflow-wrap: anywhere; }
+.niveaux-lecture > [role="tablist"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.niveaux-lecture > [role="tablist"] > button { min-height: 44px; }
+.lecture-rubriques { display: grid; gap: var(--space-3); padding-block: var(--space-3); }
+.lecture-rubriques > section:has(.lecture-encadre) { display: grid; gap: var(--space-3); }
+.lecture-encadre { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-inline-start: 3px solid var(--map-haie); border-radius: var(--radius-panel); background: var(--color-surface); }
+.lecture-encadre :is(h3,h4,p) { margin: 0; }
+.lecture-question { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.lecture-resultat { font-weight: 700; }
 
 .fond-carte { display: grid; gap: var(--space-2); justify-items: start; }
 .fond-carte h3 { font-size: var(--text-md); }
@@ -166,6 +181,9 @@
 
 .lien-objet { font: inherit; font-weight: var(--weight-strong); color: var(--color-accent); background: none; border: 0; padding: var(--space-1) 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
 .lien-objet:hover { text-decoration-color: currentColor; }
+.liste-haies-repliable { margin-block-start: var(--space-2); }
+.liste-haies-repliable > summary { cursor: pointer; padding-block: var(--space-2); font-weight: var(--weight-strong); }
+.liste-haies-repliable .tableau-conteneur { max-height: min(50vh, 26rem); overflow: auto; }
 .lien-objet[aria-current="true"] { color: var(--color-text); text-decoration-color: currentColor; }
 
 .fiche { display: grid; gap: var(--space-4); }
