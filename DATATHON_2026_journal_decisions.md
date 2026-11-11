@@ -2,6 +2,28 @@
 
 Une ligne datée par décision, contrainte ou information nouvelle.
 
+- 2026-11-11 — Largeur minimale des identifiants dans le tableau de sensibilité. Dans Explorer, liste des haies repliée par défaut sous le tri, avec défilement interne et conservation du tri et de l’ouverture lors des mises à jour.
+
+- 2026-11-11 — Les commandes des panneaux Haies clés, Restaurer, Historique et Sources restent accessibles sous les deux niveaux de lecture. Les onglets changent les explications, et les mêmes commandes conservent leur état.
+
+- 2026-11-11 — Deux niveaux de lecture dans la fiche et les panneaux d’information principaux. Grand public par défaut, questions-réponses ancrées dans les données, encadrés distincts pour réseau et scores, méthode détaillée dans Expert. Commandes de fiche communes aux deux onglets.
+
+- 2026-11-10 — Correction demandée par Rayan : clic cartographique force l'ouverture de la fiche flottante et son premier plan, y compris au reclic du même objet ; panneau gauche fermé sur mobile sans déplacement du focus, fiche remontée en haut. Traits masqués par classes de score rendus non interactifs pour éviter leur interception des clics Canvas.
+
+- 2026-11-10 — Rayan demande six couleurs sur six intervalles égaux de 0 à 1 : rouge/orange/jaune/vert citron/vert/vert foncé, seuils exacts k/6, score 1 inclus dans la dernière classe, null gris séparé. Carte, pastilles du tableau et filtres partagent la classification ; aucune modification des notes.
+
+- 2026-11-10 — Précision demandée par Rayan : contexte de note limité au quartier de contacts directs dans la même composante livrée ; filtre explicite composante_id, IDs des voisines et delta du quartier conservés. Fiche : explication d'appartenance au réseau, différence réseau complet/quartier local, liste des voisines et effet avant normalisation. Les scores propres initiaux restent les entrées, sans propagation récursive.
+
+- 2026-11-10 — Rayan demande de replier la légende inférieure et de fermer facilement la fiche : légende des couches rétractable (état conservé lors des changements de couches), bouton Fermer la fiche visible en haut dans une barre collante ; fermeture conserve le mécanisme de restitution du focus existant.
+
+- 2026-11-10 — Rayan accepte le prototype 80 % score propre / 20 % contexte des voisines, puis min-max fixe sur le jeu 2016. Implémentation à un saut par contacts exacts entre haies ; moyenne des scores initiaux pondérée par l'inverse de la demi-somme des longueurs (distance approximative, sans raccourci boisé). Isolées : score propre conservé. V2 explicitée dans 05_analyse_criteres/INDICE_RESEAU_V2.md ; fiche, couleurs et classes 0/0,25/0,50/0,75/1 mises à jour.
+
+- 2026-11-10 — Lisibilité demandée par Rayan : classes fixes proches des quartiles 2016, rouge [0;0,17[, orange [0,17;0,23[, jaune [0,23;0,25[, vert [0,25;1], gris null. Effectifs : 3696/3816/2817/5191/0. Médiane 0,233 ; maximum 0,593. Panneau rétractable avec effectifs globaux, filtres combinables appliqués à la liste et à la carte, réinitialisation ; scores inchangés. Compilation vérifiée ; rendu mobile non vérifié dans un navigateur.
+
+- 2026-11-10 — Demande de Rayan : tri par score et coloration marron–vert. Liste 2016 triée par défaut par score décroissant sur tous les résultats filtrés avant la limite d'affichage ; choix croissant/ordre habituel ; valeurs absentes à la fin. Carte colorée sur l'échelle absolue 0–1, gris pour valeurs absentes, légende avec réserve écologique. Sélection et réseau associé conservent leurs couleurs de surbrillance.
+
+- 2026-11-10 — À la demande de Rayan, première implémentation expérimentale d'un indice de contexte dans la fiche 2016 : C logarithmique (50 %), prairies naturelles (25 %), diversité MOS (25 %), voisinage exploratoire 100 m ; 15 520 haies, couverture MOS complète, bornes et agrégation contrôlées, typecheck/build réussis. Poids et rayon restent exploratoires ; eau/routes descriptives, espèces et nouveau critère habitats non calculés ; aucune validation écologique ni sensibilité complète revendiquée. Voir 05_analyse_criteres/INDICE_IMPLEMENTE.md. Résultats gzip locaux non commités ; aucun push effectué.
+
 > Note (07/11/2026) : ce journal est conservé en entier. Les fichiers cités qui n'existent pas dans ce dépôt (audits de problématiques, benchmark MVP, revue de la proposition du 14/10, prompt d'audit indépendant, audit haies/friches, `04_proposition_et_revues/`, `_anciens/`) sont archivés en local chez Marius : documents de recherche de sujet, sans objet depuis le choix du sujet.
 
 - 2026-10-12 : lancement. Contexte/règles lus et audités (01_contexte_regles_audit.md). Échéance retenue : jeu. 12/11 12h (règlement J-2 contredit les slides, à faire confirmer).

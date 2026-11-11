@@ -7,6 +7,9 @@ import type { Boisement, Troncon } from '../../core/contracts/v0_2';
 import { longueur, nombre, surface } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
 import { blocDefinitions, sourceDeCouche, type CleDefinition } from '../f21';
+import { panneauIndice } from './indice';
+import { encadre, niveauxLecture, question } from '../../shared/ui/lecture';
+import { reseauAssocie } from '../f05';
 
 export type Objet = { readonly genre: 'troncon'; readonly objet: Troncon } | { readonly genre: 'boisement'; readonly objet: Boisement };
 
@@ -126,17 +129,35 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
   const fermer = bouton({ libelle: 'Fermer la fiche', surClic: actions.fermer });
   const selection = bouton({ libelle: dansSelection ? 'Retirer de ma sélection' : 'Ajouter à ma sélection', presse: dansSelection, surClic: actions.basculerSelection });
   const reseau = c.composanteId ? bouton({ libelle: 'Voir le réseau associé', variante: 'discret', surClic: () => actions.afficherReseau(c.composanteId!) }) : null;
+  const calcule = o.genre === 'troncon' && p.version.millesime === 2016 && !p.fictif;
+  const groupe = c.composanteId ? reseauAssocie(p, c.composanteId) : null;
+  const publicContenu = el('div', {class:'lecture-rubriques'},
+    encadre('Réseau associé',
+      el('p', {class:'lecture-resultat'}, groupe ? `${groupe.haies} haie(s) et ${groupe.bois} boisement(s) dans ce réseau.` : 'Aucun réseau associé renseigné.'),
+      question('Pourquoi cet élément fait-il partie de ce réseau ?', groupe
+        ? 'Sur la carte, des haies et des boisements se touchent de proche en proche. Ces contacts relient cet élément aux autres membres du groupe.'
+        : 'Ce jeu de données ne fournit pas de groupe de contacts pour cet élément.'),
+      question('Que représente ce réseau ?', 'Il décrit les contacts sur la carte. Seules les haies voisines qui touchent directement la haie étudiée peuvent contribuer à son score global.')),
+    ...(calcule ? [panneauIndice(o.objet.properties.id, true)] : [encadre('Scores', el('p', {}, 'Les scores individuel et global sont disponibles pour les haies du jeu de référence 2016.'))]),
+    encadre('Sur la carte', el('p', {}, o.genre === 'troncon' ? `Tracé de ${longueur(o.objet.properties.longueur_m)}.` : `Surface cartographiée de ${surface(o.objet.properties.surface_m2)}.`),
+      question('De quand datent ces informations ?', `Cette fiche décrit les données cartographiées en ${p.version.millesime}.`)));
   const fiche = el(
     'article',
     { class: 'fiche', 'aria-labelledby': '' },
     el('div', { class: 'fiche-entete' }, el('p', { class: 'fiche-genre' }, c.sousTitre), titre),
     el('p', { class: 'fiche-reference' }, c.reference),
-    liste('Attributs source', c.source), ...dates,
-    liste('Résultats calculés', c.calcules),
+    niveauxLecture('Niveau de détail de la fiche', publicContenu, el('div', {class:'lecture-rubriques'},
+    encadre('Attributs et résultats', liste('Attributs source', c.source), ...dates,
+    liste('Résultats calculés', c.calcules)),
+    encadre('Réseau associé',
+    ...(o.genre === 'troncon' ? [el('section',{'aria-label':'Pourquoi ce réseau associé'},el('h3',{},'Pourquoi ce réseau associé ?'),el('p',{},c.composanteId ? `Cette haie appartient à la composante ${c.composanteId} du réseau livré en ${p.version.millesime}. Les haies et boisements y sont reliés par une succession de contacts géométriques exacts, sans combler les écarts. Tous ne touchent donc pas directement cette haie.` : 'Aucune composante de réseau n’est renseignée pour cette haie.'),el('p',{},'Le quartier utilisé pour la note est plus restreint : seules les haies au contact direct de celle-ci et dans la même composante contribuent. Les autres haies de la composante ne contribuent pas à cette moyenne. Routes et proximité visuelle ne créent aucun lien ; ce réseau ne démontre pas un passage animal.'))] : []),
+    ),
+    ...(calcule ? [panneauIndice(o.objet.properties.id)] : []),
     ...complements,
     liste('Provenance', c.provenance),
     el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),
     el('details', { class: 'fiche-definitions' }, el('summary', {}, 'Définitions des champs'), blocDefinitions(CLES_FICHE[o.genre])),
+    )),
     el('div', { class: 'rangee fiche-actions' }, selection, reseau, fermer),
   );
   const idTitre = `fiche-${o.objet.properties.id}`.replace(/[^\w-]/g, '_');
