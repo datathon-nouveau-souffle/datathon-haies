@@ -22,7 +22,71 @@ Routes et hydrographie sont désactivées au départ : les activer dans « Couch
 <a id="etat"></a>
 ## État courant et reprise
 
-Mise à jour : 10 novembre 2026. Ce fichier est le **point courant unique** ; le journal reste l’historique daté. Avant toute intervention, vérifier Git, les PR et les modifications locales : les liens ci-dessous ne dispensent pas de cette vérification.
+Mise à jour : 11 novembre 2026. Ce fichier est le **point courant unique** ; le journal reste l’historique daté. Avant toute intervention, vérifier Git, les PR et les modifications locales : les liens ci-dessous ne dispensent pas de cette vérification.
+
+**Dernier ajustement de la version locale** — Dans Historique, le choix sur la carte ou dans la liste met la maille en évidence. Un second clic sur la même maille retire la sélection. Choisir « Choisir une maille… » réinitialise la sélection. Les pointillés signalent une couverture partielle. La palette de l’indice affiche Faible en orange, Modéré en jaune et Intermédiaire en vert clair. Les haies, les liaisons candidates, les routes et l’hydrographie s’affinent au dézoom. La légende permet de masquer et de réafficher les haies et les croissillons séparément si le millésime contient ces tracés. La légende donne aussi accès aux limites communales, aux routes et à l’hydrographie. Les sources se consultent dans le panneau Sources. L’application ouvre la carte du pilote avec le panneau replié et le fond IGN activé si le navigateur est en ligne. Paquet local de cet ajustement : `05_application/livraison/haies-local-79d5269249c1.zip`.
+
+### Reprise après la PR #52 — étape 1
+
+- **Base de développement vérifiée sur GitHub** : [main au commit `7d9ff47`](https://github.com/datathon-nouveau-souffle/datathon-haies/commit/7d9ff47f316fd685404dc3a91851f9b3cf77b0f9), [PR #52 fusionnée](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/52). Le blob Git de `05_application/data/indices-contexte.json.gz` est `42260180af3bd42c5faf93061b8b09763ead6773`, identique dans la copie locale et sur cette révision de main. La copie locale était sur `07d39be`, avec `origin/main` local à `7a99089` et des fichiers non suivis à préserver. Pour le prochain lot, actualiser les références et partir de main confirmée dans une copie de travail dédiée.
+- **Version distribuée** : le paquet publié référencé ci-dessous est celui de `90f2848`. Pour la démonstration des scores, identifier et contrôler séparément le build utilisé.
+- **PR ouvertes à la vérification du 11 novembre** : #46 à #51, toutes basées sur `7a99089`. Leurs diffs sont cumulatifs. Examiner les apports propres à chaque PR sur la base #52 avant d’en reprendre une partie.
+
+| PR | Apport à reprendre ou à examiner | Point de raccord avec la #52 |
+| --- | --- | --- |
+| [#46](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/46) | Référence pour les noms courts et la recherche par identifiant court. | Dans `coquille.ts` et la fiche F04, conserver le tri par score, la liste repliable et les deux niveaux de lecture. Garder l’identifiant complet pour les jointures et les exports. |
+| [#47](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/47) | Référence pour les raccourcis de démonstration et leurs tests. | Le raccourci de tête des Haies clés utilise les paires séparées. La démonstration du score global doit nommer son propre ordre. |
+| [#48](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/48) | Référence pour le mode de coloration par influence structurelle. | Dans l’adaptateur Leaflet, distinguer ce mode de la coloration par indice relatif et expliciter les filtres applicables à chaque mode. |
+| [#49](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/49) | À coordonner avec le chantier Historique et la légende des couches. | Vérifier qu’un changement de millésime retire la coloration et les filtres propres au score 2016. |
+| [#50](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/50) | À reprendre dans le lot exports si le PNG est retenu. | L’image doit indiquer la métrique, la légende, la portée et le millésime actifs. |
+| [#51](https://github.com/datathon-nouveau-souffle/datathon-haies/pull/51) | Référence pour les plages de longueur et de paires séparées. | Vérifier le cumul et la réinitialisation des filtres, ainsi que la concordance entre carte, liste et export filtré. |
+
+**Contrôles à rejouer sur la révision de démonstration** : build et typecheck, tests du paquet réel, puis parcours ciblés carte/liste/fiche au clavier et sur petit écran, seuils de classe et score absent, changement de millésime, exports et préparation hors connexion. Les preuves de l’ancienne release concernent sa propre révision.
+
+**Étapes 2 et 3** : l’indice relatif au pilote 2016 est nommé de la même façon dans la légende, la liste et la fiche. Les classes sont lisibles en toutes lettres. La légende précise le périmètre de ses effectifs et le panneau Haies clés nomme le retrait simulé. Les six teintes demandées et leurs seuils sont conservés. Quatre teintes ont été assombries pour dépasser un contraste de 3:1 sur le fond local uni.
+
+Pour reproduire la preuve de sensibilité, depuis la racine :
+
+```sh
+python3 05_analyse_criteres/scripts/verifier_poids_voisinage.py 05_application/data/indices-contexte.json.gz
+```
+
+Sur le produit SHA-256 `a791393a2deddaf9f1cd499c0b0a9565b4af8fd85be62d36c38da81a17b36448`, le passage de 20 % à 10 % pour le voisinage donne **17 haies communes dans les deux top 20**. Les valeurs avant normalisation et les rangs sont :
+
+| Haie | Score combiné 20 % → 10 % | Rang |
+| --- | --- | --- |
+| 6271 | 0,582603 → 0,582418 | 2 → 3 |
+| 15590 | 0,576553 → 0,584995 | 3 → 1 |
+
+Les scores individuels, le graphe et les moyennes des voisines restent fixes. Le classement de référence utilise le score livré, celui de la variante le score combiné avant min-max. Les égalités sont départagées par identifiant complet. D03 traite séparément les effets des raccords sur la métrique structurelle.
+
+**Étape 4 — comparaison** : dans Explorer, ouvrir « Comparer les haies 6271 et 15590 » ou choisir deux lignes. La comparaison reste disponible lorsqu’un filtre masque une haie choisie. Les en-têtes ouvrent les fiches. Échap ramène le focus à l’action qui a ouvert la fiche. L’ajout à Ma sélection utilise le mécanisme existant et évite les doublons.
+
+**Démonstration (90 secondes)** : ouvrir l’exemple et lire le score relatif (6271 devant 15590). Descendre au score individuel (15590 devant 6271), puis montrer l’effet des voisines et la variante à 10 %. Ouvrir une fiche pour lire l’état de référence. Fermer et ajouter la paire à Ma sélection pour vérifier sur le terrain la présence, la continuité et l’état des haies. Les paires séparées au retrait restent une mesure distincte.
+
+**Vérification** : build et contrôle TypeScript. Playwright sur la référence réelle, à 1 280 et 390 px : valeurs, inversion, ouverture au clavier, retour de focus, tableau sans débordement et ajout des deux haies à la sélection. Le parcours depuis la liste conserve la recherche après fermeture de la fiche et annonce le total filtré. Les contrôles de fond IGN restent distincts.
+
+**Étape 5 — liste, Expert et exports** : Explorer pagine les haies de la référence 2016 par groupes de 200 après filtrage et tri. La page, le tri et le filtre restent en place au retour d’une fiche. Les lignes affichent un nom court et la longueur, avec l’identifiant complet en infobulle et dans la fiche Expert. Le lieu affiché lorsqu’un secteur est actif est celui du filtre, pas une affectation communale de chaque haie.
+
+Expert présente les contributions pondérées, les voisines consultables, leurs poids reconstruits, le score combiné et les bornes du min-max. Sur les 14 777 haies ayant des voisines, la moyenne reconstruite depuis les longueurs livrées s’écarte de moins de 6 × 10⁻¹² du produit. Pour 6271, 0,582602834 / 0,583709119 donne 0,998 à trois décimales.
+
+L’export « Résultats filtrés » suit les classes actives et couvre toutes les pages. « Ma sélection » conserve les haies masquées. CSV, JSON et HTML restituent le score relatif, le score individuel, la classe et les paramètres de l’indice, en plus des mesures structurelles existantes. Le PNG de la PR #50 n’est pas intégré à ce lot.
+
+**Vérification** : build et TypeScript réussis. Playwright sur le paquet réel a vérifié le retour à la page 2 et à la ligne d’origine, la navigation d’une voisine, les 25 identifiants de la classe Très élevé dans les exports, et la conservation d’une haie masquée dans Ma sélection. À 390 px, un export depuis la page 2 a restitué les 15 520 haies du jeu complet. Le produit de scores conserve le blob `42260180`.
+
+**Étape 6 — fiabilité de l’indice** : le générateur reconstitue l’identifiant complet H11 à partir du fichier source et du numéro d’enregistrement. Il refuse les doublons et les univers divergents et enregistre les empreintes de `priorites.json` et `troncons.geojson`. Il distingue une couverture MOS insuffisante, une voisine non renseignée, une référence constante et une référence sans score combiné. Les cas sans résultat restent à `null`. Pour reproduire sans remplacer la référence, utiliser `calculer_indice.py --sortie /chemin/vers/une-copie.json.gz` en plus des arguments du [guide de calcul](05_analyse_criteres/INDICE_IMPLEMENTE.md).
+
+La régénération locale a produit 15 520 lignes strictement identiques aux lignes de la référence livrée. L’archive versionnée reste au blob `42260180`. Le build génère un résumé de 1 114 166 octets (197 364 en gzip mesuré localement) pour la carte, le tri et la portée des exports. Le détail de 13 253 420 octets est lu à la demande pour la fiche, la comparaison ou l’export. Les deux fichiers proviennent de la même archive et figurent dans le manifeste hors connexion avec leur empreinte. Le cache hors ligne sert les fichiers du manifeste par URL exacte, après validation de leur contenu, même si le serveur de prévisualisation ajoute `Vary: Origin`.
+
+**Contrôles** : 4 tests Python (cas sans score, référence constante, zéro et doublon), 8 tests Vitest ciblés sur les données réelles et les exports, build et reprise sans rechargement après un 404 du résumé et un détail JSON invalide. La comparaison des lignes régénérées couvre aussi les scores, rangs et classes. Après préparation de la copie et rechargement réseau coupé dans Chromium, la comparaison 6271 / 15590 et la fiche 6271 (0,998) restent consultables.
+
+**Étape 7 — sensibilité du composite** : [protocole, résultats et reproduction](05_analyse_criteres/SENSIBILITE_COMPOSITE.md). Les raccords à 2 et 5 m conservent 12 et 10 haies du top 20. Le rayon de 200 m décale le rang médian de 1 022 places. La référence est reproduite exactement. Les variantes restent des scénarios de comparaison.
+
+**Étape 8 — fiche terrain.** Dans Restaurer, ouvrir « Préparer la visite terrain » depuis une liaison candidate ou son scénario. La fiche HTML imprimable conserve la source, la référence, la longueur, le gain simulé, le motif, l’état des contrôles et les observations saisis au moment du téléchargement.
+
+**Étape 9 — repérage.** Les tracés 18080 et 11982 sont repérés dans [la préparation des visites](05_analyse_criteres/VERIFICATION_TERRAIN.md). Le second intersecte en plan un tronçon BD TOPO classé « Chemin ». Les constats de présence, d’accès et de faisabilité restent à relever sur place.
+
+**Étape 10 — recette et paquet local.** Le plan de l’audit détaillait les étapes jusqu’à 9. L’étape 10 a donc été consacrée à la recette du parcours et à l’archive autonome de travail `05_application/livraison/haies-local-ac2b8cc08e0f.zip`. Taille 8 061 939 octets. SHA-256 `b4a57df8126fb1def0ac21b4bdba319eec7740f600a4a7154953154a29ae12b7`. Les 46 fichiers du manifeste ont été contrôlés après empaquetage. Le parcours Chromium depuis l’archive extraite a vérifié deux téléchargements HTML à 1 280 et 390 px et l’accès à la fiche depuis le scénario 11982. Le build et 22 tests ciblés passent. L’archive correspond à la copie de travail locale.
 
 ## Version publiée
 
@@ -41,7 +105,7 @@ D01 : influence_paires_bois_v1,2719paires de référence,15520haies/610bois ; dp
 
 Réseau H11 entier ; statistiques/historique découpés au site officiel. Routes/hydro : contexte visuel seulement, lecture à la demande ; la préparation hors connexion explicitement demandée copie tout le corpus. Référence2016 ne décrit pas le terrain actuel. Ni foncier, coût, faisabilité ni effets biologiques validés. Firefox/WebKit/lecteurs d’écran/Windows non testés pour cette remise. Code MIT ; licences des données et composants distinctes. Aucun déploiement.
 
-## Contribution courante : nettoyage documentaire
+## Historique : nettoyage documentaire (PR #42)
 
 Branche `codex/nettoyage-documentation` depuis90f2848. Mandat : clarifier les entrées, indexer les documents historiques et corriger les indications périmées, sans changement de code, données, paramètres, release ou chemins de calcul. [Inventaire et contrôles](docs/NETTOYAGE_DEPOT.md). La PR doit être relue ; **attendre l’autorisation de Rayan avant fusion**. Aucune nouvelle étape19.
 

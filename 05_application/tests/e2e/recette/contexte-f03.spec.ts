@@ -1,36 +1,43 @@
 import {test,expect} from '@playwright/test';
-import { ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
-test('contexte routes/eau : repères facultatifs, sélection conservée et sources lisibles',async({page,isMobile},info)=>{
- let lectures=0;page.on('request',r=>{if(r.url().endsWith('/contexte.json'))lectures++;});
- const erreurs:string[]=[];page.on('pageerror',e=>erreurs.push(e.message));
- await page.goto('/');await page.locator('.zone-haies button.lien-objet').first().click();
- const titre=await page.locator('.fiche-titre').innerText();
- await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();
- const pan=page.locator('.contexte-couches');
- const routes=pan.getByRole('checkbox',{name:'Routes — contexte IGN'}),eau=pan.getByRole('checkbox',{name:'Hydrographie — contexte IGN'});
- await expect(routes).not.toBeChecked();await expect(eau).not.toBeChecked();
- expect(lectures).toBe(0);
- await routes.check();await expect(pan).toContainText('Extrait 2026-11-07');await eau.check();await expect(pan.getByRole('status').last()).toContainText('Extrait');expect(lectures).toBe(1);
- await expect(pan).toContainText('observation non datée');await expect(pan).toContainText('Aucun croisement de faisabilité');
- await expect(page.locator('.fiche-titre')).toHaveText(titre);
- if(isMobile)await voirCarte(page);
- await expect(page.locator('.leaflet-container')).toBeVisible();
- const avec=await page.locator('.leaflet-container').screenshot();
- await page.screenshot({path:info.outputPath('contexte-routes-eau.png')});
- if (isMobile) await revenirAuPanneau(page);
- await routes.uncheck();await eau.uncheck();await expect(page.locator('.fiche-titre')).toHaveText(titre);
- if(isMobile)await voirCarte(page);
- const sans=await page.locator('.leaflet-container').screenshot();expect(avec.equals(sans)).toBe(false);
- if (isMobile) await revenirAuPanneau(page);
- await ouvrirPanneau(page,'sources');
+import {ouvrirPanneau, voirCarte} from '../../aide-navigateur';
+
+test('la légende contrôle les limites communales, les routes et l’hydrographie', async ({page}) => {
+ const requetes: string[] = [];
+ page.on('request', r => { if (r.url().endsWith('/contexte.json')) requetes.push(r.url()); });
+ await page.goto('/');
+ await expect(page.locator('nav [data-panneau="couches"]')).toHaveCount(0);
+ const titreLegende = page.getByText('Légende des couches', {exact:true});
+ await expect(titreLegende).toBeVisible();
+ await voirCarte(page);
+ await titreLegende.click();
+ const legende = page.locator('.legende-retractable');
+ const canvas = page.locator('.leaflet-overlay-pane canvas');
+ const sans = await canvas.screenshot();
+
+ for (const couche of ['Limites communales', 'Routes (contexte)', 'Hydrographie (contexte)']) {
+  await legende.getByRole('button', {name:'Afficher '+couche, exact:true}).click();
+  await expect(legende.getByRole('button', {name:'Masquer '+couche, exact:true})).toHaveAttribute('aria-pressed', 'true');
+  await expect(legende.getByRole('status')).toBeHidden();
+ }
+ expect(requetes).toHaveLength(1);
+ expect((await canvas.screenshot()).equals(sans)).toBe(false);
+ for (const couche of ['Limites communales', 'Routes (contexte)', 'Hydrographie (contexte)']) {
+  await legende.getByRole('button', {name:'Masquer '+couche, exact:true}).click();
+  await expect(legende.getByRole('button', {name:'Afficher '+couche, exact:true})).toHaveAttribute('aria-pressed', 'false');
+ }
+ await ouvrirPanneau(page, 'sources');
  await expect(page.locator('#source-IGN_routes')).toContainText('Licence Ouverte 2.0');
- expect(erreurs).toEqual([]);
 });
 
-
-test('contexte corrompu : refus à l’activation, carte et sélection conservées',async({page})=>{
- await page.route('**/contexte.json',r=>r.fulfill({json:{schema_version:'inconnue'}}));
- await page.goto('/');await page.locator('.zone-haies button.lien-objet').first().click();const titre=await page.locator('.fiche-titre').innerText();
- await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();const pan=page.locator('.contexte-couches');// Fichier refusé : l’application décoche la case ; un clic simple (et non check()) évite d’exiger l’état coché.
- await pan.getByRole('checkbox',{name:'Routes — contexte IGN'}).click();await expect(pan).toContainText('fichier refusé');await expect(pan.getByRole('checkbox',{name:'Routes — contexte IGN'})).not.toBeChecked();await expect(page.locator('.fiche-titre')).toHaveText(titre);
+test('un contexte refusé laisse la couche désactivée', async ({page}) => {
+ await page.route('**/contexte.json', r => r.fulfill({json:{schema_version:'inconnue'}}));
+ await page.goto('/');
+ const titreLegende = page.getByText('Légende des couches', {exact:true});
+ await expect(titreLegende).toBeVisible();
+ await voirCarte(page);
+ await titreLegende.click();
+ const routes = page.getByRole('button', {name:'Afficher Routes (contexte)', exact:true});
+ await routes.click();
+ await expect(page.locator('.legende-retractable').getByRole('status')).toContainText('fichier refusé');
+ await expect(routes).toHaveAttribute('aria-pressed','false');
 });

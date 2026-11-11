@@ -1,7 +1,7 @@
 /**
  * Adaptateur Leaflet 1.9.4 → CarteInteractive (MapPort). SEUL fichier du projet qui importe Leaflet.
  * - Rendu Canvas avec tolérance de clic (haie proche du bord ou fine cliquable).
- * - Aucun fond distant par défaut : la carte fonctionne hors ligne et sans requête externe.
+ * - Les couches locales sont consultables hors ligne sans le fond distant.
  *   Le fond IGN est facultatif ; son échec n’empêche jamais l’affichage des couches.
  * - Aucun texte issu des données n’est injecté dans le HTML de Leaflet (attribution statique).
  */
@@ -11,9 +11,9 @@ import type { PaquetDonnees } from '../core/contracts/modele';
 import type { CarteInteractive, Emprise, EtatFond } from '../core/contracts/ports';
 import type { Troncon } from '../core/contracts/v0_2';
 import { selectEmprise } from '../core/state/selecteurs';
-import { chargerScores, couleurScore, CLASSES_SCORE, classeScore, classesActives, changementsScores, scoreVisible } from '../core/data/indices';
+import { chargerScores, couleurScore, CLASSES_SCORE, classeScore, LIBELLE_INDICE, classesActives, changementsScores, reessaisScores, scoreVisible } from '../core/data/indices';
 
-/** Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0), activé seulement à la demande. */
+/** Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0), activable depuis l’interface. */
 export const FOND_IGN = {
   url: 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
   attribution: '© IGN, Plan IGN v2 (Licence Ouverte 2.0)',
@@ -58,6 +58,9 @@ function lireStyles(): Styles {
 /** En dessous, une haie isolée de quelques dizaines de mètres n’est pas discernable. */
 const ZOOM_LISIBLE = 14;
 
+const traitAdaptatif = (troncon?: Troncon): boolean =>
+  troncon?.properties.nature === 'haie' || troncon?.properties.etat === 'candidat_restauration';
+
 const versLeaflet = (e: Emprise): L.LatLngBounds => L.latLngBounds([e[1], e[0]], [e[3], e[2]]);
 
 export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): CarteInteractive {
@@ -86,14 +89,22 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   };
 
   const styles = lireStyles();
-  const couches = { troncons: L.layerGroup().addTo(carte), boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
+  const traces = {
+    troncons: L.layerGroup().addTo(carte),
+    croissillons: L.layerGroup().addTo(carte),
+    autres: L.layerGroup().addTo(carte),
+  };
+  const couches = { boisements: L.layerGroup().addTo(carte), communes: L.layerGroup() };
+  const facteurTraits = () => Math.min(1, Math.max(0.32, 1 - (15 - carte.getZoom()) * 0.17));
+  let echelleTraits = facteurTraits();
+  const affinerTrait = (style: L.PathOptions): L.PathOptions => ({ ...style, weight: (style.weight ?? 2.5) * echelleTraits });
   let contexteFourni: import('../core/contracts/contexte').FichierContexte | null = null;
-  const contextes=new Map<string,L.LayerGroup>();
-  const grille=L.layerGroup();
+  const contextes = new Map<string, L.GeoJSON>();
+  const grille = L.featureGroup<L.GeoJSON>();
   let legendeGrille: L.Control|null=null;
   const restaurationLayer=L.layerGroup();
   let legendeRestauration:L.Control|null=null;
-  const candidatsLayer=L.layerGroup();
+  const candidatsLayer = L.layerGroup();
   let legendeCandidats: L.Control|null=null;
   const bornesCandidats=new Map<string,L.LatLngBounds>();
   const index = new Map<string, { couche: L.Path; style: L.PathOptions }>();
@@ -113,27 +124,41 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     d.style.background = 'white'; d.style.padding = '8px';
     d.style.maxWidth = 'min(280px,65vw)'; d.style.maxHeight = '45vh'; d.style.overflowY = 'auto';
     const details=document.createElement('details');
-    const summary=document.createElement('summary');summary.textContent='Scores des haies';details.append(summary);
-    const texte=document.createElement('p');texte.textContent='Score relatif normalisé sur le jeu 2016 complet, avec 20 % de contexte des haies connectées. Six intervalles égaux de 1/6 : rouge, orange, jaune, vert citron, vert et vert foncé. Les fractions définissent les seuils exacts. Une note de 1 ne signifie pas une qualité écologique parfaite.';details.append(texte);
+    const summary=document.createElement('summary');summary.textContent=LIBELLE_INDICE;details.append(summary);
+    const territoire=document.createElement('p');territoire.textContent='Sud Pays d’Auge · référence 2016';d.append(territoire);
+    const texte=document.createElement('p');texte.textContent='Indice expérimental. Une note de 1 correspond au maximum du jeu de référence. Les effectifs couvrent toutes les haies du jeu de référence, indépendamment des filtres.';details.append(texte);
     CLASSES_SCORE.forEach((c,i)=>{
       const label=document.createElement('label');label.style.display='block';label.style.padding='5px 0';
       const input=document.createElement('input');input.type='checkbox';input.checked=classesActives.has(i);
-      const n=paquet?.troncons.filter(t=>classeScore(scores?.get(t.properties.id))===i).length ?? 0;
+      const n=paquet?.troncons.filter(t=>t.properties.nature === 'haie' && classeScore(scores?.get(t.properties.id))===i).length ?? 0;
       input.addEventListener('change',()=>{if(input.checked)classesActives.add(i);else classesActives.delete(i);changementsScores.dispatchEvent(new Event('change'));});
-      const swatch=document.createElement('span');swatch.textContent=' ● ';swatch.style.color=c.couleur;
+      const swatch=document.createElement('span');swatch.textContent=' ● ';swatch.style.color=c.couleur;swatch.setAttribute('aria-hidden','true');
       label.append(input,swatch,document.createTextNode(`${c.nom} (${n}) — ${c.intervalle}`));details.append(label);
     });
     const reset=document.createElement('button');reset.type='button';reset.textContent='Afficher toutes les classes';reset.addEventListener('click',()=>{CLASSES_SCORE.forEach((_,i)=>classesActives.add(i));details.querySelectorAll('input').forEach(x=>x.checked=true);changementsScores.dispatchEvent(new Event('change'));});details.append(reset);
     d.append(details);L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
     return d;
   };
-  void chargerScores().then(s => {
-    scores = s;
-    if (paquet?.version.millesime === 2016 && !paquet.fictif) {
-      for (const t of paquet.troncons) { const o = index.get(t.properties.id); if(o && t.properties.nature === 'haie') {o.style = {...o.style,color:couleurScore(s.get(t.properties.id))}; restyler(t.properties.id);} }
-      legendeScores.addTo(carte);
-    }
-  }).catch(() => { /* Conserver les couleurs usuelles si le produit est absent. */ });
+  let carteLiberee = false;
+  const lireScores = (): void => {
+    if (scores || paquet?.version.millesime !== 2016 || paquet.fictif) return;
+    void chargerScores().then(s => {
+      if (carteLiberee || scores) return;
+      scores = s;
+      if (paquet?.version.millesime === 2016 && !paquet.fictif) {
+        for (const t of paquet.troncons) {
+          const o = index.get(t.properties.id);
+          if (o && t.properties.nature === 'haie') {
+            o.style = { ...o.style, color: couleurScore(s.get(t.properties.id)) };
+            restyler(t.properties.id);
+          }
+        }
+        legendeScores.addTo(carte);
+      }
+    }).catch(() => { /* La carte garde ses couleurs usuelles. */ });
+  };
+  reessaisScores.addEventListener('retry', lireScores);
+
 
   const fondDef = options.fond ?? FOND_IGN;
   let fond: L.TileLayer | null = null;
@@ -152,7 +177,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     if (id === selectionId) return { ...o.style, ...styles.selection, dashArray: o.style.dashArray ?? '' };
     const visible = visibles === null || visibles.has(id) || surlignes.has(id);
     const enEvidence = evidence?.has(id) ?? false;
-    const base = { ...o.style, ...(enEvidence ? styles.evidence : {}), opacity: visible ? 1 : styles.attenue };
+    const style = traitAdaptatif(paquet?.index.troncons.get(id)) ? affinerTrait(o.style) : o.style;
+    const base = { ...style, ...(enEvidence ? styles.evidence : {}), opacity: visible ? 1 : styles.attenue };
     return o.style.fillColor ? { ...base, fillOpacity: visible ? 0.55 : 0.12 } : base;
   };
   const restyler = (id: string): void => {
@@ -163,6 +189,16 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       o.couche.options.interactive = !(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id)));
     }
   };
+  carte.on('zoomend', () => {
+    const echelle = facteurTraits();
+    if (echelle === echelleTraits) return;
+    echelleTraits = echelle;
+    for (const [id, troncon] of paquet?.index.troncons ?? []) {
+      if (traitAdaptatif(troncon)) restyler(id);
+    }
+    for (const couche of contextes.values()) couche.resetStyle();
+    candidatsLayer.eachLayer(couche => (couche as L.GeoJSON).resetStyle());
+  });
   changementsScores.addEventListener('change',()=>{for(const id of index.keys())restyler(id);});
 
   const port: CarteInteractive = {
@@ -175,7 +211,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       restaurationLayer.clearLayers();restaurationLayer.remove();legendeRestauration?.remove();legendeRestauration=null;
       scenarioIds = null;scenarioVue = 'avant';
       paquet = p;
-      couches.troncons.clearLayers();
+      lireScores();
+      for (const groupe of Object.values(traces)) groupe.clearLayers().addTo(carte);
       couches.boisements.clearLayers();
       index.clear();
       couches.communes.clearLayers();
@@ -203,9 +240,20 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       couches.boisements.addLayer(
         L.geoJSON({ type: 'FeatureCollection', features: p.boisements } as unknown as GeoJSON.FeatureCollection, { style: styleBois, onEachFeature: indexer(styleBois) }),
       );
-      couches.troncons.addLayer(
-        L.geoJSON({ type: 'FeatureCollection', features: p.troncons } as unknown as GeoJSON.FeatureCollection, { style: styleTroncon, onEachFeature: indexer(styleTroncon) }),
-      );
+      const parCouche: Record<keyof typeof traces, Troncon[]> = { troncons: [], croissillons: [], autres: [] };
+      for (const troncon of p.troncons) {
+        const nature = troncon.properties.nature;
+        parCouche[nature === 'haie' ? 'troncons' : nature === 'CR' ? 'croissillons' : 'autres'].push(troncon);
+      }
+      for (const couche of ['troncons', 'croissillons', 'autres'] as const) {
+        traces[couche].addLayer(L.geoJSON(
+          { type: 'FeatureCollection', features: parCouche[couche] } as unknown as GeoJSON.FeatureCollection,
+          {
+            style: f => traitAdaptatif(f as unknown as Troncon) ? affinerTrait(styleTroncon(f)) : styleTroncon(f),
+            onEachFeature: indexer(styleTroncon),
+          },
+        ));
+      }
       const emprise = selectEmprise(p, [...p.index.troncons.keys(), ...p.index.boisements.keys()]);
       cadrage = emprise ? versLeaflet(emprise) : null;
       // Premier cadrage sans animation : aucune fenêtre où un choix rapide serait ignoré.
@@ -214,20 +262,34 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     afficherMailles(mailles,avant) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
       legendeGrille=new L.Control({position:'bottomleft'});
-      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 : brun inférieur, vert supérieur, gris égal. Bord discontinu : couverture partielle. Consultation descriptive.`;return d;};
+      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 · Longueur de haies dessinée en 2016 : plus en vert, moins en brun, identique en gris. Pointillés : partie du carré comparée.`;return d;};
       legendeGrille.addTo(carte);
       grille.addLayer(L.geoJSON(mailles as unknown as GeoJSON.FeatureCollection,{
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
       })).addTo(carte);
     },
+    selectionnerMaille(id) {
+      grille.eachLayer(groupe => {
+        if (!(groupe instanceof L.GeoJSON)) return;
+        groupe.setStyle(feature => {
+          const choisie = id !== null && feature?.properties.id === id;
+          return {
+            color: choisie ? '#20362e' : '#5f6f68',
+            weight: choisie ? 4 : 1,
+            fillOpacity: id === null || choisie ? 0.45 : 0.16,
+          };
+        });
+      });
+    },
     afficherCandidats(cands, texte) {
       candidatsLayer.clearLayers();candidatsLayer.remove();legendeCandidats?.remove();legendeCandidats=null;bornesCandidats.clear();
       if(!cands) return;
       const couleurs: Record<string,string> = { candidat: couleur('--map-candidat'), indetermine: couleur('--map-chemin'), exclu: couleur('--map-bois') };
       for(const c of cands){
+        const style: L.PathOptions = {color:couleurs[c.statut]??couleurs['candidat'],weight:c.statut==='candidat'?4:2.5,dashArray:'6 4',lineCap:'butt'};
         const couche=L.geoJSON({type:'Feature',properties:{},geometry:c.geometry} as unknown as GeoJSON.Feature,{
-          style:{color:couleurs[c.statut]??couleur('--map-candidat'),weight:c.statut==='candidat'?4:2.5,dashArray:'6 4',lineCap:'butt'}});
+          style: () => affinerTrait(style)});
         candidatsLayer.addLayer(couche);
         const b=couche.getBounds(); if(b.isValid()) bornesCandidats.set(c.id,b);
       }
@@ -322,10 +384,15 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         if(!donnees)return;
         let groupe=contextes.get(couche);
         if(active&&!groupe) {
-          const geo=L.geoJSON({type:'FeatureCollection',features:donnees.features} as unknown as GeoJSON.FeatureCollection,
-            {interactive:false,style:{className:'contexte-'+couche,color:couleur(couche==='routes'?'--map-chemin':'--color-water'),weight:couche==='routes'?1.5:2,opacity:0.7}});
-          groupe=L.layerGroup([geo]);contextes.set(couche,groupe);groupe.addTo(carte);geo.bringToBack();
-        } else if(groupe) {if(active){groupe.addTo(carte);groupe.eachLayer(l=>(l as L.GeoJSON).bringToBack());}else groupe.remove();}
+          const color = couleur(couche === 'routes' ? '--map-chemin' : '--color-water');
+          groupe = L.geoJSON({type:'FeatureCollection',features:donnees.features} as unknown as GeoJSON.FeatureCollection, {
+            interactive: false,
+            style: () => affinerTrait({className:'contexte-'+couche, color, weight:couche==='routes'?1.5:2, opacity:0.7}),
+          });
+          contextes.set(couche, groupe);
+        }
+        if (active) groupe?.addTo(carte).bringToBack();
+        else groupe?.remove();
         return;
       }
       if (couche === 'fond') {
@@ -349,7 +416,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         }
         return;
       }
-      const groupe = couche === 'troncons' ? couches.troncons : couche === 'boisements' ? couches.boisements : couche === 'communes' ? couches.communes : null;
+      const groupe = couche === 'troncons' || couche === 'croissillons' ? traces[couche] : couche === 'boisements' ? couches.boisements : couche === 'communes' ? couches.communes : null;
       if (!groupe) return;
       if (active) groupe.addTo(carte);
       else groupe.remove();
@@ -358,6 +425,8 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       carte.invalidateSize({ pan: false });
     },
     liberer() {
+      carteLiberee = true;
+      reessaisScores.removeEventListener('retry', lireScores);
       carte.remove();
       index.clear();
     },

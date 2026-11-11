@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { RACINE_FIXTURES, positionApresCadrage, servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
+import { RACINE_FIXTURES, positionApresCadrage, servirFixtures, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
 
 type Pos = [number, number];
 const lire = (f: string) => JSON.parse(readFileSync(`${RACINE_FIXTURES}valid/complet/${f}`, 'utf8')) as { features: { properties: { id: string }; geometry: { coordinates: unknown } }[] };
@@ -123,7 +123,7 @@ test('fond distant : aucune requête par défaut ; bloqué → message, couches 
   await montrerCarte(page, isMobile);
   expect(externes).toEqual([]);
   await expect(page.getByText('Sans fond de carte : aucune requête externe.')).toBeVisible();
-  await ouvrirPanneau(page,'couches');await page.getByRole('button', { name: 'Fond IGN' }).click();
+  await page.getByRole('button', { name: 'Fond IGN' }).click();
   await expect(page.getByText('Fond IGN indisponible : les haies et boisements restent affichés.')).toBeVisible();
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();
   if (isMobile) await voirCarte(page);
@@ -149,4 +149,28 @@ test('captures du parcours (bureau et mobile)', async ({ page, isMobile }, info)
   if (isMobile) await revenirAuPanneau(page);
   await liste(page).getByRole('button', { name: 'fixture_haies:1', exact:true }).click();
   await page.screenshot({ path: info.outputPath('fiche.png') });
+});
+
+test('la légende affiche et masque indépendamment les haies et les croissillons', async ({ page, isMobile }) => {
+  await ouvrir(page);
+  await montrerCarte(page, isMobile);
+  await page.getByText('Légende des couches', { exact: true }).click();
+  const canvas = page.locator('.leaflet-overlay-pane canvas');
+  const tous = await canvas.screenshot();
+  const haies = page.getByRole('button', { name: 'Masquer Haies', exact: true });
+  const croisillons = page.getByRole('button', { name: 'Masquer Croissillons', exact: true });
+
+  await haies.click();
+  const haiesMasquees = page.getByRole('button', { name: 'Afficher Haies', exact: true });
+  await expect(haiesMasquees).toHaveAttribute('aria-pressed', 'false');
+  await expect(croisillons).toHaveAttribute('aria-pressed', 'true');
+  const sansHaies = await canvas.screenshot();
+  expect(sansHaies.equals(tous)).toBe(false);
+
+  await croisillons.click();
+  await expect(page.getByRole('button', { name: 'Afficher Croissillons', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  expect((await canvas.screenshot()).equals(sansHaies)).toBe(false);
+
+  await haiesMasquees.click();
+  await expect(haies).toHaveAttribute('aria-pressed', 'true');
 });

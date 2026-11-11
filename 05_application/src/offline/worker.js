@@ -66,7 +66,9 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(NOM);
     if (!await cache.match(META)) return fetch(e.request);
     if (e.request.mode === 'navigate') return await cache.match(new URL('index.html', BASE).href) ?? new Response('Copie locale indisponible. Repréparez-la en ligne.', { status: 503 });
-    const r = await cache.match(e.request);
+    // Les fichiers du manifeste sont des octets statiques contrôlés par SHA-256.
+    // Les requêtes de module portent parfois Origin, absent lors de la préparation.
+    const r = URLS.has(u.href) ? await cache.match(u.href, { ignoreVary: true }) : await cache.match(e.request);
     if (r) return r;
     // Une ressource connue manquante ne doit jamais être remplacée par une autre version en ligne.
     if (URLS.has(u.href) || u.href === META) return new Response('Copie locale incomplète. Repréparez-la en ligne.', { status: 503 });
