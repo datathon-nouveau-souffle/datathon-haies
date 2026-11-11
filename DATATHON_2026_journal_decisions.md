@@ -2,6 +2,8 @@
 
 Une ligne datée par décision, contrainte ou information nouvelle.
 
+- 2026-11-11 — Ajout d’une présentation courte de l’application pour l’équipe, avec objectifs, fonctionnalités, critères de classement et limites d’interprétation.
+
 - 2026-11-11 — Largeur minimale des identifiants dans le tableau de sensibilité. Dans Explorer, liste des haies repliée par défaut sous le tri, avec défilement interne et conservation du tri et de l’ouverture lors des mises à jour.
 
 - 2026-11-11 — Les commandes des panneaux Haies clés, Restaurer, Historique et Sources restent accessibles sous les deux niveaux de lecture. Les onglets changent les explications, et les mêmes commandes conservent leur état.
