@@ -13,6 +13,9 @@ export interface EntreeLegende {
   readonly libelle: string;
   /** Couche absente du paquet : affichée comme indisponible, pas masquée. */
   readonly disponible?: boolean;
+  /** Rend l’entrée activable dans une légende de carte. */
+  readonly surClic?: () => void;
+  readonly active?: boolean;
 }
 
 /** Échantillon dessiné : épaisseur et tirets différencient les couches, la couleur n’est qu’un appui. */
@@ -36,7 +39,12 @@ export function legende(titre: string, entrees: readonly EntreeLegende[]): HTMLE
   const ul = el('ul', { class: 'legende', 'aria-label': titre });
   for (const e of entrees) {
     const indispo = e.disponible === false;
-    ul.append(el('li', { class: indispo ? 'indisponible' : undefined }, echantillon(e.motif), indispo ? `${e.libelle} (indisponible)` : e.libelle));
+    const contenu = [echantillon(e.motif), indispo ? `${e.libelle} (indisponible)` : e.libelle] as Node[];
+    const element = e.surClic && !indispo
+      ? el('button', { type: 'button', class: `legende-action${e.active ? ' actif' : ''}`, 'aria-pressed': String(Boolean(e.active)), 'aria-label': `${e.active ? 'Masquer' : 'Afficher'} ${e.libelle}` }, ...contenu)
+      : el('span', {}, ...contenu);
+    if (e.surClic && !indispo) element.addEventListener('click', e.surClic);
+    ul.append(el('li', { class: indispo ? 'indisponible' : undefined }, element));
   }
   return ul;
 }

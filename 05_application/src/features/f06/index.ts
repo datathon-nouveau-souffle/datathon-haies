@@ -2,6 +2,7 @@ import { perimetres } from '../../core/data/perimetres';
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import { bouton, el } from '../../shared/ui';
 import { longueur, surface, nombre } from '../../shared/format/nombres';
+import { encadre, niveauxLecture, question } from '../../shared/ui/lecture';
 export function secteurDe(p: PaquetDonnees, code: string | null) {
   const ext = p.extensions.secteurs;
   return ext.etat === 'disponible' ? ext.donnees.secteurs.find(s => s.id === (code ?? 'pilote')) ?? null : null;
@@ -21,6 +22,13 @@ export function tableauSecteur(p: PaquetDonnees, code: string | null, retour: ()
     el('p',{},'Un objet traversant compte dans chaque commune intersectée : les nombres d’objets ne s’additionnent pas. Les longueurs et surfaces des secteurs disjoints se conservent.'),
     el('p',{},'Statistiques sur le périmètre officiel Natura 2000 uniquement, indépendantes du zoom et des filtres de liste. Fragmentation : non calculé (définition à valider).'));
   details.append(el('p',{class:'aide perimetre-calcul'},perimetres(p).reseau));
+  details.replaceChildren(el('summary',{},'Définitions et périmètre'),
+    niveauxLecture('Lire les chiffres du secteur',
+      encadre('Chiffres du secteur',
+        el('p',{},`${s.nom} compte ${valeurs[0]![1]} de haies cartographiées.`),
+        question('Qu’est-ce qui est mesuré ?', 'La carte additionne la longueur des haies et la surface des bois à l’intérieur du secteur.'),
+        question('Une haie peut-elle compter dans deux communes ?', 'Oui. Une haie qui traverse une limite peut être comptée dans chaque commune traversée.')),
+      encadre('Méthode de mesure', ...Array.from(details.querySelectorAll('p')))));
   bloc.append(details);
   if (code) bloc.append(bouton({libelle:'Revenir aux chiffres du pilote',surClic:retour}));
   return bloc;

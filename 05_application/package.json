@@ -9,7 +9,7 @@
   },
   "packageManager": "npm@11.13.0",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "npm run donnees && vite --host 127.0.0.1",
     "dev:fixtures": "vite --config vite.fixtures.config.ts --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run donnees && npm run typecheck && vite build && node scripts/preparer-offline.mjs",

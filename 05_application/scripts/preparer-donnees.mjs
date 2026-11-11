@@ -71,6 +71,8 @@ for (const f of new Set(['paquet.json', ...fichiers])) {
   compactGz += gzipSync(sortie, { level: 9 }).length;
 }
 const meta = lire('metadata.json');
+const indices = join(SOURCE, 'indices-contexte.json.gz');
+if (existsSync(indices)) writeFileSync(join(CIBLE, 'indices-contexte.json'), gunzipSync(readFileSync(indices)));
 console.log(
   `preparer-donnees : ${meta.source} ${meta.millesime} (fictif=${meta.fictif}) → public/data/ : ${ko(brut)} → ${ko(compact)} (${ko(compactGz)} compressé gzip).`,
 );
