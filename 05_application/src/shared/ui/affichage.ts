@@ -6,13 +6,14 @@ export function panneau(titre: string, ...contenu: Node[]): HTMLElement {
 }
 
 // ── Légende ──────────────────────────────────────────────────────────────
-export type MotifLegende = 'haie' | 'bois' | 'candidat' | 'chemin' | 'eau' | 'route';
+export type MotifLegende = 'haie' | 'bois' | 'candidat' | 'chemin' | 'eau' | 'route' | 'communes';
 
 export interface EntreeLegende {
   readonly motif: MotifLegende;
   readonly libelle: string;
   /** Couche absente du paquet : affichée comme indisponible, pas masquée. */
   readonly disponible?: boolean;
+  readonly raisonIndisponible?: string;
   /** Rend l’entrée activable dans une légende de carte. */
   readonly surClic?: () => void;
   readonly active?: boolean;
@@ -21,6 +22,7 @@ export interface EntreeLegende {
 /** Échantillon dessiné : épaisseur et tirets différencient les couches, la couleur n’est qu’un appui. */
 export function echantillon(motif: MotifLegende): SVGElement {
   const traits: Record<Exclude<MotifLegende, 'bois' | 'eau'>, Record<string, string>> = {
+    communes: { stroke: 'var(--map-chemin)', 'stroke-width': '2', 'stroke-dasharray': '8 5' },
     route: { stroke: 'var(--map-chemin)', 'stroke-width': '1.5' },
     haie: { stroke: 'var(--map-haie)', 'stroke-width': '3' },
     candidat: { stroke: 'var(--map-candidat)', 'stroke-width': '3', 'stroke-dasharray': '5 3' },
@@ -39,7 +41,7 @@ export function legende(titre: string, entrees: readonly EntreeLegende[]): HTMLE
   const ul = el('ul', { class: 'legende', 'aria-label': titre });
   for (const e of entrees) {
     const indispo = e.disponible === false;
-    const contenu = [echantillon(e.motif), indispo ? `${e.libelle} (indisponible)` : e.libelle] as Node[];
+    const contenu = [echantillon(e.motif), indispo ? `${e.libelle} (${e.raisonIndisponible ?? 'indisponible'})` : e.libelle] as Node[];
     const element = e.surClic && !indispo
       ? el('button', { type: 'button', class: `legende-action${e.active ? ' actif' : ''}`, 'aria-pressed': String(Boolean(e.active)), 'aria-label': `${e.active ? 'Masquer' : 'Afficher'} ${e.libelle}` }, ...contenu)
       : el('span', {}, ...contenu);

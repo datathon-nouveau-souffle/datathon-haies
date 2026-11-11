@@ -39,7 +39,7 @@ export function positionApresCadrage(emprise: readonly [number, number, number, 
 }
 
 /** Navigation option B : ouvre un panneau du rail (sur mobile, Sources et Hors connexion passent par « Plus »). */
-export type Panneau = 'explorer' | 'cles' | 'restaurer' | 'historique' | 'selection' | 'couches' | 'sources' | 'offline';
+export type Panneau = 'explorer' | 'cles' | 'restaurer' | 'historique' | 'selection' | 'sources' | 'offline';
 export async function ouvrirPanneau(page: Page, id: Panneau): Promise<void> {
   const b = page.locator(`nav.rail button.rail-entree[data-panneau="${id}"]`);
   await page.locator('nav.rail').waitFor();

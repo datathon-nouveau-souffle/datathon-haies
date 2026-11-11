@@ -63,7 +63,7 @@ export const COUCHES: Readonly<Record<string, string>> = { troncons: 'Haies (tro
 
 export const SOURCE_FOND_IGN: Source = {
   source_id: 'fond-ign',
-  titre: 'Plan IGN v2 (fond de carte facultatif, désactivé par défaut)',
+  titre: 'Plan IGN v2 (fond de carte activé au démarrage en ligne)',
   producteur: 'IGN, Géoplateforme',
   licence: 'Licence Ouverte 2.0',
   statut: 'controlee',
@@ -71,7 +71,7 @@ export const SOURCE_FOND_IGN: Source = {
   millesime: null,
   date_recuperation: null,
   empreinte_sha256: null,
-  transformations: ['Tuiles chargées à la demande, jamais mises en cache par l’application'],
+  transformations: ['Tuiles chargées depuis le service IGN, jamais mises en cache par l’application'],
 };
 
 export interface Catalogue {

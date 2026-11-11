@@ -5,7 +5,7 @@
  */
 import { el, svg } from '../shared/ui';
 
-export type IdPanneau = 'explorer' | 'cles' | 'restaurer' | 'historique' | 'selection' | 'couches' | 'sources' | 'offline';
+export type IdPanneau = 'explorer' | 'cles' | 'restaurer' | 'historique' | 'selection' | 'sources' | 'offline';
 
 interface Entree {
   readonly id: IdPanneau;
@@ -21,11 +21,10 @@ interface Entree {
 /** Tracés repris des maquettes (icônes 24 × 24, trait 1,7). */
 export const ENTREES: readonly Entree[] = [
   { id: 'explorer', libelle: 'Explorer', titre: 'Explorer', sousTitre: 'Rechercher un secteur, lire ses chiffres, filtrer la liste', icone: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5L20 20' },
-  { id: 'cles', libelle: 'Haies clés', titre: 'Haies clés', sousTitre: 'Haies dont le retrait calculé sépare des bois', icone: 'M4 20h16M7 20v-5M12 20V8M17 20v-9' },
+  { id: 'cles', libelle: 'Haies clés', titre: 'Haies clés', sousTitre: 'Paires de boisements séparées au retrait simulé d’une haie', icone: 'M4 20h16M7 20v-5M12 20V8M17 20v-9' },
   { id: 'restaurer', libelle: 'Restaurer', titre: 'Restaurer', sousTitre: 'Liaisons candidates et scénarios isolés', icone: 'M9 15l6-6M10 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L15.5 12M14 17.5L12.5 19a4 4 0 0 1-5.7-5.7L8.5 12' },
   { id: 'historique', libelle: 'Historique', titre: 'Historique', sousTitre: 'Anciens clichés et différences par maille', icone: 'M12 3v18M4 5h5v14H4zM15 5h5v14h-5z' },
   { id: 'selection', libelle: 'Ma sélection', court: 'Sélection', titre: 'Ma sélection', sousTitre: 'Haies et scénarios retenus, export', icone: 'M7 4h10v16l-5-3.5L7 20z' },
-  { id: 'couches', libelle: 'Couches', titre: 'Couches', sousTitre: 'Couches visibles, fond de carte', icone: 'M12 4l9 5-9 5-9-5zM3 14l9 5 9-5' },
   { id: 'sources', libelle: 'Sources', titre: 'Sources', sousTitre: 'Provenance, licences et définitions', icone: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 11v6M12 7.5v.5', bas: true },
   { id: 'offline', libelle: 'Hors connexion', titre: 'Hors connexion', sousTitre: 'Copie locale des données', icone: 'M12 4v10M8 10l4 4 4-4M5 19h14', bas: true },
 ];

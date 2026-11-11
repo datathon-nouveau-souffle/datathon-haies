@@ -72,7 +72,12 @@ for (const f of new Set(['paquet.json', ...fichiers])) {
 }
 const meta = lire('metadata.json');
 const indices = join(SOURCE, 'indices-contexte.json.gz');
-if (existsSync(indices)) writeFileSync(join(CIBLE, 'indices-contexte.json'), gunzipSync(readFileSync(indices)));
+if (existsSync(indices)) {
+  const details = gunzipSync(readFileSync(indices));
+  const { valeurs } = JSON.parse(details.toString('utf8'));
+  writeFileSync(join(CIBLE, 'indices-scores.json'), JSON.stringify(valeurs.map(v => [v.id, v.score])));
+  writeFileSync(join(CIBLE, 'indices-contexte.json'), details);
+}
 console.log(
   `preparer-donnees : ${meta.source} ${meta.millesime} (fictif=${meta.fictif}) → public/data/ : ${ko(brut)} → ${ko(compact)} (${ko(compactGz)} compressé gzip).`,
 );

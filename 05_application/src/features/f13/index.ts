@@ -1,3 +1,4 @@
+import { ficheTerrain } from '../f12/fiche-terrain';
 import { perimetres } from '../../core/data/perimetres';
 // F13 — Scénario précalculé de restauration (docs/mvp/features/F13.md).
 // Lit `scenarios.json` v0.2 validé : l'interface n'invente aucun gain à partir du dessin.
@@ -80,6 +81,9 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
       const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
       if (b?.dataset['id']) actions.ouvrir(b.dataset['id']);
     });
+    const ext = p.extensions.candidats;
+    const candidat = ext.etat === 'disponible' && s.candidat
+      ? ext.donnees.candidats.find(c => c.id === s.candidat?.id) : undefined;
     const dejaSelection = dansSelection.includes(s.id);
     enfants.push(
     el('p', {class:'aide perimetre-calcul'}, perimetres(p).reseau),
@@ -88,6 +92,7 @@ export function panneauScenarios(p: PaquetDonnees, actif: { readonly id: string 
         ? `Référence ${p.version.millesime} : la liaison n’est pas dessinée.`
         : `Avec la liaison : ${s.candidat ? '1 liaison historique ajoutée' : compte(s.troncons_ids.length, 'tronçon ajouté', 'tronçons ajoutés')} en trait plein. Projection calculée, pas un état observé.`),
       dl,
+      candidat && ext.etat === 'disponible' ? ficheTerrain(p, ext.donnees, candidat) : null,
       s.candidat ? el('p', { class: 'aide' }, 'La liaison conserve son identifiant historique ; elle ne fait pas partie des haies observées de 2016.') : el('h3', {}, 'Tronçons ajoutés'),
       ajoutes,
       el('div', { class: 'rangee' },

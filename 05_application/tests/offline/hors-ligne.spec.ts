@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ouvrirPanneau } from '../aide-navigateur';
+import { voirCarte, ouvrirPanneau } from '../aide-navigateur';
 import { createServer, type Server } from 'node:http';
 import { readFileSync, readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
@@ -102,9 +102,10 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await page.reload();
   await expect(page.locator('.etat-offline')).toContainText('coupé');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
-  await ouvrirPanneau(page,'couches');await page.getByText('Couches de contexte',{exact:true}).click();
-  await page.getByRole('checkbox',{name:'Routes — contexte IGN'}).check();
-  await page.getByRole('checkbox',{name:'Hydrographie — contexte IGN'}).check();
+  await voirCarte(page);
+  await page.getByText('Légende des couches',{exact:true}).click();
+  await page.getByRole('button',{name:'Afficher Routes (contexte)',exact:true}).click();
+  await page.getByRole('button',{name:'Afficher Hydrographie (contexte)',exact:true}).click();
   const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
   await ouvrirPanneau(page,'explorer');await q.fill(TETE); await q.press('Enter');
   await expect(page.locator('.fiche-titre')).toContainText(TETE);

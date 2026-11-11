@@ -142,4 +142,3 @@ ul.liste-problemes { padding-left: var(--space-6); overflow-wrap: anywhere; }
 .hors-ligne summary { cursor:pointer; font-weight:600; }
 
 /* Les repères de contexte gardent une cible et une date lisibles par ligne. */
-.contexte-couches > label { display: block; margin-block: 0.5rem; }

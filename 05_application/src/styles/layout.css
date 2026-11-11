@@ -66,7 +66,6 @@
 /* Carte et éléments posés dessus */
 .zone-carte { position: relative; flex: 1; min-width: 0; min-height: 0; background: var(--color-background); }
 .zone-carte .legende-bloc { position: absolute; right: var(--space-3); bottom: var(--space-3); width: var(--legend-width); max-width: calc(100% - 24px); z-index: 500; display: grid; gap: var(--space-1); }
-.zone-carte .legende-bloc .bouton { background: var(--color-surface); justify-self: end; min-height: 32px; }
 .legende-retractable { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; max-height: 45vh; overflow-y: auto; }
 .legende-retractable > summary { cursor: pointer; padding: 12px; font-weight: 700; }
 .barre-fermeture-fiche { position: sticky; top: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 8px; background: var(--color-surface); }
@@ -256,3 +255,25 @@
 
 /* Les contrôles Leaflet (échelle, attribution, légendes) restent sous le panneau, la feuille et la fiche. */
 .zone-carte .leaflet-top, .zone-carte .leaflet-bottom { z-index: 550; }
+
+.comparaison-haies {
+  margin-block: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+.comparaison-haies h3 { margin-block-start: 0; }
+.comparaison-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.comparaison-table { width: 100%; table-layout: fixed; margin-block-end: var(--space-2); }
+.comparaison-table th:first-child { width: 42%; overflow-wrap: anywhere; }
+.comparaison-table td { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.comparaison-table button { white-space: normal; }
+[data-comparer-id][aria-pressed="true"] { border-color: var(--color-accent); font-weight: var(--weight-strong); }
+[data-comparer-id][aria-disabled="true"] { color: var(--color-text-secondary); cursor: not-allowed; }
+
+.fiche-terrain { margin-block: var(--space-3); padding-block: var(--space-2); border-block-start: 1px solid var(--color-border); }
+.fiche-terrain summary { cursor: pointer; }
+.fiche-terrain label { display: grid; gap: var(--space-1); margin-block: var(--space-2); }
+.fiche-terrain fieldset { min-inline-size: 0; margin: var(--space-3) 0; border: 1px solid var(--color-border); }
+.fiche-terrain textarea, .fiche-terrain select { max-inline-size: 100%; font: inherit; }
+.fiche-terrain dd { overflow-wrap: anywhere; }

@@ -100,6 +100,7 @@ const CLES_FICHE: Record<Objet['genre'], readonly CleDefinition[]> = {
 };
 
 export interface ActionsFiche {
+  ouvrirVoisine?: (id: string) => void;
   readonly fermer: () => void;
   readonly afficherReseau: (composanteId: string) => void;
   readonly basculerSelection: () => void;
@@ -138,7 +139,7 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
         ? 'Sur la carte, des haies et des boisements se touchent de proche en proche. Ces contacts relient cet élément aux autres membres du groupe.'
         : 'Ce jeu de données ne fournit pas de groupe de contacts pour cet élément.'),
       question('Que représente ce réseau ?', 'Il décrit les contacts sur la carte. Seules les haies voisines qui touchent directement la haie étudiée peuvent contribuer à son score global.')),
-    ...(calcule ? [panneauIndice(o.objet.properties.id, true)] : [encadre('Scores', el('p', {}, 'Les scores individuel et global sont disponibles pour les haies du jeu de référence 2016.'))]),
+    ...(calcule ? [panneauIndice(p, o.objet.properties.id, true)] : [encadre('Scores', el('p', {}, 'Les scores individuel et global sont disponibles pour les haies du jeu de référence 2016.'))]),
     encadre('Sur la carte', el('p', {}, o.genre === 'troncon' ? `Tracé de ${longueur(o.objet.properties.longueur_m)}.` : `Surface cartographiée de ${surface(o.objet.properties.surface_m2)}.`),
       question('De quand datent ces informations ?', `Cette fiche décrit les données cartographiées en ${p.version.millesime}.`)));
   const fiche = el(
@@ -152,7 +153,7 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     encadre('Réseau associé',
     ...(o.genre === 'troncon' ? [el('section',{'aria-label':'Pourquoi ce réseau associé'},el('h3',{},'Pourquoi ce réseau associé ?'),el('p',{},c.composanteId ? `Cette haie appartient à la composante ${c.composanteId} du réseau livré en ${p.version.millesime}. Les haies et boisements y sont reliés par une succession de contacts géométriques exacts, sans combler les écarts. Tous ne touchent donc pas directement cette haie.` : 'Aucune composante de réseau n’est renseignée pour cette haie.'),el('p',{},'Le quartier utilisé pour la note est plus restreint : seules les haies au contact direct de celle-ci et dans la même composante contribuent. Les autres haies de la composante ne contribuent pas à cette moyenne. Routes et proximité visuelle ne créent aucun lien ; ce réseau ne démontre pas un passage animal.'))] : []),
     ),
-    ...(calcule ? [panneauIndice(o.objet.properties.id)] : []),
+    ...(calcule ? [panneauIndice(p, o.objet.properties.id, false, actions.ouvrirVoisine)] : []),
     ...complements,
     liste('Provenance', c.provenance),
     el('p', {}, bouton({ libelle: 'Voir la source et la licence', variante: 'discret', surClic: actions.voirSource })),

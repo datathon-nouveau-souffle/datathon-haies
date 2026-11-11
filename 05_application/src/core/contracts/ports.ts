@@ -16,7 +16,7 @@ export interface MapPort {
   liberer(): void;
 }
 
-/** Couches activables par l’interface. `fond` est facultatif et distant (désactivé par défaut). */
+/** Couches activables par l’interface. `fond` est distant et peut être désactivé. */
 export type CoucheCarte = 'troncons' | 'boisements' | 'communes' | 'fond' | 'routes' | 'hydrographie';
 
 export type EtatFond = 'inactif' | 'chargement' | 'affiche' | 'indisponible';
@@ -33,6 +33,7 @@ export interface CarteInteractive extends MapPort {
   /** Rend l’objet visible : aucun mouvement s’il est déjà dans la vue à un zoom lisible ; sinon cadrage sur lui. */
   montrer(id: string): void;
   afficherMailles?(mailles: import('./v0_3').Mailles | null, avant: '1947'|'2010'): void;
+  selectionnerMaille?(id: string | null): void;
   /** F09 : met en évidence les haies données (effet structurel positif) ; `null` retire la mise en évidence et sa légende. */
   mettreEnEvidence?(ids: ReadonlySet<string> | null, legende?: string): void;
   /** F12 : dessine les liaisons candidates (tracés historiques) ; `null` les retire. */
