@@ -50,7 +50,7 @@ test('recette réelle : sélection + scénario → JSON, CSV et impression ident
   await ouvrirParId(page, zero);
   await expect(page.locator('.zone-fiche')).toContainText('(0, calculé)'); // zéro calculé ≠ non calculé
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
   const pan = page.locator('details.scenarios');
   await pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' }).selectOption(S);
   await expect(pan).toContainText('2 719 paires de bois');
@@ -121,17 +121,17 @@ test('recette réelle : changement de millésime avec fiche, sélection et scén
   await page.goto('/');
   await ouvrirParId(page, TETE);
   await page.getByRole('button', { name: 'Ajouter à ma sélection' }).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Choisir un scénario de restauration' }).selectOption(S);
   await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années', { exact: true }).click();
-  const an = page.getByRole('combobox', { name: 'Millésime historique', exact: true });
+  const an = page.getByRole('combobox', { name: 'Année de la carte', exact: true });
   await an.selectOption('1947');
-  await expect(page.locator('.contexte')).toContainText('état 1947');
+  await expect(page.locator('.contexte')).toContainText('de 1947');
   await expect(page.locator('.fiche-titre')).toHaveCount(0);           // fiche 2016 refermée
-  await expect(page.locator('.pied')).toContainText('20 553 tronçons'); // objets 1947, pas de score 2016
+  await expect(page.locator('.pied')).toContainText('20 553 haies'); // objets 1947, pas de score 2016
   await an.selectOption('reference');
-  await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
-  await expect(page.locator('.pied')).toContainText('15 520 tronçons');
+  await expect(page.locator('.contexte')).toHaveText('Carte des haies 2016 (DREAL Normandie) · zone d’étude : sud Pays d’Auge');
+  await expect(page.locator('.pied')).toContainText('15 520 haies');
   await expect(page.locator('.pied')).toContainText('Ma sélection : 1');   // sélection conservée
   await expect(page.locator('details.scenarios select')).toHaveValue(''); // scénario incompatible annulé
   await page.reload();
@@ -171,12 +171,12 @@ test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et 
 
 test('recette réelle : bilans C1 affichés exactement (candidats D02, sensibilité D03)', async ({ page }) => {
   await page.goto('/');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Liaisons candidates à restaurer', { exact: true }).click();
   const c = page.locator('details.candidats').first();
   await expect(c).toContainText(/6\s224\sliaisons à examiner \(5\s610\sliaisons depuis 1947, 614\sliaisons depuis 2010\)/u);
   await expect(c).toContainText(/165\scas indéterminés, 28\s525\stracés maintenus écartés/u);
   await expect(c).toContainText('les effectifs ne comptent pas des projets de travaux distincts');
-  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   const s = page.locator('details.sensibilite');
   await expect(s.locator('.etat-sensibilite')).toHaveText('Classement sensible aux raccords dans la plage testée.');
   for (const t of [/2\s719 paires reliées/u, /56 haies en tête/u, /6\s149 paires reliées/u, /76 haies en tête/u, /Jaccard 0,359(?!\d)/u, /Spearman -0,1382|Spearman −0,1382/u]) await expect(s).toContainText(t);
@@ -189,13 +189,13 @@ test('recette réelle : fichiers C1 refusés ou absents → messages par panneau
   await page.route('**/data/restaurations.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"tronque":' }));
   await page.route('**/data/sensibilite.json', r => r.abort());
   await page.goto('/');
-  await expect(page.locator('.pied')).toContainText('15 520 tronçons');
+  await expect(page.locator('.pied')).toContainText('15 520 haies');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
   await ouvrirPanneau(page, 'restaurer');
   for (const t of ['Liaisons candidates à restaurer', 'Scénarios de restauration']) await page.getByText(t, { exact: true }).click();
   await expect(page.locator('details.candidats').first()).toContainText('candidats.json n’a pas pu être téléchargé');
   await expect(page.locator('details.scenarios')).toContainText('restaurations.json n’est pas un JSON lisible');
-  await ouvrirPanneau(page, 'cles');
+  await ouvrirPanneau(page, 'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await page.getByText('Sensibilité aux raccords', { exact: true }).click();
   await expect(page.locator('details.sensibilite')).toContainText('Sensibilité indisponible');
   await ouvrirParId(page, TETE);

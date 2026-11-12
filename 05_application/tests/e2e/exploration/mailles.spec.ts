@@ -2,16 +2,16 @@ import {test,expect} from '@playwright/test';
 import { ouvrirPanneau, voirCarte, revenirAuPanneau } from '../../aide-navigateur';
 test('grille descriptive : valeurs, bord, période et retrait sans perdre la fiche',async({page,isMobile},info)=>{
  await page.goto('/');
- const legendeIndice = page.locator('.carte-leaflet details').filter({has:page.getByText('Indice bocager relatif au pilote 2016',{exact:true})});
+ const legendeIndice = page.locator('.carte-leaflet details').filter({has:page.getByText('Note de la haie',{exact:true})});
  await legendeIndice.locator('summary').click();
  for (const [classe, couleur] of [['Faible','rgb(228, 107, 22)'], ['Modéré','rgb(217, 174, 0)'], ['Intermédiaire','rgb(145, 183, 70)']]) {
   await expect(legendeIndice.locator('label').filter({hasText:new RegExp('^\\s*●\\s*'+classe+' ')}).locator('span')).toHaveCSS('color', couleur!);
  }
  await legendeIndice.locator('summary').click();
- await ouvrirPanneau(page,'historique');await page.getByText('Différences cartographiques par maille',{exact:true}).click();
+ await ouvrirPanneau(page,'historique');await page.getByText('Différences par carré de 1 km',{exact:true}).click();
  const choix=page.getByRole('combobox',{name:'Consulter une maille',exact:true});
  await choix.selectOption({index:1});
- const details=page.locator('details').filter({has:page.getByText('Différences cartographiques par maille',{exact:true})});
+ const details=page.locator('details').filter({has:page.getByText('Différences par carré de 1 km',{exact:true})});
  await expect(details).toContainText('Couverture partielle');
  await expect(details).toContainText('1947 :');await expect(details).toContainText('2016 :');
  await page.getByRole('checkbox',{name:'Afficher les différences par maille'}).check();
@@ -44,5 +44,5 @@ test('grille descriptive : valeurs, bord, période et retrait sans perdre la fic
  await choix.selectOption({index:1});
  await page.getByRole('checkbox',{name:'Afficher les différences par maille'}).uncheck();
  await expect(details).toContainText('Couverture partielle');
- await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
+ await expect(page.locator('.contexte')).toHaveText('Carte des haies 2016 (DREAL Normandie) · zone d’étude : sud Pays d’Auge');
 });

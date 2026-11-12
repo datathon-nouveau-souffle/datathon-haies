@@ -19,9 +19,9 @@ test('ouvre la carte du pilote avec le fond IGN et le panneau replié', async ({
   page.on('response', r => { if (r.status() >= 400) erreurs.push(`${r.status()} ${r.url()}`); });
   page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1:4173/')) externes.push(r.url()); });
   await page.goto('/');
-  await expect(page.getByRole('status').filter({ hasText: 'tronçons sur' })).toHaveText('15 520 tronçons sur 15 520', { timeout: 20_000 });
+  await expect(page.getByRole('status').filter({ hasText: 'haies sur' })).toHaveText('15 520 haies sur 15 520', { timeout: 20_000 });
   await expect(page.getByRole('note').filter({ hasText: 'fictives' })).toHaveCount(0);
-  await expect(page.getByText('H11 DREAL, état 2016')).toBeVisible();
+  await expect(page.getByText('Carte des haies 2016 (DREAL Normandie)')).toBeVisible();
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeAttached();
   await expect(page.locator('#panneau')).toBeHidden();
   await expect(page.getByRole('button',{name:'Fond IGN',exact:true})).toHaveAttribute('aria-pressed','true');
@@ -45,10 +45,9 @@ test('fiche réelle → source et licence ; définitions identiques à l’ongle
   await page.getByRole('button', { name: 'Voir la source et la licence' }).click();
   const source = page.locator('#source-H11');
   await expect(source).toBeFocused();
-  await expect(source).toContainText('Licence Ouverte 2.0 (lecture documentée)');
-  await expect(source).toContainText('Millésime observé2016');
+  await expect(source).toContainText('Licence Ouverte 2.0');
+  await expect(source).toContainText('Année de la carte2016');
   await expect(source).toContainText('Récupération2026-11-07');
-  await expect(source).toContainText('Copie d’affichage : coordonnées arrondies');
   await expect(page.locator('#definition-troncon + dd')).toHaveText(defFiche ?? '');
   await expect(page.getByText(/Source non documentée/)).toHaveCount(0);
 });
@@ -58,6 +57,7 @@ test('les sources des couches restent accessibles depuis le panneau Sources', as
   await expect(page.getByText('Légende des couches', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sources des couches', exact: true })).toHaveCount(0);
   await ouvrirPanneau(page, 'sources');
+  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.getByRole('heading', { name: 'Sources des couches' })).toBeVisible();
   await expect(page.locator('#source-fond-ign')).toContainText('activé au démarrage en ligne');
 });
