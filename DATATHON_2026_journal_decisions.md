@@ -305,3 +305,5 @@ Une ligne datée par décision, contrainte ou information nouvelle.
 - 2026-11-11 — Ouverture du pilote directement sur la carte, panneau latéral replié et fond IGN activé si le navigateur est en ligne. Les couches locales restent consultables en cas d’échec IGN. Démarrage et Sources vérifiés sur ordinateur et mobile avec des tuiles simulées. Le paquet local a également chargé 17 tuiles IGN réelles sur ordinateur. Paquet `haies-local-79d5269249c1.zip`.
 
 - 2026-11-12 — À la demande de Rayan, retour au contenu applicatif de la PR #53 et retrait des changements de Marius des PR #54 et #55. Les lanceurs Windows, Mac et Linux de la PR #55 sont conservés, avec ouverture du navigateur et sélection d’un port libre si le port par défaut est occupé.
+
+- 2026-11-12 — Test de navigation remis en phase avec la PR #53 : sept entrées depuis le retrait de l’onglet Couches.
