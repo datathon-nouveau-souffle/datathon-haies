@@ -19,12 +19,12 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Haies du bocage');
   await expect(page.getByRole('note')).toContainText('Données fictives de démonstration');
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
-  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 haies sur 8');
+  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 tronçons sur 8');
   await expect(liste(page).locator('tbody tr').filter({ hasText: 'fixture_haies:5' }).locator('td').nth(2)).toHaveText('non calculé');
 
-  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Chercher un numéro de haie' }).fill('candidats');
+  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('candidats');
   await expect(liste(page).locator('tbody tr')).toHaveCount(2);
-  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Chercher un numéro de haie' }).fill('zzz');
+  await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('zzz');
   await expect(page.getByRole('heading', { name: 'Aucun tronçon ne correspond' })).toBeVisible();
   await page.getByRole('button', { name: 'Retirer les filtres' }).click();
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
@@ -37,7 +37,6 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
 
   await ouvrirPanneau(page,'sources');
   await expect(page.locator('nav.rail button[data-panneau="sources"]')).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.locator('tr[data-fonction="F13"] td').first()).toHaveText('Disponibles');
   await expect(page.locator('tr[data-fonction="F08"] td').first()).toHaveText('Indisponibles');
 
@@ -85,14 +84,14 @@ test('clavier : lien d’évitement, rail aux flèches, Échap rend le focus, fo
   // Ordre de tabulation dans le panneau : bouton Fermer, puis le premier contrôle de la section ouverte.
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('combobox', { name: 'Rechercher une commune', exact:true })).toBeFocused();
+  await expect(page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true })).toBeFocused();
   await entree('cles').focus();
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Fermer le panneau' }).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByText('Haies qui relient des bois', {exact:true})).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByText('Le classement est-il fiable ?', {exact:true})).toBeFocused();
+  await expect(page.getByText('Sensibilité aux raccords', {exact:true})).toBeFocused();
 });
 
 test('forme L2 sans indicateur : dPC « non calculé », priorités indisponibles (D01)', async ({ page }) => {
@@ -101,7 +100,6 @@ test('forme L2 sans indicateur : dPC « non calculé », priorités indisponible
   await expect(liste(page).locator('tbody tr').first().locator('td').nth(2)).toHaveText('non calculé');
   await expect(page.getByRole('note')).toBeVisible();
   await ouvrirPanneau(page,'sources');
-  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.locator('tr[data-fonction="F09"]')).toContainText('D01');
 });
 

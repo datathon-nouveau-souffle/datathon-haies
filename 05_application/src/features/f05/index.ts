@@ -12,8 +12,9 @@ export function reseauAssocie(p: PaquetDonnees, composante: string) {
 export function panneauReseau(p: PaquetDonnees, id: string, annuler: () => void): HTMLElement {
   const r = reseauAssocie(p,id);
   return el('section', { 'aria-label':'Réseau associé' }, el('h3', {}, 'Réseau associé'),
-    el('p', {}, `${r.haies} haies et ${r.bois} bois qui se touchent de proche en proche (${surface(r.surface)} de bois).`),
-    el('p', { class:'aide' }, `Carte de ${p.version.millesime}. La liste n’affiche plus que ce réseau.`),
-    el('p', { class:'aide' }, 'Des contacts sur la carte, pas une preuve de passage d’espèces.'),
-    bouton({libelle:'Revenir à toutes les haies',surClic:annuler}));
+    el('p', {}, `${r.haies} haies · ${r.bois} boisements distincts · surface cumulée des objets boisés : ${surface(r.surface)}.`),
+    el('p', { class:'aide' }, `Référence ${p.version.millesime}, composante ${id}. Surface cumulée, chaque ID compté une fois ; les chevauchements éventuels entre polygones ne sont pas retirés. Réseau complet du paquet, indépendant du secteur et des filtres.`),
+    el('p', { class:'aide' }, 'Contacts géométriques entre objets entiers ; aucune preuve de passage d’une espèce.'),
+    el('details', {}, el('summary', {}, 'Paramètres du réseau livré'), el('p', { class:'parametres-reseau' }, JSON.stringify(p.metadata.parametres))),
+    bouton({libelle:'Quitter le réseau associé',surClic:annuler}));
 }

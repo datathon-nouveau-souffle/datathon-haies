@@ -17,7 +17,7 @@ export function panneauExport(p: PaquetDonnees, lire: () => EtatApplication) {
   const compte = el('p', { class: 'compte-export', role: 'status' });
   const retour = el('p', { class: 'message-export', role: 'status' });
   const panneau = el('details', { class: 'exports' }, el('summary', {}, 'Exporter / imprimer'), el('label', {}, 'Portée', choix), compte,
-    el('p', { class: 'aide' }, 'Ma sélection garde les haies choisies, même masquées par un filtre. « Résultats filtrés » exporte toutes les haies du filtre, sur toutes les pages. Le CSV donne les valeurs exactes et signale les valeurs absentes. Le JSON ajoute les tracés.'));
+    el('p', { class: 'aide' }, 'Ma sélection conserve aussi les objets masqués par les filtres et les scénarios choisis. Résultats filtrés exporte toutes les haies correspondantes, sur toutes les pages. CSV : valeurs exactes, null signalé ; JSON : géométries et valeurs sources.'));
   const eligibilite = p.version.millesime === 2016 && !p.fictif;
   let resume: ReadonlyMap<string, number | null> | undefined;
   const boutons: HTMLButtonElement[] = [];

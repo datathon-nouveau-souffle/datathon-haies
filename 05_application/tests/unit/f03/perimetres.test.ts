@@ -13,7 +13,7 @@ describe('périmètres explicités dans les exports réels',()=>{
   expect(p.troncons).toHaveLength(15520);expect(p.scenarios).toHaveLength(13);expect(p.scenarios[0]!.indicateur_avant).toBe(2719);
   const e={...ETAT_INITIAL,chargement:{etat:'pret' as const,source:base,paquet:p}};
   const f=creerRapport(p,e,'selection');
-  expect(perimetres(p).reseau).toContain('au-delà du site Natura 2000');
-  for(const texte of [rapportJson(f),rapportCsv(f),rapportHtml(f)])expect(texte).toContain('au-delà du site Natura 2000');
+  expect(perimetres(p).reseau).toContain('au-delà du site officiel');
+  for(const texte of [rapportJson(f),rapportCsv(f),rapportHtml(f)])expect(texte).toContain('au-delà du site officiel');
  });
 });

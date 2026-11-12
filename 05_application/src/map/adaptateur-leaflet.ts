@@ -8,12 +8,10 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { PaquetDonnees } from '../core/contracts/modele';
-import type { CarteInteractive, Emprise, EtatFond, ModeCouleur } from '../core/contracts/ports';
+import type { CarteInteractive, Emprise, EtatFond } from '../core/contracts/ports';
 import type { Troncon } from '../core/contracts/v0_2';
 import { selectEmprise } from '../core/state/selecteurs';
-import { chargerScores, couleurScore, CLASSES_SCORE, classeScore, classesActives, changementsScores, reessaisScores, scoreVisible } from '../core/data/indices';
-import { indexPriorites } from '../core/data/priorites';
-import { classeLiaisons, classesLiaisons, type ClassesLiaisons } from '../core/data/liaisons';
+import { chargerScores, couleurScore, CLASSES_SCORE, classeScore, LIBELLE_INDICE, classesActives, changementsScores, reessaisScores, scoreVisible } from '../core/data/indices';
 
 /** Plan IGN v2 (Géoplateforme, Licence Ouverte 2.0), activable depuis l’interface. */
 export const FOND_IGN = {
@@ -26,8 +24,6 @@ export interface OptionsCarte {
   readonly surClicMaille?: (id:string) => void;
   readonly surClicObjet: (id: string) => void;
   readonly surEtatFond?: (etat: EtatFond) => void;
-  /** Le sélecteur de couleurs change d’indicateur (la liste suit le même choix). */
-  readonly surChangementMode?: (mode: ModeCouleur) => void;
   readonly fond?: { readonly url: string; readonly attribution: string };
 }
 
@@ -122,125 +118,43 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   let cadrage: L.LatLngBounds | null = null;
   let paquet: PaquetDonnees | null = null;
   let scores: Map<string, number | null> | null = null;
-  const fmt = (n: number): string => n.toLocaleString('fr-FR');
-  let mode: ModeCouleur = 'note';
-  /** Les deux indicateurs n’existent que sur la carte réelle de 2016. */
-  const modeActif = (): boolean => paquet?.version.millesime === 2016 && !paquet.fictif;
-  /** Liaisons coupées par haie (valeurs du produit livré) et classes d’affichage tirées des données. */
-  let liaisons: { valeurs: Map<string, number | null>; classes: ClassesLiaisons; effectifs: number[]; nonCalcule: number; reference: number } | null = null;
-  const calculerLiaisons = (p: PaquetDonnees): void => {
-    liaisons = null;
-    const ip = indexPriorites(p);
-    if (!ip || p.fictif || p.version.millesime !== 2016) return;
-    const valeurs = new Map<string, number | null>();
-    for (const t of p.troncons) {
-      if (t.properties.nature !== 'haie') continue;
-      const v = ip.parId.get(t.properties.id);
-      valeurs.set(t.properties.id, v && v.valeur !== null ? v.paires_perdues : null);
-    }
-    const classes = classesLiaisons(valeurs.values());
-    const effectifs = classes.classes.map(() => 0);
-    let nonCalcule = 0;
-    for (const v of valeurs.values()) {
-      const c = classeLiaisons(v, classes);
-      if (c < 0) nonCalcule++;
-      else effectifs[c]!++;
-    }
-    liaisons = { valeurs, classes, effectifs, nonCalcule, reference: ip.fichier.reference_paires };
-  };
-  const COULEUR_NON_CALCULE = '#808890';
-  /** Couleur (et épaisseur) d’une haie selon le mode choisi ; vide hors carte réelle de 2016. */
-  const styleCouleurHaie = (t: Troncon): L.PathOptions => {
-    if (t.properties.nature !== 'haie' || !modeActif()) return {};
-    if (mode === 'liaisons') {
-      if (!liaisons) return {};
-      const c = classeLiaisons(liaisons.valeurs.get(t.properties.id), liaisons.classes);
-      if (c < 0) return { color: COULEUR_NON_CALCULE, weight: 1.5, dashArray: '2 4' };
-      const k = liaisons.classes.classes[c]!;
-      return { color: k.couleur, weight: k.epaisseur };
-    }
-    return scores ? { color: couleurScore(scores.get(t.properties.id)) } : {};
-  };
-  /** Les classes cochées dans la légende de la note ne masquent les haies que dans ce mode. */
-  const masqueNote = (id: string): boolean =>
-    mode === 'note' && scores !== null && modeActif() && Boolean(paquet?.index.troncons.has(id)) && !scoreVisible(scores.get(id));
-  /** Légende des couleurs, affichée sous les boutons radio du sélecteur (un seul encadré à droite). */
-  const nouvelleLegende = (phrase: string): { d: HTMLElement; details: HTMLElement } => {
-    const d = document.createElement('div'); d.className = 'legende-couleurs';
-    d.style.borderTop = '1px solid #ddd'; d.style.marginTop = '6px'; d.style.paddingTop = '4px';
-    const texte = document.createElement('p'); texte.textContent = phrase; texte.style.margin = '0 0 4px'; d.append(texte);
-    return { d, details: d };
-  };
-  const ligneLegende = (couleurPastille: string, texte: string): HTMLElement => {
-    const ligne = document.createElement('div'); ligne.style.padding = '3px 0';
-    const pastille = document.createElement('span'); pastille.textContent = '● '; pastille.style.color = couleurPastille; pastille.setAttribute('aria-hidden', 'true');
-    ligne.append(pastille, document.createTextNode(texte));
-    return ligne;
-  };
-  const legendeScores = new L.Control({ position: 'topright' });
+  const legendeScores = new L.Control({position:'topright'});
   legendeScores.onAdd = () => {
-    const { d, details } = nouvelleLegende('Décochez une classe pour la masquer.');
-    CLASSES_SCORE.forEach((c, i) => {
-      const n = paquet?.troncons.filter(t => t.properties.nature === 'haie' && classeScore(scores?.get(t.properties.id)) === i).length ?? 0;
-      if (i === CLASSES_SCORE.length - 1 && n === 0) return;
-      const label = document.createElement('label'); label.style.display = 'block'; label.style.padding = '5px 0'; label.title = c.intervalle;
-      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = classesActives.has(i);
-      input.addEventListener('change', () => { if (input.checked) classesActives.add(i); else classesActives.delete(i); changementsScores.dispatchEvent(new Event('change')); });
-      const swatch = document.createElement('span'); swatch.textContent = ' ● '; swatch.style.color = c.couleur; swatch.setAttribute('aria-hidden', 'true');
-      label.append(input, swatch, document.createTextNode(`${c.nom} (${fmt(n)})`)); details.append(label);
+    const d = L.DomUtil.create('div','legende-mailles');
+    d.style.background = 'white'; d.style.padding = '8px';
+    d.style.maxWidth = 'min(280px,65vw)'; d.style.maxHeight = '45vh'; d.style.overflowY = 'auto';
+    const details=document.createElement('details');
+    const summary=document.createElement('summary');summary.textContent=LIBELLE_INDICE;details.append(summary);
+    const territoire=document.createElement('p');territoire.textContent='Sud Pays d’Auge · référence 2016';d.append(territoire);
+    const texte=document.createElement('p');texte.textContent='Indice expérimental. Une note de 1 correspond au maximum du jeu de référence. Les effectifs couvrent toutes les haies du jeu de référence, indépendamment des filtres.';details.append(texte);
+    CLASSES_SCORE.forEach((c,i)=>{
+      const label=document.createElement('label');label.style.display='block';label.style.padding='5px 0';
+      const input=document.createElement('input');input.type='checkbox';input.checked=classesActives.has(i);
+      const n=paquet?.troncons.filter(t=>t.properties.nature === 'haie' && classeScore(scores?.get(t.properties.id))===i).length ?? 0;
+      input.addEventListener('change',()=>{if(input.checked)classesActives.add(i);else classesActives.delete(i);changementsScores.dispatchEvent(new Event('change'));});
+      const swatch=document.createElement('span');swatch.textContent=' ● ';swatch.style.color=c.couleur;swatch.setAttribute('aria-hidden','true');
+      label.append(input,swatch,document.createTextNode(`${c.nom} (${n}) — ${c.intervalle}`));details.append(label);
     });
-    const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Tout afficher';
-    reset.addEventListener('click', () => { CLASSES_SCORE.forEach((_, i) => classesActives.add(i)); details.querySelectorAll('input').forEach(x => (x.checked = true)); changementsScores.dispatchEvent(new Event('change')); });
-    details.append(reset);
+    const reset=document.createElement('button');reset.type='button';reset.textContent='Afficher toutes les classes';reset.addEventListener('click',()=>{CLASSES_SCORE.forEach((_,i)=>classesActives.add(i));details.querySelectorAll('input').forEach(x=>x.checked=true);changementsScores.dispatchEvent(new Event('change'));});details.append(reset);
+    d.append(details);L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
     return d;
   };
-  const legendeLiaisons = new L.Control({ position: 'topright' });
-  legendeLiaisons.onAdd = () => {
-    const { d, details } = nouvelleLegende(`Sur ${fmt(liaisons?.reference ?? 0)} liaisons entre bois dans la zone.`);
-    liaisons?.classes.classes.forEach((c, i) => details.append(ligneLegende(c.couleur, i === 0 ? `${c.nom} (${fmt(liaisons!.effectifs[0]!)} haies)` : `${c.nom} liaisons (${fmt(liaisons!.effectifs[i]!)} haies)`)));
-    if (liaisons?.nonCalcule) details.append(ligneLegende(COULEUR_NON_CALCULE, `non calculé (${fmt(liaisons.nonCalcule)} haies)`));
-    return d;
-  };
-  /** Sélecteur de couleurs : toujours le premier contrôle en haut à droite, donc au-dessus de la légende. */
-  const controleMode = new L.Control({ position: 'topright' });
-  let formeMode: HTMLElement | null = null;
-  let aideMode: HTMLElement | null = null;
-  let zoneLegende: HTMLElement | null = null;
-  const MODES: readonly (readonly [ModeCouleur, string])[] = [['note', 'Note de la haie'], ['liaisons', 'Liaisons coupées si elle disparaît']];
-  const majSelecteur = (): void => {
-    if (!formeMode || !aideMode) return;
-    formeMode.hidden = !paquet || paquet.fictif;
-    formeMode.querySelectorAll<HTMLInputElement>('input').forEach(i => { i.checked = i.value === mode; i.disabled = !modeActif(); });
-    aideMode.textContent = modeActif() ? '' : 'Les deux indicateurs sont calculés sur la carte de 2016.';
-    aideMode.hidden = modeActif();
-  };
-  controleMode.onAdd = () => {
-    const d = L.DomUtil.create('div', 'legende-mailles selecteur-mode');
-    d.style.background = 'white'; d.style.padding = '8px'; d.style.maxWidth = 'min(280px,65vw)';
-    const f = document.createElement('fieldset'); f.style.border = '0'; f.style.margin = '0'; f.style.padding = '0';
-    const l = document.createElement('legend'); l.textContent = 'Colorer les haies selon :'; l.style.fontWeight = '700'; f.append(l);
-    for (const [valeur, libelle] of MODES) {
-      const label = document.createElement('label'); label.style.display = 'block'; label.style.padding = '4px 0';
-      const input = document.createElement('input'); input.type = 'radio'; input.name = 'mode-couleur'; input.value = valeur;
-      input.addEventListener('change', () => { if (input.checked) port.definirModeCouleur?.(valeur); });
-      label.append(input, document.createTextNode(` ${libelle}`)); f.append(label);
-    }
-    const aide = document.createElement('p'); aide.setAttribute('role', 'status'); aide.style.margin = '4px 0 0'; aide.hidden = true; f.append(aide);
-    zoneLegende = document.createElement('div');
-    d.style.maxHeight = '60vh'; d.style.overflowY = 'auto';
-    d.append(f, zoneLegende); formeMode = f; aideMode = aide;
-    L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-    majSelecteur();
-    return d;
-  };
-  controleMode.addTo(carte);
   let carteLiberee = false;
   const lireScores = (): void => {
     if (scores || paquet?.version.millesime !== 2016 || paquet.fictif) return;
     void chargerScores().then(s => {
       if (carteLiberee || scores) return;
       scores = s;
-      if (modeActif()) { appliquerCouleurs(); majLegendes(); }
+      if (paquet?.version.millesime === 2016 && !paquet.fictif) {
+        for (const t of paquet.troncons) {
+          const o = index.get(t.properties.id);
+          if (o && t.properties.nature === 'haie') {
+            o.style = { ...o.style, color: couleurScore(s.get(t.properties.id)) };
+            restyler(t.properties.id);
+          }
+        }
+        legendeScores.addTo(carte);
+      }
     }).catch(() => { /* La carte garde ses couleurs usuelles. */ });
   };
   reessaisScores.addEventListener('retry', lireScores);
@@ -253,7 +167,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const styleDe = (id: string): L.PathOptions => {
     const o = index.get(id);
     if (!o) return {};
-    if (masqueNote(id)) return {...o.style,opacity:0,fillOpacity:0,interactive:false};
+    if(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id))) return {...o.style,opacity:0,fillOpacity:0,interactive:false};
     if (scenarioIds?.has(id) && id !== selectionId) {
       // Référence : la liaison ajoutée n'existe pas, elle n'est pas dessinée. Résultat : trait plein.
       if (scenarioVue === 'avant') return { ...o.style, opacity: 0, fillOpacity: 0 };
@@ -272,7 +186,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     if (o) {
       o.couche.setStyle(styleDe(id));
       // Canvas doit ignorer les traits masqués lors du test de clic.
-      o.couche.options.interactive = !masqueNote(id);
+      o.couche.options.interactive = !(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id)));
     }
   };
   carte.on('zoomend', () => {
@@ -286,26 +200,6 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     candidatsLayer.eachLayer(couche => (couche as L.GeoJSON).resetStyle());
   });
   changementsScores.addEventListener('change',()=>{for(const id of index.keys())restyler(id);});
-  /** Recolore les haies selon le mode ; en mode liaisons, les haies colorées passent au-dessus des grises. */
-  const appliquerCouleurs = (): void => {
-    if (!paquet) return;
-    const dessus: L.Path[] = [];
-    for (const t of paquet.troncons) {
-      if (t.properties.nature !== 'haie') continue;
-      const o = index.get(t.properties.id);
-      if (!o) continue;
-      o.style = { ...styles.troncon(t), ...styleCouleurHaie(t) };
-      restyler(t.properties.id);
-      if (mode === 'liaisons' && modeActif() && classeLiaisons(liaisons?.valeurs.get(t.properties.id), liaisons?.classes ?? classesLiaisons([])) !== 0) dessus.push(o.couche);
-    }
-    for (const c of dessus) c.bringToFront();
-  };
-  const majLegendes = (): void => {
-    zoneLegende?.replaceChildren();
-    if (!modeActif() || !zoneLegende) return;
-    if (mode === 'liaisons') { if (liaisons) zoneLegende.append(legendeLiaisons.onAdd!(carte)); }
-    else if (scores) zoneLegende.append(legendeScores.onAdd!(carte));
-  };
 
   const port: CarteInteractive = {
     afficher(p, conserverVue = false) {
@@ -332,18 +226,17 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         const id = String((f.properties as { id: string }).id);
         index.set(id, { couche: l as L.Path, style: style(f) });
         l.on('click', () => {
-          if (masqueNote(id)) return;
+          if(scores && paquet?.version.millesime === 2016 && !paquet.fictif && paquet.index.troncons.has(id) && !scoreVisible(scores.get(id))) return;
           options.surClicObjet(id);
         });
       };
       const styleBois = (): L.PathOptions => styles.boisement;
       const styleTroncon = (f?: GeoJSON.Feature): L.PathOptions => {
         const t = f as unknown as Troncon;
-        return {...styles.troncon(t), ...styleCouleurHaie(t)};
+        return {...styles.troncon(t), ...(scores && p.version.millesime === 2016 && !p.fictif && t.properties.nature === 'haie' ? {color:couleurScore(scores.get(t.properties.id))} : {})};
       };
-      calculerLiaisons(p);
-      majSelecteur();
-      majLegendes();
+      carte.removeControl(legendeScores);
+      if(scores && p.version.millesime === 2016 && !p.fictif) legendeScores.addTo(carte);
       couches.boisements.addLayer(
         L.geoJSON({ type: 'FeatureCollection', features: p.boisements } as unknown as GeoJSON.FeatureCollection, { style: styleBois, onEachFeature: indexer(styleBois) }),
       );
@@ -366,15 +259,11 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       // Premier cadrage sans animation : aucune fenêtre où un choix rapide serait ignoré.
       if (!conserverVue && cadrage) { cadrageEnAttente = null; carte.fitBounds(cadrage, { padding: [24, 24], animate: false }); }
     },
-    definirModeCouleur(choix) {
-      mode = choix;
-      majSelecteur();
-      appliquerCouleurs();
-      majLegendes();
-      options.surChangementMode?.(mode);
-    },
     afficherMailles(mailles,avant) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
+      legendeGrille=new L.Control({position:'bottomleft'});
+      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 · Longueur de haies dessinée en 2016 : plus en vert, moins en brun, identique en gris. Pointillés : partie du carré comparée.`;return d;};
+      legendeGrille.addTo(carte);
       grille.addLayer(L.geoJSON(mailles as unknown as GeoJSON.FeatureCollection,{
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
@@ -418,6 +307,9 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         {interactive:false,style:{color:couleur('--map-candidat'),weight:5,opacity:1,dashArray:''}});
       if (vue === 'apres') {
         restaurationLayer.addLayer(couche).addTo(carte);
+        legendeRestauration=new L.Control({position:'topleft'});
+        legendeRestauration.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-restauration');d.textContent='Avec la liaison historique : trait plein ajouté au réseau 2016. Scénario calculé, pas un état observé.';return d;};
+        legendeRestauration.addTo(carte);
       }
       if (cadrer && couche.getBounds().isValid()) ajuster(couche.getBounds(), {padding:[48,48],maxZoom:16});
     },

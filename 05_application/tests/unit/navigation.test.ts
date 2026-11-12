@@ -12,10 +12,10 @@ const monter = () => {
 };
 
 describe('navigation option B', () => {
-  it('7 entrées : 5 en haut, Sources et Hors connexion en bas', () => {
+  it('8 entrées : 6 en haut, Sources et Hors connexion en bas', () => {
     const { nav } = monter();
-    expect(ENTREES).toHaveLength(7);
-    expect(nav.rail.querySelectorAll('.rail-haut .rail-entree')).toHaveLength(5);
+    expect(ENTREES).toHaveLength(8);
+    expect(nav.rail.querySelectorAll('.rail-haut .rail-entree')).toHaveLength(6);
     expect([...nav.rail.querySelectorAll('.rail-bas .rail-entree')].map(b => b.textContent)).toEqual(['Sources', 'Hors connexion']);
   });
 

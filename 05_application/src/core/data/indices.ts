@@ -1,4 +1,4 @@
-export const LIBELLE_INDICE = 'Note de la haie';
+export const LIBELLE_INDICE = 'Indice bocager relatif au pilote 2016';
 const FORMAT_SCORE = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 
 export function formaterScore(score: number): string { return FORMAT_SCORE.format(score); }

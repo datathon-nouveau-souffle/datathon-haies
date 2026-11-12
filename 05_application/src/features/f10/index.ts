@@ -8,7 +8,7 @@ import { indexPriorites } from '../../core/data/priorites';
 import { compte, nombre } from '../../shared/format/nombres';
 import { el } from '../../shared/ui';
 import { reseauAssocie } from '../f05';
-import { RESERVE_PORTEE, RESERVE_ZERO, reserveRobustesse } from '../f09';
+import { RESERVE_PORTEE, RESERVE_ZERO, blocMethode, reserveRobustesse } from '../f09';
 import { entreesFonction } from '../f22';
 
 export interface Reference {
@@ -42,7 +42,7 @@ export function expliquer(p: PaquetDonnees, t: Troncon): Explication {
   const portee: Phrase = { texte: RESERVE_PORTEE, refs: [methode, { champ: 'priorites.json › millesime', valeur: String(index?.fichier.millesime ?? p.version.millesime) }] };
   if (!index) {
     const e = entreesFonction(p, 'F09');
-    return { etat: 'indisponible', titre: 'Liaisons coupées : non disponible', faits: [{ texte: e.etat === 'disponibles' ? 'Priorités indisponibles.' : e.raison, refs: [{ champ: 'paquet.json › fichiers.priorites', valeur: p.extensions.priorites.etat }] }], reserves: [] };
+    return { etat: 'indisponible', titre: 'Influence sur les liaisons entre bois : non disponible', faits: [{ texte: e.etat === 'disponibles' ? 'Priorités indisponibles.' : e.raison, refs: [{ champ: 'paquet.json › fichiers.priorites', valeur: p.extensions.priorites.etat }] }], reserves: [] };
   }
   const f = index.fichier;
   const v = index.parId.get(id);
@@ -50,8 +50,8 @@ export function expliquer(p: PaquetDonnees, t: Troncon): Explication {
   const refR: Reference = { champ: 'priorites.json › reference_paires', valeur: String(R) };
   if (!v) {
     return {
-      etat: 'non_calcule', titre: 'Liaisons coupées : non calculé',
-      faits: [{ texte: 'Pas de résultat pour cette haie : rien n’est conclu sur son rôle.', refs: [{ champ: PRIO(id, '*'), valeur: 'absent' }] }],
+      etat: 'non_calcule', titre: 'Influence sur les liaisons entre bois : non calculée',
+      faits: [{ texte: 'Cette haie n’a pas de résultat dans le produit des priorités : rien n’est conclu sur son rôle.', refs: [{ champ: PRIO(id, '*'), valeur: 'absent' }] }],
       reserves: [portee],
     };
   }
@@ -60,8 +60,8 @@ export function expliquer(p: PaquetDonnees, t: Troncon): Explication {
   const refRang: Reference = { champ: PRIO(id, 'rang'), valeur: String(v.rang) };
   if (v.valeur === null) {
     return {
-      etat: 'non_calcule', titre: 'Liaisons coupées : non calculé',
-      faits: [{ texte: 'Non calculé : aucune liaison entre bois dans la zone.', refs: [refV, refR] }],
+      etat: 'non_calcule', titre: 'Influence sur les liaisons entre bois : non calculée',
+      faits: [{ texte: 'Non calculée : aucune paire de bois n’est reliée dans la référence (dénominateur nul).', refs: [refV, refR] }],
       reserves: [portee],
     };
   }
@@ -70,26 +70,26 @@ export function expliquer(p: PaquetDonnees, t: Troncon): Explication {
   const exAequo = v.rang === null ? 0 : (index.parRang.get(v.rang) ?? 1) - 1;
   const refExAequo: Reference = { champ: `priorites.json › nombre d’objets au rang ${v.rang}`, valeur: String(exAequo + 1) };
   if (v.paires_perdues > 0) {
-    faits.push({ texte: `Sans cette haie, ${compte(v.paires_perdues, 'liaison')} entre bois sur ${nombre(R, 0)} ${v.paires_perdues > 1 ? 'sont coupées' : 'est coupée'} (carte de ${f.millesime}), soit ${nombre(v.valeur, 1)} %.`, refs: [refPP, refR, refV, { champ: 'priorites.json › millesime', valeur: String(f.millesime) }] });
-    faits.push({ texte: `Aucun autre chemin de haies ne ${v.paires_perdues > 1 ? 'les remplace' : 'la remplace'}.`, refs: [refPP, methode] });
+    faits.push({ texte: `Si l’on retire cette haie dans le calcul (tous ses segments), ${compte(v.paires_perdues, 'paire')} de bois sur ${nombre(R, 0)} ${v.paires_perdues > 1 ? 'ne sont plus reliées' : 'n’est plus reliée'} par le réseau cartographié en ${f.millesime}, soit ${nombre(v.valeur, 1)} %.`, refs: [refPP, refR, refV, { champ: 'priorites.json › millesime', valeur: String(f.millesime) }] });
+    faits.push({ texte: `Aucun autre chemin du réseau cartographié ne relie ${v.paires_perdues > 1 ? 'ces paires' : 'cette paire'} sans elle.`, refs: [refPP, methode] });
     if (v.rang !== null)
-      faits.push({ texte: `Rang ${v.rang} sur ${index.niveaux} ; ${exAequo === 0 ? 'seule haie à ce rang' : `${compte(exAequo, 'autre haie', 'autres haies')} au même rang`}.`, refs: [refRang, refExAequo, { champ: 'priorites.json › rangs distincts', valeur: String(index.niveaux) }] });
+      faits.push({ texte: `Rang ${v.rang} sur ${index.niveaux} niveaux (rang dense) ; ${exAequo === 0 ? 'seule haie à ce niveau' : `${compte(exAequo, 'autre haie', 'autres haies')} au même niveau`}.`, refs: [refRang, refExAequo, { champ: 'priorites.json › rangs distincts', valeur: String(index.niveaux) }] });
   } else {
-    faits.push({ texte: `Sans cette haie, aucune des ${nombre(R, 0)} liaisons entre bois n’est coupée (carte de ${f.millesime}).`, refs: [refPP, refR, refV] });
+    faits.push({ texte: `Si l’on retire cette haie dans le calcul, aucune des ${nombre(R, 0)} paires de bois reliées en ${f.millesime} n’est séparée (0, calculé).`, refs: [refPP, refR, refV] });
     if (v.rang !== null)
-      faits.push({ texte: `Dernier rang du classement (${v.rang}), partagé par ${compte(exAequo + 1, 'haie')}.`, refs: [refRang, refExAequo] });
-    reserves.push({ texte: 'Le calcul ne distingue pas une haie doublée par un autre chemin d’une haie isolée.', refs: [refPP, methode] });
+      faits.push({ texte: `Dernier niveau du classement (rang ${v.rang}), partagé par ${compte(exAequo + 1, 'haie')}.`, refs: [refRang, refExAequo] });
+    reserves.push({ texte: 'Le calcul ne distingue pas une haie doublée par un autre chemin d’une haie qui ne se trouve pas entre deux bois.', refs: [refPP, methode] });
     reserves.push({ texte: RESERVE_ZERO, refs: [refPP] });
   }
   const c = t.properties.composante_id;
   if (c !== null) {
     const r = reseauAssocie(p, c);
-    faits.push({ texte: `Elle touche, de proche en proche, ${compte(r.haies, 'haie')} et ${compte(r.bois, 'bois', 'bois')}.`, refs: [{ champ: `troncons.geojson › ${id}.composante_id`, valeur: c }, { champ: `boisements.geojson › composante_id = ${c}`, valeur: String(r.bois) }] });
+    faits.push({ texte: `Elle fait partie d’un réseau associé de ${compte(r.haies, 'haie')} et ${compte(r.bois, 'boisement')} en contact direct.`, refs: [{ champ: `troncons.geojson › ${id}.composante_id`, valeur: c }, { champ: `boisements.geojson › composante_id = ${c}`, valeur: String(r.bois) }] });
   }
   reserves.push(portee, reserveRobustesse(p));
   return {
     etat: v.paires_perdues > 0 ? 'positif' : 'nul',
-    titre: v.paires_perdues > 0 ? 'Pourquoi cette haie ressort' : 'Aucune liaison entre bois coupée',
+    titre: v.paires_perdues > 0 ? 'Pourquoi cette haie ressort' : 'Influence sur les liaisons entre bois : nulle dans ce calcul',
     faits,
     reserves,
   };
@@ -102,8 +102,14 @@ export function texteExplication(x: Explication): readonly string[] {
 
 export function sectionExplication(p: PaquetDonnees, t: Troncon): HTMLElement {
   const x = expliquer(p, t);
+  const index = indexPriorites(p);
+  const refs = [...x.faits, ...x.reserves];
+  const tableRefs = el('ol', { class: 'refs-explication' }, ...refs.map(ph =>
+    el('li', {}, el('span', {}, ph.texte), el('ul', {}, ...ph.refs.map(r => el('li', { translate: 'no' }, `${r.champ} = ${r.valeur}`))))));
   return el('section', { class: `fiche-section explication explication-${x.etat}`, 'aria-label': x.titre },
     el('h3', {}, x.titre),
     el('ul', { class: 'faits-explication' }, ...x.faits.map(f => el('li', {}, f.texte))),
-    x.reserves.length ? el('div', { class: 'reserves-explication' }, ...x.reserves.map(r => el('p', { class: 'aide' }, r.texte))) : null);
+    x.reserves.length ? el('div', { class: 'reserves-explication' }, ...x.reserves.map(r => el('p', { class: 'aide' }, r.texte))) : null,
+    el('details', {}, el('summary', {}, 'Données utilisées par chaque phrase'), tableRefs),
+    index ? blocMethode(index) : null);
 }

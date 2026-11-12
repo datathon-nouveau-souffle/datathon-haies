@@ -1,6 +1,6 @@
 import type { PaquetDonnees } from '../core/contracts/modele';
 import { chargerIndice, formaterScore, LIBELLE_INDICE, type ValeurIndice } from '../core/data/indices';
-import { celluleLiaisons, indexPriorites } from '../features/f09';
+import { celluleInfluence, indexPriorites } from '../features/f09';
 import { compte } from '../shared/format/nombres';
 import { el } from '../shared/ui';
 
@@ -55,7 +55,7 @@ export function comparaisonHaies(
           el('th', { scope: 'col' }, el('button', { type: 'button', class: 'lien-objet', 'data-id': id, 'data-comparaison-fiche': '', title: id }, nomHaie(id)))))),
         el('tbody', {},
           ligne(LIBELLE_INDICE, v => score(v?.score)),
-          ligne('Liaisons coupées si elle disparaît', (_, id) => celluleLiaisons(priorites, id) ?? 'Non calculé'),
+          ligne('Paires de boisements séparées au retrait simulé', (_, id) => celluleInfluence(priorites, id) ?? 'Non calculé'),
           ligne('Score individuel', v => score(v?.score_propre)),
           ligne('Prairies et pelouses naturelles (part)', v => score(v?.scores['prairies'])),
           ligne('Diversité des milieux (sur 1)', v => score(v?.scores['diversite'])),

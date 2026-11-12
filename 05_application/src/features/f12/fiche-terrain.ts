@@ -12,17 +12,10 @@ const CONTROLES = [
   'Maîtrise foncière et accords à vérifier',
 ];
 
-/** `grandPublic` : l’écran n’affiche que la haie, sa longueur et le gain ; identifiant, source et hypothèse restent dans la fiche téléchargée. */
-export function ficheTerrain(p: PaquetDonnees, f: FichierCandidats, c: Candidat, grandPublic = false): HTMLElement {
+export function ficheTerrain(p: PaquetDonnees, f: FichierCandidats, c: Candidat): HTMLElement {
   const details = el('details', { class: 'fiche-terrain' }, el('summary', {}, 'Préparer la visite terrain'));
   details.addEventListener('toggle', () => {
     if (!details.open || details.childElementCount > 1) return;
-    const gain = c.gain_paires === null ? 'Non calculé' : `${nombre(c.gain_paires, 0)} liaison(s) entre bois`;
-    const publiques: [string, string][] = [
-      ['Haie présente sur la carte de', String(c.source_annee)],
-      ['Longueur', longueur(c.longueur_m) ?? 'Non calculée'],
-      ['Liaisons entre bois rétablies (simulation)', gain],
-    ];
     const donnees: [string, string][] = [
       ['Identifiant du candidat', c.id],
       ['Source du tracé', `${c.source_uid} · cliché ${c.source_annee}`],
@@ -31,7 +24,7 @@ export function ficheTerrain(p: PaquetDonnees, f: FichierCandidats, c: Candidat,
       ['Gain structurel simulé', c.gain_paires === null ? 'Non calculé' : `${nombre(c.gain_paires, 0)} paire(s) de boisements reliée(s)`],
       ['Hypothèse', `Rétablissement isolé du tracé historique. Couverture calculée à ${longueur(f.parametres.tolerance_m)} près, avec un seuil strict de ${nombre(100 * f.parametres.seuil_couverture, 0)} %.`],
     ];
-    const attributs = (complet = true) => el('dl', { class: 'fiche-attributs' }, ...(complet ? donnees : publiques).flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
+    const attributs = () => el('dl', { class: 'fiche-attributs' }, ...donnees.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
     const limite = 'Le gain décrit le réseau simulé. Vérifiez sur place l’état actuel, les obstacles et la faisabilité.';
     const motif = el('textarea', { rows: '2' });
     const observations = el('textarea', { rows: '3' });
@@ -49,7 +42,7 @@ export function ficheTerrain(p: PaquetDonnees, f: FichierCandidats, c: Candidat,
       telecharger(document, 'text/html;charset=utf-8', `fiche-terrain-${c.id.replace(/[^a-zA-Z0-9_-]/g, '-')}.html`);
       statut.textContent = 'Fiche terrain téléchargée.';
     } });
-    details.append(attributs(!grandPublic), el('p', { class: 'aide' }, grandPublic ? 'Vérifiez sur place l’état actuel, les obstacles et la faisabilité.' : limite),
+    details.append(attributs(), el('p', { class: 'aide' }, limite),
       el('label', {}, 'Motif de sélection', motif),
       el('fieldset', {}, el('legend', {}, 'Points à vérifier'), ...controles.map(({ libelle, choix }) => el('label', {}, libelle, choix))),
       el('label', {}, 'Observations', observations),
