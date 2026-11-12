@@ -164,17 +164,12 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   /** Les classes cochées dans la légende de la note ne masquent les haies que dans ce mode. */
   const masqueNote = (id: string): boolean =>
     mode === 'note' && scores !== null && modeActif() && Boolean(paquet?.index.troncons.has(id)) && !scoreVisible(scores.get(id));
-  const nouvelleLegende = (titre: string, phrase: string): { d: HTMLElement; details: HTMLDetailsElement } => {
-    const d = L.DomUtil.create('div', 'legende-mailles legende-couleurs');
-    d.style.background = 'white'; d.style.padding = '8px';
-    d.style.maxWidth = 'min(280px,65vw)'; d.style.maxHeight = '45vh'; d.style.overflowY = 'auto';
-    const details = document.createElement('details');
-    details.open = true;
-    const summary = document.createElement('summary'); summary.textContent = titre; details.append(summary);
-    const texte = document.createElement('p'); texte.textContent = phrase; details.append(texte);
-    d.append(details);
-    L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
-    return { d, details };
+  /** Légende des couleurs, affichée sous les boutons radio du sélecteur (un seul encadré à droite). */
+  const nouvelleLegende = (phrase: string): { d: HTMLElement; details: HTMLElement } => {
+    const d = document.createElement('div'); d.className = 'legende-couleurs';
+    d.style.borderTop = '1px solid #ddd'; d.style.marginTop = '6px'; d.style.paddingTop = '4px';
+    const texte = document.createElement('p'); texte.textContent = phrase; texte.style.margin = '0 0 4px'; d.append(texte);
+    return { d, details: d };
   };
   const ligneLegende = (couleurPastille: string, texte: string): HTMLElement => {
     const ligne = document.createElement('div'); ligne.style.padding = '3px 0';
@@ -184,7 +179,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   };
   const legendeScores = new L.Control({ position: 'topright' });
   legendeScores.onAdd = () => {
-    const { d, details } = nouvelleLegende('Note de la haie', 'Note de 0 à 1 qui combine liaisons entre bois, prairies et diversité des milieux.');
+    const { d, details } = nouvelleLegende('Décochez une classe pour la masquer.');
     CLASSES_SCORE.forEach((c, i) => {
       const n = paquet?.troncons.filter(t => t.properties.nature === 'haie' && classeScore(scores?.get(t.properties.id)) === i).length ?? 0;
       if (i === CLASSES_SCORE.length - 1 && n === 0) return;
@@ -194,14 +189,14 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       const swatch = document.createElement('span'); swatch.textContent = ' ● '; swatch.style.color = c.couleur; swatch.setAttribute('aria-hidden', 'true');
       label.append(input, swatch, document.createTextNode(`${c.nom} (${fmt(n)})`)); details.append(label);
     });
-    const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Afficher toutes les classes';
+    const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Tout afficher';
     reset.addEventListener('click', () => { CLASSES_SCORE.forEach((_, i) => classesActives.add(i)); details.querySelectorAll('input').forEach(x => (x.checked = true)); changementsScores.dispatchEvent(new Event('change')); });
     details.append(reset);
     return d;
   };
   const legendeLiaisons = new L.Control({ position: 'topright' });
   legendeLiaisons.onAdd = () => {
-    const { d, details } = nouvelleLegende('Liaisons coupées si elle disparaît', `Liaisons entre bois coupées si cette haie disparaît (sur ${fmt(liaisons?.reference ?? 0)} dans la zone).`);
+    const { d, details } = nouvelleLegende(`Sur ${fmt(liaisons?.reference ?? 0)} liaisons entre bois dans la zone.`);
     liaisons?.classes.classes.forEach((c, i) => details.append(ligneLegende(c.couleur, i === 0 ? `${c.nom} (${fmt(liaisons!.effectifs[0]!)} haies)` : `${c.nom} liaisons (${fmt(liaisons!.effectifs[i]!)} haies)`)));
     if (liaisons?.nonCalcule) details.append(ligneLegende(COULEUR_NON_CALCULE, `non calculé (${fmt(liaisons.nonCalcule)} haies)`));
     return d;
@@ -210,6 +205,7 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
   const controleMode = new L.Control({ position: 'topright' });
   let formeMode: HTMLElement | null = null;
   let aideMode: HTMLElement | null = null;
+  let zoneLegende: HTMLElement | null = null;
   const MODES: readonly (readonly [ModeCouleur, string])[] = [['note', 'Note de la haie'], ['liaisons', 'Liaisons coupées si elle disparaît']];
   const majSelecteur = (): void => {
     if (!formeMode || !aideMode) return;
@@ -230,7 +226,9 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
       label.append(input, document.createTextNode(` ${libelle}`)); f.append(label);
     }
     const aide = document.createElement('p'); aide.setAttribute('role', 'status'); aide.style.margin = '4px 0 0'; aide.hidden = true; f.append(aide);
-    d.append(f); formeMode = f; aideMode = aide;
+    zoneLegende = document.createElement('div');
+    d.style.maxHeight = '60vh'; d.style.overflowY = 'auto';
+    d.append(f, zoneLegende); formeMode = f; aideMode = aide;
     L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
     majSelecteur();
     return d;
@@ -303,10 +301,10 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     for (const c of dessus) c.bringToFront();
   };
   const majLegendes = (): void => {
-    legendeScores.remove(); legendeLiaisons.remove();
-    if (!modeActif()) return;
-    if (mode === 'liaisons') { if (liaisons) legendeLiaisons.addTo(carte); }
-    else if (scores) legendeScores.addTo(carte);
+    zoneLegende?.replaceChildren();
+    if (!modeActif() || !zoneLegende) return;
+    if (mode === 'liaisons') { if (liaisons) zoneLegende.append(legendeLiaisons.onAdd!(carte)); }
+    else if (scores) zoneLegende.append(legendeScores.onAdd!(carte));
   };
 
   const port: CarteInteractive = {
@@ -377,9 +375,6 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     },
     afficherMailles(mailles,avant) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
-      legendeGrille=new L.Control({position:'bottomleft'});
-      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 · Longueur de haies dessinée en 2016 : plus en vert, moins en brun, identique en gris. Pointillés : partie du carré comparée.`;return d;};
-      legendeGrille.addTo(carte);
       grille.addLayer(L.geoJSON(mailles as unknown as GeoJSON.FeatureCollection,{
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
@@ -423,9 +418,6 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         {interactive:false,style:{color:couleur('--map-candidat'),weight:5,opacity:1,dashArray:''}});
       if (vue === 'apres') {
         restaurationLayer.addLayer(couche).addTo(carte);
-        legendeRestauration=new L.Control({position:'topleft'});
-        legendeRestauration.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-restauration');d.textContent='Avec la liaison historique : trait plein ajouté au réseau 2016. Scénario calculé, pas un état observé.';return d;};
-        legendeRestauration.addTo(carte);
       }
       if (cadrer && couche.getBounds().isValid()) ajuster(couche.getBounds(), {padding:[48,48],maxZoom:16});
     },

@@ -54,7 +54,7 @@ test('fiche réelle → source et licence ; définitions identiques à l’ongle
 
 test('les sources des couches restent accessibles depuis le panneau Sources', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByText('Légende des couches', { exact: true })).toBeVisible();
+  await expect(page.getByText('Couches affichées', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sources des couches', exact: true })).toHaveCount(0);
   await ouvrirPanneau(page, 'sources');
   await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();

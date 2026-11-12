@@ -6,7 +6,6 @@ import { compte, longueur } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
 import { encadre } from '../../shared/ui/lecture';
 import { resumerCandidats } from '../f12';
-import { ficheTerrain } from '../f12/fiche-terrain';
 import { scenariosRestauration } from './index';
 
 export interface ActionsRestaurationPublique {
@@ -43,8 +42,7 @@ export function restaurationPublique(p: PaquetDonnees, actifId: string | null, d
       el('p', { class: 'lecture-resultat' }, titreCarteRestauration(s)),
       el('div', { class: 'rangee' },
         bouton({ libelle: 'Montrer sur la carte', presse: actif, surClic: () => actions.montrer(s.id) }),
-        bouton({ libelle: choisi ? 'Dans ma sélection' : 'Ajouter à ma sélection', variante: 'discret', presse: choisi, surClic: () => { if (!choisi) actions.ajouterSelection(s.id); } })),
-      ext.etat === 'disponible' && s.candidat ? ficheTerrain(p, ext.donnees, s.candidat, true) : null);
+        bouton({ libelle: choisi ? 'Dans ma sélection' : 'Ajouter à ma sélection', variante: 'discret', presse: choisi, surClic: () => { if (!choisi) actions.ajouterSelection(s.id); } })));
   });
   return encadre('Haies anciennes à rétablir',
     el('p', {}, 'Haies présentes sur les cartes anciennes, absentes en 2016.'),

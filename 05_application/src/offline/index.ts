@@ -25,11 +25,11 @@ const marquer = (v: boolean): void => { try { if (v) sessionStorage.setItem(CLE_
 const marque = (): boolean => { try { const t = Number(sessionStorage.getItem(CLE_REOUVRIR)); return t > 0 && Date.now() - t < 15_000; } catch { return false; } };
 
 export function panneauHorsLigne(): HTMLElement {
-  const statut = el('p', { class: 'etat-offline', role: 'status' }, 'Copie hors ligne non préparée. Une première ouverture nécessite les fichiers.');
+  const statut = el('p', { class: 'etat-offline', role: 'status' }, 'Pas encore de copie hors connexion.');
   const info = el('p', { class: 'aide' });
   const retour = el('div');
   const panneau = el('details', { class: 'hors-ligne' }, el('summary', {}, 'Consulter hors connexion'), statut,
-    el('p', { class: 'aide' }, 'Prépare le pilote, ses sources et les clichés historiques embarqués. La copie reste disponible après coupure ; le fond IGN facultatif nécessite une connexion. Une mise à jour recharge l’application et conserve les sélections compatibles.'), info);
+    el('p', { class: 'aide' }, 'Enregistre l’application et ses données dans ce navigateur pour l’utiliser sans internet. Le fond de carte IGN demande une connexion.'), info);
   const possible = 'serviceWorker' in navigator && 'caches' in globalThis && isSecureContext;
   const actualiser = async (): Promise<void> => {
     try {
@@ -83,7 +83,7 @@ export function panneauHorsLigne(): HTMLElement {
   } });
   effacer.disabled = !possible;
   panneau.append(el('div', { class: 'actions-export' }, preparer, effacer), retour);
-  if (!possible) info.textContent = 'Préparation web indisponible ici. Le paquet local se lance avec Python sur localhost ; aucune installation de bibliothèque n’est nécessaire.';
+  if (!possible) info.textContent = 'Copie hors connexion indisponible depuis cette adresse.';
   else void fetch(new URL('offline-manifest.json', base())).then(r => r.ok ? r.json() as Promise<ManifesteOffline> : null).then(m => {
     if (m) info.textContent = `${m.fichiers.length} fichiers embarqués, ${mo(m.octets)} à stocker. Paquet local également disponible à la livraison.`;
   }).catch(() => { info.textContent = 'Poids de la copie indisponible ; utilisez un build de production pour préparer le hors ligne.'; });

@@ -21,7 +21,7 @@ describe.skipIf(!existsSync(dossier+'restaurations.json'))('C1 réel : liaisons 
     const r=await charger(); if(r.etat!=='pret') throw Error(r.etat); const p=r.paquet;
     const x=expliquer(p,p.index.troncons.get('drealnorm_haies_n2000_fr2502014_2016_l_061:6271')!);
     const reserves=x.reserves.map(y=>y.texte).join(' ');
-    expect(reserves).toContain('sensible aux raccords'); expect(reserves).not.toContain('pas encore évaluée');
+    expect(reserves).toContain('Classement fragile'); expect(reserves).not.toContain('non évaluée');
     expect(x.reserves.flatMap(y=>y.refs).some(ref=>ref.valeur==='sensible')).toBe(true);
   });
   it('conserve le catalogue D01 et exporte la géométrie historique avec la bonne métrique',async()=>{

@@ -16,12 +16,12 @@ describe('F10 — explications déterministes', () => {
     const p = await charger('valid/priorites');
     const x = expliquer(p, p.index.troncons.get('fixture_haies:0')!);
     expect(x.etat).toBe('positif');
-    expect(x.faits[0]!.texte.replace(/\s/gu, ' ')).toContain('1 paire de bois sur 1 n’est plus reliée');
+    expect(x.faits[0]!.texte.replace(/\s/gu, ' ')).toContain('1 liaison entre bois sur 1 est coupée');
     expect(x.faits[0]!.refs.map(r => r.valeur)).toEqual(['1', '1', '100', '2016']);
     expect(x.faits[1]!.texte).toContain('Aucun autre chemin');
-    expect(x.faits[2]!.texte.replace(/\s/gu, ' ')).toContain('1 autre haie au même niveau');
+    expect(x.faits[2]!.texte.replace(/\s/gu, ' ')).toContain('1 autre haie au même rang');
     for (const ph of [...x.faits, ...x.reserves]) expect(ph.refs.length, ph.texte).toBeGreaterThan(0);
-    expect(x.reserves.map(r => r.texte).join(' ')).toContain('D03');
+    expect(x.reserves.map(r => r.texte).join(' ')).toContain('Fiabilité du classement non évaluée');
     expect(texteExplication(x).join(' ')).not.toMatch(/espèces? (sauv|protég)/);
   });
 
@@ -31,7 +31,7 @@ describe('F10 — explications déterministes', () => {
       const x = expliquer(p, p.index.troncons.get(id)!);
       expect(x.etat).toBe('nul');
       const t = texteExplication(x).join(' ');
-      expect(t).toContain('0, calculé');
+      expect(t).toContain('aucune des 1 liaisons entre bois n’est coupée');
       expect(t).toContain('ne signifie pas qu’une haie est sans intérêt écologique');
       expect(t).not.toContain('Aucun autre chemin');
     }
@@ -41,7 +41,7 @@ describe('F10 — explications déterministes', () => {
     const p = await charger('valid/priorites');
     const x = expliquer(p, p.index.troncons.get('fixture_haies:5')!);
     expect(x.etat).toBe('non_calcule');
-    expect(texteExplication(x).join(' ')).not.toMatch(/\d+ paires? de bois sur/);
+    expect(texteExplication(x).join(' ')).not.toMatch(/\d+ liaisons? entre bois sur/);
   });
 
   it('paquet sans priorités : indisponible avec la raison', async () => {

@@ -16,7 +16,6 @@ test('grille descriptive : valeurs, bord, période et retrait sans perdre la fic
  await expect(details).toContainText('1947 :');await expect(details).toContainText('2016 :');
  await page.getByRole('checkbox',{name:'Afficher les différences par maille'}).check();
  const canvas = page.locator('.leaflet-overlay-pane canvas');
- await expect(page.locator('.legende-mailles').filter({hasText:'Longueur de haies dessinée'})).toContainText('1947 → 2016');
  if (isMobile) await voirCarte(page);
  const grilleAvecSelection = await canvas.screenshot();
  await page.screenshot({path:info.outputPath('mailles.png')});

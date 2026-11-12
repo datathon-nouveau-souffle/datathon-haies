@@ -16,19 +16,19 @@ export interface Definition {
 
 export const DEFINITIONS = {
   troncon: {
-    terme: 'Tronçon',
-    definition: 'Un objet linéaire du jeu source, gardé entier (pas de découpe aux croisements).',
-    interpretation: 'Un tronçon peut couvrir plusieurs portions de haie reliées ; deux haies qui se croisent restent deux objets.',
+    terme: 'Haie (tronçon)',
+    definition: 'Une ligne de la carte source, gardée entière.',
+    interpretation: 'Deux haies qui se croisent restent deux objets.',
   },
   longueur_m: {
     terme: 'Longueur',
-    definition: 'Longueur géométrique du tronçon, calculée par le producteur en Lambert 93 (EPSG:2154).',
-    interpretation: 'Mesure du tracé numérisé, pas du linéaire réellement planté ; arrondie à l’affichage, exacte dans l’export.',
+    definition: 'Longueur du tracé sur la carte, en mètres.',
+    interpretation: 'Arrondie à l’écran, exacte dans l’export.',
   },
   surface_m2: {
     terme: 'Surface',
-    definition: 'Surface du polygone de boisement, calculée en Lambert 93 (EPSG:2154).',
-    interpretation: 'Emprise cartographiée au millésime de référence, pas une surface forestière actuelle.',
+    definition: 'Surface du bois sur la carte.',
+    interpretation: 'Elle décrit la carte de référence, pas forcément le bois actuel.',
   },
   composante_id: {
     terme: 'Composante de réseau',
@@ -36,9 +36,9 @@ export const DEFINITIONS = {
     interpretation: 'Deux objets séparés de quelques mètres sont dans des composantes différentes : c’est un diagnostic de contacts, pas une connectivité écologique validée.',
   },
   influence_paires_bois: {
-    terme: 'Influence sur les liaisons entre bois',
-    definition: 'Paires de bois qui ne sont plus reliées par le réseau cartographié quand le calcul retire tous les segments d’une haie, en % des paires reliées dans la référence 2016 (méthode D01 « influence_paires_bois_v1 »).',
-    interpretation: 'Mesure structurelle de contacts exacts, sans distance de déplacement ni qualité d’habitat ; ce n’est pas un dPC. « 0 (calculé) » ne signifie pas une haie sans intérêt écologique. Ne pas présenter ce classement comme robuste : sa sensibilité aux raccords (D03) est restituée à part (F17).',
+    terme: 'Liaisons coupées si elle disparaît',
+    definition: 'Nombre de liaisons entre bois perdues quand on retire la haie de la carte de 2016, aussi donné en % de toutes les liaisons.',
+    interpretation: 'Seuls les contacts sur la carte comptent, pas les déplacements réels des espèces. Zéro ne veut pas dire « haie inutile ».',
   },
   dpc: {
     terme: 'Indicateur de connectivité (dPC)',
@@ -59,11 +59,11 @@ export const DEFINITIONS = {
 export type CleDefinition = keyof typeof DEFINITIONS;
 
 /** Couches affichables et leur libellé. Le fond IGN n’est pas dans le paquet : sa source est embarquée ici. */
-export const COUCHES: Readonly<Record<string, string>> = { troncons: 'Haies (tronçons)', boisements: 'Boisements', routes:'Routes (contexte)', hydrographie:'Hydrographie (contexte)' };
+export const COUCHES: Readonly<Record<string, string>> = { troncons: 'Haies', boisements: 'Bois', routes:'Routes', hydrographie:'Cours d’eau' };
 
 export const SOURCE_FOND_IGN: Source = {
   source_id: 'fond-ign',
-  titre: 'Plan IGN v2 (fond de carte activé au démarrage en ligne)',
+  titre: 'Plan IGN v2 (fond de carte)',
   producteur: 'IGN, Géoplateforme',
   licence: 'Licence Ouverte 2.0',
   statut: 'controlee',
@@ -150,7 +150,7 @@ export function vueSources(p: PaquetDonnees): HTMLElement {
     ...c.sources.map(blocSource),
     blocSource(SOURCE_FOND_IGN),
     el('h3', { id: 'titre-definitions' }, 'Définitions'),
-    blocDefinitions(undefined, true),
+    blocDefinitions(['troncon', 'longueur_m', 'surface_m2', 'influence_paires_bois'], true),
   );
 }
 
@@ -165,7 +165,7 @@ function blocSourcePublic(s: Source): HTMLElement {
     ['Année de la carte', s.millesime === null ? 'non précisée' : String(s.millesime)],
     ['Récupération', s.date_recuperation ?? 'non précisée'],
   ];
-  if (s.couches?.length) lignes.push(['Couches', s.couches.map(c => (COUCHES[c] ?? c).replace(' (tronçons)', '')).join(', ')]);
+  if (s.couches?.length) lignes.push(['Couches', s.couches.map(c => (COUCHES[c] ?? c)).join(', ')]);
   const dl = el('dl', { class: 'fiche-attributs' });
   for (const [k, v] of lignes) dl.append(el('dt', {}, k), el('dd', { translate: 'no' }, v));
   return el('article', { class: 'source', id: ancre('source', s.source_id), tabindex: '-1' },
@@ -179,7 +179,7 @@ export function vueSourcesPublic(p: PaquetDonnees): HTMLElement {
   return el('section', { class: 'sources', 'aria-labelledby': 'titre-sources' },
     el('h3', { id: 'titre-sources' }, 'Sources des données'),
     c.alerte ? el('p', { class: 'etat etat--erreur', role: 'note' }, c.alerte) : null,
-    c.couchesSansSource.length ? el('p', { class: 'etat etat--erreur', role: 'note' }, `Source non documentée pour : ${c.couchesSansSource.map(x => (COUCHES[x] ?? x).replace(' (tronçons)', '')).join(', ')}.`) : null,
+    c.couchesSansSource.length ? el('p', { class: 'etat etat--erreur', role: 'note' }, `Source non documentée pour : ${c.couchesSansSource.map(x => (COUCHES[x] ?? x)).join(', ')}.`) : null,
     ...c.sources.map(blocSourcePublic),
     blocSourcePublic(SOURCE_FOND_IGN),
     el('p', { class: 'precaution' }, 'Aucune donnée n’a été contrôlée sur le terrain.'));

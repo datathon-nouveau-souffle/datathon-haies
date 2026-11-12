@@ -3,7 +3,7 @@ import { ouvrirPanneau } from '../../aide-navigateur';
 test('historique réel : états synchronisés, dates brutes, sélection annulée et cadrage conservé',async({page},info)=>{
  await page.goto('/');
  await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années',{exact:true}).click();
- const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
+ const q=page.getByRole('combobox',{name:'Rechercher une commune'});
  await ouvrirPanneau(page,'explorer');await q.fill('drealnorm_haies_n2000_fr2502014_2016_l_061:1');await q.press('Enter');
  await expect(page.locator('.fiche-titre')).toBeVisible();
  const pane=page.locator('.leaflet-map-pane');

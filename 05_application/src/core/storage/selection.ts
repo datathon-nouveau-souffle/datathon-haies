@@ -20,7 +20,7 @@ export function creerPersistance(acces:()=>Pick<Storage,'getItem'|'setItem'>=()=
  charger(p:PaquetDonnees):SelectionLocale&{message:string} {
   try {
    if(!lu){registre=lire(acces().getItem(CLE_SELECTION));lu=true;}
-   const e=registre.jeux[identite(p)];if(!e)return {...vide(),message:'Sélection locale à ce jeu ; sauvegarde sur cet ordinateur uniquement.'};
+   const e=registre.jeux[identite(p)];if(!e)return {...vide(),message:'Votre sélection reste sur cet ordinateur.'};
    if(e.version!==version(p))return {...vide(),message:`Ancienne version : références non réattribuées (${[...e.objets,...e.scenarios].join(', ')}). Ajoutez une nouvelle sélection pour remplacer cette sauvegarde.`};
    return {objets:[...new Set(e.objets)],scenarios:[...new Set(e.scenarios)],message:'Sélection restaurée pour ce jeu et cette version.'};
   }catch {return {...vide(),message:'Sauvegarde absente, incompatible ou stockage refusé : sélection temporaire disponible. Les anciennes données ne sont pas réattribuées.'};}
