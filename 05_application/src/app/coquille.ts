@@ -48,7 +48,7 @@ export const LIGNES_MAX = 200;
 const LIBELLES_NATURE: Record<Nature, string> = { haie: 'Haies', CR: 'Croissillons', ZB: 'Haies devenues friches' };
 const LIBELLES_ETAT: Record<EtatTroncon, string> = { existant: 'Existants', candidat_restauration: 'Candidats à restaurer' };
 const MESSAGES_FOND: Record<EtatFond, string> = {
-  inactif: 'Sans fond de carte : aucune requête externe.',
+  inactif: '',
   chargement: 'Chargement du fond IGN…',
   affiche: 'Fond : Plan IGN v2.',
   indisponible: 'Fond IGN indisponible : les haies et boisements restent affichés.',
@@ -471,7 +471,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           rendrePuces();
           const prio = indexPriorites(p);
           carte?.mettreEnEvidence?.(active && prio ? new Set(p.troncons.filter(t => effetDe(prio, t.properties.id) === 'positif').map(t => t.properties.id)) : null,
-            `Trait épais orangé : haie dont le retrait calculé sépare au moins une paire de bois (${p.version.millesime}). Autres haies : effet nul ou non calculé, pas « sans intérêt ».`);
+            'Trait épais orangé : haie qui, retirée, coupe au moins une liaison entre bois.');
         },
       }));
     }
@@ -484,7 +484,7 @@ export function mountCoquille(root: HTMLElement, valeur: string, base = location
           rendrePuces();
           const cands = ext.etat === 'disponible' ? ext.donnees.candidats.map(c => ({ id: c.id, statut: c.statut, geometry: c.geometry })) : null;
           carte?.afficherCandidats?.(actif && cands ? cands : null,
-            `Tirets : tracés d’anciens clichés peu couverts aujourd’hui (${p.version.millesime}). Indices à examiner, pas des disparitions prouvées.`);
+            'Tirets : anciennes haies peu présentes aujourd’hui.');
         },
         montrer: id => { montrerCarte(); carte?.montrerCandidat?.(id); },
       }));

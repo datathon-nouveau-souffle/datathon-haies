@@ -112,7 +112,6 @@ test('recette réelle : sélection + scénario → JSON, CSV et impression ident
   await expect(pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' })).toHaveValue('');
   await expect(page.locator('.pied')).toContainText('Ma sélection : 3');
   if (isMobile) await voirCarte(page);
-  await expect(page.locator('.legende-restauration')).toHaveCount(0);
   expect(erreurs).toEqual([]);
 });
 
@@ -139,7 +138,7 @@ test('recette réelle : changement de millésime avec fiche, sélection et scén
   expect(erreurs).toEqual([]);
 });
 
-test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et retour', async ({ page, isMobile }) => {
+test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et retour', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.zone-haies button.lien-objet').first()).toBeVisible();
   const atteindre = async (cible: import('@playwright/test').Locator, touche: 'Tab' | 'Shift+Tab' = 'Tab', max = 120) => {
@@ -164,7 +163,6 @@ test('recette réelle au clavier seul : recherche, fiche, scénario, bascule et 
   await page.keyboard.press('Space');
   await expect(page.locator('.etat-scenario')).toContainText('1 liaison historique ajoutée');
   await expect(page.getByRole('button', { name: 'Avec la liaison', exact: true })).toBeFocused();
-  if (!isMobile) await expect(page.locator('.legende-restauration')).toBeVisible();
   const focusVisible = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle !== 'none' || getComputedStyle(document.activeElement!).boxShadow !== 'none');
   expect(focusVisible).toBe(true);
 });

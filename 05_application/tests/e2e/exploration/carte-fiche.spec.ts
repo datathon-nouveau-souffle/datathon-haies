@@ -122,7 +122,6 @@ test('fond distant : aucune requête par défaut ; bloqué → message, couches 
   await ouvrir(page);
   await montrerCarte(page, isMobile);
   expect(externes).toEqual([]);
-  await expect(page.getByText('Sans fond de carte : aucune requête externe.')).toBeVisible();
   await page.getByRole('button', { name: 'Fond IGN' }).click();
   await expect(page.getByText('Fond IGN indisponible : les haies et boisements restent affichés.')).toBeVisible();
   await expect(page.locator('.leaflet-overlay-pane canvas')).toBeVisible();

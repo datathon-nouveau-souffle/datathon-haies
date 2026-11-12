@@ -57,13 +57,11 @@ test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le 
   await expect(pan.getByRole('button', {name:'Scénario dans ma sélection'})).toBeVisible();
   await page.screenshot({path:info.outputPath('c1-scenario-reel.png')});
   if(isMobile)await voirCarte(page);
-  await expect(page.locator('.legende-restauration')).toBeVisible();
   await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
   await page.screenshot({path:info.outputPath('c1-scenario-carte.png')});
   if (isMobile) await revenirAuPanneau(page);
   await ouvrirPanneau(page,'restaurer');await pan.getByRole('button', {name:'Référence',exact:true}).click();
   await expect(pan.locator('.etat-scenario')).toContainText('la liaison n’est pas dessinée');
-  await expect(page.locator('.legende-restauration')).toHaveCount(0);
   await pan.getByRole('button', {name:'Remettre à zéro'}).click();
   await expect(choix).toHaveValue('');
   if (isMobile) await voirCarte(page);
@@ -84,7 +82,6 @@ test('scénario choisi avant le chargement de la carte : tracé et cadrage appli
   await pan.getByRole('button', { name: 'Avec la liaison', exact: true }).click();
   await expect(page.locator('.leaflet-container')).toHaveCount(0);
   liberer();
-  await expect(page.locator('.legende-restauration')).toBeVisible();
   await expect(page.locator('.leaflet-control-scale-line').first()).not.toContainText('km');
 });
 

@@ -6,7 +6,6 @@ import type { PaquetDonnees } from '../../core/contracts/modele';
 import type { Candidat, FichierCandidats, StatutCandidat } from '../../core/contracts/v0_3';
 import { compte, longueur, nombre } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
-import { ficheTerrain } from './fiche-terrain';
 import { entreesFonction } from '../f22';
 
 export const LIBELLE_STATUT: Record<StatutCandidat, string> = {
@@ -59,7 +58,7 @@ export interface ActionsCandidats {
   readonly montrer: (id: string) => void;
 }
 
-const ligneCandidat = (p: PaquetDonnees, f: FichierCandidats, c: Candidat, actions: ActionsCandidats): HTMLElement => {
+const ligneCandidat = (_p: PaquetDonnees, _f: FichierCandidats, c: Candidat, actions: ActionsCandidats): HTMLElement => {
   const details = el('details', { class: `candidat candidat-${c.statut}` },
     el('summary', {}, `${LIBELLE_STATUT[c.statut]} — ${longueur(c.longueur_m)} (source ${c.source_annee})`));
   const dl = el('dl', { class: 'fiche-attributs' });
@@ -73,7 +72,6 @@ const ligneCandidat = (p: PaquetDonnees, f: FichierCandidats, c: Candidat, actio
   if (c.raison !== null) lignes.push(['Raison', c.raison]);
   for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
   details.append(dl, el('div', { class: 'rangee' }, bouton({ libelle: 'Montrer sur la carte', variante: 'discret', surClic: () => actions.montrer(c.id) })));
-  if (c.statut !== 'exclu') details.append(ficheTerrain(p, f, c));
   return details;
 };
 

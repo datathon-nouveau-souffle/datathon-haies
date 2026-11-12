@@ -377,9 +377,6 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
     },
     afficherMailles(mailles,avant) {
       grille.clearLayers();grille.remove();legendeGrille?.remove();legendeGrille=null;if(!mailles)return;
-      legendeGrille=new L.Control({position:'bottomleft'});
-      legendeGrille.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles');d.textContent=`Linéaire cartographié ${avant} → 2016 · Longueur de haies dessinée en 2016 : plus en vert, moins en brun, identique en gris. Pointillés : partie du carré comparée.`;return d;};
-      legendeGrille.addTo(carte);
       grille.addLayer(L.geoJSON(mailles as unknown as GeoJSON.FeatureCollection,{
         style:f=>{const p=f!.properties as {longueurs_m:Record<string,number>;couverture:string};const delta=p.longueurs_m['2016']!-p.longueurs_m[avant]!;return {color:'#5f6f68',weight:1,dashArray:p.couverture==='partielle'?'4 3':'',fillColor:delta<0?'#b38a79':delta>0?'#8faea0':'#eceee9',fillOpacity:0.45};},
         onEachFeature:(f,l)=>l.on('click',()=>options.surClicMaille?.(String(f.properties['id'])))
@@ -423,9 +420,6 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte): Carte
         {interactive:false,style:{color:couleur('--map-candidat'),weight:5,opacity:1,dashArray:''}});
       if (vue === 'apres') {
         restaurationLayer.addLayer(couche).addTo(carte);
-        legendeRestauration=new L.Control({position:'topleft'});
-        legendeRestauration.onAdd=()=>{const d=L.DomUtil.create('div','legende-mailles legende-restauration');d.textContent='Avec la liaison historique : trait plein ajouté au réseau 2016. Scénario calculé, pas un état observé.';return d;};
-        legendeRestauration.addTo(carte);
       }
       if (cadrer && couche.getBounds().isValid()) ajuster(couche.getBounds(), {padding:[48,48],maxZoom:16});
     },
