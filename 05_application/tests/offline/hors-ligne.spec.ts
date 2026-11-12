@@ -68,9 +68,9 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   const [d]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger le CSV'}).click()]);
   expect((await d.path())).toBeTruthy();
   // Les résultats réels C1 font aussi partie de la copie intégrale vérifiée.
-  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Sensibilité aux raccords',{exact:true}).click();
+  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Le classement est-il fiable ?',{exact:true}).click();
   await expect(page.locator('.etat-sensibilite')).toContainText('Classement sensible');
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne',{exact:true}).click();
   const choix = page.getByRole('combobox',{name:'Choisir un scénario de restauration'});
   await expect(choix.locator('option')).toHaveCount(14);
   await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
@@ -104,16 +104,16 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await expect(page.locator('.etat-offline')).toContainText('coupé');
   await expect(page.locator('.banniere-fictive')).toHaveCount(0);
   await voirCarte(page);
-  await page.getByText('Légende des couches',{exact:true}).click();
-  await page.getByRole('button',{name:'Afficher Routes (contexte)',exact:true}).click();
+  await page.getByText('Couches affichées',{exact:true}).click();
+  await page.getByRole('button',{name:'Afficher Routes',exact:true}).click();
   await page.getByRole('button',{name:'Afficher Hydrographie (contexte)',exact:true}).click();
-  const q=page.getByRole('combobox',{name:'Rechercher une commune ou un identifiant exact'});
+  const q=page.getByRole('combobox',{name:'Rechercher une commune'});
   await ouvrirPanneau(page,'explorer');await q.fill(TETE); await q.press('Enter');
   await expect(page.locator('.fiche-titre')).toContainText(TETE);
   await expect(page.locator('.zone-fiche')).toContainText('280 paires de bois sur 2 719');
   await page.getByRole('button',{name:'Ajouter à ma sélection'}).click();
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne',{exact:true}).click();
   const pan=page.locator('details.scenarios');
   await pan.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption(S);
   await pan.getByRole('button',{name:'Avec la liaison',exact:true}).click();
@@ -132,7 +132,7 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await pan.getByRole('button',{name:'Remettre à zéro'}).click();
   await expect(pan.getByRole('combobox',{name:'Choisir un scénario de restauration'})).toHaveValue('');
   await page.reload();
-  await expect(page.locator('.pied')).toContainText('Ma sélection : 2');
+  await expect(page.locator('nav.rail button[data-panneau="selection"]')).toContainText('2');
   expect(echecs).toEqual([]);
 });
 
@@ -143,7 +143,7 @@ test('scénario fictif hors ligne : bascule, remise à zéro et fiche HTML expor
   await context.setOffline(true);
   await page.goto(origine+'/?paquet=essai/valid/complet/');
   await expect(page.locator('.banniere-fictive')).toBeVisible();
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne',{exact:true}).click();
   await page.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption('fixture_restauration_0');
   await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(page.locator('.etat-scenario')).toContainText('pas un état observé');

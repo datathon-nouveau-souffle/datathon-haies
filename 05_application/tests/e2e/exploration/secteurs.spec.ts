@@ -3,7 +3,7 @@ import { servirFixtures, ouvrirPanneau, voirCarte, revenirAuPanneau } from '../.
 
 test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async ({ page }, info) => {
   await servirFixtures(page); await page.goto('/?paquet=essai/valid/secteurs/');
-  const recherche = page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true });
+  const recherche = page.getByRole('combobox', { name: 'Rechercher une commune', exact:true });
   await ouvrirPanneau(page,'explorer');await recherche.fill('ecole');
   await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(2);
   await recherche.press('ArrowDown'); await recherche.press('ArrowDown'); await recherche.press('Enter');
@@ -13,7 +13,7 @@ test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async (
   await expect(chiffres).toContainText('0');
   await expect(page.getByText('Aucun tronçon ne correspond', { exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('secteur-partiel.png') });
-  await page.getByRole('button', { name: 'Revenir aux chiffres du pilote' }).click();
+  await page.getByRole('button', { name: 'Revenir à toute la zone' }).click();
   await expect(chiffres).toContainText('Pilote fictif');
   await ouvrirPanneau(page,'explorer');await recherche.fill('École'); await recherche.press('Escape');
   await expect(page.getByRole('listbox').getByRole('option')).toHaveCount(0);
@@ -34,7 +34,7 @@ test('statistiques réelles indépendantes du zoom et retour au pilote', async (
   await page.getByRole('button', { name: 'Zoom avant' }).click();
   if (isMobile) await revenirAuPanneau(page);
   expect(await chiffres.textContent()).toBe(avant);
-  await ouvrirPanneau(page,'explorer');await page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact', exact:true }).fill('61002');
+  await ouvrirPanneau(page,'explorer');await page.getByRole('combobox', { name: 'Rechercher une commune', exact:true }).fill('61002');
   const options = page.getByRole('listbox').getByRole('option');
   await expect(options).toHaveCount(1);
   await options.first().click();

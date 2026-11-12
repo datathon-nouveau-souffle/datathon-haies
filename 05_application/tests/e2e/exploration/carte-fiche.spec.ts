@@ -107,7 +107,7 @@ test('retour au cadrage initial après déplacement au clavier', async ({ page, 
   await page.keyboard.press('Equal');
   await page.waitForTimeout(400);
   expect(await transformCarte(page)).not.toBe(initial);
-  await page.getByRole('button', { name: 'Recentrer sur le pilote' }).click();
+  await page.getByRole('button', { name: 'Recentrer la carte' }).click();
   await page.waitForTimeout(500);
   await expect(page.locator('.leaflet-control-scale-line')).toBeVisible();
   // Le cadrage initial est retrouvé : la haie est de nouveau à la position calculée pour ce cadrage.
@@ -135,7 +135,7 @@ test('réseau associé et sélection personnelle depuis la fiche', async ({ page
   await liste(page).getByRole('button', { name: 'fixture_haies:4', exact:true }).click();
   await page.getByRole('button', { name: 'Ajouter à ma sélection' }).click();
   await expect(page.getByRole('button', { name: 'Retirer de ma sélection' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('Ma sélection : 1')).toBeVisible();
+  await expect(page.locator('nav.rail button[data-panneau="selection"]')).toContainText('1');
   await page.locator('.fiche-flottante').getByRole('tab',{name:'Expert',exact:true}).click();
   await page.getByRole('button', { name: 'Voir le réseau associé' }).click();
   await expect(liste(page).locator('tbody tr')).toHaveCount(1);
@@ -154,7 +154,7 @@ test('captures du parcours (bureau et mobile)', async ({ page, isMobile }, info)
 test('la légende affiche et masque indépendamment les haies et les croissillons', async ({ page, isMobile }) => {
   await ouvrir(page);
   await montrerCarte(page, isMobile);
-  await page.getByText('Légende des couches', { exact: true }).click();
+  await page.getByText('Couches affichées', { exact: true }).click();
   const canvas = page.locator('.leaflet-overlay-pane canvas');
   const tous = await canvas.screenshot();
   const haies = page.getByRole('button', { name: 'Masquer Haies', exact: true });

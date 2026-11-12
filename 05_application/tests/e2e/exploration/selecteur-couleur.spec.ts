@@ -13,7 +13,7 @@ test('sélecteur de couleur : bascule, légende, persistance et désactivation h
   await liaisons.check();
   await expect(liaisons).toBeChecked();
   const legende = page.locator('.legende-couleurs');
-  await expect(legende).toContainText('Liaisons coupées si elle disparaît');
+  await expect(legende).toContainText('liaisons entre bois dans la zone');
   await expect(legende).toContainText('21 et plus');
   await expect(legende).toBeVisible();
 
@@ -23,7 +23,7 @@ test('sélecteur de couleur : bascule, légende, persistance et désactivation h
   await expect(liaisons).toBeChecked();
 
   await note.check();
-  await expect(legende).toContainText('Note de la haie');
+  await expect(legende).toContainText('Très élevé');
 
   // 1947 et 2010 : sélecteur désactivé avec explication.
   await ouvrirPanneau(page, 'historique');

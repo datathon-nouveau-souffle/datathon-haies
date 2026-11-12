@@ -19,8 +19,8 @@ export function creerIndex(p: PaquetDonnees): (texte: string) => readonly Result
 }
 export function rechercheSecteur(p: PaquetDonnees, choisir: (r: ResultatRecherche) => void): HTMLElement {
   const chercher = creerIndex(p);
-  const champRecherche = champ({ libelle: 'Rechercher une commune ou un identifiant exact', nom: 'lieu', type: 'search',
-    indication: 'Nom, code INSEE ou identifiant complet…', aide: 'Communes du pilote uniquement. Un lieu absent n’est pas un territoire sans haie.' });
+  const champRecherche = champ({ libelle: 'Rechercher une commune', nom: 'lieu', type: 'search',
+    indication: 'Nom ou code INSEE…', aide: 'Seules les communes de la zone d’étude sont proposées.' });
   const liste = el('div', { id: `${champRecherche.input.id}-resultats`, role: 'listbox', 'aria-label': 'Résultats de recherche' });
   const message = el('p', { class: 'aide', role: 'status' });
   const input = champRecherche.input;
@@ -32,11 +32,11 @@ export function rechercheSecteur(p: PaquetDonnees, choisir: (r: ResultatRecherch
     Array.from(liste.children).forEach((e,i) => e.setAttribute('aria-selected',String(i === actif)));
     if (actif >= 0) input.setAttribute('aria-activedescendant', `${liste.id}-${actif}`);
   };
-  const valider = (r: ResultatRecherche) => { choisir(r); fermer(); message.textContent = r.genre === 'commune' ? `${r.nom} (${r.id}), couverture ${r.couverture}.` : 'Haie sélectionnée.'; };
+  const valider = (r: ResultatRecherche) => { choisir(r); fermer(); message.textContent = r.genre === 'commune' ? `${r.nom} (${r.id}).` : 'Haie sélectionnée.'; };
   input.addEventListener('input', () => {
     resultats = chercher(input.value).slice(0,8); actif = -1;
     liste.replaceChildren(...resultats.map((r,i) => {
-      const b = el('button',{ type:'button', role:'option', id:`${liste.id}-${i}`, 'aria-selected':'false', class:'suggestion' }, r.genre === 'commune' ? `${r.nom} (${r.id}) — ${r.couverture}` : r.nom);
+      const b = el('button',{ type:'button', role:'option', id:`${liste.id}-${i}`, 'aria-selected':'false', class:'suggestion' }, r.genre === 'commune' ? `${r.nom} (${r.id})` : r.nom);
       b.addEventListener('click', () => valider(r)); return b;
     }));
     input.setAttribute('aria-expanded',String(resultats.length > 0)); input.removeAttribute('aria-activedescendant');

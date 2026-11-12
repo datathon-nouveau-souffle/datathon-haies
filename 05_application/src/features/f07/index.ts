@@ -25,7 +25,7 @@ export function explorationHistorique(c: Chronologie, annee: number, changer: (a
 export function noteHistoriqueExpert(c: Chronologie, annee: number): HTMLElement {
  const e=c.etats.find(e=>e.annee===annee);
  return el('section',{'aria-label':'Détails techniques de l’historique'},
-  el('p',{class:'aide'},'Clichés découpés au même périmètre officiel, distincts du catalogue L2 initial. Consultation descriptive 1947/2010/2016 : aucune apparition ou disparition déduite, aucun appariement automatique (D02). Les identifiants ne correspondent pas entre années.'),
-  ...(e?[el('p',{class:'chiffres-historiques'},`${e.haies} haies ordinaires · ${e.bois} boisements · ${longueur(e.longueur_haies_m)} de haies · ${surface(e.surface_boisee_m2)} de bois (unions métriques sur le périmètre commun). CR/ZB séparés, exclus du linéaire de haies.`)]:[]),
-  ...(e?.anomalies_2000.length?[el('p',{role:'note'},`Anomalie : ${e.anomalies_2000.join(', ')} est présent en 2010 avec annee_disp=2000. Valeur brute conservée ; chronologie indéterminée, aucun candidat déduit.`)]:[]));
+  el('p',{class:'aide'},'Les trois cartes sont découpées au même périmètre. Aucune haie n’est appariée d’une année à l’autre : les numéros ne se correspondent pas.'),
+  ...(e?[el('p',{class:'chiffres-historiques'},`${e.haies} haies ordinaires · ${e.bois} boisements · ${longueur(e.longueur_haies_m)} de haies · ${surface(e.surface_boisee_m2)} de bois sur le périmètre commun. Croissillons et friches comptés à part.`)]:[]),
+  ...(e?.anomalies_2000.length?[el('p',{role:'note'},`Anomalie de date dans la source : ${e.anomalies_2000.join(', ')} (présent en 2010, daté annee_disp=2000). Aucune conclusion tirée.`)]:[]));
 }

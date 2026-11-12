@@ -54,10 +54,10 @@ export function resumer(index: IndexPriorites, ids: readonly string[], n = 5): R
 }
 
 export const RESERVE_ZERO = 'Un résultat nul ne signifie pas qu’une haie est sans intérêt écologique : abri, alimentation ou chemin plus court ne sont pas mesurés ici.';
-export const RESERVE_ROBUSTESSE = 'Classement non qualifié de robuste : la sensibilité aux hypothèses (D03) n’est pas encore évaluée.';
-export const RESERVE_SENSIBLE = 'Classement sensible aux raccords (D03 : critères non satisfaits à 1, 2 ou 5 m) : ne pas le présenter comme robuste.';
-export const RESERVE_INDISPONIBLE = 'Classement non qualifié de robuste : le résultat de sensibilité (D03) n’a pas pu être chargé.';
-export const RESERVE_STABLE = 'Classement stable selon D03 dans la plage testée (1, 2 et 5 m) : pas une robustesse écologique.';
+export const RESERVE_ROBUSTESSE = 'Fiabilité du classement non évaluée.';
+export const RESERVE_SENSIBLE = 'Classement fragile : il change si l’on tolère de petits écarts entre haies. À présenter avec prudence.';
+export const RESERVE_INDISPONIBLE = 'Fiabilité du classement non évaluée : fichier non chargé.';
+export const RESERVE_STABLE = 'Classement stable quand on tolère de petits écarts entre haies (1, 2 et 5 m).';
 
 /** Réserve de robustesse fondée sur le fichier de sensibilité chargé, jamais sur un état figé du projet. */
 export function reserveRobustesse(p: PaquetDonnees): { texte: string; refs: { champ: string; valeur: string }[] } {
@@ -68,7 +68,7 @@ export function reserveRobustesse(p: PaquetDonnees): { texte: string; refs: { ch
   const texte = etat === 'sensible' ? RESERVE_SENSIBLE : etat === 'stable' ? RESERVE_STABLE : RESERVE_ROBUSTESSE;
   return { texte, refs: [{ champ: 'sensibilite.json › comparaison à 0 m, tolérances 1/2/5 m (critères D03)', valeur: etat }] };
 }
-export const RESERVE_PORTEE = 'Mesure structurelle du réseau cartographié en 2016 (contacts exacts) : ni déplacement d’espèces, ni état actuel du terrain.';
+export const RESERVE_PORTEE = 'Mesure faite sur la carte de 2016 : elle ne dit rien des déplacements des espèces ni de l’état actuel du terrain.';
 
 export interface ActionsPriorites {
   /** Trie la liste par influence et ne garde que les effets positifs. */
@@ -81,17 +81,13 @@ export interface ActionsPriorites {
 export function blocMethode(index: IndexPriorites): HTMLElement {
   const f = index.fichier;
   const lignes: [string, string][] = [
-    ['Métrique', `${f.metric_id} (influence structurelle, pas un dPC)`],
-    ['Unité', `% des ${nombre(f.reference_paires, 0)} paires de bois reliées dans la référence`],
-    ['Référence', `cliché ${f.millesime}, ${f.fictif ? 'données fictives' : 'données réelles'}`],
-    ['Calcul', 'retrait interne de tous les segments d’une haie, puis recompte des paires de bois reliées ; rang dense, ex æquo au même rang'],
-    ['Produit', 'priorites.json — 04_pipeline/priorite/reference/ (DECISION_D01)'],
-    ['Empreinte des paramètres', f.parametres.parametres_hash],
+    ['Mesure', `Liaisons entre bois coupées quand on retire la haie, en % des ${nombre(f.reference_paires, 0)} liaisons de la zone`],
+    ['Calcul', 'On retire la haie de la carte, puis on recompte les bois encore reliés. Deux haies à égalité ont le même rang.'],
+    ['Carte utilisée', `${f.millesime}, ${f.fictif ? 'données fictives' : 'données réelles'}`],
   ];
   const dl = el('dl', { class: 'fiche-attributs' });
   for (const [t, d] of lignes) dl.append(el('dt', {}, t), el('dd', { translate: 'no' }, d));
-  return el('details', { class: 'methode-priorites' }, el('summary', {}, 'Méthode et paramètres'), dl,
-    el('p', { class: 'parametres-reseau' }, JSON.stringify(f.parametres)));
+  return el('details', { class: 'methode-priorites' }, el('summary', {}, 'Méthode'), dl);
 }
 
 /**
@@ -115,21 +111,21 @@ export function panneauPriorites(p: PaquetDonnees, ids: readonly string[], porte
   const premiers = r.premiers.length
     ? el('ol', { class: 'liste-priorites' }, ...r.premiers.map(v =>
         el('li', {}, el('button', { type: 'button', class: 'lien-objet', 'data-id': v.source_uid, title: v.source_uid }, libelleCourt(v.source_uid)),
-          el('span', { class: 'aide' }, ` — ${compte(v.paires_perdues, 'paire')} de bois (${nombre(v.valeur, 1)} %), rang ${v.rang}`))))
-    : el('p', { class: 'aide' }, `Aucune haie de ce secteur ne sépare de paire de bois dans le calcul.`);
+          el('span', { class: 'aide' }, ` — ${compte(v.paires_perdues, 'liaison')} (${nombre(v.valeur, 1)} %), rang ${v.rang}`))))
+    : el('p', { class: 'aide' }, 'Aucune haie de ce secteur ne coupe de liaison entre bois.');
   premiers.addEventListener('click', ev => {
     const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
     if (b?.dataset['id']) actions.ouvrir(b.dataset['id']);
   });
   details.append(
-    el('p', {}, `Pour chaque haie, le calcul la retire temporairement et compte les paires de bois qui ne sont plus reliées par le réseau cartographié en ${f.millesime}.`),
+    el('p', {}, `Pour chaque haie, le calcul la retire et compte les liaisons entre bois qui disparaissent (carte de ${f.millesime}).`),
     el('p', { class: 'chiffres-priorites', role: 'status' },
-      `${portee} : ${compte(r.positifs, 'haie')} en séparent au moins une, ${compte(r.nuls, 'haie')} aucune`,
+      `${portee} : ${compte(r.positifs, 'haie')} en coupent au moins une, ${compte(r.nuls, 'haie')} aucune`,
       r.nonCalcules ? `, ${compte(r.nonCalcules, 'objet')} non calculé${r.nonCalcules > 1 ? 's' : ''}` : '',
-      `. Référence : ${compte(f.reference_paires, 'paire')} de bois reliées.`),
-    el('h3', {}, 'Celles qui en séparent le plus'),
+      `. La zone compte ${compte(f.reference_paires, 'liaison')} entre bois.`),
+    el('h3', {}, 'Celles qui en coupent le plus'),
     premiers,
-    el('div', { class: 'rangee' }, bouton({ libelle: etat.classe ? 'Liste classée par influence' : 'Classer la liste par influence', presse: etat.classe, surClic: actions.classer })),
+    el('div', { class: 'rangee' }, bouton({ libelle: etat.classe ? 'Liste triée par liaisons coupées' : 'Trier la liste par liaisons coupées', presse: etat.classe, surClic: actions.classer })),
     el('label', {}, evidence, 'Mettre en évidence sur la carte'),
     el('p', { class: 'aide perimetre-calcul' }, perimetres(p).reseau),
     el('p', { class: 'aide' }, RESERVE_ZERO),

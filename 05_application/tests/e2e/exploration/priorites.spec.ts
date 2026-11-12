@@ -12,7 +12,7 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Haies qui relient des bois', { exact: true }).click();
   const panneau = page.locator('details.priorites');
   await expect(panneau).toContainText('2 719 paires');
-  expect(sansNbsp(await panneau.innerText())).toContain('397 haies en séparent au moins une, 15 123 haies aucune');
+  expect(sansNbsp(await panneau.innerText())).toContain('397 haies en coupent au moins une, 15 123 haies aucune');
   await expect(panneau.locator('.liste-priorites li').first()).toContainText('rang 1');
   expect(sansNbsp(await panneau.locator('.liste-priorites li').first().innerText())).toContain('280 paires de bois (10,3 %)');
   await expect(panneau).toContainText('sans intérêt écologique');
@@ -20,8 +20,8 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   await panneau.getByText('Méthode et paramètres').click();
   await expect(panneau).toContainText('362a2c0c08848aa50dc2f9ebf91281024986fd85f4ddf388cd052acd18cba3f2');
 
-  await page.getByRole('button', { name: 'Classer la liste par influence' }).click();
-  await expect(page.getByRole('button', { name: 'Liste classée par influence' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Trier la liste par liaisons coupées' }).click();
+  await expect(page.getByRole('button', { name: 'Liste triée par liaisons coupées' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.pied .compte').first()).toContainText('397');
   const premiere = page.locator('.zone-haies tbody tr').first();
   await expect(premiere.locator('button.lien-objet')).toHaveAttribute('data-id', TOP);
@@ -47,7 +47,7 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   await page.screenshot({ path: info.outputPath('priorites-fiche.png') });
   await page.getByRole('button', { name: 'Fermer la fiche' }).click();
 
-  const q = page.getByRole('combobox', { name: 'Rechercher une commune ou un identifiant exact' });
+  const q = page.getByRole('combobox', { name: 'Rechercher une commune' });
   await q.fill(ZERO); await q.press('Enter');
   await expect(fiche.locator('.explication')).toContainText('nulle dans ce calcul');
   await expect(fiche.locator('.explication')).toContainText('ne signifie pas qu’une haie est sans intérêt écologique');

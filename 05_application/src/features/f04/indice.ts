@@ -22,7 +22,7 @@ export function panneauIndice(paquet: PaquetDonnees, id: string, publicLecture =
       );
       return;
     }
-    const precision = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 9 });
+    const precision = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 3 });
     const detail = (x: number | null | undefined): string => x == null ? 'Non calculé' : precision.format(x);
     const longueur = paquet.index.troncons.get(id)?.properties.longueur_m;
     const voisines = (v.voisins_ids ?? []).map(idVoisine => {
@@ -33,27 +33,27 @@ export function panneauIndice(paquet: PaquetDonnees, id: string, publicLecture =
     });
     const somme = voisines.reduce((total, x) => total + (x.poids ?? 0), 0);
     const voisinage = el('details', {}, el('summary', {}, `Haies du quartier utilisées (${v.nombre_voisins})`));
-    if (!voisines.length) voisinage.append(el('p', {}, 'Aucune voisine directe. Le score individuel est conservé avant normalisation.'));
-    else voisinage.append(el('p', {}, 'Poids reconstruits à partir des longueurs livrées. La moyenne utilise les scores individuels des voisines renseignées.'),
+    if (!voisines.length) voisinage.append(el('p', {}, 'Aucune haie voisine en contact direct.'));
+    else voisinage.append(el('p', {}, 'Chaque voisine pèse selon sa longueur.'),
       el('ul', {}, ...voisines.map(x => {
         const lien = el('button', { type: 'button', class: 'bouton', title: x.id }, `Haie ${x.id.split(':').at(-1)}`);
         lien.addEventListener('click', () => ouvrirVoisine?.(x.id));
-        return el('li', {}, ouvrirVoisine ? lien : x.id, ` · score individuel ${detail(x.propre)} · poids ${x.poids != null && somme ? detail(x.poids / somme) : 'non calculé'}`);
+        return el('li', {}, ouvrirVoisine ? lien : x.id, ` · score ${detail(x.propre)} · poids ${x.poids != null && somme ? detail(x.poids / somme) : 'non calculé'}`);
       })));
-    bloc.append(el('p', {}, `Effet des voisines avant normalisation : ${detail(v.effet_voisinage)}.`), voisinage,
-      el('p', {}, `Score propre : ${detail(v.score_propre)}. Moyenne des voisines : ${detail(v.score_voisinage)}. Score combiné : ${detail(v.score_combine)}.`),
-      el('p', {}, `Combinaison : ${100 * p.reseau.poids_propre} % du score propre et ${100 * p.reseau.poids_voisinage} % de la moyenne des voisines. Normalisation : (score combiné − minimum) / (maximum − minimum). Minimum : ${detail(p.normalisation.minimum)}. Maximum : ${detail(p.normalisation.maximum)}.`));
+    bloc.append(voisinage,
+      el('p', {}, `Score de la haie : ${detail(v.score_propre)}. Moyenne des voisines : ${detail(v.score_voisinage)}.`),
+      el('p', {}, `La note prend ${100 * p.reseau.poids_propre} % du score de la haie et ${100 * p.reseau.poids_voisinage} % de celui des voisines, puis est ramenée entre 0 et 1.`));
     const labels: Record<string,string> = {connexion:'Connexions entre boisements',prairies:'Prairies et pelouses naturelles voisines',diversite:'Diversité des milieux voisins'};
     const dl = el('dl');
     for (const [k,s] of Object.entries(v.scores)) dl.append(el('dt',{},`${labels[k] ?? k} · poids ${100*(p.poids[k] ?? 0)} %`),
-      el('dd',{},`Valeur : ${detail(s)}. Contribution pondérée : ${detail(v.contributions[k])}.`));
-    bloc.append(dl, el('p',{},`Référence ${p.millesime} · voisinage ${p.rayon_m} m · couverture des critères ${(100*v.couverture).toFixed(0)} %.`),
-      el('p',{},'Le score combine les connexions du réseau, la part de prairies naturelles et la diversité des milieux. Une note basse ne signifie pas une haie sans intérêt.'),
-      el('details',{},el('summary',{},'Contexte et limites du calcul'),el('p',{},`Cours d’eau cartographié le plus proche : ${v.contexte.distance_eau_m.toFixed(0)} m. Contacts avec des routes en plan : ${v.contexte.contacts_routes_xy}. Inventaire humide dans le voisinage : ${(100*v.contexte.part_inventaire_humide).toFixed(1)} %. Ces informations ne contribuent pas à la note.`),el('p',{},p.limite),el('p',{},`Version : ${p.version}. Les pondérations sont des préférences exploratoires, pas des coefficients biologiques validés.`)));
+      el('dd',{},`Valeur : ${detail(s)} (apport à la note : ${detail(v.contributions[k])}).`));
+    bloc.append(dl, el('p',{},`Carte de ${p.millesime} · voisinage de ${p.rayon_m} m.`),
+      el('p',{},'Une note basse ne signifie pas une haie sans intérêt.'),
+      el('details',{},el('summary',{},'Autres informations (non comptées dans la note)'),el('p',{},`Cours d’eau cartographié le plus proche : ${v.contexte.distance_eau_m.toFixed(0)} m. Contacts avec des routes en plan : ${v.contexte.contacts_routes_xy}. Inventaire humide dans le voisinage : ${(100*v.contexte.part_inventaire_humide).toFixed(0)} %.`),el('p',{},'Les poids des critères sont des choix exploratoires, non validés biologiquement.')));
     const elements = Array.from(bloc.children);
     bloc.replaceChildren(
-      encadre(LIBELLE_INDICE, ...elements.slice(1, 6)),
-      encadre('Score individuel', el('p', {}, `Score propre : ${fmt(v.score_propre)} sur 1.`), ...elements.slice(6)),
+      encadre(LIBELLE_INDICE, ...elements.slice(1, 5)),
+      encadre('Détail des trois critères', ...elements.slice(5)),
     );
   }).catch(() => {
     statut.textContent = 'Critères indisponibles. Le diagnostic du réseau reste consultable.';

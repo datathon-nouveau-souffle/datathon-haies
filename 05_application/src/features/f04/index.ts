@@ -50,8 +50,7 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
   const provenance: Ligne[] = [
     { libelle: 'Source', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.producteur ?? p.metadata.source },
     { libelle: 'Licence', valeur: sourceDeCouche(p, o.genre === 'boisement' ? 'boisements' : 'troncons')?.licence ?? null, absent: 'non documentée dans ce paquet' },
-    { libelle: 'Millésime de référence', valeur: String(millesime) },
-    { libelle: 'Paramètres de calcul', valeur: `${p.version.parametres_hash.slice(0, 12)}…`, exacte: p.version.parametres_hash },
+    { libelle: 'Carte de référence', valeur: String(millesime) },
     { libelle: 'Nature des données', valeur: p.fictif ? 'Fictives (démonstration)' : 'Réelles' },
   ];
   if (o.genre === 'boisement') {
@@ -83,13 +82,12 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
       { libelle: 'Identifiant source', valeur: t.source_uid },
     ],
     calcules: [
-      { libelle: 'Composante de réseau', valeur: t.composante_id, absent: 'non calculée' },
-      {
+      ...(t.dpc === null && p.extensions.priorites.etat === 'disponible' ? [] : [{
         libelle: ind ? `${ind.libelle ?? ind.id}` : 'Indicateur de connectivité',
         valeur: valeurCalculee(t.dpc, ind?.unite ?? null),
         absent: ind ? 'non calculé' : p.extensions.priorites.etat === 'disponible' ? 'non calculé (D01 a retenu l’influence structurelle, expliquée ci-dessous)' : 'non calculé (aucun indicateur livré dans ce paquet ; voir D01)',
         ...(t.dpc !== null ? { exacte: String(t.dpc) } : {}),
-      },
+      }]),
     ],
     provenance,
     composanteId: t.composante_id,
@@ -97,8 +95,8 @@ export function contenuFiche(p: PaquetDonnees, o: Objet): ContenuFiche {
 }
 
 const CLES_FICHE: Record<Objet['genre'], readonly CleDefinition[]> = {
-  troncon: ['troncon', 'longueur_m', 'composante_id', 'influence_paires_bois', 'dpc', 'millesime', 'parametres'],
-  boisement: ['surface_m2', 'composante_id', 'millesime', 'parametres'],
+  troncon: ['longueur_m', 'influence_paires_bois'],
+  boisement: ['surface_m2'],
 };
 
 export interface ActionsFiche {
@@ -168,9 +166,9 @@ export function construireFiche(p: PaquetDonnees, o: Objet, dansSelection: boole
     niveauxLecture('Niveau de détail de la fiche', publicContenu, el('div', {class:'lecture-rubriques'},
     ...(calcule ? [referenceEl] : []),
     encadre('Attributs et résultats', liste('Attributs source', c.source), ...dates,
-    liste('Résultats calculés', c.calcules)),
+    ...(c.calcules.length ? [liste('Résultats calculés', c.calcules)] : [])),
     encadre('Réseau associé', ...(reseau ? [reseau] : []),
-    ...(o.genre === 'troncon' ? [el('section',{'aria-label':'Pourquoi ce réseau associé'},el('h3',{},'Pourquoi ce réseau associé ?'),el('p',{},c.composanteId ? `Cette haie appartient à la composante ${c.composanteId} du réseau livré en ${p.version.millesime}. Les haies et boisements y sont reliés par une succession de contacts géométriques exacts, sans combler les écarts. Tous ne touchent donc pas directement cette haie.` : 'Aucune composante de réseau n’est renseignée pour cette haie.'),el('p',{},'Le quartier utilisé pour la note est plus restreint : seules les haies au contact direct de celle-ci et dans la même composante contribuent. Les autres haies de la composante ne contribuent pas à cette moyenne. Routes et proximité visuelle ne créent aucun lien ; ce réseau ne démontre pas un passage animal.'))] : []),
+    ...(o.genre === 'troncon' ? [el('section',{'aria-label':'Pourquoi ce réseau associé'},el('h3',{},'Pourquoi ce réseau associé ?'),el('p',{},c.composanteId ? `Haies et bois qui se touchent de proche en proche sur la carte de ${p.version.millesime}, sans combler les écarts.` : 'Aucun réseau renseigné pour cette haie.'),el('p',{},'Seules les haies qui touchent directement celle-ci comptent dans sa note. Ce réseau ne prouve pas un passage d’animaux.'))] : []),
     ),
     ...(calcule ? [panneauIndice(p, o.objet.properties.id, false, actions.ouvrirVoisine)] : []),
     ...complements,

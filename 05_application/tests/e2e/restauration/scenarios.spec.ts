@@ -8,7 +8,7 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
   await servirFixtures(page);
   await page.goto('/?paquet=essai/valid/complet/');
   await page.waitForSelector('.tableau');
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne', { exact: true }).click();
   const pan = page.locator('details.scenarios');
   const choix = page.getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(2); // invite + 1 restauration, le retrait n'est pas proposé
@@ -42,7 +42,7 @@ test('scénario : bascule référence/résultat réversible, valeurs, ajout et r
 
 test('scénarios réels C1 : 13 liaisons, bascule et sélection sans changer le cliché', async ({ page, isMobile }, info) => {
   await page.goto('/');
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne', { exact: true }).click();
   const pan=page.locator('details.scenarios');
   const choix=pan.getByRole('combobox', {name:'Choisir un scénario de restauration'});
   await expect(choix.locator('option')).toHaveCount(14);
@@ -74,7 +74,7 @@ test('scénario choisi avant le chargement de la carte : tracé et cadrage appli
   const attente = new Promise<void>(r => { liberer = r; });
   await page.route('**/assets/adaptateur-leaflet-*.js', async route => { await attente; await route.continue(); });
   await page.goto('/');
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne', { exact: true }).click();
   const pan = page.locator('details.scenarios');
   const choix = pan.getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(14);
@@ -89,7 +89,7 @@ test('scénario choisi pendant une animation de zoom : cadrage appliqué, pas ig
   test.skip(isMobile, 'liste et carte alternées sur mobile ; couvert par le parcours réel');
   await page.goto('/');
   await expect(page.locator('.leaflet-control-scale-line').first()).toContainText('km');
-  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration', { exact: true }).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios : ajouter une haie ancienne', { exact: true }).click();
   const choix = page.locator('details.scenarios').getByRole('combobox', { name: 'Choisir un scénario de restauration' });
   await expect(choix.locator('option')).toHaveCount(14);
   const id = (await choix.locator('option').nth(2).getAttribute('value'))!;
