@@ -62,7 +62,18 @@ Les scores individuels, le graphe et les moyennes des voisines restent fixes. Le
 
 **Étape 4 — comparaison** : dans Explorer, ouvrir « Comparer les haies 6271 et 15590 » ou choisir deux lignes. La comparaison reste disponible lorsqu’un filtre masque une haie choisie. Les en-têtes ouvrent les fiches. Échap ramène le focus à l’action qui a ouvert la fiche. L’ajout à Ma sélection utilise le mécanisme existant et évite les doublons.
 
-**Démonstration (90 secondes)** : ouvrir l’exemple et lire le score relatif (6271 devant 15590). Descendre au score individuel (15590 devant 6271), puis montrer l’effet des voisines et la variante à 10 %. Ouvrir une fiche pour lire l’état de référence. Fermer et ajouter la paire à Ma sélection pour vérifier sur le terrain la présence, la continuité et l’état des haies. Les paires séparées au retrait restent une mesure distincte.
+**Démonstration (90 secondes)** : six étapes, une phrase par étape. Les chiffres viennent des données actuelles (haie 6621, carte de 2016).
+
+| Temps | Écran | À dire | À montrer |
+|---|---|---|---|
+| 0–10 s | Accueil | « Cette carte montre les haies de la zone et celles qui comptent le plus. » | La carte et la question en tête de page. |
+| 10–25 s | Carte, sélecteur | « Deux façons de colorer : la note de la haie, ou les liaisons coupées si elle disparaît. » | Basculer « Colorer les haies selon : » ; la légende change. |
+| 25–45 s | Haies clés | « Voici les haies à protéger d'abord. » | Ouvrir la liste, cliquer la haie 6621. |
+| 45–60 s | Fiche | « Si la haie 6621 disparaît, 280 des 2 719 liaisons entre bois sont coupées (10 %). » | Lire les deux mesures et la phrase « Ce sont deux mesures différentes ». |
+| 60–80 s | Restaurer | « Planter 137 m de haie rétablirait 27 liaisons. » | Ouvrir le premier scénario, voir la carte de restauration. |
+| 80–90 s | Ma sélection | « Je garde ces haies pour les vérifier sur le terrain. » | Ajouter à Ma sélection, ouvrir l'export. |
+
+Ne pas dire « score » ni « indice » : dire « note de la haie » et « liaisons coupées ». Mode de couleur conservé entre les écrans ; sélecteur grisé pour 1947 et 2010 (les deux mesures sont calculées sur la carte de 2016).
 
 **Vérification** : build et contrôle TypeScript. Playwright sur la référence réelle, à 1 280 et 390 px : valeurs, inversion, ouverture au clavier, retour de focus, tableau sans débordement et ajout des deux haies à la sélection. Le parcours depuis la liste conserve la recherche après fermeture de la fiche et annonce le total filtré. Les contrôles de fond IGN restent distincts.
 

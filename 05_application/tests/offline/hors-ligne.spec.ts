@@ -59,6 +59,7 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   await expect(page.locator('.fiche-titre')).toBeVisible();
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
   await ouvrirPanneau(page,'sources');
+  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Sources des couches'})).toBeVisible();
   await ouvrirPanneau(page,'explorer');
   await ouvrirPanneau(page,'selection');await page.getByText('Exporter / imprimer',{exact:true}).click();
@@ -67,9 +68,9 @@ test('pilote réellement hors ligne : préparation, rechargement, fiche, source 
   const [d]=await Promise.all([page.waitForEvent('download'),pan.getByRole('button',{name:'Télécharger le CSV'}).click()]);
   expect((await d.path())).toBeTruthy();
   // Les résultats réels C1 font aussi partie de la copie intégrale vérifiée.
-  await ouvrirPanneau(page,'cles');await page.getByText('Sensibilité aux raccords',{exact:true}).click();
+  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Sensibilité aux raccords',{exact:true}).click();
   await expect(page.locator('.etat-sensibilite')).toContainText('Classement sensible');
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
   const choix = page.getByRole('combobox',{name:'Choisir un scénario de restauration'});
   await expect(choix.locator('option')).toHaveCount(14);
   await choix.selectOption((await choix.locator('option').nth(1).getAttribute('value'))!);
@@ -112,7 +113,7 @@ test('recette 18 — réseau coupé : pilote réel, scénario C1 basculé, expor
   await expect(page.locator('.zone-fiche')).toContainText('280 paires de bois sur 2 719');
   await page.getByRole('button',{name:'Ajouter à ma sélection'}).click();
   await page.getByRole('button',{name:'Fermer la fiche'}).click();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
   const pan=page.locator('details.scenarios');
   await pan.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption(S);
   await pan.getByRole('button',{name:'Avec la liaison',exact:true}).click();
@@ -142,7 +143,7 @@ test('scénario fictif hors ligne : bascule, remise à zéro et fiche HTML expor
   await context.setOffline(true);
   await page.goto(origine+'/?paquet=essai/valid/complet/');
   await expect(page.locator('.banniere-fictive')).toBeVisible();
-  await ouvrirPanneau(page,'restaurer');await page.getByText('Scénarios de restauration',{exact:true}).click();
+  await ouvrirPanneau(page,'restaurer');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Scénarios de restauration',{exact:true}).click();
   await page.getByRole('combobox',{name:'Choisir un scénario de restauration'}).selectOption('fixture_restauration_0');
   await page.getByRole('button',{name:'Avec la liaison',exact:true}).click();
   await expect(page.locator('.etat-scenario')).toContainText('pas un état observé');

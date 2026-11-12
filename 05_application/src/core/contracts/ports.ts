@@ -19,6 +19,9 @@ export interface MapPort {
 /** Couches activables par l’interface. `fond` est distant et peut être désactivé. */
 export type CoucheCarte = 'troncons' | 'boisements' | 'communes' | 'fond' | 'routes' | 'hydrographie';
 
+/** Indicateur qui colore les haies : note de la haie (score bocager) ou liaisons entre bois coupées au retrait simulé. */
+export type ModeCouleur = 'note' | 'liaisons';
+
 export type EtatFond = 'inactif' | 'chargement' | 'affiche' | 'indisponible';
 
 /**
@@ -43,6 +46,8 @@ export interface CarteInteractive extends MapPort {
   /** F13 : tronçons ajoutés par un scénario ; « avant » les masque (référence), « après » les trace en plein. `null` rétablit le style du catalogue. */
   afficherRestauration?(geometry: import('./v0_2').LigneGeo | null, vue: 'avant' | 'apres', cadrer?: boolean): void;
   afficherScenario?(ids: readonly string[] | null, vue: 'avant' | 'apres'): void;
+  /** Choisit l’indicateur de couleur des haies (affichage seulement). Sans effet hors de la carte réelle de 2016. */
+  definirModeCouleur?(mode: ModeCouleur): void;
   cadrerInitial(): void;
   /** Recalcule la taille après un changement de disposition (bascule mobile). */
   redimensionner(): void;

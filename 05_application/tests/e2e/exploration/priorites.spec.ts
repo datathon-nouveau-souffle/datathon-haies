@@ -9,7 +9,7 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
   const erreurs: string[] = [];
   page.on('pageerror', e => erreurs.push(String(e)));
   await page.goto('/');
-  await ouvrirPanneau(page,'cles');await page.getByText('Haies qui relient des bois', { exact: true }).click();
+  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Haies qui relient des bois', { exact: true }).click();
   const panneau = page.locator('details.priorites');
   await expect(panneau).toContainText('2 719 paires');
   expect(sansNbsp(await panneau.innerText())).toContain('397 haies en séparent au moins une, 15 123 haies aucune');
@@ -58,11 +58,11 @@ test('priorités : panneau, liste classée, carte, fiche expliquée et zéro non
 test('priorités : indisponibles sur un millésime historique, retour à la référence', async ({ page }) => {
   await page.goto('/');
   await ouvrirPanneau(page,'historique');await page.getByText('Explorer les années', { exact: true }).click();
-  await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('2010');
-  await expect(page.locator('.contexte')).toContainText('état 2010');
-  await ouvrirPanneau(page,'cles');await page.getByText('Haies qui relient des bois', { exact: true }).click();
+  await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Année de la carte', exact: true }).selectOption('2010');
+  await expect(page.locator('.contexte')).toContainText('de 2010');
+  await ouvrirPanneau(page,'cles');await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();await page.getByText('Haies qui relient des bois', { exact: true }).click();
   await expect(page.locator('details.priorites')).toContainText('référence L2 2016');
-  await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Millésime historique', exact: true }).selectOption('reference');
-  await expect(page.locator('.contexte')).toHaveText('H11 DREAL, état 2016');
+  await ouvrirPanneau(page,'historique');await page.getByRole('combobox', { name: 'Année de la carte', exact: true }).selectOption('reference');
+  await expect(page.locator('.contexte')).toHaveText('Carte des haies 2016 (DREAL Normandie) · zone d’étude : sud Pays d’Auge');
   await expect(page.locator('details.priorites')).toContainText('2 719 paires');
 });

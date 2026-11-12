@@ -28,7 +28,7 @@ test('homonymes, clavier, secteur vide ≠ indisponible, retour pilote', async (
 test('statistiques réelles indépendantes du zoom et retour au pilote', async ({ page, isMobile }, info) => {
   await page.goto('/');
   const chiffres = page.getByRole('region', { name: 'Chiffres du secteur' });
-  await expect(chiffres).toContainText('Pilote H11');
+  await expect(chiffres).toContainText('Zone d’étude');
   const avant = await chiffres.textContent();
   if (isMobile) await voirCarte(page);
   await page.getByRole('button', { name: 'Zoom avant' }).click();

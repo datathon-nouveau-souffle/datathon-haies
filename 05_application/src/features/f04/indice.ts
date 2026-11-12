@@ -1,31 +1,24 @@
 import type { PaquetDonnees } from '../../core/contracts/modele';
 import { chargerIndice, classeScore, CLASSES_SCORE, formaterScore, LIBELLE_INDICE } from '../../core/data/indices';
 import { el } from '../../shared/ui';
-import { encadre, question } from '../../shared/ui/lecture';
+import { encadre } from '../../shared/ui/lecture';
 export function panneauIndice(paquet: PaquetDonnees, id: string, publicLecture = false, ouvrirVoisine?: (id: string) => void): HTMLElement {
   const bloc = el('section', {'aria-label': LIBELLE_INDICE}, el('h3', {}, LIBELLE_INDICE));
   const statut = el('p', {role:'status'}, 'Chargement des critères…'); bloc.append(statut);
   void chargerIndice().then(p => {
     const v = p.valeurs.find(x => x.id === id);
-    if (!v) { statut.textContent = 'Indice non calculé pour cette haie.'; return; }
+    if (!v) { statut.textContent = 'Note non calculée pour cette haie.'; return; }
     const fmt = (x: number | null): string => x == null ? 'non calculé' : formaterScore(x);
     const resultat = v.score === null
       ? `Score non calculé : ${v.raison_absence ?? p.normalisation.diagnostic ?? 'données voisines incomplètes ou référence constante'}.`
       : `${fmt(v.score)} sur 1 · ${CLASSES_SCORE[classeScore(v.score)]!.nom}`;
     statut.textContent = resultat;
-    const effet = v.effet_voisinage;
     if (publicLecture) {
       bloc.replaceChildren(
         encadre(LIBELLE_INDICE,
-          el('p', { class: 'lecture-resultat' }, resultat),
-          question('Quelles haies influencent cette note ?', v.nombre_voisins === 0
-            ? 'Aucune haie ne touche directement celle-ci dans son réseau. Le calcul conserve son score individuel avant la mise à l’échelle.'
-            : `${v.nombre_voisins} haie(s) touchent directement celle-ci dans le même réseau. Leur moyenne pondérée compte pour ${100 * p.reseau.poids_voisinage} % de la note avant la mise à l’échelle.`),
-          question('De combien la note change-t-elle ?', effet == null ? 'L’effet des voisines est indisponible.' : `Avant la mise à l’échelle, leur effet est de ${effet > 0 ? '+' : ''}${fmt(effet)} point sur 1. La note finale situe ensuite cette haie parmi celles du jeu de 2016.`)),
-        encadre('Score individuel',
-          el('p', { class: 'lecture-resultat' }, `Note propre à cette haie : ${fmt(v.score_propre)}${v.score_propre == null ? '' : ' sur 1'}.`),
-          question('Qu’est-ce qui compte dans cette note ?', `Les liens entre boisements comptent pour ${100 * (p.poids['connexion'] ?? 0)} %, les prairies et pelouses naturelles pour ${100 * (p.poids['prairies'] ?? 0)} % et la diversité des milieux pour ${100 * (p.poids['diversite'] ?? 0)} %. Les milieux sont étudiés à ${p.rayon_m} mètres autour de la haie.`),
-          question('Comment lire ce résultat ?', 'Cet indice expérimental décrit le contexte cartographié. La valeur écologique sur le terrain dépend aussi de facteurs qui demandent une observation directe.')),
+          el('p', { class: 'lecture-resultat' }, v.score === null ? 'Note non calculée.' : CLASSES_SCORE[classeScore(v.score)]!.nom),
+          el('p', {}, 'Cette note combine trois critères :'),
+          el('ul', {}, el('li', {}, 'les liaisons entre bois'), el('li', {}, 'les prairies voisines'), el('li', {}, 'la diversité des milieux'))),
       );
       return;
     }

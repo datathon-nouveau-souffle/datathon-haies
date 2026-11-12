@@ -116,7 +116,7 @@ function blocSource(s: Source): HTMLElement {
   for (const [k, v] of lignes) dl.append(el('dt', {}, k), el('dd', { translate: 'no' }, v));
   return el(
     'article',
-    { class: 'source', id: ancre('source', s.source_id), tabindex: '-1' },
+    { class: 'source' },
     el('h4', {}, s.titre),
     el('p', { class: 'aide' }, s.statut === 'controlee' ? 'Source contrôlée' : 'Ressource candidate, non utilisée pour les calculs'),
     dl,
@@ -140,8 +140,8 @@ export function vueSources(p: PaquetDonnees): HTMLElement {
   const c = catalogue(p);
   return el(
     'section',
-    { class: 'sources', 'aria-labelledby': 'titre-sources' },
-    el('h3', { id: 'titre-sources' }, 'Sources des couches'),
+    { class: 'sources' },
+    el('h3', {}, 'Sources des couches'),
     c.alerte ? el('p', { class: 'etat etat--erreur', role: 'note' }, c.alerte) : null,
     c.couchesSansSource.length
       ? el('p', { class: 'etat etat--erreur', role: 'note' }, `Source non documentée pour : ${c.couchesSansSource.map(x => COUCHES[x] ?? x).join(', ')}.`)
@@ -152,4 +152,35 @@ export function vueSources(p: PaquetDonnees): HTMLElement {
     el('h3', { id: 'titre-definitions' }, 'Définitions'),
     blocDefinitions(undefined, true),
   );
+}
+
+const titrePublic = (t: string): string => t.replace(/^Haies et zones boisées du site Natura 2000 FR2502014 « Bocages et vergers du sud Pays d’Auge » \(état 2016\)$/u, 'Haies et bois du site Natura 2000 « Bocages et vergers du sud Pays d’Auge » (2016)').replace(/^H11 : candidats D02, restaurations et sensibilité D03$/u, 'Liaisons candidates, restaurations et sensibilité aux raccords');
+const producteurPublic = (t: string): string => t.replace('transformations C1 du projet', 'traitements du projet');
+
+/** Fiche de source en mots simples : producteur, licence, année, date de récupération. Les empreintes et transformations restent dans l’onglet Expert. */
+function blocSourcePublic(s: Source): HTMLElement {
+  const lignes: [string, string][] = [
+    ['Producteur', producteurPublic(s.producteur)],
+    ['Licence', s.statut === 'controlee' ? s.licence : `${s.licence} (à vérifier : ressource seulement repérée)`],
+    ['Année de la carte', s.millesime === null ? 'non précisée' : String(s.millesime)],
+    ['Récupération', s.date_recuperation ?? 'non précisée'],
+  ];
+  if (s.couches?.length) lignes.push(['Couches', s.couches.map(c => (COUCHES[c] ?? c).replace(' (tronçons)', '')).join(', ')]);
+  const dl = el('dl', { class: 'fiche-attributs' });
+  for (const [k, v] of lignes) dl.append(el('dt', {}, k), el('dd', { translate: 'no' }, v));
+  return el('article', { class: 'source', id: ancre('source', s.source_id), tabindex: '-1' },
+    el('h4', {}, titrePublic(s.titre)), dl,
+    el('p', {}, el('a', { href: s.url, rel: 'noopener', target: '_blank' }, 'Fiche du producteur (nouvel onglet)')));
+}
+
+/** Onglet Sources, Grand public : qui produit chaque donnée et sous quelle licence. */
+export function vueSourcesPublic(p: PaquetDonnees): HTMLElement {
+  const c = catalogue(p);
+  return el('section', { class: 'sources', 'aria-labelledby': 'titre-sources' },
+    el('h3', { id: 'titre-sources' }, 'Sources des données'),
+    c.alerte ? el('p', { class: 'etat etat--erreur', role: 'note' }, c.alerte) : null,
+    c.couchesSansSource.length ? el('p', { class: 'etat etat--erreur', role: 'note' }, `Source non documentée pour : ${c.couchesSansSource.map(x => (COUCHES[x] ?? x).replace(' (tronçons)', '')).join(', ')}.`) : null,
+    ...c.sources.map(blocSourcePublic),
+    blocSourcePublic(SOURCE_FOND_IGN),
+    el('p', { class: 'precaution' }, 'Aucune donnée n’a été contrôlée sur le terrain.'));
 }

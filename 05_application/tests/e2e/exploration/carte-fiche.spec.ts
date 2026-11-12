@@ -137,9 +137,10 @@ test('réseau associé et sélection personnelle depuis la fiche', async ({ page
   await page.getByRole('button', { name: 'Ajouter à ma sélection' }).click();
   await expect(page.getByRole('button', { name: 'Retirer de ma sélection' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('Ma sélection : 1')).toBeVisible();
+  await page.locator('.fiche-flottante').getByRole('tab',{name:'Expert',exact:true}).click();
   await page.getByRole('button', { name: 'Voir le réseau associé' }).click();
   await expect(liste(page).locator('tbody tr')).toHaveCount(1);
-  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('1 tronçon sur 8');
+  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('1 haie sur 8');
 });
 
 test('captures du parcours (bureau et mobile)', async ({ page, isMobile }, info) => {

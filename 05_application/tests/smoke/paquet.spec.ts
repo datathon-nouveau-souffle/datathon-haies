@@ -19,7 +19,7 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Haies du bocage');
   await expect(page.getByRole('note')).toContainText('Données fictives de démonstration');
   await expect(liste(page).locator('tbody tr')).toHaveCount(8);
-  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 tronçons sur 8');
+  await expect(page.getByRole('status').filter({ hasText: 'sur 8' })).toHaveText('8 haies sur 8');
   await expect(liste(page).locator('tbody tr').filter({ hasText: 'fixture_haies:5' }).locator('td').nth(2)).toHaveText('non calculé');
 
   await ouvrirPanneau(page,'explorer');await page.getByRole('searchbox', { name: 'Filtrer les identifiants de haie' }).fill('candidats');
@@ -37,6 +37,7 @@ test('paquet fictif : disposition, bannière, liste, recherche, onglet Données'
 
   await ouvrirPanneau(page,'sources');
   await expect(page.locator('nav.rail button[data-panneau="sources"]')).toHaveAttribute('aria-expanded', 'true');
+  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.locator('tr[data-fonction="F13"] td').first()).toHaveText('Disponibles');
   await expect(page.locator('tr[data-fonction="F08"] td').first()).toHaveText('Indisponibles');
 
@@ -100,6 +101,7 @@ test('forme L2 sans indicateur : dPC « non calculé », priorités indisponible
   await expect(liste(page).locator('tbody tr').first().locator('td').nth(2)).toHaveText('non calculé');
   await expect(page.getByRole('note')).toBeVisible();
   await ouvrirPanneau(page,'sources');
+  await page.locator('.panneau-section:not([hidden])').getByRole('tab',{name:'Expert',exact:true}).click();
   await expect(page.locator('tr[data-fonction="F09"]')).toContainText('D01');
 });
 

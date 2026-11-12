@@ -7,6 +7,7 @@ import type { ValeurPriorite } from '../../core/contracts/v0_3';
 import { effetDe, indexPriorites, type IndexPriorites } from '../../core/data/priorites';
 import { compte, nombre } from '../../shared/format/nombres';
 import { bouton, el } from '../../shared/ui';
+import { encadre } from '../../shared/ui/lecture';
 import { entreesFonction } from '../f22';
 import { etatStabilite } from '../../core/data/sensibilite';
 
@@ -20,10 +21,10 @@ export function celluleInfluence(index: IndexPriorites | null, id: string): stri
   return `${compte(v.paires_perdues, 'paire')} (${nombre(v.valeur, 1)} %)`;
 }
 
-/** Libellé court lisible : numéro de ligne source après le dernier « : » ; l’ID complet reste en infobulle et dans la fiche. */
+/** Nom court partout (« Haie 6621 ») ; l’identifiant complet reste dans l’infobulle, l’onglet Expert et les exports. */
 export const libelleCourt = (id: string): string => {
   const i = id.lastIndexOf(':');
-  return i >= 0 && i < id.length - 1 ? `Haie …:${id.slice(i + 1)}` : id;
+  return i >= 0 && i < id.length - 1 ? `Haie ${id.slice(i + 1)}` : id;
 };
 
 export interface Resume {
@@ -136,4 +137,60 @@ export function panneauPriorites(p: PaquetDonnees, ids: readonly string[], porte
     blocMethode(index),
   );
   return details;
+}
+
+/** Mesure de la fiche et des listes : « 280 liaisons (10 %) », ou null (non calculé). Valeur du produit livré, arrondie à l’unité. */
+export function liaisonsCoupees(index: IndexPriorites | null, id: string): { readonly paires: number; readonly pourcent: number; readonly reference: number } | null {
+  const v = index?.parId.get(id);
+  if (!index || !v || v.valeur === null) return null;
+  return { paires: v.paires_perdues, pourcent: v.valeur, reference: index.fichier.reference_paires };
+}
+
+/** Précaution unique du Grand public : phrases courtes, même sens que la réserve de robustesse (D03). */
+export function precautionClassement(p: PaquetDonnees): readonly string[] {
+  const ext = p.extensions.sensibilite;
+  const etat = ext.etat === 'disponible' && !p.fictif ? etatStabilite(ext.donnees) : 'inconnu';
+  if (etat === 'sensible') return ['Ce classement change si l’on tolère de petits écarts entre haies sur la carte.', 'C’est une piste à vérifier sur place, pas un verdict.'];
+  if (etat === 'stable') return ['Ce classement reste stable si l’on tolère de petits écarts entre haies.', 'À vérifier sur place, la carte date de 2016.'];
+  return ['La solidité de ce classement n’est pas évaluée.', 'C’est une piste à vérifier sur place, pas un verdict.'];
+}
+
+/** Phrase commune (carte, fiche, Haies clés) : deux indicateurs, deux classements. */
+export const MESURES_DIFFERENTES = 'Ce sont deux mesures différentes : leurs classements ne sont pas identiques.';
+
+export interface ActionsClesPublic {
+  readonly ouvrir: (id: string) => void;
+  readonly montrer: (id: string) => void;
+}
+
+/** Haies clés, Grand public : ce que montre le classement, les 5 premières haies, une seule précaution. */
+export function resumeClesPublic(p: PaquetDonnees, ids: readonly string[], actions: ActionsClesPublic): HTMLElement {
+  const index = indexPriorites(p);
+  if (!index) return encadre('Haies clés', el('p', {}, 'Ce jeu de données ne contient pas de classement des haies clés.'));
+  const r = resumer(index, ids);
+  const premieres = r.premiers.length
+    ? el('ol', { class: 'liste-priorites' }, ...r.premiers.map(v =>
+        el('li', {},
+          el('button', { type: 'button', class: 'lien-objet', 'data-id': v.source_uid, title: v.source_uid }, libelleCourt(v.source_uid)),
+          el('span', { class: 'aide' }, ` — ${compte(v.paires_perdues, 'liaison')} coupée${v.paires_perdues > 1 ? 's' : ''} (${nombre(v.valeur, 0)} %) `),
+          bouton({ libelle: 'Montrer sur la carte', variante: 'discret', surClic: () => actions.montrer(v.source_uid) }))))
+    : el('p', { class: 'aide' }, 'Aucune haie de ce secteur ne coupe de liaison entre bois.');
+  premieres.addEventListener('click', ev => {
+    const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('button.lien-objet');
+    if (b?.dataset['id']) actions.ouvrir(b.dataset['id']);
+  });
+  return encadre('Haies qui relient des bois',
+    el('p', {}, 'Ces haies relient des bois : leur disparition couperait des liaisons.'),
+    el('p', { class: 'chiffres-priorites', role: 'status' }, `${compte(r.positifs, 'haie')} sur ${nombre(r.total, 0)} coupent au moins une liaison.`),
+    el('h4', {}, 'Les 5 premières'),
+    premieres,
+    el('p', {}, MESURES_DIFFERENTES),
+    el('p', { class: 'aide precaution' }, ...precautionClassement(p).map((t, i) => (i ? ` ${t}` : t))));
+}
+
+/** Cellule de liste (Grand public) : « 280 liaisons (10 %) », « Aucune » ou null (« non calculé »). */
+export function celluleLiaisons(index: IndexPriorites | null, id: string): string | null {
+  const l = liaisonsCoupees(index, id);
+  if (!l) return null;
+  return l.paires === 0 ? 'Aucune' : `${compte(l.paires, 'liaison')} (${nombre(l.pourcent, 0)} %)`;
 }
